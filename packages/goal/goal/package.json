@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-goal",
   "description": "Event-sourced same-session goal state and lifecycle service for the DeepSeek Harness",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -43,16 +43,19 @@
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-session-projection": "workspace:*",
-    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-llm": "workspace:*",
     "@x1a0f3n9/dsh-scope": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
@@ -60,8 +63,9 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@x1a0f3n9/dsh-agent": "workspace:*",
@@ -69,7 +73,6 @@
     "@x1a0f3n9/dsh-agent-loop-testkit": "workspace:*",
     "@x1a0f3n9/dsh-bash-local": "workspace:*",
     "@x1a0f3n9/dsh-session-projection": "workspace:*",
-    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-llm": "workspace:*",
     "@x1a0f3n9/dsh-loader-smoke": "workspace:*",
     "@x1a0f3n9/dsh-scope": "workspace:*",

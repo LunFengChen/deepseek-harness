@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-model-selection",
   "description": "Model selection over the shared model catalog, Session projection, and session.selectModel",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -46,6 +46,8 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-api-remotes": "workspace:*",
     "@x1a0f3n9/dsh-api-session-controller": "workspace:*",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
@@ -65,12 +67,16 @@
     "@x1a0f3n9/dsh-client-ui-renderer": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-session": "workspace:*",
     "clsx": "^2.1.1",
-    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*"
+    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*",
+    "@x1a0f3n9/dsh-util-text-search": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

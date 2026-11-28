@@ -6,7 +6,8 @@
 
 import type { Context, Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { ComputerUseProviderName } from '@x1a0f3n9/dsh-computer-use/brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ComputerUseProviderName } from '@x1a0f3n9/dsh-computer-use/types'
 import * as McpClient from '@x1a0f3n9/dsh-mcp-client'
 import type {} from '@x1a0f3n9/dsh-computer-use'
 
@@ -63,7 +64,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // unload concurrently and could otherwise admit another live driver.
   let child!: Fiber
   ctx.effect(function* () {
-    yield ctx.computerUse.register(ComputerUseProviderName('cua-driver-mcp'))
+    yield ctx.computerUse.register(brandString<ComputerUseProviderName>('cua-driver-mcp'))
     child = ctx.plugin(McpClient, connection)
     yield child.dispose
   }, 'computer-use-cua-driver-mcp.connection')

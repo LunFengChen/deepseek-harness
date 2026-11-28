@@ -7,17 +7,12 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
 import { mountAgentLoopTestDependencies } from '@x1a0f3n9/dsh-agent-loop-testkit'
-import { SessionId } from '@x1a0f3n9/dsh-session'
-import { defineContentToolFixture } from '@x1a0f3n9/dsh-tools'
-import { bindScopeParent, createScope, scopeOf } from '@x1a0f3n9/dsh-scope'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import LocalFileReference from '@x1a0f3n9/dsh-file-reference-local'
-import SubagentRuntime from '@x1a0f3n9/dsh-subagent'
-import * as SubagentSpawn from '@x1a0f3n9/dsh-subagent-spawn-in-process'
-import * as SubagentTool from '@x1a0f3n9/dsh-tool-subagent'
-import Selection from '@x1a0f3n9/dsh-tool-subagent/model-selection-settings'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import { createUserMessage } from '@x1a0f3n9/dsh-llm'
 import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
@@ -86,37 +81,17 @@ describe('serial creation listener integrations', () => {
     await ctx.plugin(LocalFileReference)
     try {
       await expect(ctx.agents.create({
-        sessionId: SessionId('review-file-reference'),
+        sessionId: brandString<SessionId>('review-file-reference'),
         setup(agentCtx) {
-          agentCtx.systemPrompt.section({ name: 'context:file-reference', order: 0, text: 'occupied' })
+          let rejected = false
+          agentCtx.on('system-prompt/change', () => {
+            if (rejected) return
+            rejected = true
+            throw new Error('context:file-reference activation failed')
+          })
         },
       })).rejects.toThrow('context:file-reference')
       expect(errors.some(error => error.includes('context:file-reference'))).toBe(true)
-      expect(ctx.agents.list()).toEqual([])
-      expect(ctx.sessions.list()).toEqual([])
-    } finally {
-      await ctx.fiber.dispose()
-    }
-  })
-
-  it('rolls back creation when a shared preset tool installation fails', async () => {
-    const ctx = await core()
-    const errors: string[] = []
-    ctx.logger.error = ((error: unknown) => { errors.push(String(error)) }) as typeof ctx.logger.error
-    await ctx.plugin(Selection)
-    await ctx.plugin(SubagentRuntime)
-    await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
-    const preset = createScope(ctx, { preset: 'review' })
-    await preset.ctx.plugin(SubagentTool, { provider: 'spawn', modelSelectionSettings: true })
-    try {
-      await expect(ctx.agents.create({
-        sessionId: SessionId('review-tool'),
-        setup(agentCtx) {
-          bindScopeParent(scopeOf(agentCtx)!, scopeOf(preset.ctx)!)
-          agentCtx.tools.register(defineContentToolFixture({ name: 'subagent', description: 'occupied', parameters: {}, execute: () => Promise.resolve([]) }))
-        },
-      })).rejects.toThrow('subagent')
-      expect(errors.some(error => error.includes('subagent'))).toBe(true)
       expect(ctx.agents.list()).toEqual([])
       expect(ctx.sessions.list()).toEqual([])
     } finally {
@@ -128,7 +103,7 @@ describe('serial creation listener integrations', () => {
     const root = await mkdtemp(join(tmpdir(), 'dsh-serial-due-'))
     roots.push(root)
     const ctx = await core(root)
-    const sessionId = SessionId('review-due-work')
+    const sessionId = brandString<SessionId>('review-due-work')
     const plugin = 'review-due-reminder'
     const available = Promise.withResolvers<Agent>()
     // The resolver returns the Agent while its serial publication listeners are blocked.

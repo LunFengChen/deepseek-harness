@@ -39,6 +39,7 @@ import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@x1a0f3n9/dsh-llm'
 import DeepSeekLlmApiExtensionRegistry from '@x1a0f3n9/dsh-deepseek-llm-api-extensions'
 import * as LlmDeepSeek from '@x1a0f3n9/dsh-llm-deepseek-api-key'
+import DeepSeekAuth from '@x1a0f3n9/dsh-deepseek-auth'
 
 let home: string
 beforeAll(() => {
@@ -56,6 +57,7 @@ async function streamOnce(): Promise<void> {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(DeepSeekAuth)
   await ctx.plugin(LlmDeepSeek, { baseURL: 'http://deepseek-probe.invalid/v1', models: [{ id: 'm' }] })
   for await (const _chunk of ctx.llm.stream({ provider: 'deepseek-official', model: 'm', messages: [] })) {
     // The endpoint never answers; the proxy record is the assertion.

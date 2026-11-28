@@ -1,0 +1,15 @@
+- insert:
+    - id: cua-provider-registry
+      name: '@x1a0f3n9/dsh-computer-use'
+    - id: cua-macos
+      name: '@x1a0f3n9/dsh-cua-macos'
+      disabled: !!js process.platform !== 'darwin'
+      config:
+        agentPreset: ptc
+    - id: cua-windows
+      name: '@x1a0f3n9/dsh-cua-windows'
+      disabled: !!js process.platform !== 'win32'
+      config:
+        agentPreset: ptc
+    - id: ui-cua
+      name: '@x1a0f3n9/dsh-cua'

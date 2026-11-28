@@ -1,0 +1,6 @@
+- insert:
+    - id: dingtalk
+      name: '@x1a0f3n9/dsh-dingtalk'
+      config:
+        binDir: !!js process.cwd() + '/dws-bin'
+        skillsDir: !!js process.cwd() + '/dws-skills'

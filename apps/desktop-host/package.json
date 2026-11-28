@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-desktop-host",
   "description": "Private Node-mode host process for the Electron desktop application",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,24 +12,33 @@
   ],
   "dependencies": {
     "koffi": "3.1.1",
-    "@deepseek-ai/libreoffice-kit": "^0.1.5",
     "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh": "workspace:*",
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-app-boot": "workspace:*",
     "@x1a0f3n9/dsh-client-connection": "workspace:*",
     "@x1a0f3n9/dsh-host-webserver": "workspace:*",
-    "@x1a0f3n9/dsh-home-paths": "workspace:*",
+    "@x1a0f3n9/dsh-host-authentication-desktop": "workspace:*",
     "@x1a0f3n9/dsh-jobs": "workspace:*",
     "@x1a0f3n9/dsh-schedule": "workspace:*",
-    "@x1a0f3n9/dsh-tool-workspace-dependencies": "workspace:*",
-    "@x1a0f3n9/dsh-skill-office": "workspace:*",
     "@x1a0f3n9/dsh-deepseek-account": "workspace:*",
-    "@x1a0f3n9/dsh-workspace": "workspace:*"
+    "@x1a0f3n9/dsh-workspace": "workspace:*",
+    "@x1a0f3n9/dsh-plugin-manager": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@x1a0f3n9/dsh-skill": "workspace:*"
+    "ws": "^8.21.3",
+    "@types/ws": "^8.18.1",
+    "@x1a0f3n9/dsh-api-gateway": "workspace:*",
+    "@x1a0f3n9/dsh-api-remote-access": "workspace:*",
+    "@x1a0f3n9/dsh-typert-registry": "workspace:*",
+    "@x1a0f3n9/dsh-fs": "workspace:*",
+    "@x1a0f3n9/dsh-fs-local": "workspace:*",
+    "@x1a0f3n9/dsh-session": "workspace:*",
+    "@x1a0f3n9/dsh-session-persistence": "workspace:*",
+    "@x1a0f3n9/dsh-sandbox-policy": "workspace:*",
+    "@x1a0f3n9/dsh-util-workspace-path": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
+    "@x1a0f3n9/dsh-api-workspace-files": "workspace:*"
   }
 }

@@ -28,6 +28,8 @@ import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import { applyEntryPatches, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import { resolveDshHome } from '@x1a0f3n9/dsh-home-paths'
 import type { DshBundleManifest, DshPackageManifest, DshPluginCatalogEntry } from '@x1a0f3n9/dsh-package-manifest'
+import { INSTALLATION_OWNED_PROFILE_TUPLES, PROFILE_TEMPLATES, RETIRED_BUNDLES } from '@x1a0f3n9/dsh-official-bundles'
+import { assertBundlePlatform } from './bundle-platform.ts'
 import { evaluatePluginCompatibility, pluginCompatibilityWarning } from './plugin-compatibility.ts'
 import { readProfileVersionExemptions } from './profile-compatibility.ts'
 import { loadOverlayPatches } from './index.ts'
@@ -39,18 +41,12 @@ export const PROFILES_DIR = 'profiles'
 /** The user patch layer inside a profile directory (hot-reloaded on long-lived surfaces). */
 export const PROFILE_PATCH_FILENAME = 'cordis.patch.yml'
 
-/** Installation-owned defaults used when a shipped profile is first opened. */
-export interface ProfileTemplate {
-  /** Ordered bundle layer list. */
-  bundles: readonly string[]
-}
-
 /** Package metadata accepted by the profile reader; local profiles need no published identity. */
 export type ProfileManifest = Partial<DshPackageManifest>
 export type { DshPluginCatalogEntry }
 
 /** The upstream product package namespace accepted by profile plugins. */
-export const OFFICIAL_DSH_PACKAGE_PREFIX = '@deepseek-ai/dsh-'
+export const OFFICIAL_DSH_PACKAGE_PREFIX = '@x1a0f3n9/dsh-'
 
 /** The package namespace shipped by this development fork. */
 export const FORK_DSH_PACKAGE_PREFIX = '@x1a0f3n9/dsh-'
@@ -275,65 +271,6 @@ export function resolveProfileDir(name: string, home: string = resolveDshHome())
   return join(home, PROFILES_DIR, name)
 }
 
-/** The shipped profile templates auto-initialized on first use, by name. */
-export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
-  acp: {
-    bundles: ['@x1a0f3n9/dsh-base', '@x1a0f3n9/dsh-acp-app'],
-  },
-  web: {
-    bundles: ['@x1a0f3n9/dsh-base', '@x1a0f3n9/dsh-web-app'],
-  },
-  headless: {
-    bundles: ['@x1a0f3n9/dsh-base', '@x1a0f3n9/dsh-headless'],
-  },
-  sdk: {
-    bundles: ['@x1a0f3n9/dsh-base', '@x1a0f3n9/dsh-sdk-app'],
-  },
-  'sdk-minimal': {
-    bundles: ['@x1a0f3n9/dsh-sdk-minimal'],
-  },
-}
-
-/** Installation-owned bundle tuples normalized to the shipped template. */
-const INSTALLATION_OWNED_PROFILE_TUPLES: Record<string, readonly string[]> = {
-  headless: ['@x1a0f3n9/dsh-base', '@x1a0f3n9/dsh-web-app', '@x1a0f3n9/dsh-headless'],
-}
-
-/**
- * Bundles an earlier release shipped and the installation no longer carries;
- * {@link loadProfileDirectory} removes them from the profile's bundle list.
- */
-const RETIRED_BUNDLES: ReadonlySet<string> = new Set([
-  // The Web composition mounts Schedule itself
-  // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.0-rc.2/schedule-bundle-retired/guide.md)).
-  '@x1a0f3n9/dsh-experimental-schedule-bundle',
-])
-
-/** The bundle list a `dsh plugin` init uses for a name with no shipped template. */
-export const DEFAULT_PROFILE_BUNDLES: readonly string[] = ['@x1a0f3n9/dsh-base']
-
-/**
- * The bundles the dsh installation ships for a person to switch on: each a
- * runtime dependency of the installation that declares `dsh.bundle.patch`,
- * an `icon`, and `./locale/*.json` display metadata, selected by no shipped
- * template, and offered switched off by the plugin manager
- * ([rationale](../../../../.agents/notes/implemented/process/2026-09-15-shipped-optional-bundles.md),
- * [admission](../../../../.agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md)).
- */
-export const OPTIONAL_BUNDLES: readonly string[] = [
-  '@x1a0f3n9/dsh-experimental-session-search',
-  '@x1a0f3n9/dsh-experimental-ralph-bundle',
-  '@x1a0f3n9/dsh-experimental-terminal-bundle',
-  '@x1a0f3n9/dsh-experimental-badge-skill-bundle',
-  '@x1a0f3n9/dsh-experimental-session-titles-bundle',
-  '@x1a0f3n9/dsh-experimental-agent-team-profile',
-  '@x1a0f3n9/dsh-experimental-voice-input-bundle',
-  '@x1a0f3n9/dsh-experimental-cot-translation-bundle',
-  '@x1a0f3n9/dsh-experimental-auto-review',
-  '@x1a0f3n9/dsh-experimental-inspector-profile',
-  '@x1a0f3n9/dsh-experimental-plugin-market-bundle',
-  '@x1a0f3n9/dsh-experimental-tool-worktree',
-]
 
 const PROFILE_PATCH_TEMPLATE = `# Your patch layer for this dsh profile, applied after every bundle layer:
 # a top-level YAML array of loader patch entries (id-targeted config
@@ -475,7 +412,8 @@ function readPackageManifest(anchor: string): ProfileManifest {
 
 /** Return dependency names that may be imported by a loader-visible plugin. */
 function profileDependencyNames(manifest: ProfileManifest): string[] {
-  return [...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {})]
+  return [...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}),
+    ...Object.keys(manifest.optionalDependencies ?? {})]
 }
 
 /** Resolve the installation packages that the runtime resolver supplies to every profile. */
@@ -857,7 +795,8 @@ export function resolveBundleDir(
  * the shared Harness home. This is used by application-owned profiles whose
  * package project and lifecycle belong to that application.
  * Retired bundles are removed from the stored bundle list first, rewriting the
- * manifest when it listed one. Unreadable bundles, and bundles whose own dsh requirements the profile does not exempt, are skipped
+ * manifest when it listed one. Unreadable bundles, unsupported Host platforms, and bundles whose own dsh requirements
+ * the profile does not exempt are skipped
  * without changing the manifest and listed in `skippedBundles`; nothing is printed.
  * @param binName - the diagnostic prefix on thrown errors.
  * @param dir - absolute profile package directory.
@@ -886,6 +825,7 @@ export function loadProfileDirectory(
       if (bundle === undefined) {
         throw new Error(`${binName}: profile bundle ${JSON.stringify(packageName)} declares no dsh.bundle in its package.json`)
       }
+      assertBundlePlatform(bundle.platforms, process.platform)
       // A bundle is not a plugin row, so row admission never reads its own dsh requirements.
       const issue = evaluatePluginCompatibility(bundleManifest, exemptions)
       if (issue !== undefined && !issue.exempted) throw new Error(pluginCompatibilityWarning(issue))
@@ -1018,8 +958,8 @@ function parsePluginOverrides(binName: string, dir: string, raw: unknown): Recor
 
 /**
  * Load a profile: resolve every `dsh.profile.bundles` entry to its patch
- * layer and parse the profile's own patch file. Unreadable or incompatible bundles
- * are skipped and listed in `skippedBundles`; profile manifest and user patch errors still throw.
+ * layer and parse the profile's own patch file. Unreadable bundles, unsupported Host platforms,
+ * and incompatible bundles are skipped and listed in `skippedBundles`; profile manifest and user patch errors still throw.
  * @param binName - the diagnostic prefix on thrown errors.
  * @param name - the profile name.
  * @param installAnchor - absolute path of the dsh app's package.json (first resolution anchor).
@@ -1062,5 +1002,5 @@ export function composeEntries(
   return applyEntryPatches([], structuredClone(layers.flat()), (message: string, ...args: unknown[]) => {
     let index = 0
     warn(message.replace(/%C/g, () => JSON.stringify(args[index++])))
-  })
+  }).data
 }

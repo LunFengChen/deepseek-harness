@@ -9,18 +9,19 @@
  * registry, and removes the projection key on unload (HMR safety).
  */
 
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import type { Session } from '@x1a0f3n9/dsh-session'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import { createScope } from '@x1a0f3n9/dsh-scope'
-import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import CommandRuntime from '@x1a0f3n9/dsh-commands'
 import PermissionPresetService from '@x1a0f3n9/dsh-permission-presets'
 import { AUTO_PRESET } from '@x1a0f3n9/dsh-permission-presets'
 import ApprovalService from '@x1a0f3n9/dsh-user-approval'
 import { omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 async function harness(options: {
   withPermission?: boolean
@@ -28,8 +29,9 @@ async function harness(options: {
   ctx?: Context
 } = {}): Promise<{ ctx: Context; session: Session }> {
   const ctx = options.ctx ?? new Context()
-  await ctx.plugin(SessionStore)
-  await ctx.plugin(SessionProjectionRegistry)
+  onTestFinished(() => ctx.fiber.dispose())
+  await mountAgentLoopTestDependencies(ctx)
+  await mountAgentLoopTestHarness(ctx)
   await ctx.plugin(CommandRuntime)
   ctx.provide('shell', {
     sandboxMode: 'workspace-write',
@@ -39,7 +41,8 @@ async function harness(options: {
   })
   await ctx.plugin(ApprovalService)
   if (options.withPermission !== false) await ctx.plugin(PermissionPresetService, options.config ?? {})
-  return { ctx, session: ctx.sessions.create(SessionId('perm-projected')) }
+  const { agent } = await ctx.agents.create({ sessionId: brandString<SessionId>('perm-projected') })
+  return { ctx, session: agent.session }
 }
 
 /** Mint a scoped agent over a live session (the command executor's addressing shape). */
@@ -75,7 +78,7 @@ describe('permissions projection unit', () => {
     expect(permissionChanges).toHaveLength(3)
     expect(permissionChanges.at(-1)).toMatchObject({ key: 'permissions', value: { currentValue: 'danger-full-access' } })
     session.append('turn/start', { turn: 1 })
-    expect(changes).toHaveLength(3)
+    expect(changes.filter(change => change.key === 'permissions')).toEqual(permissionChanges)
   })
 
   it('projects custom as a current value when the knobs match no preset', async () => {
@@ -167,7 +170,7 @@ describe('/permission command', () => {
     expect(inject.mock.calls[0]?.[0]).toMatchObject({
       content: [{
         type: 'text',
-        text: 'The approval policy changed from "ask" to "never" (changed by the user).',
+        text: 'The user changed the approval policy from "ask the user for approval" to "never ask the user for approval".',
       }],
     })
     const run = session.snapshotEvents().find(event => event.type === 'command/run')

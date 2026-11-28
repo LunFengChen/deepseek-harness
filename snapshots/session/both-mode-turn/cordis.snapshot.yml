@@ -21,10 +21,11 @@
   config:
     maxBytes: 65536
 
-- id: tools
-  name: '@x1a0f3n9/dsh-tools'
-  config:
-    mode: ptc
+- id: tool-executor-native
+  disabled: true
+
+- id: tool-executor-ptc
+  disabled: false
 
 - id: system-prompt
   name: '@x1a0f3n9/dsh-system-prompt'
@@ -44,3 +45,8 @@
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
+  config:
+    executionMode: per-call

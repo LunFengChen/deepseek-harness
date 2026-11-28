@@ -1,0 +1,5 @@
+- insert:
+    - id: feishu
+      name: '@x1a0f3n9/dsh-feishu'
+      config:
+        binDir: !!js process.cwd() + '/feishu-bin'

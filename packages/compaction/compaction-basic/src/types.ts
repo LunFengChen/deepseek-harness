@@ -4,6 +4,12 @@
  * @module @x1a0f3n9/dsh-compaction-basic/types
  */
 
+declare module '@x1a0f3n9/dsh-llm/types' {
+  interface LlmRequestPurposeMap {
+    'compaction': true
+  }
+}
+
 import type { LlmCallConfig } from '@x1a0f3n9/dsh-llm'
 
 /** Policy fields shared by the default policy and exact model overrides. */

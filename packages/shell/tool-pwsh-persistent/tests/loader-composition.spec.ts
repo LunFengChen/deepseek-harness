@@ -1,5 +1,7 @@
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { spawnSync } from 'node:child_process'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { release, tmpdir, version } from 'node:os'
 import { join } from 'node:path'
@@ -8,8 +10,9 @@ import { afterEach, describe, expect, it, onTestFailed, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@x1a0f3n9/dsh-session'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@x1a0f3n9/dsh-session'
 import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
@@ -74,7 +77,7 @@ class PassthroughSandbox extends SandboxProvider {
 }
 
 async function agent(ctx: Context, cwd: string): Promise<Agent> {
-  const id = SessionId('persistent-pwsh-loader-agent')
+  const id = brandString<SessionId>('persistent-pwsh-loader-agent')
   const scope = ctx.plugin(() => {})
   const session = Session.create(id, [], {
     version: SESSION_FORMAT_VERSION, id, createdAt: 0, cwd, isSeeded: false,
@@ -83,6 +86,7 @@ async function agent(ctx: Context, cwd: string): Promise<Agent> {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     status: 'idle',
     ctx: scope.ctx,
@@ -110,6 +114,7 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
       "- name: '@x1a0f3n9/dsh-agent'",
       "- name: '@x1a0f3n9/dsh-system-prompt'",
       "- name: '@x1a0f3n9/dsh-tools'",
+      "- name: '@x1a0f3n9/dsh-tool-executor-native'",
       "- name: '@x1a0f3n9/dsh-terminal'",
       "- name: '@x1a0f3n9/dsh-test-sandbox'",
       "- name: '@x1a0f3n9/dsh-session-projection'",
@@ -157,6 +162,7 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
       ['@x1a0f3n9/dsh-agent', AgentRegistry],
       ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
       ['@x1a0f3n9/dsh-tools', ToolRegistry],
+      ['@x1a0f3n9/dsh-tool-executor-native', NativeToolExecutor],
       ['@x1a0f3n9/dsh-terminal', TerminalSessionService],
       ['@x1a0f3n9/dsh-test-sandbox', PassthroughSandbox],
       ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
@@ -214,9 +220,9 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
     const signal = new AbortController().signal
     const execute = (id: string, command: string) => {
       timeline.label(id)
-      return context!.tools.execute({
+      return executeToolFixture(context!, {
         signal,
-        callId: ToolCallId(id),
+        callId: brandString<ToolCallId>(id),
         name: 'pwsh',
         arguments: { command },
         agent: owner,

@@ -5,11 +5,12 @@ import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent, AgentStatus } from '@x1a0f3n9/dsh-agent'
 import CommandRuntime from '@x1a0f3n9/dsh-commands'
 import GoalService from '@x1a0f3n9/dsh-goal'
-import type { GoalRef } from '@x1a0f3n9/dsh-goal'
-import SessionStore, { Session, SessionId, type SessionEvent } from '@x1a0f3n9/dsh-session'
+import { GoalError, type GoalRef } from '@x1a0f3n9/dsh-goal'
+import SessionStore, { Session, type SessionId, type SessionEvent } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import * as commandGoal from '@x1a0f3n9/dsh-command-goal'
-import { createInboxStub } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { unsupportedModel, createInboxStub } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 interface Harness {
   readonly ctx: Context
@@ -21,13 +22,14 @@ interface Harness {
 /** Build a live idle agent accepted by the exact-identity goal service. */
 function stubAgent(ctx: Context, id: string): { agent: Agent; session: Session } {
   // Store-created: the command executor durably logs lifecycle events on it.
-  const session = ctx.sessions.create(SessionId(id))
+  const session = ctx.sessions.create(brandString<SessionId>(id))
   const inbox = createInboxStub()
   let status: AgentStatus = 'idle'
   const agent: Agent = {
     id: session.id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox,
     ctx: new Context(),
     get status() { return status },
@@ -235,6 +237,13 @@ describe('/goal human command', () => {
     const test = await harness()
     vi.spyOn(test.ctx.goals, 'get').mockImplementationOnce(() => { throw new Error('unexpected failure') })
     await expect(run(test)).rejects.toThrow('unexpected failure')
+  })
+
+  it('reports corrupt goal state instead of the generic invalid-command result', async () => {
+    const test = await harness()
+    const corrupt = new GoalError('goal replay failed at session event 3: invalid goal stream', 'GOAL_STATE_CORRUPT')
+    vi.spyOn(test.ctx.goals, 'get').mockImplementationOnce(() => { throw corrupt })
+    await expect(run(test)).rejects.toBe(corrupt)
   })
 })
 

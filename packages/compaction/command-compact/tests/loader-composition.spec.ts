@@ -8,8 +8,9 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import CommandRuntime from '@x1a0f3n9/dsh-commands'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
 import {
-  CompactionId,
   CompactionEngine,
   type CompactionAgentContext,
   type CompactionResult,
@@ -17,9 +18,9 @@ import {
   type ManualCompactAgentContext,
 } from '@x1a0f3n9/dsh-compaction'
 import * as commandCompact from '@x1a0f3n9/dsh-command-compact'
-import { Session, SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import { Session, type SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
 
-const COMPACTION_ID = CompactionId('loader-command-compact-test')
+const COMPACTION_ID = brandString<CompactionId>('loader-command-compact-test')
 
 const RESULT: CompactionResult = {
   compactionId: COMPACTION_ID,
@@ -112,7 +113,7 @@ describe('command-compact real Loader composition', () => {
     })
     await context.loader.await()
 
-    const session = Session.create(SessionId('loader-command-compact'))
+    const session = Session.create(brandString<SessionId>('loader-command-compact'))
     const agent = {
       session,
       status: 'idle',

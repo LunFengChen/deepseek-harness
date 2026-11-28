@@ -117,3 +117,5 @@ declare module '@x1a0f3n9/dsh-session/types' {
     }
   }
 }
+
+export type { CommandDefinitionId, CommandId } from './brand.ts'

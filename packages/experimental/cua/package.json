@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-cua",
   "description": "Shared Computer Use application objects, authorization, and logged tool execution",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -19,6 +19,7 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json",
     "./api": {
       "types": "./lib/types/api.d.ts",
@@ -28,6 +29,18 @@
       "types": "./lib/types/bridge.d.ts",
       "default": "./lib/bridge.js"
     },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./types": {
+      "types": "./lib/types/remote-types.d.ts",
+      "default": "./lib/remote-types.js"
+    },
     "./native-client": {
       "types": "./lib/types/native-client.d.ts",
       "default": "./lib/native-client.js"
@@ -35,37 +48,77 @@
     "./protocol": {
       "types": "./lib/types/protocol.d.ts",
       "default": "./lib/protocol.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./config": {
+      "types": "./lib/types/config.d.ts",
+      "default": "./lib/config.js"
+    },
+    "./native-schema": {
+      "types": "./lib/types/native-schema.d.ts",
+      "default": "./lib/native-schema.js"
+    },
+    "./native-build": {
+      "types": "./lib/types/native-build.d.ts",
+      "default": "./lib/native-build.js"
+    },
+    "./guidance": {
+      "types": "./lib/types/guidance.d.ts",
+      "default": "./lib/guidance.js"
     }
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
+    "lib/client.js",
+    "lib/remote-types.js",
     "lib/api.js",
     "lib/bridge.js",
     "lib/native-client.js",
     "lib/protocol.js",
-    "lib/types/**/*.d.ts"
+    "lib/config.js",
+    "lib/native-schema.js",
+    "lib/native-build.js",
+    "lib/guidance.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@x1a0f3n9/dsh-computer-use": "workspace:*",
-    "@x1a0f3n9/dsh-system-prompt": "workspace:*",
-    "@x1a0f3n9/dsh-tools": "workspace:*",
-    "@x1a0f3n9/dsh-agent": "workspace:*",
-    "@x1a0f3n9/dsh-subprocess": "workspace:*",
+    "@x1a0f3n9/dsh-error": "workspace:*",
     "@x1a0f3n9/dsh-user-questions": "workspace:*",
     "@x1a0f3n9/dsh-attachment": "workspace:*",
-    "@x1a0f3n9/dsh-llm": "workspace:*"
+    "@x1a0f3n9/dsh-scope": "workspace:*",
+    "@x1a0f3n9/dsh-ptc-runtime-node": "workspace:*",
+    "@x1a0f3n9/dsh-tools": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-ptc": "workspace:*",
+    "@x1a0f3n9/dsh-agent": "workspace:*"
   },
   "dependencies": {
-    "@x1a0f3n9/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3",
     "@x1a0f3n9/dsh-brand": "workspace:*",
-    "@x1a0f3n9/dsh-atomic-write": "workspace:*"
+    "@deepseek-ai/schemastery": "workspace:~",
+    "zod": "4.6.6",
+    "@x1a0f3n9/dsh-atomic-write": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
+    "@x1a0f3n9/dsh-storage-domain": "workspace:*",
+    "@x1a0f3n9/dsh-llm": "workspace:*"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-computer-use": "workspace:*",
     "@x1a0f3n9/dsh-working-directory": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-ptc": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
@@ -74,8 +127,7 @@
     "@x1a0f3n9/dsh-agent-loop-testkit": "workspace:*",
     "@x1a0f3n9/dsh-attachment": "workspace:*",
     "@x1a0f3n9/dsh-attachment-local": "workspace:*",
-    "@x1a0f3n9/dsh-computer-use": "workspace:*",
-    "@x1a0f3n9/dsh-llm": "workspace:*",
+    "@x1a0f3n9/dsh-error": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-projection": "workspace:*",
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",
@@ -90,10 +142,51 @@
     "sharp": "^0.35.3",
     "@x1a0f3n9/dsh-ptc-runtime": "workspace:*",
     "@x1a0f3n9/dsh-user-questions": "workspace:*",
-    "@x1a0f3n9/dsh-settings": "workspace:*",
     "@x1a0f3n9/dsh-app-boot": "workspace:*",
     "@x1a0f3n9/dsh-config-editor": "workspace:*",
     "@x1a0f3n9/dsh-hmr": "workspace:*",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~"
+    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
+    "@x1a0f3n9/dsh-scope": "workspace:*",
+    "@x1a0f3n9/dsh-agent-preset-registry": "workspace:*",
+    "@x1a0f3n9/dsh-api-remotes": "workspace:*",
+    "@x1a0f3n9/dsh-api-gateway": "workspace:*",
+    "@x1a0f3n9/dsh-client-locale": "workspace:*",
+    "@x1a0f3n9/dsh-client-store": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-primitives": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-renderer": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-slots": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-plugin-manager": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-settings": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-layout": "workspace:*",
+    "@x1a0f3n9/dsh-client-test-runtime": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@testing-library/react": "^16.1.0",
+    "@x1a0f3n9/dsh-loader-smoke": "workspace:*",
+    "@x1a0f3n9/dsh-util-values": "workspace:*",
+    "@x1a0f3n9/dsh-storage": "workspace:*",
+    "@x1a0f3n9/dsh-storage-json": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-user-questions": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-approval": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-conversation": "workspace:*"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@x1a0f3n9/dsh-api-remotes",
+        "@x1a0f3n9/dsh-client-locale",
+        "@x1a0f3n9/dsh-client-ui-plugin-manager",
+        "@x1a0f3n9/dsh-client-ui-settings",
+        "@x1a0f3n9/dsh-client-ui-layout",
+        "@x1a0f3n9/dsh-client-ui-user-questions",
+        "@x1a0f3n9/dsh-client-ui-approval",
+        "@x1a0f3n9/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-sdk-app",
   "description": "The dsh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -20,12 +20,17 @@
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "cordis.patch.yml",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dsh": {
@@ -34,12 +39,28 @@
     }
   },
   "dependencies": {
+    "@x1a0f3n9/dsh-action-cards": "workspace:*",
+    "@x1a0f3n9/dsh-agent-preset": "workspace:*",
     "@x1a0f3n9/dsh-cmdline": "workspace:*",
+    "@x1a0f3n9/dsh-creation-recommendations": "workspace:*",
+    "@x1a0f3n9/dsh-office-kit": "workspace:*",
+    "@x1a0f3n9/dsh-plugin-recommendations": "workspace:*",
     "@x1a0f3n9/dsh-sdk-jsonrpc-server": "workspace:*",
+    "@x1a0f3n9/dsh-tool-office": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "commander": "^15.0.0",
     "@x1a0f3n9/dsh-skill-office": "workspace:*",
-    "@x1a0f3n9/dsh-tool-workspace-dependencies": "workspace:*"
+    "@x1a0f3n9/dsh-tool-workspace-dependencies": "workspace:*",
+    "@x1a0f3n9/dsh-client-connection": "workspace:*",
+    "@x1a0f3n9/dsh-client-file-upload": "workspace:*",
+    "@x1a0f3n9/dsh-workspace": "workspace:*",
+    "@x1a0f3n9/dsh-schedule": "workspace:*",
+    "@x1a0f3n9/dsh-time-context": "workspace:*",
+    "@x1a0f3n9/dsh-tool-schedule": "workspace:*",
+    "@x1a0f3n9/dsh-tool-ask-user": "workspace:*",
+    "@x1a0f3n9/dsh-tool-present": "workspace:*",
+    "@x1a0f3n9/dsh-file-reference-local": "workspace:*",
+    "@x1a0f3n9/dsh-deliverable-file-references": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

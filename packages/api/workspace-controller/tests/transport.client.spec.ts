@@ -6,7 +6,7 @@
 
 import { describe, expect, onTestFinished, vi } from 'vitest'
 import { RemoteStreamCarrierError, type ClientRemote } from '@x1a0f3n9/dsh-api-gateway/client'
-import { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
 import { frames, openStream, type RemoteMock, type StreamScript } from '@x1a0f3n9/dsh-remote-mock'
 import { createClientTest, type TestClient, webApp } from '@x1a0f3n9/dsh-client-test-runtime/src/assembly/index.ts'
@@ -20,6 +20,7 @@ import {
 } from '../src/client/index.ts'
 import type { WorkspaceFollowFrame, WorkspaceId } from '../src/types.ts'
 import { FOLLOW, baseline, err, followGenerations, workspace, workspaceWorld } from './remote/workspace.client.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const SELF = '@x1a0f3n9/dsh-api-workspace-controller'
 /** The plugin as the web bundle composes it: itself plus the Gateway client, the Connection, and the Typert registry. */
@@ -32,7 +33,7 @@ const it = createClientTest({ roster: API_ROSTER })
 const COLD_BOOT_TIMEOUT_MS = 60_000
 
 const wid = (id: string): WorkspaceId => id as WorkspaceId
-const sid = (id: string): SessionId => SessionId(id)
+const sid = (id: string): SessionId => brandString<SessionId>(id)
 
 /** Boot the plugin with `follow` answering its state stream. */
 async function pluginClient(mock: RemoteMock, start: () => Promise<TestClient>, follow: StreamScript): Promise<TestClient> {

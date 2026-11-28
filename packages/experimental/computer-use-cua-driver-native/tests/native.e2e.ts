@@ -1,9 +1,13 @@
 /** Opt-in native SDK compatibility check without screenshots, input, or permission prompts. */
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import ComputerUseRegistry from '@x1a0f3n9/dsh-computer-use'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
 import * as NativeProvider from '../src/index.ts'
@@ -15,8 +19,10 @@ it.skipIf(process.env.DSH_COMPUTER_USE_NATIVE_E2E !== '1')(
     const ctx = new Context()
     try {
       await ctx.plugin(ComputerUseRegistry)
+      await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(SystemPrompt)
       await ctx.plugin(ToolRuntime)
+      await ctx.plugin(NativeToolExecutor)
       const provider = ctx.plugin(NativeProvider)
       await provider
       expect(ctx.computerUse.providerName).toBe('cua-driver-native')
@@ -25,9 +31,9 @@ it.skipIf(process.env.DSH_COMPUTER_USE_NATIVE_E2E !== '1')(
       expect(names).toContain('cua_driver_native__get_window_state')
       expect(names.every(name => name.startsWith('cua_driver_native__'))).toBe(true)
 
-      const result = await ctx.tools.execute({
+      const result = await executeToolFixture(ctx, {
         name: 'cua_driver_native__check_permissions',
-        callId: ToolCallId('native-live-permissions'),
+        callId: brandString<ToolCallId>('native-live-permissions'),
         arguments: { prompt: false },
         signal,
       })

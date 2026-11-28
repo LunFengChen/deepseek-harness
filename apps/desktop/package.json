@@ -1,9 +1,12 @@
 {
   "name": "@x1a0f3n9/dsh-desktop",
   "description": "Electron desktop shell for a bundled dsh runtime and external plugins",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "private": true,
   "license": "MIT",
+  "author": {
+    "name": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd."
+  },
   "type": "module",
   "main": "lib/main.js",
   "scripts": {
@@ -12,6 +15,7 @@
     "bundle": "tsdown --config-loader native",
     "dev": "tsx scripts/dev.ts",
     "start": "tsx scripts/dev.ts --skip-build",
+    "test:updates:channels": "pnpm run build && node scripts/test-update-channels.mjs",
     "test:updates:local": "pnpm run build && node scripts/test-local-updater.mjs",
     "prepare:runtime": "tsx scripts/prepare-runtime.ts",
     "render:tray-icon": "tsx scripts/render-tray-icon.ts",
@@ -40,20 +44,27 @@
     "upload:win:x64": "tsx scripts/upload-target.ts win-x64",
     "upload:latest:mac:arm64": "tsx scripts/upload-target.ts mac-arm64 --latest",
     "upload:latest:mac:x64": "tsx scripts/upload-target.ts mac-x64 --latest",
-    "upload:latest:win:x64": "tsx scripts/upload-target.ts win-x64 --latest"
+    "upload:latest:win:x64": "tsx scripts/upload-target.ts win-x64 --latest",
+    "purge:latest": "tsx scripts/upload-target.ts --latest --purge-only"
   },
   "dependencies": {
     "electron-updater": "^6.8.9",
     "semver": "^7.8.5",
     "ws": "^8.21.3",
     "@x1a0f3n9/dsh-api-gateway": "workspace:*",
+    "@x1a0f3n9/dsh-error": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-app-boot": "workspace:*",
+    "@x1a0f3n9/dsh-client-connection": "workspace:*",
+    "@x1a0f3n9/dsh-host-authentication-desktop": "workspace:*",
+    "@x1a0f3n9/dsh-host-webserver": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings-general": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-sidebar-browser": "workspace:*",
     "@x1a0f3n9/dsh-home-paths": "workspace:*",
+    "@x1a0f3n9/dsh-official-bundles": "workspace:*",
     "@deepseek-ai/node-addon-system": "workspace:~",
     "@electron/get": "^5.1.0",
     "@electron/notarize": "2.5.0",
@@ -62,7 +73,7 @@
     "@types/semver": "^7.8.0",
     "app-builder-lib": "26.17.0",
     "cos-nodejs-sdk-v5": "3.0.0",
-    "electron": "^44.7.0",
+    "electron": "^44.11.5",
     "electron-builder": "^26.17.0",
     "extract-zip": "^2.0.1",
     "js-yaml": "^4.3.2",
@@ -79,6 +90,12 @@
     "@x1a0f3n9/dsh-client-ui-theme": "workspace:*",
     "@x1a0f3n9/dsh-client-shortcuts": "workspace:*",
     "@x1a0f3n9/dsh-atomic-write": "workspace:*",
-    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*"
+    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*",
+    "@x1a0f3n9/dsh-plugin-manager": "workspace:*",
+    "zod": "4.6.6",
+    "@x1a0f3n9/dsh-util-file-drag": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-file-actions": "workspace:*",
+    "tencentcloud-sdk-nodejs-teo": "4.1.330",
+    "@x1a0f3n9/dsh-desktop-publisher": "workspace:*"
   }
 }

@@ -1,5 +1,6 @@
 /** A real Loader and AgentLoop exercise independently configured browser inference and durable screenshots. */
 
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -12,9 +13,10 @@ import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import BrowserUseRegistry from '@x1a0f3n9/dsh-browser-use'
 import LocalAttachmentStore from '@x1a0f3n9/dsh-attachment-local'
-import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@x1a0f3n9/dsh-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@x1a0f3n9/dsh-llm'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
@@ -50,7 +52,7 @@ class BrowserModel extends LlmAdapter {
     if (this.mainRequests.length <= 2) {
       const first = this.mainRequests.length === 1
       yield { type: 'block-end', index: 0, block: {
-        type: 'tool-call', id: ToolCallId(first ? 'extract-heading' : 'screenshot'),
+        type: 'tool-call', id: brandString<ToolCallId>(first ? 'extract-heading' : 'screenshot'),
         name: first ? 'stagehand_extract' : 'stagehand_screenshot',
         arguments: first ? '{"instruction":"Extract the heading"}' : '{}',
       } }
@@ -78,8 +80,10 @@ it('loads browser tools from cordis.yml, logs browser results, and admits the sc
     ['@x1a0f3n9/dsh-llm', LlmRuntime],
     ['@x1a0f3n9/dsh-session', SessionStore],
     ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
+
     ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
     ['@x1a0f3n9/dsh-tools', ToolRuntime],
+    ['@x1a0f3n9/dsh-tool-executor-native', NativeToolExecutor],
     ['@x1a0f3n9/dsh-agent', AgentRegistry],
     ['@x1a0f3n9/dsh-agent-loop', AgentLoop],
     ['@x1a0f3n9/dsh-attachment-local', LocalAttachmentStore],
@@ -108,7 +112,7 @@ it('loads browser tools from cordis.yml, logs browser results, and admits the sc
   for (const entry of context.loader.entries()) await entry.fiber?.await()
   const model = new BrowserModel()
   context.llm.registerAdapter(['fixture'], model)
-  const agent = await context.agentLoop.create(SessionId('stagehand-loader'), { provider: 'fixture', model: 'vision' })
+  const agent = await context.agentLoop.create(brandString<SessionId>('stagehand-loader'), { provider: 'fixture', model: 'vision' })
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Extract the heading and take a screenshot.' }], source: { kind: 'user' } }))
   await agent.whenIdle()
   expect(model.mainRequests).toHaveLength(3)

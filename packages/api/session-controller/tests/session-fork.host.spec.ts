@@ -1,17 +1,18 @@
 /** Session Controller fork boundaries, lineage, and inherited model routing. */
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@x1a0f3n9/dsh-agent'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent, AgentHandle, CreateAgentOptions } from '@x1a0f3n9/dsh-agent'
 import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { BasicCompactionEngine } from '@x1a0f3n9/dsh-compaction-basic'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import { ToolCallId, createMessage, createUserMessage, ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
-import type { LlmCallConfig } from '@x1a0f3n9/dsh-llm'
+import { type ToolCallId, createMessage, createUserMessage, type ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
 import SessionStore, { TOOL_OUTCOME_UNKNOWN, SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
 import type { Session, SessionEvent, SessionHeader, SessionId } from '@x1a0f3n9/dsh-session'
-import { SessionPersistenceRevision, type SessionPersistenceSnapshot } from '@x1a0f3n9/dsh-session-persistence'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SessionPersistenceRevision, SessionPersistenceSnapshot } from '@x1a0f3n9/dsh-session-persistence'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import TokenMeter from '@x1a0f3n9/dsh-token-meter'
 import type { Workspace } from '@x1a0f3n9/dsh-workspace'
@@ -31,9 +32,10 @@ function request<P>(payload: P): P {
 async function composed(workspaces: readonly Workspace[] = []): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(AgentRegistry)
-  installSessionReadTestServices(ctx)
+  await installSessionReadTestServices(ctx)
   ctx.provide('workspaceRegistry', { list: () => workspaces, archivedSessionIds: [] } as never)
   ctx.agents.setFactory({
     createAgent: async (ownerCtx: Context, options: CreateAgentOptions): Promise<AgentHandle> => {
@@ -90,7 +92,7 @@ async function liveAgent(
   return session
 }
 
-const remote = (ctx: Context) => createSessionTestRemote(ctx, {
+const remote = async (ctx: Context) => await createSessionTestRemote(ctx, {
   defaultModelSelection: () => ({ provider: 'default-provider', model: 'default-model' }),
   cwd: '/tmp',
 })
@@ -106,11 +108,14 @@ describe('sessions.fork', () => {
     const ctx = await composed()
     try {
       const source = ctx.sessions.prepare(sid('current-cold'), { meta: { cwd: '/proj' } })
+      const detach = ctx.effect(() => ctx.sessions.enter(source))
+      ctx.sessions.announce(source)
       source.append('turn/start', { turn: 1 })
       source.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
+      await detach()
       const snapshot: SessionPersistenceSnapshot = {
         header: source.header,
-        revision: SessionPersistenceRevision('test:cold-source'),
+        revision: brandString<SessionPersistenceRevision>('test:cold-source'),
         ...status === undefined ? {} : { formatStatus: status },
       }
       ctx.provide('sessionPersistence', testSessionPersistence(ctx, {
@@ -120,7 +125,7 @@ describe('sessions.fork', () => {
       }) as never)
       const open = vi.spyOn(ctx.sessionPersistence, 'open')
 
-      const response = await remote(ctx).fork({
+      const response = await (await remote(ctx)).fork({
         sessionId: source.id,
         ...allowMigration === undefined ? {} : { allowMigration },
       })
@@ -141,7 +146,7 @@ describe('sessions.fork', () => {
       const source = ctx.sessions.prepare(sourceId, { meta: { cwd: '/proj' } })
       const snapshot: SessionPersistenceSnapshot = {
         header: source.header,
-        revision: SessionPersistenceRevision('test:requires-migration'),
+        revision: brandString<SessionPersistenceRevision>('test:requires-migration'),
         formatStatus: 'migration-required',
       }
       const stat = vi.fn(async () => snapshot)
@@ -150,13 +155,37 @@ describe('sessions.fork', () => {
       const observe = vi.spyOn(ctx.sessionQuery, 'observeSession')
       const create = vi.spyOn(ctx.agents, 'create')
 
-      await expect(remote(ctx).fork({ sessionId: sourceId, allowMigration: false })).resolves.toMatchObject({
+      await expect((await remote(ctx)).fork({ sessionId: sourceId, allowMigration: false })).resolves.toMatchObject({
         ok: false, error: { code: 'session/migration-required', details: { sessionId: sourceId } },
       })
       expect(stat).toHaveBeenCalledExactlyOnceWith(sourceId)
       expect(open).not.toHaveBeenCalled()
       expect(observe).not.toHaveBeenCalled()
       expect(create).not.toHaveBeenCalled()
+    } finally {
+      await ctx.fiber.dispose()
+    }
+  })
+
+  it('shares the whole selected prefix of a live observation, which carries no persisted count', async () => {
+    const ctx = await composed()
+    try {
+      const source = ctx.sessions.create(sid('unreported-source'), { meta: { cwd: '/proj' } })
+      source.append('turn/start', { turn: 1 })
+      source.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
+      const observe = ctx.sessionQuery.observeSession.bind(ctx.sessionQuery)
+      vi.spyOn(ctx.sessionQuery, 'observeSession').mockImplementation(async (...args) => {
+        const observation = await observe(...args)
+        expect(observation.persistedEventCount).toBeUndefined()
+        return observation
+      })
+      const create = vi.spyOn(ctx.agents, 'create')
+
+      const result = await (await remote(ctx)).fork({ sessionId: source.id, allowMigration: false })
+
+      if (!result.ok) throw result.error
+      expect(create.mock.calls[0]?.[0].parentSource).toMatchObject({ sessionId: source.id, endSeq: 2 })
+      expect(ctx.sessions.get(result.value.sessionId)?.inheritedEventCount).toBe(2)
     } finally {
       await ctx.fiber.dispose()
     }
@@ -171,7 +200,7 @@ describe('sessions.fork', () => {
       const stat = vi.fn(() => Promise.reject(new Error('unexpected metadata read')))
       ctx.provide('sessionPersistence', testSessionPersistence(ctx, { stat }) as never)
 
-      const result = await remote(ctx).fork({ sessionId: source.id, allowMigration: false })
+      const result = await (await remote(ctx)).fork({ sessionId: source.id, allowMigration: false })
 
       if (!result.ok) throw result.error
       expect(stat).not.toHaveBeenCalled()
@@ -189,7 +218,7 @@ describe('sessions.fork', () => {
       const source = ctx.sessions.prepare(sourceId, { meta: { cwd: '/proj' } })
       const snapshot: SessionPersistenceSnapshot = {
         header: source.header,
-        revision: SessionPersistenceRevision('test:attaching-source'),
+        revision: brandString<SessionPersistenceRevision>('test:attaching-source'),
         formatStatus: 'migration-required',
       }
       const entered = Promise.withResolvers<undefined>()
@@ -199,7 +228,7 @@ describe('sessions.fork', () => {
         return finish.promise
       })
       ctx.provide('sessionPersistence', testSessionPersistence(ctx, { stat }) as never)
-      const operation = remote(ctx).fork({ sessionId: sourceId, allowMigration: false })
+      const operation = (await remote(ctx)).fork({ sessionId: sourceId, allowMigration: false })
       try {
         await entered.promise
         const live = ctx.sessions.create(sourceId, { meta: source.header })
@@ -229,7 +258,7 @@ describe('sessions.fork', () => {
       const observe = vi.spyOn(ctx.sessionQuery, 'observeSession')
       const create = vi.spyOn(ctx.agents, 'create')
 
-      await expect(remote(ctx).fork({ sessionId: sourceId, allowMigration: false })).resolves.toMatchObject({
+      await expect((await remote(ctx)).fork({ sessionId: sourceId, allowMigration: false })).resolves.toMatchObject({
         ok: false, error: { code: 'gateway/internal', message: 'source metadata unavailable' },
       })
 
@@ -247,6 +276,7 @@ describe('sessions.fork', () => {
       await mountAgentLoopTestDependencies(ctx)
       const harness = await mountAgentLoopTestHarness(ctx)
       await ctx.plugin(TokenMeter)
+      await installSessionReadTestServices(ctx)
       const compact = new BasicCompactionEngine(ctx, { auto: false })
       const adapter = new MockAdapter([
         textResponse('reply'), textResponse('checkpoint'), textResponse('continued'),
@@ -262,9 +292,9 @@ describe('sessions.fork', () => {
       expect(compacted.at(-1)).toMatchObject({ type: 'compaction/end', data: { turn: null } })
       source.inbox.append('next-turn', message('queued after compaction'))
 
-      const response = await createSessionTestRemote(ctx, {
+      const response = await (await createSessionTestRemote(ctx, {
         defaultModelSelection: () => ({ provider: 'mock', model: 'mock' }), cwd: '/tmp',
-      }).fork({ sessionId: source.id })
+      })).fork({ sessionId: source.id })
 
       if (!response.ok) throw response.error
       const child = ctx.agents.get(response.value.sessionId)!
@@ -304,9 +334,9 @@ describe('sessions.fork', () => {
         }
         const original = source.session.snapshotEvents()
         const atSeq = anchor === 'omitted' ? undefined : boundary
-        const response = await createSessionTestRemote(ctx, {
+        const response = await (await createSessionTestRemote(ctx, {
           defaultModelSelection: () => ({ provider: 'mock', model: 'mock' }), cwd: '/tmp',
-        }).fork({ sessionId: source.id, ...(atSeq === undefined ? {} : { atSeq }) })
+        })).fork({ sessionId: source.id, ...(atSeq === undefined ? {} : { atSeq }) })
         if (!response.ok) throw response.error
         const child = ctx.agents.get(response.value.sessionId)!
         const requestCount = adapter.requests.length
@@ -324,17 +354,17 @@ describe('sessions.fork', () => {
     },
   )
 
-  it('cuts exactly at a completed turn and records lineage and cwd', async () => {
+  it('cuts exactly at a completed turn and retains cwd without source lineage', async () => {
     const ctx = await composed()
     const source = await liveAgent(ctx, 'session-source', 2)
-    const response = await remote(ctx).fork(request({ sessionId: source.id, atSeq: 2 }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: source.id, atSeq: 2 }))
     expect(response.ok ? null : response.error).toBeNull()
     if (!response.ok) return
     const child = ctx.sessions.get(response.value.sessionId)
     expect(child?.snapshotEvents().map(event => event.type)).toEqual([
       'turn/start', 'user/message', 'turn/end', 'session/end-seed',
     ])
-    expect(child?.header.parentSession).toBe(source.id)
+    expect(child?.header.parentSession).toBeUndefined()
     expect(child?.header.cwd).toBe('/proj')
     await ctx.fiber.dispose()
   })
@@ -369,16 +399,16 @@ describe('sessions.fork', () => {
       root: { header: owner.header, live: true, persisted: false },
     })
 
-    const response = await remote(ctx).fork(request({ sessionId: grandchild.id }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: grandchild.id }))
 
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
     expect(attachSession).toHaveBeenCalledWith(response.value.sessionId)
     expect(ctx.sessions.get(response.value.sessionId)?.header).toMatchObject({
-      parentSession: grandchild.id,
       cwd: '/proj',
     })
     expect(ctx.sessions.get(response.value.sessionId)?.header.origin).toBeUndefined()
+    expect(ctx.sessions.get(response.value.sessionId)?.header.parentSession).toBeUndefined()
     await ctx.fiber.dispose()
   })
 
@@ -424,24 +454,24 @@ describe('sessions.fork', () => {
     }) as never)
     const resume = vi.spyOn(ctx.agents, 'resume')
 
-    const response = await remote(ctx).fork(request({ sessionId: sourceId }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: sourceId }))
 
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
     expect(resume).not.toHaveBeenCalled()
     expect(ctx.agents.get(sourceId)).toBeUndefined()
     expect(ctx.sessions.get(response.value.sessionId)?.header).toMatchObject({
-      parentSession: sourceId,
       cwd: '/proj',
     })
     expect(ctx.sessions.get(response.value.sessionId)?.header.origin).toBeUndefined()
+    expect(ctx.sessions.get(response.value.sessionId)?.header.parentSession).toBeUndefined()
     await ctx.fiber.dispose()
   })
 
   it('uses the latest completed prefix only when atSeq is omitted', async () => {
     const ctx = await composed()
     const source = await liveAgent(ctx, 'session-tail', 2, 'open')
-    const proxy = remote(ctx)
+    const proxy = await remote(ctx)
     const omitted = await proxy.fork(request({ sessionId: source.id }))
     expect(omitted.ok).toBe(true)
     if (omitted.ok) {
@@ -464,7 +494,7 @@ describe('sessions.fork', () => {
   it('rejects an omitted boundary when no turn has completed', async () => {
     const ctx = await composed()
     const source = await liveAgent(ctx, 'session-never-completed', 0, 'open')
-    const response = await remote(ctx).fork(request({ sessionId: source.id }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: source.id }))
     expect(response).toMatchObject({
       ok: false,
       error: { code: 'session/fork-unavailable', details: { sessionId: source.id } },
@@ -481,7 +511,7 @@ describe('sessions.fork', () => {
       const inherited = source.snapshotEvents()
       if (openNextTurn) source.append('turn/start', { turn: 2 })
 
-      const response = await remote(ctx).fork({ sessionId: source.id })
+      const response = await (await remote(ctx)).fork({ sessionId: source.id })
 
       if (!response.ok) throw response.error
       const child = ctx.sessions.get(response.value.sessionId)!
@@ -496,7 +526,7 @@ describe('sessions.fork', () => {
 
   it('rejects invalid fork anchors before reading or creating a Session', async () => {
     const ctx = await composed()
-    const proxy = remote(ctx)
+    const proxy = await remote(ctx)
 
     for (const atSeq of [-1, 0.5]) {
       await expect(proxy.fork(request({ sessionId: sid('missing'), atSeq })))
@@ -510,7 +540,7 @@ describe('sessions.fork', () => {
     const ctx = await composed()
     const source = await liveAgent(ctx, 'session-aborted', 1, 'aborted')
     const anchor = (source.snapshotEvents().at(-1)?.seq ?? 0) - 1
-    const response = await remote(ctx).fork(request({ sessionId: source.id, atSeq: anchor }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: source.id, atSeq: anchor }))
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
     const child = ctx.sessions.get(response.value.sessionId)
@@ -527,7 +557,7 @@ describe('sessions.fork', () => {
     const ctx = await composed()
     const source = await liveAgent(ctx, 'session-open', 1, 'open')
     const boundary = source.snapshotEvents().at(-1)?.seq ?? 0
-    const response = await remote(ctx).fork(request({ sessionId: source.id, atSeq: boundary }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: source.id, atSeq: boundary }))
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
     const child = ctx.sessions.get(response.value.sessionId)
@@ -548,7 +578,7 @@ describe('sessions.fork', () => {
     const boundary = source.snapshotEvents().at(-1)?.seq ?? 0
     source.append('session/title', { title: 'after boundary', messageSeqs: [], source: { kind: 'fallback' } })
 
-    const response = await remote(ctx).fork(request({ sessionId: source.id, atSeq: boundary }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: source.id, atSeq: boundary }))
 
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
@@ -561,7 +591,7 @@ describe('sessions.fork', () => {
   it('repairs a cold open-step cut without resuming its Agent', async () => {
     const ctx = await composed()
     const sourceId = sid('session-cold-mid-turn')
-    const callId = ToolCallId('cold-dangling')
+    const callId = brandString<ToolCallId>('cold-dangling')
     const header: SessionHeader = { version: SESSION_FORMAT_VERSION, id: sourceId, createdAt: 1, cwd: '/proj', isSeeded: false }
     const events = [
       { type: 'turn/start', seq: 0, time: 1, data: { turn: 1 } },
@@ -604,7 +634,7 @@ describe('sessions.fork', () => {
     }) as never)
     const resume = vi.spyOn(ctx.agents, 'resume')
 
-    const response = await remote(ctx).fork(request({ sessionId: sourceId, atSeq: 4 }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: sourceId, atSeq: 4 }))
 
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
@@ -632,15 +662,19 @@ describe('sessions.fork', () => {
   })
 
   it('inherits model selection through the completed turn and excludes later changes', async () => {
-    const ctx = await composed()
-    const source = await liveAgent(ctx, 'session-routed', 0)
+    const ctx = new Context()
+    onTestFinished(() => ctx.fiber.dispose())
+    await mountAgentLoopTestDependencies(ctx)
+    const harness = await mountAgentLoopTestHarness(ctx)
+    ctx.provide('workspaceRegistry', { list: () => [], archivedSessionIds: [] } as never)
+    const { session: source } = await harness.create(sid('session-routed'))
     source.append('turn/start', { turn: 1 })
     source.append('request/header', {
       header: {
         config: {
           provider: 'inherited-provider',
           model: 'inherited-model',
-          reasoningEffort: ReasoningEffortId('high'),
+          reasoningEffort: brandString<ReasoningEffortId>('high'),
         },
       },
       reason: 'initial',
@@ -656,25 +690,14 @@ describe('sessions.fork', () => {
       reason: 'change',
     })
     source.append('turn/end', { turn: 2, reason: { kind: 'completed' } })
-    const response = await remote(ctx).fork(request({ sessionId: source.id, atSeq: boundary.seq }))
+    const response = await (await remote(ctx)).fork(request({ sessionId: source.id, atSeq: boundary.seq }))
     expect(response.ok ? undefined : response.error).toBeUndefined()
     if (!response.ok) return
     const child = ctx.agents.get(response.value.sessionId)
     if (child === undefined) throw new Error('fork did not publish the child agent')
     expect(child.session.snapshotEvents().slice(0, child.session.inheritedEventCount)).toEqual(inherited)
-    const assembly = await child.ctx.systemPrompt.assemble()
-    expect(assembly.variables).toMatchObject({
-      provider: 'inherited-provider',
-      model: 'inherited-model',
+    expect(child.model.current()).toEqual({
+      provider: 'inherited-provider', model: 'inherited-model', reasoningEffort: 'high',
     })
-    const fallback: LlmCallConfig = { provider: 'default-provider', model: 'default-model' }
-    await expect(agentEvents(child.ctx, child).waterfall(
-      'agent/request', { turn: 1, step: 0, signal: new AbortController().signal }, () => Promise.resolve(fallback),
-    )).resolves.toMatchObject({
-      provider: 'inherited-provider',
-      model: 'inherited-model',
-      reasoningEffort: 'high',
-    })
-    await ctx.fiber.dispose()
   })
 })

@@ -3,8 +3,9 @@ import { LocalSpillStore } from '@x1a0f3n9/dsh-spill-local'
 import { LocalFileSystem } from '@x1a0f3n9/dsh-fs-local'
 import LocalSubprocessRuntime from '@x1a0f3n9/dsh-subprocess-local'
 import { LocalBashExecutor } from '@x1a0f3n9/dsh-bash-local'
-import { SessionId } from '@x1a0f3n9/dsh-session'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -31,8 +32,8 @@ it.skipIf(process.platform === 'win32')('resolves the exact spill verifier, reta
     disposers.push(() => mapping.dispose())
     await mapping
     const saved = await ctx.spillStore.saveText({
-      owner: { sessionId: SessionId('query-verifier') },
-      source: { kind: 'tool', toolName: 'session_event_read', callId: ToolCallId('query'), label: 'result' },
+      owner: { sessionId: brandString<SessionId>('query-verifier') },
+      source: { kind: 'tool', toolName: 'session_event_read', callId: brandString<ToolCallId>('query'), label: 'result' },
       suggestedName: 'session_event_read.txt', content: 'request/header session_event_search',
     })
     const adapter = ctx.plugin(commands)

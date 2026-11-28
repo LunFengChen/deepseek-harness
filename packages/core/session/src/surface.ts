@@ -241,10 +241,19 @@ export interface SurfaceFoldResult {
   projectedMessages: ReadonlyMap<SessionSeq, Message>
 }
 
+/** One system node on the current surface, including an empty head. */
+export interface SystemSurfaceNode {
+  readonly seq: SessionSeq
+  /** Whether the logged content array has no blocks; a node with empty text blocks is not empty. */
+  readonly isEmpty: boolean
+}
+
 /** Readonly live projection of the message-producing session events. */
 export interface SessionSurface {
   /** Current surface event sequences in model-visible order. */
   readonly nodes: readonly SessionSeq[]
+  /** Current system nodes in surface order, scanned from the surface on each read; citations do not affect membership. */
+  readonly systemNodes: readonly SystemSurfaceNode[]
   /** Monotonic count of committed positional replacements. */
   readonly replaceGeneration: number
   /** Monotonic count of committed replacements and plugin-owned message changes. */
@@ -367,14 +376,13 @@ function assertSourceEventReferences(
 /** Resolve tool additions against their immutable historical request header. */
 function assertDeveloperHeader(
   event: SessionEvent,
-  events: readonly SessionEvent[],
-  baseSeq: SessionLogOffset,
+  read: (seq: number) => SessionEvent | undefined,
 ): void {
   if (event.type !== 'developer/message') return
   validateSessionEventData(event, `developer/message at seq ${event.seq}`)
   if (event.data.headerSeq === undefined) return
   const headerSeq = event.data.headerSeq
-  const headerEvent = events[headerSeq - baseSeq]
+  const headerEvent = read(headerSeq)
   if (headerSeq >= event.seq || headerEvent?.type !== 'request/header') {
     throw new Error('developer/message headerSeq must reference an earlier request/header')
   }
@@ -469,16 +477,14 @@ function lookupEvent(
 function assertToolResultRewrite(
   event: SessionEvent,
   shadowedSeqs: readonly SessionSeq[],
-  events: readonly SessionEvent[],
-  baseSeq: SessionLogOffset,
-  lookup?: SessionEventLookup,
+  read: (seq: number) => SessionEvent | undefined,
 ): void {
   if (event.type !== 'tool/result') return
   if (shadowedSeqs.length !== 1) {
     throw new Error('tool/result surface replacement must rewrite exactly one current node')
   }
   for (const originalSeq of shadowedSeqs) {
-    const original = lookupEvent(events, baseSeq, originalSeq, lookup)
+    const original = read(originalSeq)
     if (original?.type !== 'tool/result') {
       throw new Error('tool/result surface replacement must target a current tool/result')
     }
@@ -509,14 +515,12 @@ function assertSystemHeadRewrite(
   state: SurfaceFoldState,
   startIdx: number,
   shadowedSeqs: readonly SessionSeq[],
-  events: readonly SessionEvent[],
-  baseSeq: SessionLogOffset,
-  lookup?: SessionEventLookup,
+  read: (seq: number) => SessionEvent | undefined,
 ): void {
   if (startIdx !== 0) return
   const headSeq = state.nodes[0]
   if (headSeq === undefined) return
-  const head = lookupEvent(events, baseSeq, headSeq, lookup)
+  const head = read(headSeq)
   if (head?.type !== 'system/message') return
   if (event.type !== 'system/message' || shadowedSeqs.length !== 1) {
     throw new Error('surface replace: node 0 holds the system prompt and may be rewritten only by a system/message over exactly that node')
@@ -532,16 +536,29 @@ function planSurfaceEvent(
   baseSeq: SessionLogOffset,
   projections: readonly SessionMessageProjection[],
   lookup?: SessionEventLookup,
+  candidates?: readonly SessionEvent[],
 ): SurfacePlan | undefined {
   if (event.seq !== expectedSeq) {
     throw new Error(`session event seq ${event.seq} is not contiguous; expected ${expectedSeq}`)
   }
   const surfaceOp = validateSurfaceMetadata(event)
-  assertDeveloperHeader(event, events, baseSeq)
+  const read = (seq: number): SessionEvent | undefined => {
+    const index = seq - baseSeq
+    // In-flight batch members sit past the window; committed seqs resolve
+    // through the session lookup when one exists so released events stay
+    // reachable through the live window's hot prefix.
+    if (index >= events.length) return candidates?.[index - events.length]
+    return lookupEvent(events, baseSeq, seq, lookup)
+  }
+  assertDeveloperHeader(event, read)
   const projection = projections.find(item => item.type === event.type)
   if (projection !== undefined) {
+    let projectionEvents: readonly SessionEvent[] | undefined
     return { kind: 'project', projection, messages: projection.project(event, {
-      nodes: state.nodes, events, baseSeq, messages: state.projectedMessages,
+      nodes: state.nodes,
+      get events() { return candidates === undefined ? events : (projectionEvents ??= [...events, ...candidates]) },
+      baseSeq,
+      messages: state.projectedMessages,
     }) }
   }
   if (MESSAGE_PROJECTION_EVENT_TYPES.has(event.type)) {
@@ -553,8 +570,8 @@ function planSurfaceEvent(
   }
   const range = replacementRange(state, surfaceOp)
   assertSourceEventReferences(event, range.shadowedSeqs)
-  assertToolResultRewrite(event, range.shadowedSeqs, events, baseSeq, lookup)
-  assertSystemHeadRewrite(event, state, range.startIdx, range.shadowedSeqs, events, baseSeq, lookup)
+  assertToolResultRewrite(event, range.shadowedSeqs, read)
+  assertSystemHeadRewrite(event, state, range.startIdx, range.shadowedSeqs, read)
   return {
     kind: 'replace',
     seq: event.seq,
@@ -682,6 +699,60 @@ export class SurfaceManager implements SessionSurface {
     this._pendingPlan = undefined
   }
 
+  /**
+   * Validate consecutive candidates against an isolated surface fold.
+   * @param events - candidates immediately following the committed log.
+   * @returns a callback adopting the validated fold after all candidates enter the log.
+   */
+  prepareBatch(events: readonly SessionEvent[]): () => void {
+    this._assertProjections()
+    if (this._lastProcessedSeq < this.baseSeq + this.log.length - 1) this._processDelta()
+    const lastProcessedSeq = SessionSeq(this.baseSeq + this.log.length + events.length - 1)
+    if (events.every(event => (event.surfaceOp === undefined || event.surfaceOp === 'append')
+      && !this.projections.some(projection => projection.type === event.type))) {
+      const plans = events.map((event, index) => planSurfaceEvent(
+        this._state,
+        event,
+        SessionSeq(this.baseSeq + this.log.length + index),
+        this.log,
+        this.baseSeq,
+        this.projections,
+        this.resolveEvent,
+        events,
+      ))
+      return () => {
+        for (const plan of plans) applySurfacePlan(this._state, plan)
+        this._lastProcessedSeq = lastProcessedSeq
+        this._pendingPlan = undefined
+      }
+    }
+    const state: SurfaceFoldState = {
+      ...this._state,
+      nodes: [...this._state.nodes],
+      projectedMessages: new Map(this._state.projectedMessages),
+      projections: new Set(this._state.projections),
+    }
+    const plans = events.map((event, index) => {
+      const plan = planSurfaceEvent(
+        state,
+        event,
+        SessionSeq(this.baseSeq + this.log.length + index),
+        this.log,
+        this.baseSeq,
+        this.projections,
+        this.resolveEvent,
+        events,
+      )
+      applySurfacePlan(state, plan)
+      return plan
+    })
+    return () => {
+      for (const plan of plans) applySurfacePlan(this._state, plan)
+      this._lastProcessedSeq = lastProcessedSeq
+      this._pendingPlan = undefined
+    }
+  }
+
   /** Monotonic count of folded positional replacements. */
   get replaceGeneration(): number {
     this._assertProjections()
@@ -712,6 +783,18 @@ export class SurfaceManager implements SessionSurface {
     this._assertProjections()
     if (this._lastProcessedSeq < this.baseSeq + this.log.length - 1) this._processDelta()
     return this._state.nodes
+  }
+
+  /** System nodes in surface order, including nodes whose content array is empty; scans current nodes on each read. */
+  get systemNodes(): readonly SystemSurfaceNode[] {
+    const systems: SystemSurfaceNode[] = []
+    for (const seq of this.nodes) {
+      // Surface nodes dropped from the window remain reachable through the
+      // session's hot prefix.
+      const event = this.log[seq - this.baseSeq] ?? this.resolveEvent?.(seq)
+      if (event?.type === 'system/message') systems.push({ seq, isEmpty: event.data.message.content.length === 0 })
+    }
+    return systems
   }
 
   /** Fold events appended since the previous access. */

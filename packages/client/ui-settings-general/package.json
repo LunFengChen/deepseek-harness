@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-settings-general",
   "description": "Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -56,7 +56,9 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
+    "@x1a0f3n9/dsh-api-remote-access": "workspace:*",
     "@x1a0f3n9/dsh-api-remotes": "workspace:*",
     "@x1a0f3n9/dsh-client-connection": "workspace:*",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
@@ -82,6 +84,9 @@
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

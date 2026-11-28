@@ -4,14 +4,15 @@ import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { createUserMessage } from '@x1a0f3n9/dsh-llm'
-import { SESSION_FORMAT_VERSION, SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold,
   watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
-const SESSION_ID = SessionId('cold-inbox-web-e2e')
+const SESSION_ID = brandString<SessionId>('cold-inbox-web-e2e')
 const PENDING_TEXT = 'Accepted before the Host restarted'
 const EXPECTED = fileURLToPath(new URL('./expected/cold-blank-session/queue.expected.md', import.meta.url))
 

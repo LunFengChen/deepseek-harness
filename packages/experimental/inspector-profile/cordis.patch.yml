@@ -6,3 +6,5 @@
         captureFetch: true
     - id: session-inspector
       name: '@x1a0f3n9/dsh-experimental-session-inspector'
+    - id: client-ui-stats
+      name: '@x1a0f3n9/dsh-experimental-client-ui-stats'

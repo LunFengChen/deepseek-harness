@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import { AttachmentError, AttachmentId } from '@x1a0f3n9/dsh-attachment'
+import { AttachmentError } from '@x1a0f3n9/dsh-attachment'
+import type { AttachmentId } from '@x1a0f3n9/dsh-attachment/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { ImageAttachmentRef, SaveImageAttachment } from '@x1a0f3n9/dsh-attachment'
 import type { ModelSelection } from '@x1a0f3n9/dsh-agent'
 import {
@@ -11,7 +13,7 @@ import {
 } from '../src/content.ts'
 
 const REF: ImageAttachmentRef = {
-  attachmentId: AttachmentId(`sha256:${'1'.repeat(64)}`),
+  attachmentId: brandString<AttachmentId>(`sha256:${'1'.repeat(64)}`),
   mediaType: 'image/png',
   bytes: 1,
   width: 1,
@@ -33,7 +35,7 @@ function admissionFixture(options: {
 } = {}): AdmissionFixture {
   const saveImages = vi.fn(async (inputs: readonly SaveImageAttachment[]) => inputs.map((input, index) => ({
     ...REF,
-    attachmentId: AttachmentId(`sha256:${String(index + 1).padStart(64, '0')}`),
+    attachmentId: brandString<AttachmentId>(`sha256:${String(index + 1).padStart(64, '0')}`),
     mediaType: input.mediaType,
     bytes: input.data.byteLength,
   })))

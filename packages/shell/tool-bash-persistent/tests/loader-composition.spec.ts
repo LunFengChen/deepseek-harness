@@ -1,5 +1,7 @@
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -7,8 +9,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@x1a0f3n9/dsh-session'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@x1a0f3n9/dsh-session'
 import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import TerminalSessionService from '@x1a0f3n9/dsh-terminal'
@@ -39,7 +42,7 @@ class PassthroughSandbox extends SandboxProvider {
 }
 
 async function agent(ctx: Context, cwd: string): Promise<Agent> {
-  const id = SessionId('persistent-bash-loader-agent')
+  const id = brandString<SessionId>('persistent-bash-loader-agent')
   const scope = ctx.plugin(() => {})
   const session = Session.create(id, [], {
     version: SESSION_FORMAT_VERSION, id, createdAt: 0, cwd, isSeeded: false,
@@ -48,6 +51,7 @@ async function agent(ctx: Context, cwd: string): Promise<Agent> {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     status: 'idle',
     ctx: scope.ctx,
@@ -77,6 +81,7 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       "- name: '@x1a0f3n9/dsh-agent'",
       "- name: '@x1a0f3n9/dsh-system-prompt'",
       "- name: '@x1a0f3n9/dsh-tools'",
+      "- name: '@x1a0f3n9/dsh-tool-executor-native'",
       "- name: '@x1a0f3n9/dsh-terminal'",
       "- name: '@x1a0f3n9/dsh-test-sandbox'",
       "- name: '@x1a0f3n9/dsh-session-projection'",
@@ -113,6 +118,7 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       ['@x1a0f3n9/dsh-agent', AgentRegistry],
       ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
       ['@x1a0f3n9/dsh-tools', ToolRuntime],
+      ['@x1a0f3n9/dsh-tool-executor-native', NativeToolExecutor],
       ['@x1a0f3n9/dsh-terminal', TerminalSessionService],
       ['@x1a0f3n9/dsh-test-sandbox', PassthroughSandbox],
       ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
@@ -133,9 +139,9 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
 
     const owner = await agent(context, root)
     const signal = new AbortController().signal
-    const execute = (id: string, command: string) => context!.tools.execute({
+    const execute = (id: string, command: string) => executeToolFixture(context!, {
       signal,
-      callId: ToolCallId(id),
+      callId: brandString<ToolCallId>(id),
       name: 'bash',
       arguments: { command },
       agent: owner,
@@ -159,6 +165,14 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       "cat <<'EOF'\nalpha\nbeta\nEOF",
     ))
     expect(heredoc).toBe('alpha\nbeta\n[Command finished with exit code 0]')
+
+    // Interactive bash applies history expansion to typed input before parsing;
+    // it must neither rewrite `!` sequences nor drop the whole wrapper line.
+    const history = text(await execute(
+      'history-expansion',
+      "echo '<!doctype html>' > page.html; cat page.html; echo 'it'; echo hi!!",
+    ))
+    expect(history).toBe('<!doctype html>\nit\nhi!!\n[Command finished with exit code 0]')
 
     const pipeline = text(await execute(
       'pipeline',

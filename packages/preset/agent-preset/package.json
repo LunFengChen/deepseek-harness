@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-agent-preset",
   "description": "Declare an Agent capability composition in Cordis YAML",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -26,7 +26,10 @@
     "locale/*.json",
     "lib/index.js",
     "skills",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -43,10 +46,9 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@x1a0f3n9/dsh-agent-preset-registry": "workspace:*",
     "@x1a0f3n9/dsh-compaction-tool-result-pruner": "workspace:*",
+    "@x1a0f3n9/dsh-plugin-detail": "workspace:*",
     "@x1a0f3n9/dsh-skill": "workspace:*",
     "@x1a0f3n9/dsh-skill-filesystem": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@types/js-yaml": "^4.0.9",
-    "js-yaml": "^4.3.2"
+    "@deepseek-ai/schemastery": "workspace:~"
   }
 }

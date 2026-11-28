@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-experimental-terminal-bundle",
-  "description": "Keep shell processes alive across tool calls.",
-  "version": "0.2.1-rc.3",
+  "description": "Let the agent run long-lived commands in terminals you can watch in the sidebar.",
+  "version": "0.2.3-alpha.2",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -27,9 +27,13 @@
   "files": [
     "icon.svg",
     "locale/*.json",
+    "docs",
     "lib/index.js",
     "cordis.patch.yml",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dsh": {
@@ -40,7 +44,7 @@
   "dependencies": {
     "@x1a0f3n9/dsh-tool-terminal": "workspace:*",
     "@x1a0f3n9/dsh-terminal": "workspace:*",
-    "@x1a0f3n9/dsh-terminal-bash": "workspace:*"
+    "@x1a0f3n9/dsh-terminal-panel": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

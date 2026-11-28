@@ -75,6 +75,10 @@
   name: '@x1a0f3n9/dsh-tool-skill'
   disabled: true
 
+- id: upstream-skills
+  name: '@x1a0f3n9/dsh-upstream-skills'
+  disabled: true
+
 - id: tool-bash
   name: '@x1a0f3n9/dsh-tool-bash'
   disabled: true

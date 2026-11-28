@@ -1,4 +1,4 @@
-/** Browser-use provider identities. @module @x1a0f3n9/dsh-browser-use/brand */
+/** Browser-use provider identities. @module @x1a0f3n9/dsh-browser-use/src/brand.ts */
 
 import type { Branded } from '@x1a0f3n9/dsh-brand'
 

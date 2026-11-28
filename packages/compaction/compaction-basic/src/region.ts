@@ -7,8 +7,9 @@
 
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
 import {
-  CompactionId,
   ManualCompactionError,
   compactCheckpointSource,
   isCompactCheckpointSource,
@@ -16,7 +17,7 @@ import {
   toolPairingBalancedBefore,
 } from '@x1a0f3n9/dsh-compaction'
 import type { CompactionResult } from '@x1a0f3n9/dsh-compaction'
-import type { CommandId } from '@x1a0f3n9/dsh-commands/brand'
+import type { CommandId } from '@x1a0f3n9/dsh-commands/types'
 import { CONTEXT_WINDOW_EXCEEDED_CODE, createUserMessage, errorChain } from '@x1a0f3n9/dsh-llm'
 import type { Message, UserMessage } from '@x1a0f3n9/dsh-llm'
 import type { TokenMeasurement, TokenMeter } from '@x1a0f3n9/dsh-token-meter'
@@ -281,7 +282,7 @@ export async function compactSurfaceRegion(
     owner = entryState.openTurn
   }
 
-  const compactionId = CompactionId(randomUUID())
+  const compactionId = brandString<CompactionId>(randomUUID())
   const lifecycle = {
     compactionId,
     ...options.sourceCommandId === undefined ? {} : { sourceCommandId: options.sourceCommandId },
@@ -425,6 +426,11 @@ function validateSurfaceRegion(session: Session, start: SessionSeq, end: Session
     throw new Error(
       `compactRegion: start seq ${start} (position ${startIdx}) is after end seq ${end} (position ${endIdx}) on the surface`,
     )
+  }
+  // The validated start and end guarantee a nonempty surface.
+  // oxlint-disable-next-line typescript/no-non-null-assertion
+  if (startIdx === 0 && systemHead(session, nodes[0]!) !== undefined) {
+    throw new Error('compactRegion: the selected range includes the protected initial system message')
   }
   // oxlint-disable-next-line typescript/no-non-null-assertion
   if (!toolPairingBalancedBefore(session, nodes[startIdx]!)) {

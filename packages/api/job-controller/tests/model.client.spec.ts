@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { JobId } from '@x1a0f3n9/dsh-jobs/brand'
+import type { JobId } from '@x1a0f3n9/dsh-jobs/types'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { ClientJobsModel } from '../src/client/model.ts'
 import { ClientJobs } from '../src/client/service.ts'

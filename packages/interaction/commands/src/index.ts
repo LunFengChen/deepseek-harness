@@ -14,8 +14,8 @@ import type { ScopeKey, ScopeLayer } from '@x1a0f3n9/dsh-scope'
 import { SessionSeq } from '@x1a0f3n9/dsh-session'
 import type { Session, SessionEvent, SessionEventMap } from '@x1a0f3n9/dsh-session'
 import { TypertRemoteService, Remote } from '@x1a0f3n9/dsh-typert-protocol'
-import { CommandId } from './brand.ts'
-import type { CommandDefinitionId } from './brand.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CommandDefinitionId, CommandId } from './brand.ts'
 import type {
   CommandDescriptor,
   CommandExecution,
@@ -495,7 +495,7 @@ export class CommandRuntime extends TypertRemoteService {
   /** Mint the next pairing id (monotonic; instance-token-prefixed so a resumed log never repeats one). */
   private mintCommandId(): CommandId {
     this.commandSeq += 1
-    return CommandId(`cmd-${this.instanceToken}-${this.commandSeq}`)
+    return brandString<CommandId>(`cmd-${this.instanceToken}-${this.commandSeq}`)
   }
 
   /**

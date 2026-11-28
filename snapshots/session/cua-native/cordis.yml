@@ -10,10 +10,11 @@
     root: !!js dshHomePath('sessions')
     compression: none
 
-- id: tools
-  name: '@x1a0f3n9/dsh-tools'
-  config:
-    mode: native
+- id: tool-executor-native
+  disabled: false
+
+- id: tool-executor-ptc
+  disabled: true
 
 - id: system-prompt
   name: '@x1a0f3n9/dsh-system-prompt'
@@ -30,13 +31,20 @@
     - id: computer-use
       name: '@x1a0f3n9/dsh-computer-use'
     - id: cua-native
-      name: '@x1a0f3n9/dsh-experimental-cua-macos'
+      name: '@x1a0f3n9/dsh-cua-macos'
       config:
+        agentPreset: false
         helperPath: !!js process.cwd() + '/native-helper.mjs'
+        allowedApps: [{"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "name": "Fixture", "executablePath": "/fixture/app"}]
 
 - id: user-questions
   name: '@x1a0f3n9/dsh-user-questions'
 
 - insert:
-    - id: cua-consent-fixture
-      name: './consent-fixture.mjs'
+    - id: cua-permission-fixture
+      name: './permission-fixture.mjs'
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
+  config:
+    executionMode: per-call

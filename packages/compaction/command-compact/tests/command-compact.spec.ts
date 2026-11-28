@@ -3,8 +3,9 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import CommandRuntime, { type CommandResult } from '@x1a0f3n9/dsh-commands'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
 import {
-  CompactionId,
   CompactionEngine,
   ManualCompactionError,
   type CompactionAgentContext,
@@ -12,10 +13,10 @@ import {
   type CompactionTrigger,
   type ManualCompactAgentContext,
 } from '@x1a0f3n9/dsh-compaction'
-import { Session, SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import { Session, type SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
 import * as commandCompact from '@x1a0f3n9/dsh-command-compact'
 
-const COMPACTION_ID = CompactionId('command-compact-test')
+const COMPACTION_ID = brandString<CompactionId>('command-compact-test')
 
 const RESULT: CompactionResult = {
   compactionId: COMPACTION_ID,
@@ -95,7 +96,7 @@ async function harness(): Promise<Harness> {
   await ctx.plugin(CommandRuntime)
   const compact = new StubCompactionEngine(ctx)
   const plugin = await ctx.plugin(commandCompact)
-  const session = Session.create(SessionId('command-compact'))
+  const session = Session.create(brandString<SessionId>('command-compact'))
   const agent = {
     session,
     status: 'idle',

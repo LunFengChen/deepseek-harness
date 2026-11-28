@@ -23,6 +23,9 @@
     - id: plugin-package-inventory-deepseek
       name: '@x1a0f3n9/dsh-plugin-package-inventory-deepseek'
 
+    - id: deepseek-auth
+      name: '@x1a0f3n9/dsh-deepseek-auth'
+
     - id: llm-deepseek
       name: '@x1a0f3n9/dsh-llm-deepseek-api-key'
       config:
@@ -51,9 +54,6 @@
 
     - id: working-directory
       name: '@x1a0f3n9/dsh-working-directory'
-
-    - id: tool-working-directory
-      name: '@x1a0f3n9/dsh-tool-working-directory'
 
     - id: session-projection
       name: '@x1a0f3n9/dsh-session-projection'
@@ -120,11 +120,15 @@
     - id: tools
       name: '@x1a0f3n9/dsh-tools'
 
+    - id: tool-executor-native
+      name: '@x1a0f3n9/dsh-tool-executor-native'
+
     - id: mcp-resources
       name: '@x1a0f3n9/dsh-mcp-resources'
 
     - id: agent
       name: '@x1a0f3n9/dsh-agent'
+
 
     - id: llm-retry
       name: '@x1a0f3n9/dsh-llm-retry'
@@ -170,3 +174,6 @@
       config:
         root: !!js dshHomePath('sessions')
         compression: none
+
+    - id: session-checkpoint-policy
+      name: '@x1a0f3n9/dsh-session-checkpoint-policy'

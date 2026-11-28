@@ -2,15 +2,15 @@
 import type { ComponentType } from 'react'
 import type { InputTriggerCandidate } from '@x1a0f3n9/dsh-client-ui-input-trigger/client'
 import {
-  IconCompactOutlineRegular, IconDownloadOutlineRegular, IconGoalOutlineRegular, IconPaperPlaneOutlineRegular, IconPlanOutlineRegular,
+  IconCompactOutlineRegular, IconDownloadOutlineRegular,
+  IconGoalOutlineRegular, IconPaperPlaneOutlineRegular, IconPlanOutlineRegular,
   PermissionIconFullAccessRegular,
 } from '@x1a0f3n9/dsh-client-ui-primitives'
 import type { IconProps } from '@x1a0f3n9/dsh-client-ui-primitives'
 import type { TranslateNS } from '@x1a0f3n9/dsh-client-locale/client'
 import type { CommandDescriptor } from '@x1a0f3n9/dsh-commands/types'
 import type { CommandKey } from './locales.ts'
-import { builtinCommandName } from './resolution.ts'
-import type { BuiltinCommandName } from './resolution.ts'
+import { builtinCommandName, type BuiltinCommandName } from '@x1a0f3n9/dsh-commands/builtin'
 
 /** The menu's two sections. */
 export type MenuSection = 'add' | 'commands'

@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest'
 import {
   bundleManifestPaths,
   bundlePluginDependencyErrors,
+  exclusivePlaneRowIds,
   metadataExpressionErrors,
   packageTestFixtureDependencyErrors,
   packageTestPluginDependencyErrors,
@@ -48,6 +49,17 @@ describe('verify-cordis-config metadata expressions', () => {
 })
 
 describe('workspace Bundle discovery and product dependency closures', () => {
+  it('allows scoped executors on both planes while retaining other plugin rows', () => {
+    expect([...exclusivePlaneRowIds([{ insert: [
+      { id: 'native', name: '@x1a0f3n9/dsh-tool-executor-native' },
+      { id: 'ptc', name: '@x1a0f3n9/dsh-tool-executor-ptc' },
+      { id: 'tools', name: '@x1a0f3n9/dsh-tools' },
+      { id: 'group', name: 'cordis:group', group: true, config: [
+        { id: 'tool-executor-ptc', name: '@x1a0f3n9/dsh-tool-fs' },
+      ] },
+    ] }])]).toEqual(['tools', 'group', 'tool-executor-ptc'])
+  })
+
   it('discovers a Bundle outside packages/bundle from its manifest declaration', () => {
     const fixture = mkdtempSync(join(tmpdir(), 'dsh-bundle-discovery-'))
     try {
@@ -80,11 +92,14 @@ describe('workspace Bundle discovery and product dependency closures', () => {
     }
     const self = { file, name: '@x1a0f3n9/dsh-subagent-example' }
     expect(bundlePluginDependencyErrors(manifestPath, manifest, [self])).toEqual([])
+    expect(bundlePluginDependencyErrors(manifestPath, {
+      ...manifest, optionalDependencies: { '@x1a0f3n9/dsh-platform-plugin': 'workspace:*' },
+    }, [{ file, name: '@x1a0f3n9/dsh-platform-plugin' }])).toEqual([])
     expect(bundlePluginDependencyErrors(manifestPath, manifest, [
       self,
       { file, name: '@x1a0f3n9/dsh-missing-plugin' },
     ])).toEqual([
-      `${file}: @x1a0f3n9/dsh-missing-plugin must be declared in ${manifestPath} dependencies`,
+      `${file}: @x1a0f3n9/dsh-missing-plugin must be declared in ${manifestPath} dependencies or optionalDependencies`,
     ])
   })
 })

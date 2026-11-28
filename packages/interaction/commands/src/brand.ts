@@ -1,13 +1,4 @@
-/**
- * Command definition identities and execution ids for discovery and lifecycle pairing.
- *
- * The `Branded<B>` primitive lives in `@x1a0f3n9/dsh-brand`; this module
- * is a pure type/constructor outlet (no cordis imports, no module
- * augmentation) so wire and client programs can name the brand without
- * loading the host plugin's Context merges — the `dsh-llm/brand` shape.
- *
- * @module @x1a0f3n9/dsh-commands/brand
- */
+/** Standalone command identities and compatibility constructors, without Cordis registration effects. */
 
 import type { Branded } from '@x1a0f3n9/dsh-brand'
 

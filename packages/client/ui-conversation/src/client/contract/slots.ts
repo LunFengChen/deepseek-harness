@@ -9,12 +9,12 @@ import type {
   MaybeSnapshotSelectorHook, ObservableSnapshot, SnapshotSelectorHook,
 } from '@x1a0f3n9/dsh-client-store'
 import type {
-  FactoryComponentPropsOf, FactoryLocalComponentPropsOf,
+  ChildrenDecl, FactoryComponentPropsOf, FactoryLocalComponentPropsOf,
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
 } from '@x1a0f3n9/dsh-client-ui-slots'
 import type { SessionPendingInteraction } from '@x1a0f3n9/dsh-client-ui-session/client'
 import type {} from '@x1a0f3n9/dsh-client-ui-layout/client'
-import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { SessionId, SessionSeq } from '@x1a0f3n9/dsh-session/types'
 import type { WorkspaceId } from '@x1a0f3n9/dsh-workspace/types'
 import type { ComposerBlock } from './composer-blocks.ts'
 import type { DraftAttachmentId, InputActions, InputNotice, InputState } from './input.ts'
@@ -25,10 +25,21 @@ import type { ConversationSnapshot } from './snapshot.ts'
 import type { ViewTab } from './views.ts'
 import type { UserTextDocumentInput, UserTextEvaluator, UserTextId, UserTextNode } from './user-text.ts'
 
+declare module '@x1a0f3n9/dsh-client-ui-context-menu/client' {
+  interface ContextMenuTargetMap {
+    /** Session Header More menu, independent of Session-row and title context actions. */
+    sessionHeader: { readonly sessionId: SessionId }
+  }
+}
+
 /** Browser-owned draft attachment that has not crossed the durable Host boundary. */
 export type ComposerAttachment = ComposerImageAttachment | ComposerFileAttachment
 
-/** Browser-owned image, base64-encoded into the prompt at send time. */
+/**
+ * Browser-owned image. An ordinary Session's draft uploads it to the Host as
+ * soon as it is added, and the prompt cites the receipt; a subagent
+ * continuation's draft base64-encodes it into the prompt at send time.
+ */
 export interface ComposerImageAttachment {
   kind: 'image'
   id: DraftAttachmentId
@@ -47,11 +58,17 @@ export interface ComposerFileAttachment {
   file: File
 }
 
-/** Upload lifecycle of one picked file draft (files upload on pick, not on send). */
+/**
+ * Upload lifecycle of one draft that uploads when it is added, not on send:
+ * every file draft, and every image draft of an ordinary Session. A failed
+ * upload the Host refused keeps the attachment refusal `reason`, because
+ * retrying the same bytes cannot succeed.
+ */
 export type DraftFileUpload =
   | { readonly status: 'uploading'; readonly loaded: number; readonly total?: number }
   | { readonly status: 'ready'; readonly receiptId: FileUploadReceiptId; readonly file: FileAttachmentRef }
-  | { readonly status: 'error'; readonly message: string }
+  | { readonly status: 'ready'; readonly receiptId: FileUploadReceiptId }
+  | { readonly status: 'error'; readonly message: string; readonly reason?: string }
 
 /** Per-draft upload states keyed by draft attachment id. */
 export type DraftFileUploads = Readonly<Record<string, DraftFileUpload>>
@@ -74,6 +91,13 @@ export interface ComposerAttachmentsOwnerProps {
   uploads: DraftFileUploads
   /** Restart one failed file upload. */
   onRetryFile: (id: DraftAttachmentId) => void
+  /**
+   * Explain one upload the Host refused; such a draft cannot be retried and
+   * stays until it is removed.
+   * @param reason - the refusal `reason` the failed upload carries.
+   * @returns localized text naming the limit or the way out.
+   */
+  uploadFailureText: (reason: string) => string
   /** Display-ready limits for the drop invitation. */
   dropLimits?: { readonly count: number; readonly size: string } | undefined
 }
@@ -109,7 +133,7 @@ export type MessageImageLoader = ((attachment: ImageAttachmentRef) => Promise<st
 export interface MessageImagesOwnerProps {
   /** Durable references or submission-echo previews in source order. */
   images: readonly MessageImageSource[]
-  /** Session-authorized image URL loader for the durable arm. */
+  /** Gateway-authorized image URL loader for the durable arm. */
   loadImage: MessageImageLoader
   /** Horizontal placement inside the owning record. */
   align: 'start' | 'end'
@@ -187,6 +211,7 @@ declare module '@x1a0f3n9/dsh-client-ui-slots' {
     'conversation.images.content': {
       scope: 'root'
       props: MessageImagesContentInput
+      inject: { readonly fileDrag: import('@x1a0f3n9/dsh-client-ui-primitives').FileDragActions }
       locale: 'conversation'
     }
   }
@@ -201,7 +226,7 @@ declare module '@x1a0f3n9/dsh-client-ui-slots' {
       keyProps: { [Id in UserTextId]: { node: UserTextNode<Id> } }
     }
     /** Conversation shell beneath its root-scoped main-panel entry. */
-    'main.conversation': { kind: 'single'; scope: 'session-maybe' }
+    'main.conversation': { kind: 'single'; scope: 'session-maybe'; inject: ConversationShellInjected }
     /** Strict per-Session Conversation body. */
     'conversation.session': {
       kind: 'single'
@@ -219,13 +244,13 @@ declare module '@x1a0f3n9/dsh-client-ui-slots' {
         hideChrome: boolean
       }
     }
-    /** Optional replacement for one Session breadcrumb title. */
+    /** Optional replacement for one Session breadcrumb title; overlays must portal because the title area clips overflow. */
     'conversation.session.header.lineage': {
       kind: 'single'
       scope: 'session'
       owner: ConversationHeaderLineageOwnerProps
     }
-    /** Title-adjacent Session actions in ascending order. */
+    /** Title-adjacent Session actions in ascending order; overflow is clipped and faded before the utilities, so overlays must portal. */
     'conversation.session.header.actions': {
       kind: 'list'
       scope: 'session'
@@ -258,44 +283,91 @@ declare module '@x1a0f3n9/dsh-client-ui-slots' {
     'conversation.session.header.views.actions': { kind: 'list'; scope: 'root'; owner: ConversationViewActionsOwnerProps }
     /** Registered Conversation target Views, rendered one at a time. */
     'conversation.view': { kind: 'list'; scope: 'session'; owner: ConvViewOwnerProps }
-    /** Selector-routed replacements for the current Session's resident composer. */
+    /**
+     * Selector-routed replacements for the current Session's resident composer; fixed overlays must
+     * portal to the document body because the docked composer contains them.
+     */
     'conversation.composer': { kind: 'chain'; scope: 'session'; owner: ComposerChainProps }
     /** Workspace picker shown by the blank-session Hero. */
     'conversation.hero.workspace': { kind: 'single'; scope: 'root'; owner: EmptyWorkspaceOwnerProps }
+    /** Layers wrapping the Conversation scroll body; `hero` reports a blank, standalone home. */
+    'conversation.hero.frame': { kind: 'hoc'; scope: 'root'; owner: HeroFrameOwnerProps }
     /** Brand mark shown before the blank-session headline. */
     'conversation.hero.brand.mark': { kind: 'single'; scope: 'root'; owner: HeroBrandMarkOwnerProps }
     /** Agent-preset control staged for a New Session. */
     'conversation.hero.agentPreset': { kind: 'single'; scope: 'session-maybe'; owner: HeroAgentPresetOwnerProps }
     /** Compact options right-aligned in the New Session row after the workspace and preset controls; rendered only with a Session. */
     'conversation.hero.options': { kind: 'list'; scope: 'session' }
-    /** Full-width entries above the composer card. */
+    /**
+     * Full-width entries above the composer card; fixed overlays must portal to the document body
+     * because the docked composer contains them.
+     */
     'conversation.input.dock': { kind: 'list'; scope: 'session'; owner: InputZone }
-    /** Floating entries rendered inside the resident composer card. */
+    /**
+     * Floating entries rendered inside the resident composer card; fixed overlays must portal to
+     * the document body because the docked composer contains them.
+     */
     'conversation.input.overlay': { kind: 'list'; scope: 'session' }
-    /** Ambient entries below the composer card. */
+    /**
+     * Ambient entries below the composer card; fixed overlays must portal to the document body
+     * because the docked composer contains them.
+     */
     'conversation.composer.dock': { kind: 'list'; scope: 'session' }
-    /** Compact controls at the left of the composer tool row. */
+    /**
+     * Compact controls at the left of the composer tool row; fixed overlays must portal to the
+     * document body because the docked composer contains them.
+     */
     'conversation.input.left': { kind: 'list'; scope: 'session' }
-    /** Compact controls before the composer submit action. */
+    /**
+     * Compact controls before the composer submit action; fixed overlays must portal to the
+     * document body because the docked composer contains them.
+     */
     'conversation.input.right': { kind: 'list'; scope: 'session' }
-    /** Compact action after the model selector; it can expand across the toolbar while retaining the editor and submit action. */
+    /**
+     * Compact action after the model selector; it can expand across the toolbar while retaining the
+     * editor and submit action, and fixed overlays must portal to the document body because the
+     * docked composer contains them.
+     */
     'conversation.input.activity': { kind: 'single'; scope: 'session'; owner: InputActivityOwnerProps }
-    /** Resident composer body, including the no-Session inert state. */
+    /**
+     * Resident composer body, including the no-Session inert state; fixed overlays must portal to
+     * the document body because the docked composer contains them.
+     */
     'conversation.composer.bar': { kind: 'single'; scope: 'session-maybe'; owner: ComposerBarOwnerProps }
-    /** Optional draft-attachment rail and drop target. */
+    /**
+     * Select by Session id to show noninteractive inline guidance in the built-in empty editor.
+     * Its text names the textbox. When every selector declines, the editor shows its built-in prompt.
+     */
+    'conversation.input.placeholder': {
+      kind: 'chain'
+      scope: 'session'
+      inline: true
+      owner: InputPlaceholderOwnerProps
+    }
+    /**
+     * Optional draft-attachment rail and drop target; fixed overlays must portal to the document
+     * body because the docked composer contains them.
+     */
     'conversation.input.attachments': {
       kind: 'single'
       scope: 'session-maybe'
       owner: ComposerAttachmentsOwnerProps
     }
-    /** Plan control inside the composer tool row. */
+    /**
+     * Plan control inside the composer tool row; fixed overlays must portal to the document body
+     * because the docked composer contains them.
+     */
     'conversation.input.plan': { kind: 'single'; scope: 'session'; owner: InputControlOwnerProps }
-    /** Current-session permission control inside the composer tool row. */
+    /**
+     * Current-session permission control inside the composer tool row; fixed overlays must portal
+     * to the document body because the docked composer contains them.
+     */
     'conversation.input.permission': { kind: 'single'; scope: 'session'; owner: InputControlOwnerProps }
     /**
      * Model selector inside the composer tool row. When expanded controls cannot
      * share a line, the row sets --dsh-composer-model-text-display to none and
      * --dsh-composer-model-icon-display to block for an occupant's compact display.
+     * Fixed overlays must portal to the document body because the docked composer contains them.
      */
     'conversation.input.model': { kind: 'single'; scope: 'session'; owner: InputControlOwnerProps }
   }
@@ -310,6 +382,7 @@ declare module '@x1a0f3n9/dsh-client-ui-slots' {
         'conversation.composer': { kind: 'chain'; scope: 'session' }
         'conversation.composer.bar': { kind: 'single'; scope: 'session-maybe' }
         'conversation.input.dock': { kind: 'list'; scope: 'session' }
+        'conversation.hero.frame': { kind: 'hoc'; scope: 'root' }
         'conversation.hero.brand.mark': { kind: 'single'; scope: 'root' }
         'conversation.hero.workspace': { kind: 'single'; scope: 'root' }
         'conversation.hero.agentPreset': { kind: 'single'; scope: 'session-maybe' }
@@ -403,10 +476,32 @@ export interface ConvViewOwnerProps {
 /** Base props of one target-owned Conversation View entry. */
 export type ConvViewProps = PropsRuntime<'conversation.view'>
 
-/** Business callbacks injected into the resident Conversation shell. */
+/**
+ * Moves the draft of the Session a Hero shows to the Session that replaces it. The occurrence owner calls it at most
+ * once per pick, synchronously with the step that shows the new Session, while it still retains both Sessions.
+ */
+export type WorkspaceSessionAdopter = (sessionId: SessionId) => void
+
+/**
+ * Handles a Workspace the Hero's picker chose: resolves that Workspace's blank Session, shows it in place of the
+ * Session shown before, and calls `adopt` with it in the same step. A pick the owner no longer wants resolves
+ * without calling `adopt`; a pick that failed rejects, and the owner reports the failure.
+ */
+export type WorkspaceSelectedHandler = (workspaceId: WorkspaceId, adopt: WorkspaceSessionAdopter) => Promise<void>
+
+/** Business callbacks injected into the main Conversation shell. */
+export interface ConversationShellInjected {
+  /** Open the Workspace's blank Session as the main Session. */
+  openWorkspace: WorkspaceSelectedHandler
+}
+
+/** Business callbacks injected into the shared Conversation content. */
 export interface ConversationInjected {
-  /** Connect and open a blank Session in the selected Workspace. */
-  selectWorkspace: (workspaceId: WorkspaceId) => Promise<void>
+  /**
+   * Move this occurrence's draft text and attachments to another Session. Both Sessions must be retained; a draft
+   * with a submission in flight stays where it is.
+   */
+  moveDraft: WorkspaceSessionAdopter
   /** Session-addressed composer block source, or the stable absent source. */
   hooks: { composerBlock: ObservableSnapshot<ComposerBlock | undefined> }
 }
@@ -457,6 +552,7 @@ export interface ConversationViewActionsOwnerProps {
 
 /** Business callbacks injected into the strict Session header. */
 export interface ConversationSessionHeaderInjected {
+  /** Open the clicked title's actions. */
   /** Package-owned View roster source bound only for the Conversation header. */
   readonly hooks: {
     readonly conversationViews: ObservableSnapshot<readonly ViewTab[]>
@@ -481,6 +577,8 @@ export interface ConversationSessionHeaderInjected {
 export interface ComposerBarOwnerProps {
   /** Hero uses centered placement; composer uses the active bottom placement. */
   variant: 'hero' | 'composer'
+  /** Conversation content occurrence rendering this composer; an unaddressed document paste reaches the main one. */
+  occurrence: ConversationContentInputProps['variant']
   /** A feature-owned reason that makes message input inert while leaving model selection live. */
   blocked?: { readonly reason: string }
   /** Lock all message actions while preserving the resident composer surface. */
@@ -494,8 +592,33 @@ export interface ComposerBarOwnerProps {
   accessory?: ReactNode
 }
 
+/** One composer's entry in the document-level paste route. */
+export interface ComposerFileIntakeTarget {
+  /** Composer card containing every control of this composer. */
+  readonly card: HTMLElement
+  /** Conversation content occurrence rendering the composer. */
+  readonly occurrence: ConversationContentInputProps['variant']
+  /** Whether a routed paste may enter now; a refusing composer is skipped, and when no composer accepts the browser keeps the event. */
+  readonly accepts: () => boolean
+  /**
+   * Add one routed paste through the composer's intake validation.
+   * @param files - pasted browser files in clipboard order.
+   * @param directories - members of `files` the clipboard entry API identified as directories.
+   */
+  readonly add: (files: readonly File[], directories?: ReadonlySet<File>) => void
+}
+
+/**
+ * Join the document-level paste route shared by every composer of the plugin instance.
+ * @param target - the registering composer.
+ * @returns the disposer leaving the route; the last disposer removes the route's document listeners.
+ */
+export type ComposerFileIntake = (target: ComposerFileIntakeTarget) => () => void
+
 /** Package-private operations injected into the resident composer bar. */
 export interface ComposerBarInjected {
+  /** Document paste routing across mounted composers. */
+  registerFileIntake: ComposerFileIntake
   keyboard: ComposerKeyboard | undefined
   /**
    * Register one picked batch; resolves to the rejection copy or null. Where
@@ -511,6 +634,11 @@ export interface ComposerBarInjected {
   retryFileUpload: ((id: DraftAttachmentId) => void) | undefined
   toggleCommandMenu: ((selection: EditSelection) => void) | undefined
   stop: (() => void) | undefined
+  /**
+   * Submit empty input to retry the displayed failed generation.
+   * @param failureSeq - sequence of the displayed failed turn/end.
+   */
+  retry: ((failureSeq: SessionSeq) => void) | undefined
   hooks: {
     /** Readable sequence while the fixed Stop command is registered. */
     stopShortcut: ObservableSnapshot<readonly string[]>
@@ -519,7 +647,7 @@ export interface ComposerBarInjected {
      * and the primary Send button use while the addressed agent is busy.
      */
     busyEnter: ObservableSnapshot<BusyEnterBehavior>
-    /** Live per-draft upload states for file-kind drafts. */
+    /** Live per-draft upload states for drafts that upload when added. */
     fileUploads: ObservableSnapshot<DraftFileUploads>
     notices: ObservableSnapshot<InputNotice | null>
     lexicon: ObservableSnapshot<ReadonlyMap<'/' | '@', readonly string[]>>
@@ -539,18 +667,37 @@ export interface InputActivityOwnerProps extends InputControlOwnerProps {
   onActiveChange: (active: boolean) => void
 }
 
-/** Full props of the resident composer bar. */
-export type ComposerBarProps =
+/** Adding a key here changes the default render keys for plugins using ComposerBarProps. */
+const baseComposerChildren = {
+  'conversation.input.attachments': { kind: 'single', scope: 'session-maybe' },
+  'conversation.input.overlay': { kind: 'list', scope: 'session' },
+  'conversation.input.permission': { kind: 'single', scope: 'session' },
+  'conversation.input.left': { kind: 'list', scope: 'session' },
+  'conversation.input.plan': { kind: 'single', scope: 'session' },
+  'conversation.input.right': { kind: 'list', scope: 'session' },
+  'conversation.input.model': { kind: 'single', scope: 'session' },
+  'conversation.input.activity': { kind: 'single', scope: 'session' },
+  'conversation.composer.dock': { kind: 'list', scope: 'session' },
+} as const satisfies ChildrenDecl
+
+/** Child slots owned by the built-in input bar. */
+export const inputBarChildren = {
+  ...baseComposerChildren,
+  'conversation.input.placeholder': { kind: 'chain', scope: 'session', inline: true },
+} as const satisfies ChildrenDecl
+
+/** Composer bar props for a registration's child keys. The default preserves the original child slots. */
+export type ComposerBarProps<K extends keyof ChildrenDecl = keyof typeof baseComposerChildren> =
   PropsRuntime<'conversation.composer.bar'>
-  & PropsRenderSlots<
-    | 'conversation.input.attachments' | 'conversation.input.overlay'
-    | 'conversation.input.permission'
-    | 'conversation.input.left' | 'conversation.input.plan'
-    | 'conversation.input.right' | 'conversation.input.model' | 'conversation.input.activity'
-    | 'conversation.composer.dock'
-  >
+  & PropsRenderSlots<K>
   & InjectFace<ComposerBarInjected>
   & PropsLocale<'conversation'>
+
+/** Owner data for the built-in editor's placeholder selectors. */
+export interface InputPlaceholderOwnerProps {
+  /** Session displayed by this editor. */
+  readonly sessionId: SessionId
+}
 
 /** Owner values used to elect a composer takeover. */
 export interface ComposerChainProps {
@@ -562,7 +709,13 @@ export interface ComposerChainProps {
   pendingInteraction: SessionPendingInteraction | undefined
 }
 
-/** Presentation props supplied to the blank-session brand mark. */
+/** Conversation state exposed to scroll-body frame layers. */
+export interface HeroFrameOwnerProps {
+  /** Whether the body shows the blank home of a standalone, non-embedded Conversation. */
+  hero: boolean
+}
+
+/** Brand-mark presentation selected by the blank home. */
 export interface HeroBrandMarkOwnerProps {
   /** Requested square edge in pixels. */
   size: number
@@ -581,6 +734,10 @@ export interface ConversationContentInputProps {
   variant: 'main' | 'embedded'
   phase: 'settling' | 'hero' | 'active'
   hero: boolean
+  /** What a Workspace picked in the Hero does in this occurrence; the main occurrence opens it as the main Session. */
+  onWorkspaceSelected: WorkspaceSelectedHandler
+  /** Text the blank-session Hero shows instead of its default headline and preview badge. */
+  headline?: string | undefined
 }
 
 /** Values passed from shared content to its occurrence-selected width controls. */
@@ -619,6 +776,7 @@ export type ConversationHeaderProps =
 /** Full props of the strict Session header. */
 export type ConversationSessionHeaderSlotProps =
   PropsRuntime<'conversation.session.header'>
+  & PropsRenderFactories
   & PropsRenderSlots<
     'conversation.session.header.lineage'
     | 'conversation.session.header.actions'

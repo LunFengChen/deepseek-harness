@@ -1,8 +1,11 @@
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { provideWorkingDirectoryFixture, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@x1a0f3n9/dsh-session'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@x1a0f3n9/dsh-session'
 import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import TerminalSessionService from '@x1a0f3n9/dsh-terminal'
@@ -19,6 +22,7 @@ import type {
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRegistry from '@x1a0f3n9/dsh-tools'
 import * as ToolPwshPersistent from '@x1a0f3n9/dsh-tool-pwsh-persistent'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const contexts: Context[] = []
 let callNumber = 0
@@ -29,7 +33,7 @@ afterEach(async () => {
 })
 
 async function agent(ctx: Context, cwd: string | undefined): Promise<Agent> {
-  const id = SessionId(`persistent-pwsh-owner-${callNumber}`)
+  const id = brandString<SessionId>(`persistent-pwsh-owner-${callNumber}`)
   const scope = ctx.plugin(() => {})
   const session = Session.create(id, [], {
     version: SESSION_FORMAT_VERSION,
@@ -42,6 +46,7 @@ async function agent(ctx: Context, cwd: string | undefined): Promise<Agent> {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     status: 'idle',
     ctx: scope.ctx,
@@ -67,9 +72,9 @@ function call(
   command: string,
   signal = new AbortController().signal,
 ) {
-  return ctx.tools.execute({
+  return executeToolFixture(ctx, {
     signal,
-    callId: ToolCallId(`persistent-pwsh-${++callNumber}`),
+    callId: brandString<ToolCallId>(`persistent-pwsh-${++callNumber}`),
     name: 'pwsh',
     arguments: { command },
     ...owner === undefined ? {} : { agent: owner },
@@ -319,8 +324,10 @@ async function setup(
   const ctx = new Context()
   provideWorkingDirectoryFixture(ctx)
   contexts.push(ctx)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRegistry)
+  await ctx.plugin(NativeToolExecutor)
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(TerminalSessionService)
   const stub = stubBackend(initialMode)
@@ -790,8 +797,10 @@ describe('tool-pwsh-persistent', () => {
     const ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
     contexts.push(ctx)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRegistry)
+    await ctx.plugin(NativeToolExecutor)
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(TerminalSessionService)
     const spawnStarted = Promise.withResolvers<undefined>()
@@ -821,8 +830,13 @@ describe('tool-pwsh-persistent', () => {
 
   it('rejects invalid config and invalid calls', async () => {
     const { ctx, owner, stub } = await setup()
-    expect((await call(ctx, undefined, 'pwd')).isError).toBe(true)
-    expect(text(await call(ctx, owner, ' '))).toContain('command must be a non-empty string')
+    expect(await call(ctx, undefined, 'pwd')).toMatchObject({
+      isError: true,
+      error: { info: { name: 'ToolContextUnavailableError', code: 'TOOL_CONTEXT_UNAVAILABLE' } },
+    })
+    const blank = await call(ctx, owner, ' ')
+    expect(text(blank)).toContain('command must be a non-empty string')
+    expect(blank).toMatchObject({ isError: true, error: { info: { name: 'ToolArgsError', code: 'INVALID_ARGS' } } })
 
     const controller = new AbortController()
     controller.abort(new Error('caller stopped'))

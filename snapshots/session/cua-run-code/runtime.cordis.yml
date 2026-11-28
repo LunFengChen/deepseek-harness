@@ -1,0 +1,36 @@
+- id: llm-replay
+  config:
+    providers:
+      - id: deepseek-official
+        name: DeepSeek
+        models:
+          - id: deepseek-v4-flash-vision-exp
+            inputModalities: [text, image]
+
+- insert:
+    - id: agent-preset-registry
+      name: '@x1a0f3n9/dsh-agent-preset-registry'
+      config:
+        default: standard
+    - id: cua-standard-preset
+      name: '@x1a0f3n9/dsh-agent-preset'
+      config:
+        id: standard
+        plugins:
+          - name: '@x1a0f3n9/dsh-tool-executor-native'
+    - id: cua-standard-selection
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/parent-agent-preset.ts'
+      config:
+        presets: [standard]
+    - id: computer-use
+      name: '@x1a0f3n9/dsh-computer-use'
+    - id: cua-run-code-fixture
+      name: './provider.mjs'
+      config:
+        standaloneRunCode:
+          runtime:
+            replScoped: false
+        allowedApps:
+          - id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+            name: Fixture
+            executablePath: /fixture/app

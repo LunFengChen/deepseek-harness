@@ -1,6 +1,6 @@
 /** Desktop analytics fields selected by product event owners. */
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
-import type { MessageId } from '@x1a0f3n9/dsh-llm/brand'
+import type { MessageId } from '@x1a0f3n9/dsh-llm/types'
 
 /** Event names and their selected product attributes. */
 export interface ProductEventMap {

@@ -3,7 +3,7 @@ import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition, StartedToolCall,
   ToolResultNode,
 } from '@x1a0f3n9/dsh-client-ui-conversation/client'
-import type {} from '@x1a0f3n9/dsh-tools/types'
+import type {} from '@x1a0f3n9/dsh-tool-executor-ptc/client'
 import { PartialArguments } from '@x1a0f3n9/dsh-util-values'
 import { trajectoryNode } from './trajectory-definition-common.ts'
 

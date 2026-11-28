@@ -1,6 +1,10 @@
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { Context } from '@deepseek-ai/cordis'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRegistry from '@x1a0f3n9/dsh-tools'
 import type { ToolDefinition, ToolExecutionResult } from '@x1a0f3n9/dsh-tools'
@@ -54,8 +58,10 @@ interface Harness {
 export async function setup(config?: Config): Promise<Harness> {
   const ctx = new Context()
   await ctx.plugin(Timer)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRegistry)
+  await ctx.plugin(NativeToolExecutor)
   const gateway: Gateway = { events: [] }
   ctx.on('cordis/request-run', (request) => {
     gateway.events.push(['cordis/request-run', request])
@@ -145,9 +151,9 @@ let callCounter = 0
 
 /** Execute a registered tool through the real registry pipeline. */
 export function call(ctx: Context, name: string, args: unknown): Promise<ToolExecutionResult> {
-  return ctx.tools.execute({
+  return executeToolFixture(ctx, {
     signal: new AbortController().signal,
-    callId: ToolCallId(`call-${++callCounter}`),
+    callId: brandString<ToolCallId>(`call-${++callCounter}`),
     name,
     arguments: args,
   })

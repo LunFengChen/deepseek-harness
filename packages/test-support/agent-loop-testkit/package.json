@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-agent-loop-testkit",
   "description": "Prerequisite mounting, production AgentLoop drivers, and Inbox stubs for tests",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,10 @@
   },
   "files": [
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -38,11 +41,16 @@
     "@x1a0f3n9/dsh-working-directory": "workspace:*",
     "@x1a0f3n9/dsh-fs-local": "workspace:*"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-ptc": "workspace:*"
+  },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-agent-loop": "workspace:*",
     "@x1a0f3n9/dsh-llm": "workspace:*",
+    "@x1a0f3n9/dsh-ptc-runtime": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-projection": "workspace:*",
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",

@@ -25,7 +25,7 @@ import { pipeline, Readable } from 'node:stream'
 import { scheduler } from 'node:timers/promises'
 import { isDeepStrictEqual } from 'node:util'
 import { constants, createZstdCompress } from 'node:zlib'
-import { Session } from '@x1a0f3n9/dsh-session'
+import { validateSessionLog } from '@x1a0f3n9/dsh-session'
 import type { SessionEvent } from '@x1a0f3n9/dsh-session'
 import { BlockAssembler, expandAssistantStream } from '@x1a0f3n9/dsh-llm'
 import { SessionFormatError } from '@x1a0f3n9/dsh-session-format'
@@ -534,10 +534,9 @@ async function verifyCurrentGeneration(
       `current session generation contains ${generation.events.length} events, expected ${expectedEventCount}`,
     )
   }
-  Session.fromRestore(
-    generation.meta.id,
-    generation.events,
+  validateSessionLog(
     generation.meta,
+    generation.events,
     generation.inheritedEventCount,
     'detached',
     currentSessionMessageProjections,
@@ -809,7 +808,7 @@ async function removeCommittedTemporary(
 ): Promise<void> {
   try {
     await internals.fs.rm(path)
-  } catch {
+  } catch (_redundantStageRemoveFailed) {
     // The validated target owns the committed bytes; a redundant link cannot turn success into failure.
   }
 }

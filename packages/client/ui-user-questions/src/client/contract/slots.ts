@@ -1,7 +1,7 @@
 /** Question composer props and one pending Remote waterfall response. */
 import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots'
 // The client module declares the conversation.composer SlotMap entry required by PropsRuntime.
-import type { ToolCallId } from '@x1a0f3n9/dsh-llm/brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type {
   AskUserQuestionAnswer, AskUserQuestionAnswerItem, AskUserQuestionItem, UserQuestionState,

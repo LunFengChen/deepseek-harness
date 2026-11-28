@@ -10,7 +10,7 @@ export type {
 } from '../rpc.ts'
 export { RpcId, transportError } from '../rpc.ts'
 export type { SessionId, SessionEvent } from '@x1a0f3n9/dsh-session/types'
-export type { MessageId } from '@x1a0f3n9/dsh-llm/brand'
+export type { MessageId } from '@x1a0f3n9/dsh-llm/types'
 export type { ContentBlock, StreamChunk } from '@x1a0f3n9/dsh-llm/types'
 
 import type { RpcResponse, RpcResult } from '../rpc.ts'

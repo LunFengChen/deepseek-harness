@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import type { RemoteResult } from '@x1a0f3n9/dsh-api-remotes/client'
 import type { GoalActivationChanged, GoalId, GoalProjection, GoalView } from '@x1a0f3n9/dsh-goal/client'
 import { RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
 import { createGoalActivationSource } from '../src/client/activation-source.ts'
 
-const GOAL_ID = 'g-1' as GoalId
+const GOAL_ID = brandString<GoalId>('g-1')
 
 function projection(): GoalProjection {
   return {

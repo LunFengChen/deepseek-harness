@@ -8,8 +8,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { installProxyFromEnvironment } from '@x1a0f3n9/dsh-http-proxy'
 import { recordFeedback } from '@x1a0f3n9/dsh-command-feedback'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import OpenTelemetrySessionBackend, { SessionTelemetryMode } from '../src/index.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const seen: string[] = []
 const captures: string[] = []
@@ -106,7 +107,7 @@ describe('session-telemetry-otel egress', () => {
           },
           processor: { scheduledDelayMillis: 60_000 },
         })
-        const session = ctx.sessions.create(SessionId('egress'), { meta: { cwd: home } })
+        const session = ctx.sessions.create(brandString<SessionId>('egress'), { meta: { cwd: home } })
         if (provider !== undefined) {
           session.append('request/header', { header: { config: { provider, model: 'm' } }, reason: 'initial' })
         }

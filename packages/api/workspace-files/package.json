@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-api-workspace-files",
   "description": "Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -56,12 +56,14 @@
     "@x1a0f3n9/dsh-deque": "workspace:*",
     "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "4.4.3"
+    "zod": "4.6.6",
+    "@x1a0f3n9/dsh-util-ripgrep": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-api-gateway": "workspace:*",
     "@x1a0f3n9/dsh-api-remote-access": "workspace:*",
@@ -73,7 +75,11 @@
     "@x1a0f3n9/dsh-sandbox-policy": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-persistence": "workspace:*",
-    "@x1a0f3n9/dsh-util-workspace-path": "workspace:*"
+    "@x1a0f3n9/dsh-session-projection-cache": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess-local": "workspace:*",
+    "@x1a0f3n9/dsh-util-workspace-path": "workspace:*",
+    "@x1a0f3n9/dsh-working-directory": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -81,9 +87,13 @@
     "lib/client.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ]
 }

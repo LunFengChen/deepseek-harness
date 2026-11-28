@@ -8,7 +8,7 @@
  */
 
 import type { ContentBlock, TokenUsage } from '@x1a0f3n9/dsh-llm'
-import type { CommandId } from '@x1a0f3n9/dsh-commands/brand'
+import type { CommandId } from '@x1a0f3n9/dsh-commands/types'
 import type { SessionSeq } from '@x1a0f3n9/dsh-session/types'
 import type { CompactionId } from './brand.ts'
 

@@ -5,7 +5,7 @@
  * @module @x1a0f3n9/dsh-api-job-controller/types
  */
 
-import type { JobId } from '@x1a0f3n9/dsh-jobs/brand'
+import type { JobId } from '@x1a0f3n9/dsh-jobs/types'
 import type { JobChunk, JobView } from '@x1a0f3n9/dsh-jobs/view'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 

@@ -116,7 +116,7 @@ describe('Python runtime executable builder CLI', () => {
     expect(cliManifest.devDependencies).toHaveProperty('@x1a0f3n9/dsh-subprocess-local')
     expect(runtimeManifest.dependencies).toHaveProperty('@x1a0f3n9/dsh-subprocess-local')
     expect(bootstrap).toContain("import('@x1a0f3n9/dsh/lib/bin.js')")
-    expect(bootstrap).toContain('await runCli()')
+    expect(bootstrap).toContain('await runCli({ packageManager })')
     expect(bootstrap).toContain("import('@x1a0f3n9/dsh-subprocess-local/runner')")
     expect(bootstrap).toContain('await runSelectedSubprocessRunner(selection)')
   })
@@ -136,6 +136,9 @@ describe('Python runtime executable builder CLI', () => {
     const deploy = result.stdout.split('\n').find(line => line.includes(' --filter dsh-python-runtime-closure deploy'))
     expect(deploy).toContain('--prod --config.allow-unused-patches=true')
     expect(deploy).toContain('--config.hoist-workspace-packages=false')
+    expect(deploy).toContain(`--config.pnpmfile=${join(root, 'scripts/python-runtime-deploy.pnpmfile.mjs')}`)
+    expect(deploy).not.toContain('--legacy')
+    expect(deploy).not.toContain('--config.auto-install-peers=false')
     expect(result.stdout.split('--config.allow-unused-patches=true')).toHaveLength(2)
     expect(result.stdout).not.toContain(resolve(root, 'python/sdk-runtime/runtime-bootstrap.mjs'))
     expect(result.stdout).toContain('"bin":"runtime-bootstrap.mjs"')
@@ -174,10 +177,24 @@ describe('Python runtime executable builder CLI', () => {
 
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('exec pkg')
-    expect(result.stdout).toContain('--sea --targets node24-macos-x64')
+    expect(result.stdout).toContain('--sea --compress Brotli --targets node24.22.3-macos-x64')
     expect(result.stdout).toContain('keep only node-pty prebuilds darwin-x64')
-    expect(result.stdout).toContain('lock optional resource downloads and copy Office skills')
+    expect(result.stdout).toContain(`lock optional resource downloads in ${join(root, 'dist-exe', 'macos-x64')}`)
+    expect(result.stdout).not.toContain('office-skills')
     expect(result.stdout).toContain(join(root, 'dist-exe', 'macos-x64'))
+  })
+
+  it('rejects a Node range other than node24 before any build step', () => {
+    const result = run(
+      { npm_execpath: 'C:\\tools\\pnpm.cjs' },
+      '--skip-build',
+      '--dry-run',
+      '--targets=node24.20.0-linux-x64',
+    )
+
+    expect(result.status).not.toBe(0)
+    expect(result.stderr).toContain('node range must be node24, got "node24.20.0"')
+    expect(result.stdout).toBe('')
   })
 
   it('rejects a Windows arm64 product before any build step', () => {

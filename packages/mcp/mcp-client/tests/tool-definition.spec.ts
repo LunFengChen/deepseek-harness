@@ -1,5 +1,9 @@
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
 import type { ToolExecution } from '@x1a0f3n9/dsh-tools'
@@ -10,8 +14,10 @@ describe('MCP result callback adaptation', () => {
   it('preserves the exact execution, arguments and canonical structured results', async () => {
     const ctx = new Context()
     try {
+      await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(SystemPrompt)
       await ctx.plugin(ToolRuntime)
+      await ctx.plugin(NativeToolExecutor)
       let execution: ToolExecution | undefined
       ctx.on('tools/execute', (exec, next) => {
         execution = exec
@@ -28,8 +34,8 @@ describe('MCP result callback adaptation', () => {
         call,
       }))
       const signal = new AbortController().signal
-      const result = await ctx.tools.execute({
-        name: 'native_window', callId: ToolCallId('window-call'), arguments: { window: 7 }, signal,
+      const result = await executeToolFixture(ctx, {
+        name: 'native_window', callId: brandString<ToolCallId>('window-call'), arguments: { window: 7 }, signal,
       })
       expect(call).toHaveBeenCalledWith({ window: 7 }, execution)
       expect(execution?.signal).toBe(signal)
@@ -46,21 +52,52 @@ describe('MCP result callback adaptation', () => {
     'rejects invalid external results before exposing content (%j)', async (invalid) => {
       const ctx = new Context()
       try {
+        await ctx.plugin(SessionProjectionRegistry)
         await ctx.plugin(SystemPrompt)
         await ctx.plugin(ToolRuntime)
+        await ctx.plugin(NativeToolExecutor)
         ctx.tools.register(createMcpToolDefinition(ctx, {
           name: 'invalid_result', rawName: 'invalid', description: 'External result fixture.',
           inputSchema: { type: 'object' }, call: async () => invalid,
         }))
-        const result = await ctx.tools.execute({
-          name: 'invalid_result', callId: ToolCallId('invalid-call'), arguments: {},
+        const result = await executeToolFixture(ctx, {
+          name: 'invalid_result', callId: brandString<ToolCallId>('invalid-call'), arguments: {},
           signal: new AbortController().signal,
         })
         expect(result.isError).toBe(true)
         expect(result.value).toBeUndefined()
+        expect(result.error?.info).toEqual({ name: 'McpToolError', code: 'MCP_INVALID_RESULT' })
       } finally {
         await ctx.fiber.dispose()
       }
     },
   )
+
+  it.each([
+    ['an isError result', { isError: true, content: [{ type: 'text', text: 'window is gone' }] }, false,
+      'window is gone', 'MCP_TOOL_ERROR'],
+    ['a task-required tool', undefined, true,
+      'Tool "window" requires task-based execution, which this bridge does not support', 'MCP_UNSUPPORTED_TASK_EXECUTION'],
+  ] as const)('classifies %s as an McpToolError', async (_label, raw, taskRequired, message, code) => {
+    const ctx = new Context()
+    try {
+      await ctx.plugin(SessionProjectionRegistry)
+      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(ToolRuntime)
+      await ctx.plugin(NativeToolExecutor)
+      const call = vi.fn(async () => raw)
+      ctx.tools.register(createMcpToolDefinition(ctx, {
+        name: 'native_window', rawName: 'window', description: 'Read the selected window.',
+        inputSchema: { type: 'object' }, taskRequired, call,
+      }))
+      const result = await executeToolFixture(ctx, {
+        name: 'native_window', callId: brandString<ToolCallId>('window-call'), arguments: {},
+        signal: new AbortController().signal,
+      })
+      expect(result.error).toEqual({ message, info: { name: 'McpToolError', code } })
+      expect(call).toHaveBeenCalledTimes(taskRequired ? 0 : 1)
+    } finally {
+      await ctx.fiber.dispose()
+    }
+  })
 })

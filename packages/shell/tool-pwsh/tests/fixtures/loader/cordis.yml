@@ -15,6 +15,9 @@
 - id: tools
   name: '@x1a0f3n9/dsh-tools'
 
+- id: tool-executor-native
+  name: '@x1a0f3n9/dsh-tool-executor-native'
+
 - id: subprocess
   name: '@x1a0f3n9/dsh-subprocess-local'
 

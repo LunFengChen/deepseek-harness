@@ -6,7 +6,7 @@ import type {
 } from '../../types.ts'
 import { expandAssistantStream } from '@x1a0f3n9/dsh-llm/assistant-stream'
 import type { AssistantStreamRecord } from '@x1a0f3n9/dsh-llm/assistant-stream'
-import type { LlmAttemptId } from '@x1a0f3n9/dsh-llm/brand'
+import type { LlmAttemptId } from '@x1a0f3n9/dsh-llm/types'
 import type {
   SessionAssistantSettlementEntry,
   SessionEventLikeEntry,

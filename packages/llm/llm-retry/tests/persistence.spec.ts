@@ -3,9 +3,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
-import { RetryId } from '@x1a0f3n9/dsh-llm-retry'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { RetryId } from '@x1a0f3n9/dsh-llm-retry/types'
 import type {} from '../src/index.ts'
 
 const dirs: string[] = []
@@ -27,7 +28,7 @@ describe('JSONL retry-event persistence', () => {
   it('round-trips the event losslessly without adding a model message', async () => {
     const ctx = await backend()
     try {
-      const session = ctx.sessions.create(SessionId('retry-jsonl'))
+      const session = ctx.sessions.create(brandString<SessionId>('retry-jsonl'))
       const handle = await ctx.sessionPersistence.create(session.header)
       session.append('turn/start', { turn: 1 })
       session.append('step/start', { turn: 1, step: 1 })
@@ -36,7 +37,7 @@ describe('JSONL retry-event persistence', () => {
         reason: 'initial',
       })
       const event = session.append('llm/retry', {
-        retryId: RetryId('retry-jsonl-chain'),
+        retryId: brandString<RetryId>('retry-jsonl-chain'),
         turn: 1,
         step: 1,
         provider: 'mock',

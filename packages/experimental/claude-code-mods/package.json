@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-experimental-claude-code-mods",
   "description": "Experimental bridge: load Claude Code mods (hooks modules) and run their hook chains on DeepSeek Harness extension points",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -36,23 +36,30 @@
     },
     "./examples/*": "./examples/*",
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-util-crypto": "workspace:*",
     "@x1a0f3n9/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -62,14 +69,14 @@
     "@x1a0f3n9/dsh-llm": "workspace:*",
     "@x1a0f3n9/dsh-scope": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
-    "@x1a0f3n9/dsh-session-projection": "workspace:*",
     "@x1a0f3n9/dsh-storage-domain": "workspace:*",
     "@x1a0f3n9/dsh-subprocess": "workspace:*",
     "@x1a0f3n9/dsh-token-meter": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
     "@x1a0f3n9/dsh-user-questions": "workspace:*",
-    "@x1a0f3n9/dsh-working-directory": "workspace:*"
+    "@x1a0f3n9/dsh-working-directory": "workspace:*",
+    "@x1a0f3n9/dsh-error": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -93,10 +100,13 @@
     "@x1a0f3n9/dsh-subprocess-local": "workspace:*",
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",
     "@x1a0f3n9/dsh-token-meter": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
+    "@x1a0f3n9/dsh-tool-testkit": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
     "@x1a0f3n9/dsh-user-questions": "workspace:*",
     "@x1a0f3n9/dsh-working-directory": "workspace:*",
-    "@x1a0f3n9/dsh-session-persistence-jsonl": "workspace:*"
+    "@x1a0f3n9/dsh-session-persistence-jsonl": "workspace:*",
+    "@x1a0f3n9/dsh-error": "workspace:*"
   }
 }

@@ -7,7 +7,7 @@
  */
 import type { CommandDescriptor } from '@x1a0f3n9/dsh-commands/types'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
-import { resolveCommand } from './resolution.ts'
+import { resolveCommand } from '@x1a0f3n9/dsh-commands/builtin'
 
 export type { CommandDescriptor } from '@x1a0f3n9/dsh-commands/types'
 

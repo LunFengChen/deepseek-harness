@@ -4,7 +4,9 @@ import { access, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import LlmRuntime, { createUserMessage, INVALID_CREDENTIAL_CODE } from '@x1a0f3n9/dsh-llm'
-import AttachmentStore, { AttachmentId, ImageVariantId } from '@x1a0f3n9/dsh-attachment'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import AttachmentStore from '@x1a0f3n9/dsh-attachment'
+import type { AttachmentId, ImageVariantId } from '@x1a0f3n9/dsh-attachment/types'
 import type {
   ImageAttachmentLimits,
   ImageAttachmentRef,
@@ -17,6 +19,7 @@ import { credentialRef } from '@x1a0f3n9/dsh-credentials'
 import { LocalCredentialProvider } from '@x1a0f3n9/dsh-credentials-local'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 import * as LlmDeepSeek from '@x1a0f3n9/dsh-llm-deepseek-api-key'
+import DeepSeekAuth from '@x1a0f3n9/dsh-deepseek-auth'
 import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
@@ -30,7 +33,7 @@ declare module '@x1a0f3n9/dsh-llm' {
 const configurations = new WeakMap<Context, Awaited<ReturnType<typeof liveConfig>>>()
 const KEY_REF = credentialRef('DEEPSEEK_API_KEY')
 const IMAGE_REF: ImageAttachmentRef = {
-  attachmentId: AttachmentId(`sha256:${'a'.repeat(64)}`),
+  attachmentId: brandString<AttachmentId>(`sha256:${'a'.repeat(64)}`),
   mediaType: 'image/png',
   bytes: 3,
   width: 1,
@@ -81,7 +84,7 @@ class StaticAttachmentStore extends AttachmentStore {
     _signal?: AbortSignal,
   ): Promise<RequestImageAttachment> {
     return Promise.resolve({
-      variantId: ImageVariantId(`sha256:${'b'.repeat(64)}`),
+      variantId: brandString<ImageVariantId>(`sha256:${'b'.repeat(64)}`),
       attachment: ref,
       data: Uint8Array.of(1, 2, 3),
       mediaType: ref.mediaType,
@@ -128,6 +131,7 @@ async function boot(dir: string, config: object): Promise<Harness> {
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(StaticAttachmentStore)
   await ctx.plugin(LocalCredentialProvider, { path: join(dir, '.credentials.yaml'), watch: false })
+  await ctx.plugin(DeepSeekAuth)
   configurations.set(ctx, await liveConfig(ctx, LlmDeepSeek, config))
   return { ctx }
 }
@@ -270,7 +274,7 @@ describe('request-level dynamic configuration', () => {
       maxDelayMs: 100,
       jitterRatio: 0.2,
     })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
     expect(observed).toEqual([['deepseek-official']])
   })
 

@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-webhook-github",
   "description": "Signed GitHub HTTP webhook adapter for the DeepSeek Harness webhook runtime",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -23,15 +23,20 @@
       "default": "./lib/types/types.js"
     },
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json",
     "./examples/*": "./examples/*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "examples/github-review/cordis.yml",
     "examples/github-review/github-ready-review-rule.mjs",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -42,6 +47,7 @@
     "@x1a0f3n9/dsh-webhook": "workspace:*"
   },
   "dependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@octokit/webhooks": "^14.2.0"

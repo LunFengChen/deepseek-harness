@@ -1,4 +1,4 @@
-/** User control for model-selectable subagent delegation in new sessions. */
+/** User control for model-selectable subagent delegation in every session. */
 
 import { Switch } from '@x1a0f3n9/dsh-client-ui-primitives'
 import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots'

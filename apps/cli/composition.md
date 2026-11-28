@@ -54,8 +54,10 @@ flowchart LR
   cfg --> plugin_dsh_base_settings
   plugin_dsh_base_authorization["authorization<br/>@x1a0f3n9/dsh-authorization"]
   cfg --> plugin_dsh_base_authorization
-  plugin_dsh_base_deepseek_account["deepseek-account<br/>@x1a0f3n9/dsh-deepseek-account-platform"]
+  plugin_dsh_base_deepseek_account["deepseek-account<br/>@x1a0f3n9/dsh-deepseek-account"]
   cfg --> plugin_dsh_base_deepseek_account
+  plugin_dsh_base_deepseek_auth["deepseek-auth<br/>@x1a0f3n9/dsh-deepseek-auth"]
+  cfg --> plugin_dsh_base_deepseek_auth
   plugin_dsh_base_credentials["credentials<br/>@x1a0f3n9/dsh-credentials-local"]
   cfg --> plugin_dsh_base_credentials
   plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@x1a0f3n9/dsh-llm-pi-ai"]
@@ -68,8 +70,6 @@ flowchart LR
   cfg --> plugin_dsh_base_session_query_sqlite
   plugin_dsh_base_working_directory["working-directory<br/>@x1a0f3n9/dsh-working-directory"]
   cfg --> plugin_dsh_base_working_directory
-  plugin_dsh_base_tool_working_directory["tool-working-directory<br/>@x1a0f3n9/dsh-tool-working-directory"]
-  cfg --> plugin_dsh_base_tool_working_directory
   plugin_dsh_base_session_projection["session-projection<br/>@x1a0f3n9/dsh-session-projection"]
   cfg --> plugin_dsh_base_session_projection
   plugin_dsh_base_storage["storage<br/>@x1a0f3n9/dsh-storage"]
@@ -86,6 +86,8 @@ flowchart LR
   cfg --> plugin_dsh_base_session_telemetry_otel
   plugin_dsh_base_subprocess["subprocess<br/>@x1a0f3n9/dsh-subprocess-local"]
   cfg --> plugin_dsh_base_subprocess
+  plugin_dsh_base_cli_account["cli-account<br/>@x1a0f3n9/dsh-cli-account"]
+  cfg --> plugin_dsh_base_cli_account
   plugin_dsh_base_sandbox["sandbox<br/>@x1a0f3n9/dsh-sandbox-local"]
   cfg --> plugin_dsh_base_sandbox
   plugin_dsh_base_sandbox_policy["sandbox-policy<br/>@x1a0f3n9/dsh-sandbox-policy"]
@@ -120,6 +122,8 @@ flowchart LR
   cfg --> plugin_dsh_base_skill_filesystem
   plugin_dsh_base_tool_skill["tool-skill<br/>@x1a0f3n9/dsh-tool-skill"]
   cfg --> plugin_dsh_base_tool_skill
+  plugin_dsh_base_upstream_skills["upstream-skills<br/>@x1a0f3n9/dsh-upstream-skills"]
+  cfg --> plugin_dsh_base_upstream_skills
   plugin_dsh_base_commands["commands<br/>@x1a0f3n9/dsh-commands"]
   cfg --> plugin_dsh_base_commands
   plugin_dsh_base_command_feedback["command-feedback<br/>@x1a0f3n9/dsh-command-feedback"]
@@ -140,14 +144,16 @@ flowchart LR
   cfg --> plugin_dsh_base_command_compact
   plugin_dsh_base_subagent["subagent<br/>@x1a0f3n9/dsh-subagent"]
   cfg --> plugin_dsh_base_subagent
+  plugin_dsh_base_agent_team["agent-team<br/>@x1a0f3n9/dsh-agent-team"]
+  cfg --> plugin_dsh_base_agent_team
+  plugin_dsh_base_tool_agent_team["tool-agent-team<br/>@x1a0f3n9/dsh-tool-agent-team"]
+  cfg --> plugin_dsh_base_tool_agent_team
   plugin_dsh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@x1a0f3n9/dsh-subagent-spawn-in-process"]
   cfg --> plugin_dsh_base_subagent_spawn_in_process
   plugin_dsh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@x1a0f3n9/dsh-subagent-fork-in-process"]
   cfg --> plugin_dsh_base_subagent_fork_in_process
   plugin_dsh_base_tool_subagent_control["tool-subagent-control<br/>@x1a0f3n9/dsh-tool-subagent-control"]
   cfg --> plugin_dsh_base_tool_subagent_control
-  plugin_dsh_base_tool_subagent_list_agents["tool-subagent-list-agents<br/>@x1a0f3n9/dsh-tool-subagent-control/list-agents"]
-  cfg --> plugin_dsh_base_tool_subagent_list_agents
   plugin_dsh_base_tool_subagent["tool-subagent<br/>@x1a0f3n9/dsh-tool-subagent"]
   cfg --> plugin_dsh_base_tool_subagent
   plugin_dsh_base_tool_subagent_fork["tool-subagent-fork<br/>@x1a0f3n9/dsh-tool-subagent"]
@@ -190,6 +196,10 @@ flowchart LR
   cfg --> plugin_dsh_base_mcp_resources
   plugin_dsh_base_tools["tools<br/>@x1a0f3n9/dsh-tools"]
   cfg --> plugin_dsh_base_tools
+  plugin_dsh_base_tool_executor_native["tool-executor-native<br/>@x1a0f3n9/dsh-tool-executor-native"]
+  cfg --> plugin_dsh_base_tool_executor_native
+  plugin_dsh_base_tool_executor_ptc["tool-executor-ptc<br/>@x1a0f3n9/dsh-tool-executor-ptc"]
+  cfg --> plugin_dsh_base_tool_executor_ptc
   plugin_dsh_base_system_prompt["system-prompt<br/>@x1a0f3n9/dsh-system-prompt"]
   cfg --> plugin_dsh_base_system_prompt
   plugin_dsh_base_agent_loop["agent-loop<br/>@x1a0f3n9/dsh-agent-loop"]
@@ -227,14 +237,14 @@ flowchart LR
 | `config-editor` | `@x1a0f3n9/dsh-config-editor` |
 | `settings` | `@x1a0f3n9/dsh-settings` |
 | `authorization` | `@x1a0f3n9/dsh-authorization` |
-| `deepseek-account` | `@x1a0f3n9/dsh-deepseek-account-platform` |
+| `deepseek-account` | `@x1a0f3n9/dsh-deepseek-account` |
+| `deepseek-auth` | `@x1a0f3n9/dsh-deepseek-auth` |
 | `credentials` | `@x1a0f3n9/dsh-credentials-local` |
 | `llm-pi-ai` | `@x1a0f3n9/dsh-llm-pi-ai` |
 | `session-persistence-jsonl` | `@x1a0f3n9/dsh-session-persistence-jsonl` |
 | `attachment-local` | `@x1a0f3n9/dsh-attachment-local` |
 | `session-query-sqlite` | `@x1a0f3n9/dsh-session-query-sqlite` |
 | `working-directory` | `@x1a0f3n9/dsh-working-directory` |
-| `tool-working-directory` | `@x1a0f3n9/dsh-tool-working-directory` |
 | `session-projection` | `@x1a0f3n9/dsh-session-projection` |
 | `storage` | `@x1a0f3n9/dsh-storage` |
 | `storage-json` | `@x1a0f3n9/dsh-storage-json` |
@@ -243,6 +253,7 @@ flowchart LR
 | `otel` | `@x1a0f3n9/dsh-otel` |
 | `session-telemetry-otel` | `@x1a0f3n9/dsh-session-telemetry-otel` |
 | `subprocess` | `@x1a0f3n9/dsh-subprocess-local` |
+| `cli-account` | `@x1a0f3n9/dsh-cli-account` |
 | `sandbox` | `@x1a0f3n9/dsh-sandbox-local` |
 | `sandbox-policy` | `@x1a0f3n9/dsh-sandbox-policy` |
 | `bash-sandbox` | `@x1a0f3n9/dsh-bash-sandbox` |
@@ -260,6 +271,7 @@ flowchart LR
 | `skill` | `@x1a0f3n9/dsh-skill` |
 | `skill-filesystem` | `@x1a0f3n9/dsh-skill-filesystem` |
 | `tool-skill` | `@x1a0f3n9/dsh-tool-skill` |
+| `upstream-skills` | `@x1a0f3n9/dsh-upstream-skills` |
 | `commands` | `@x1a0f3n9/dsh-commands` |
 | `command-feedback` | `@x1a0f3n9/dsh-command-feedback` |
 | `goal` | `@x1a0f3n9/dsh-goal` |
@@ -270,10 +282,11 @@ flowchart LR
 | `compaction-basic` | `@x1a0f3n9/dsh-compaction-basic` |
 | `command-compact` | `@x1a0f3n9/dsh-command-compact` |
 | `subagent` | `@x1a0f3n9/dsh-subagent` |
+| `agent-team` | `@x1a0f3n9/dsh-agent-team` |
+| `tool-agent-team` | `@x1a0f3n9/dsh-tool-agent-team` |
 | `subagent-spawn-in-process` | `@x1a0f3n9/dsh-subagent-spawn-in-process` |
 | `subagent-fork-in-process` | `@x1a0f3n9/dsh-subagent-fork-in-process` |
 | `tool-subagent-control` | `@x1a0f3n9/dsh-tool-subagent-control` |
-| `tool-subagent-list-agents` | `@x1a0f3n9/dsh-tool-subagent-control/list-agents` |
 | `tool-subagent` | `@x1a0f3n9/dsh-tool-subagent` |
 | `tool-subagent-fork` | `@x1a0f3n9/dsh-tool-subagent` |
 | `ptc-runtime` | `@x1a0f3n9/dsh-ptc-runtime-node` |
@@ -295,6 +308,8 @@ flowchart LR
 | `tool-web` | `@x1a0f3n9/dsh-tool-web` |
 | `mcp-resources` | `@x1a0f3n9/dsh-mcp-resources` |
 | `tools` | `@x1a0f3n9/dsh-tools` |
+| `tool-executor-native` | `@x1a0f3n9/dsh-tool-executor-native` |
+| `tool-executor-ptc` | `@x1a0f3n9/dsh-tool-executor-ptc` |
 | `system-prompt` | `@x1a0f3n9/dsh-system-prompt` |
 | `agent-loop` | `@x1a0f3n9/dsh-agent-loop` |
 | `fs-sandbox` | `@x1a0f3n9/dsh-fs-sandbox` |

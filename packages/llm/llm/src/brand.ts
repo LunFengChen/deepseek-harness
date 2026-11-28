@@ -7,7 +7,7 @@
  * without depending on dsh-llm; see that package's README for the
  * nominal-typing policy.
  *
- * @module @x1a0f3n9/dsh-llm/brand
+ * @module @x1a0f3n9/dsh-llm/src/brand.ts
  */
 
 import { brandString, type Branded } from '@x1a0f3n9/dsh-brand'

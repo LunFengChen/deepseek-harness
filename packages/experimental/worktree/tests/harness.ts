@@ -6,19 +6,20 @@ import { promisify } from 'node:util'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
-import { unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { unsupportedModel, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import LocalFileSystem from '@x1a0f3n9/dsh-fs-local'
 import SandboxProvider from '@x1a0f3n9/dsh-sandbox'
 import type { ConfinedArgv, SandboxMode, SandboxPolicy } from '@x1a0f3n9/dsh-sandbox'
 import SandboxPolicyService from '@x1a0f3n9/dsh-sandbox-policy'
 import LocalSandbox from '@x1a0f3n9/dsh-sandbox-local'
-import { Session, SessionId, SESSION_FORMAT_VERSION } from '@x1a0f3n9/dsh-session'
+import { Session, type SessionId, SESSION_FORMAT_VERSION } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import LocalSubprocessRuntime from '@x1a0f3n9/dsh-subprocess-local'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import WorkingDirectoryService from '@x1a0f3n9/dsh-working-directory'
 import WorktreeService from '../src/index.ts'
 import type { Config } from '../src/index.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const execute = promisify(execFile)
 
@@ -39,10 +40,11 @@ export class UnusedSandbox extends SandboxProvider {
 
 export function testAgent(ctx: Context, cwd: string, name = 'worktree-test'): Agent {
   const scope = ctx.plugin(() => {})
-  const id = SessionId(name)
+  const id = brandString<SessionId>(name)
   const session = Session.create(id, [], { version: SESSION_FORMAT_VERSION, id, createdAt: 0, isSeeded: false, cwd })
   const agent: Agent = {
-    id, session, options: {}, status: 'idle', ctx: scope.ctx, inbox: unsupportedInbox(),
+    id, session, options: {}, status: 'idle', ctx: scope.ctx, model: unsupportedModel(),
+    inbox: unsupportedInbox(),
     send() {}, followup() {}, steer() {}, inject() {}, cancel() {},
     whenIdle: async () => {}, runMaintenance: task => task(new AbortController().signal),
   }
@@ -68,11 +70,14 @@ export async function repository(parent = tmpdir()): Promise<string> {
   }
 }
 
-export async function harness(root: string, config: Config = {}, mode: SandboxMode = 'danger-full-access'): Promise<Context> {
+/** Plugin config as the schema accepts it: the volatile `retainOnArchive` is given as its plain value. */
+export type HarnessConfig = Omit<Config, 'retainOnArchive'> & { retainOnArchive?: boolean }
+
+export async function harness(root: string, config: HarnessConfig = {}, mode: SandboxMode = 'danger-full-access'): Promise<Context> {
   const ctx = new Context()
   try {
-    await ctx.plugin(AgentRegistry)
     await ctx.plugin(SessionProjectionRegistry)
+    await ctx.plugin(AgentRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(LocalFileSystem, { cwd: root })
     await ctx.plugin(LocalSubprocessRuntime)

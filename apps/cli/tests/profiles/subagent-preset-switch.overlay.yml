@@ -1,0 +1,27 @@
+- insert:
+    - id: preset-delegate-a
+      name: '@x1a0f3n9/dsh-agent-preset'
+      config:
+        id: delegate-a
+        plugins:
+          - name: '@x1a0f3n9/dsh-tool-subagent'
+            config:
+              provider: spawn
+              allowedAgentPresets: [standard, ptc, minimal]
+          - name: '@x1a0f3n9/dsh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
+    - id: preset-delegate-b
+      name: '@x1a0f3n9/dsh-agent-preset'
+      config:
+        id: delegate-b
+        plugins:
+          - name: '@x1a0f3n9/dsh-tool-subagent'
+            config:
+              provider: spawn
+              allowedAgentPresets: [standard, ptc, minimal]
+          - name: '@x1a0f3n9/dsh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork

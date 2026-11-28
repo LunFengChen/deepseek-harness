@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-tool-pwsh",
   "description": "Model-facing pwsh tool over the bash executor seam",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -25,7 +25,10 @@
   "files": [
     "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -40,12 +43,14 @@
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-user-approval": "workspace:*",
-    "@x1a0f3n9/dsh-working-directory": "workspace:*"
+    "@x1a0f3n9/dsh-working-directory": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-agent-loop": "workspace:*",
@@ -63,10 +68,13 @@
     "@x1a0f3n9/dsh-shell-env": "workspace:*",
     "@x1a0f3n9/dsh-subprocess-local": "workspace:*",
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
     "@x1a0f3n9/dsh-tool-jobs": "workspace:*",
+    "@x1a0f3n9/dsh-tool-testkit": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-user-approval": "workspace:*",
     "@x1a0f3n9/dsh-working-directory": "workspace:*",
-    "@x1a0f3n9/dsh-fs-local": "workspace:*"
+    "@x1a0f3n9/dsh-fs-local": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*"
   }
 }

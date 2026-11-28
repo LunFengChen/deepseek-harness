@@ -1,8 +1,11 @@
 /** The external MCP process is replaced by barriers to pin disposal ordering. */
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import ComputerUse from '@x1a0f3n9/dsh-computer-use'
-import { ComputerUseProviderName } from '@x1a0f3n9/dsh-computer-use/brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ComputerUseProviderName } from '@x1a0f3n9/dsh-computer-use/types'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
 
@@ -40,8 +43,10 @@ async function context(): Promise<Context> {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(ComputerUse)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolExecutor)
   return ctx
 }
 
@@ -56,7 +61,7 @@ describe('installed Cua Driver ownership', () => {
       expect(ctx.computerUse.providerName).toBe('cua-driver-mcp')
       await expect(ctx.plugin(Provider, {})).rejects.toThrow('already registered')
       expect(fake.start).toHaveBeenCalledTimes(1)
-      expect(() => ctx.computerUse.register(ComputerUseProviderName('another-driver'))).toThrow('already registered')
+      expect(() => ctx.computerUse.register(brandString<ComputerUseProviderName>('another-driver'))).toThrow('already registered')
     } finally {
       ready.resolve()
       await first

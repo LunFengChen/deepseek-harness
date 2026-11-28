@@ -6,6 +6,12 @@
  * @module @x1a0f3n9/dsh-session-title-llm
  */
 
+declare module '@x1a0f3n9/dsh-llm/types' {
+  interface LlmRequestPurposeMap {
+    'session-title': true
+  }
+}
+
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { createUserMessage, BlockAssembler } from '@x1a0f3n9/dsh-llm'
@@ -27,7 +33,7 @@ import type {
 import { deadline, MAX_TIMER_DELAY_MS } from '@x1a0f3n9/dsh-timeout'
 import { assertNever, deepFreeze } from '@x1a0f3n9/dsh-util-values'
 import type { SessionSeq } from '@x1a0f3n9/dsh-session'
-import { SessionTitleProviderId } from '@x1a0f3n9/dsh-session-title'
+import type { SessionTitleProviderId } from '@x1a0f3n9/dsh-session-title/types'
 import type {
   SessionTitleModelIdentity,
   SessionTitleProviderRequest,

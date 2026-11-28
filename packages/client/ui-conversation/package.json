@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-conversation",
   "description": "Target-neutral Conversation assembly, shell, composer, queue, and view navigation",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -35,8 +35,10 @@
         "@x1a0f3n9/dsh-client-ui-layout",
         "@x1a0f3n9/dsh-client-ui-renderer",
         "@x1a0f3n9/dsh-client-ui-session",
+        "@x1a0f3n9/dsh-client-ui-session-status",
         "@x1a0f3n9/dsh-client-ui-settings",
-        "@x1a0f3n9/dsh-client-ui-workspace"
+        "@x1a0f3n9/dsh-client-ui-workspace",
+        "@x1a0f3n9/dsh-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -58,7 +60,6 @@
     "@x1a0f3n9/dsh-api-session-controller": "workspace:*",
     "@x1a0f3n9/dsh-api-workspace-controller": "workspace:*",
     "@x1a0f3n9/dsh-attachment": "workspace:*",
-    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
     "@x1a0f3n9/dsh-client-file-upload": "workspace:*",
     "@x1a0f3n9/dsh-client-store": "workspace:*",
@@ -67,6 +68,7 @@
     "@x1a0f3n9/dsh-client-ui-primitives": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-renderer": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-session": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-session-status": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-workspace": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-slots": "workspace:*",
@@ -86,7 +88,6 @@
     "react": "^18.2.0",
     "@lexical/headless": "^0.49.0",
     "react-dom": "^18.2.0",
-    "zod": "4.4.3",
     "lexical": "^0.49.0",
     "clsx": "^2.0.0",
     "@lexical/utils": "^0.49.0",
@@ -96,12 +97,21 @@
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-settings": "workspace:*",
     "@x1a0f3n9/dsh-client-shortcuts": "workspace:*",
-    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*"
+    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*",
+    "@x1a0f3n9/dsh-message-quotes": "workspace:*",
+    "@x1a0f3n9/dsh-session-projection": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "zod": "4.6.6",
+    "@x1a0f3n9/dsh-client-ui-context-menu": "workspace:*",
+    "@x1a0f3n9/dsh-client-config": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-web-search-deepseek",
   "description": "DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the DeepSeek Harness web capability seam (ctx.web)",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -25,35 +25,37 @@
   "files": [
     "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-credentials": "workspace:*",
-    "@x1a0f3n9/dsh-deepseek-account": "workspace:*",
     "@x1a0f3n9/dsh-launch-environment": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-web": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@x1a0f3n9/dsh-deepseek-auth": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-agent": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-credentials": "workspace:*",
     "@x1a0f3n9/dsh-credentials-local": "workspace:*",
     "@x1a0f3n9/dsh-deepseek-account": "workspace:*",
+    "@x1a0f3n9/dsh-http-proxy": "workspace:*",
     "@x1a0f3n9/dsh-launch-environment": "workspace:*",
+    "@x1a0f3n9/dsh-llm": "workspace:*",
+    "@x1a0f3n9/dsh-llm-deepseek-account": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-web": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@x1a0f3n9/dsh-http-proxy": "workspace:*"
-  },
-  "peerDependenciesMeta": {
-    "@x1a0f3n9/dsh-deepseek-account": {
-      "optional": true
-    }
+    "@x1a0f3n9/dsh-deepseek-auth": "workspace:*"
   }
 }

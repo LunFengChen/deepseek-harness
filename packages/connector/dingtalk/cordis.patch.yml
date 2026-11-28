@@ -1,0 +1,3 @@
+- insert:
+    - id: dingtalk
+      name: '@x1a0f3n9/dsh-dingtalk'

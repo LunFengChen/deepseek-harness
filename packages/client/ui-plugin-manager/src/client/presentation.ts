@@ -1,5 +1,6 @@
 /** Display labels and toast sentences for global plugin management. */
 
+import { EXPERIMENTAL_BUNDLES } from '@x1a0f3n9/dsh-official-bundles'
 import type { IncompatiblePlugin, ManagementError, Registry, RestartReason } from '@x1a0f3n9/dsh-api-remotes/client'
 import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots'
 import type { PluginManagerLocaleKey } from './locales.ts'
@@ -58,6 +59,8 @@ const CODE_KEYS = {
   'bundle-in-use': 'reasonBundleInUse',
   'stale-approval': 'reasonStaleApproval',
   'incompatible-version': 'reasonIncompatibleVersionUnnamed',
+  'unsupported-platform': 'reasonUnsupportedPlatform',
+  'unexpected-package': 'reasonUnexpectedPackage',
   'operation-error': 'reasonOperationError',
 } satisfies Record<ManagementError['code'], PluginManagerLocaleKey>
 
@@ -120,7 +123,7 @@ export function packageText(
   return {
     title: pkg.meta?.title === undefined ? pkg.name : resolveText(pkg.meta.title),
     description: pkg.meta?.description === undefined ? undefined : resolveText(pkg.meta.description) || undefined,
-    beta: pkg.name.startsWith('@x1a0f3n9/dsh-experimental-'),
+    beta: EXPERIMENTAL_BUNDLES.has(pkg.name),
   }
 }
 

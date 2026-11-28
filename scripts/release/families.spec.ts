@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { officialClientBuildEnvironment, writeClientBuildRecord } from '../client-build-environment.ts'
-import { ON_DEMAND_BUNDLES } from '../../packages/boot/app-boot/src/official-bundles.ts'
+import { ON_DEMAND_BUNDLES } from '../../packages/util/official-bundles/src/bundles.ts'
 import { releaseFamily, type ReleaseMember } from './families.ts'
 import { compareVersions, nextVendorVersion, planShared, reachesPayload } from './bump.ts'
 
@@ -49,8 +49,6 @@ describe('release families', () => {
     expect(members
       .filter(member => member.directory.startsWith('packages/experimental/'))
       .map(member => member.name)).toEqual([
-      '@x1a0f3n9/dsh-experimental-agent-team-profile',
-      '@x1a0f3n9/dsh-experimental-agent-team',
       '@x1a0f3n9/dsh-experimental-api-speech-to-text',
       '@x1a0f3n9/dsh-experimental-auto-review',
       '@x1a0f3n9/dsh-experimental-badge-skill-bundle',
@@ -59,22 +57,33 @@ describe('release families', () => {
       '@x1a0f3n9/dsh-experimental-browser-use-runtime',
       '@x1a0f3n9/dsh-experimental-browser-use-stagehand-native',
       '@x1a0f3n9/dsh-experimental-claude-code-mods',
-      '@x1a0f3n9/dsh-experimental-client-ui-agent-team',
       '@x1a0f3n9/dsh-experimental-client-ui-claude-code-mods',
       '@x1a0f3n9/dsh-experimental-client-ui-cot-translation',
+      '@x1a0f3n9/dsh-experimental-client-ui-forge',
+      '@x1a0f3n9/dsh-experimental-client-ui-stats',
       '@x1a0f3n9/dsh-experimental-client-ui-voice-input',
       '@x1a0f3n9/dsh-experimental-computer-use-cua-driver-mcp',
       '@x1a0f3n9/dsh-experimental-computer-use-cua-driver-native',
       '@x1a0f3n9/dsh-experimental-cot-translation-bundle',
-      '@x1a0f3n9/dsh-experimental-cua-macos',
+      '@x1a0f3n9/dsh-cua-bundle',
+      '@x1a0f3n9/dsh-cua-macos',
+      '@x1a0f3n9/dsh-cua-mcp',
+      '@x1a0f3n9/dsh-cua-windows',
       '@x1a0f3n9/dsh-cua',
+      '@x1a0f3n9/dsh-deepseek-chat-import',
+      '@x1a0f3n9/dsh-experimental-forge-bundle',
+      '@x1a0f3n9/dsh-experimental-forge-github',
+      '@x1a0f3n9/dsh-forge-gitlab',
+      '@x1a0f3n9/dsh-experimental-forge-session',
+      '@x1a0f3n9/dsh-experimental-forge',
       '@x1a0f3n9/dsh-hook-protocol',
       '@x1a0f3n9/dsh-hooks-claude-code',
       '@x1a0f3n9/dsh-hooks-codex',
       '@x1a0f3n9/dsh-experimental-inspector-profile',
       '@x1a0f3n9/dsh-experimental-inspector',
+      '@x1a0f3n9/dsh-experimental-liveshare-protocol',
+      '@x1a0f3n9/dsh-experimental-liveshare',
       '@x1a0f3n9/dsh-experimental-plugin-market-bundle',
-      '@x1a0f3n9/dsh-experimental-ptc-runtime-python',
       '@x1a0f3n9/dsh-experimental-ralph-bundle',
       '@x1a0f3n9/dsh-experimental-session-inspector',
       '@x1a0f3n9/dsh-experimental-session-search',
@@ -83,10 +92,13 @@ describe('release families', () => {
       '@x1a0f3n9/dsh-skill-badge',
       '@x1a0f3n9/dsh-experimental-speech-to-text-sensevoice',
       '@x1a0f3n9/dsh-experimental-speech-to-text',
+      '@x1a0f3n9/dsh-experimental-subagent-oar',
       '@x1a0f3n9/dsh-experimental-terminal-bundle',
-      '@x1a0f3n9/dsh-experimental-tool-agent-team',
+      '@x1a0f3n9/dsh-terminal-panel',
+      '@x1a0f3n9/dsh-timeline',
       '@x1a0f3n9/dsh-tool-ralph',
       '@x1a0f3n9/dsh-tool-session-query',
+      '@x1a0f3n9/dsh-experimental-tool-subagent-oar',
       '@x1a0f3n9/dsh-tool-terminal',
       '@x1a0f3n9/dsh-experimental-tool-worktree',
       '@x1a0f3n9/dsh-experimental-translator',
@@ -246,7 +258,7 @@ describe('release families', () => {
     const dsh = member('apps/cli', '@x1a0f3n9/dsh')
     const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name))
     const plan = releaseFamily('dsh').publishOrder([dsh, ...providers])
-    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES, dsh.name])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), dsh.name])
     expect(dsh.manifest).toEqual({})
     expect(plan.droppedPeerEdges).toEqual([])
   })
@@ -262,8 +274,8 @@ describe('release families', () => {
       peerDependencies: { '@x1a0f3n9/dsh': 'workspace:*' },
     }))
     const plan = releaseFamily('dsh').publishOrder([dsh, ...providers])
-    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES, dsh.name])
-    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.map(name => ({ consumer: name, peer: dsh.name })))
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), dsh.name])
+    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.toSorted().map(name => ({ consumer: name, peer: dsh.name })))
   })
 
   it.each(['dependencies', 'optionalDependencies', 'peerDependencies'])(
@@ -408,16 +420,30 @@ describe('release families', () => {
     ])
   })
 
-  it('applies the harness payload policy to dsh and keeps upstream payloads for vendored packages', () => {
+  it('accepts the harness payload and keeps upstream payloads for vendored packages', () => {
     const dsh = releaseFamily('dsh')
     const vendor = releaseFamily('vendor')
     const harness = member('packages/a/library', '@x1a0f3n9/dsh-library')
     const vendored = member('vendor/cordis', '@deepseek-ai/cordis')
 
-    expect(() => { dsh.validatePayload(harness, ['package/lib/index.js', 'package/src/index.ts']) })
-      .toThrow(/publishes source file/)
+    expect(() => { dsh.validatePayload(harness, ['package/lib/index.js', 'package/lib/index.js.map', 'package/src/index.ts']) }).not.toThrow()
     expect(() => { vendor.validatePayload(vendored, ['package/lib/index.js', 'package/src/index.ts']) }).not.toThrow()
     expect(() => { vendor.validatePayload(vendored, []) }).toThrow(/empty tarball/)
+  })
+
+  it('requires the installed package payload the staging hook supplies', () => {
+    const dsh = releaseFamily('dsh')
+    const installed = member('apps/cli', '@x1a0f3n9/dsh')
+
+    expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', 'package/src/bin.ts']) })
+      .toThrow(/@deepseek-ai\/dsh packed no documentation/)
+    expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', 'package/docs/guide.md', 'package/src/bin.ts']) })
+      .toThrow(/@deepseek-ai\/dsh packed no upgrade guide index/)
+    const docs = ['package/docs/guide.md', 'package/docs/upgrade-guide/README.md']
+    expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', ...docs]) })
+      .toThrow(/@deepseek-ai\/dsh packed no source/)
+    expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', ...docs, 'package/src/bin.ts']) })
+      .not.toThrow()
   })
 
   it('drives the installed entry only for the family that publishes one', () => {

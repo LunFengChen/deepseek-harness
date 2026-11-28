@@ -9,9 +9,11 @@ import { mountAgentLoopTestDependencies } from '@x1a0f3n9/dsh-agent-loop-testkit
 import * as LlmDeepSeek from '@x1a0f3n9/dsh-llm-deepseek-api-key'
 import type { MockLlmBehavior, MockLlmServer } from '@x1a0f3n9/dsh-llm-mock-server'
 import { startMockLlmServer } from '@x1a0f3n9/dsh-llm-mock-server'
-import { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import type { SessionEvent } from '@x1a0f3n9/dsh-session'
 import * as Retry from '../src/index.ts'
+import DeepSeekAuth from '@x1a0f3n9/dsh-deepseek-auth'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 let context: Context | undefined
 const servers: Promise<MockLlmServer>[] = []
@@ -53,6 +55,7 @@ async function harness(
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
+  await ctx.plugin(DeepSeekAuth)
   await ctx.plugin(LlmDeepSeek, {
     baseURL,
     streamIdleTimeoutMs: options.streamIdleTimeoutMs ?? 1_000,
@@ -102,7 +105,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
   it('recovers from a true refused connection after the endpoint starts during backoff', async () => {
     const port = await unusedPort()
     context = await harness(`http://127.0.0.1:${port}`, { initialDelayMs: 100 })
-    const agent = await context.agentLoop.create(SessionId('wire-refused'), {
+    const agent = await context.agentLoop.create(brandString<SessionId>('wire-refused'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -137,7 +140,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
       successText: 'recovered response',
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(SessionId(`wire-${behavior}`), {
+    const agent = await context.agentLoop.create(brandString<SessionId>(`wire-${behavior}`), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -168,7 +171,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
       successText: 'recovered from empty',
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(SessionId('wire-empty'), {
+    const agent = await context.agentLoop.create(brandString<SessionId>('wire-empty'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -196,7 +199,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
       chunkSize: 100,
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(SessionId('wire-partial-eof'), {
+    const agent = await context.agentLoop.create(brandString<SessionId>('wire-partial-eof'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -244,7 +247,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
     // the stalled attempt and the mock server's immediate successful response.
     context = await harness(server.baseURL, { streamIdleTimeoutMs: 1_000 })
     phase = 'creating agent'
-    const agent = await context.agentLoop.create(SessionId('wire-stall'), {
+    const agent = await context.agentLoop.create(brandString<SessionId>('wire-stall'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -279,7 +282,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
       ))
     })
     context = await harness(server.baseURL, { streamIdleTimeoutMs: 1_000 })
-    const agent = await context.agentLoop.create(SessionId('wire-ignored-abort'), {
+    const agent = await context.agentLoop.create(brandString<SessionId>('wire-ignored-abort'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -298,7 +301,7 @@ describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
       apiKey: 'mock-key',
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(SessionId('wire-exhausted'), {
+    const agent = await context.agentLoop.create(brandString<SessionId>('wire-exhausted'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })

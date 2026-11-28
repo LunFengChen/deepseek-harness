@@ -22,9 +22,8 @@ import {
 import type { DesktopPaths } from './paths.ts'
 import type { DesktopRelease } from './release.ts'
 import { readDesktopRuntime } from './runtime-tree.ts'
-import {
-  initProfile, PROFILE_TEMPLATES, removeLinkProjections, sanitizeProfile, type ProfileTemplate,
-} from '@x1a0f3n9/dsh-app-boot'
+import { initProfile, removeLinkProjections, sanitizeProfile } from '@x1a0f3n9/dsh-app-boot'
+import { PROFILE_TEMPLATES, type ProfileTemplate } from '@x1a0f3n9/dsh-official-bundles'
 
 const PROJECT_NAME = '@x1a0f3n9/dsh-desktop-runtime'
 const DSH_PACKAGE = '@x1a0f3n9/dsh'

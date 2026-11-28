@@ -14,6 +14,8 @@
  * red, revert.
  */
 
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { provideWorkingDirectoryFixture } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
@@ -39,8 +41,10 @@ describe('dsh-tool-fs-search real-load-path guard', () => {
   it('boots over ctx.subprocess through the unwrapped module without an inject error', async () => {
     const ctx = new Context()
     provideWorkingDirectoryFixture(ctx)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolExecutor)
     await ctx.plugin(LocalSubprocessRuntime)
 
     const loader = Object.create(Loader.prototype) as Loader

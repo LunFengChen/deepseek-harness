@@ -1,4 +1,4 @@
-/** Computer-use provider identities. @module @x1a0f3n9/dsh-computer-use/brand */
+/** Computer-use provider identities. @module @x1a0f3n9/dsh-computer-use/src/brand.ts */
 
 import type { Branded } from '@x1a0f3n9/dsh-brand'
 

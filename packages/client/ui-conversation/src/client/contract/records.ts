@@ -2,8 +2,8 @@
 // substructure references. Stable node and location stores make old snapshots
 // live readers rather than time-point views.
 
-import type { CommandId } from '@x1a0f3n9/dsh-commands/brand'
-import type { MessageId } from '@x1a0f3n9/dsh-llm/brand'
+import type { CommandId } from '@x1a0f3n9/dsh-commands/types'
+import type { MessageId } from '@x1a0f3n9/dsh-llm/types'
 import type { ContentBlock } from '@x1a0f3n9/dsh-llm/types'
 import type { ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
 import type { LlmRetryEventData } from '@x1a0f3n9/dsh-llm-retry/types'
@@ -41,6 +41,8 @@ export type AssistantBlock =
 /** A finalized user message. */
 export interface UserMessageNode {
   kind: 'user'
+  /** Durable identity, absent only in synthetic projections. */
+  messageId?: MessageId
   seq: number
   /** Unix epoch ms from the source session event. */
   time: number
@@ -195,10 +197,7 @@ export interface CompactionSummaryNode {
   seq: number
   /** Unix epoch ms of the checkpoint event. */
   time: number
-  /** Summary text from the checkpoint's cited `compaction/summary` event; null when
-   *  the window cut left that event outside (the marker is then not expandable). */
-  summary: string | null
-  /** Seq of the loaded `compaction/summary` event, or null when that event is outside the window. */
+  /** Sequence of the loaded compaction/summary event, or null outside the loaded window. */
   summaryEventSeq: number | null
   /** Number of surface items replaced, or null when the summary event is unavailable or malformed. */
   shadowedItemCount: number | null

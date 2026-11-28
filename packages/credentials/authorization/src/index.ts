@@ -28,7 +28,7 @@
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import type { CredentialKey, CredentialRecord } from '@x1a0f3n9/dsh-credentials'
-import { HarnessError } from '@x1a0f3n9/dsh-llm'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 
 import type {
   AuthorizationEntry, AuthorizationMethod, AuthorizationNotice, AuthorizationOutcome, AuthorizationPrompt,

@@ -1,5 +1,7 @@
 /** Real Loader composition preserves retrievable source text outside the bounded preview. */
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,7 +11,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import { agentEvents, type Agent } from '@x1a0f3n9/dsh-agent'
-import { createUserMessage, ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createUserMessage, type ToolCallId } from '@x1a0f3n9/dsh-llm'
 import * as systemPromptPlugin from '@x1a0f3n9/dsh-system-prompt'
 import * as toolsPlugin from '@x1a0f3n9/dsh-tools'
 import * as fsPlugin from '@x1a0f3n9/dsh-fs-local'
@@ -17,7 +20,7 @@ import * as toolFsPlugin from '@x1a0f3n9/dsh-tool-fs'
 import * as sessionPlugin from '@x1a0f3n9/dsh-session'
 import * as sessionProjectionPlugin from '@x1a0f3n9/dsh-session-projection'
 import * as workingDirectoryPlugin from '@x1a0f3n9/dsh-working-directory'
-import { Session, SessionId } from '@x1a0f3n9/dsh-session'
+import { Session, type SessionId } from '@x1a0f3n9/dsh-session'
 import * as queryPlugin from '@x1a0f3n9/dsh-session-query-sqlite'
 import * as referencePlugin from '@x1a0f3n9/dsh-session-reference'
 import * as spillPlugin from '@x1a0f3n9/dsh-spill-local'
@@ -51,6 +54,7 @@ describe('session-reference real Loader composition', () => {
       ['@x1a0f3n9/dsh-working-directory', workingDirectoryPlugin],
       ['@x1a0f3n9/dsh-system-prompt', systemPromptPlugin],
       ['@x1a0f3n9/dsh-tools', toolsPlugin],
+      ['@x1a0f3n9/dsh-tool-executor-native', NativeToolExecutor],
       ['@x1a0f3n9/dsh-fs-local', fsPlugin],
       ['@x1a0f3n9/dsh-tool-fs', toolFsPlugin],
       ['@x1a0f3n9/dsh-session-query-sqlite', queryPlugin],
@@ -68,15 +72,16 @@ describe('session-reference real Loader composition', () => {
     await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
     await ctx.loader.await()
 
-    const target = ctx.sessions.create(SessionId('reference-target'))
+    const target = ctx.sessions.create(brandString<SessionId>('reference-target'))
     const agent = { id: target.id, ctx, session: target } as Agent
     const direct = createUserMessage({
       content: [{ type: 'text', text: 'Use ' + referencePlugin.formatSessionReferenceMention({
-        sessionId: SessionId('reference-source'), label: 'Research',
+        sessionId: brandString<SessionId>('reference-source'), label: 'Research',
       }) }],
       source: { kind: 'user' },
     })
     const decision = await agentEvents(ctx, agent).waterfall('agent/pre-step', {
+      modelSelection: { provider: 'mock', model: 'mock' },
       messages: [direct], turn: 1, step: 1, signal: new AbortController().signal,
     }, () => Promise.resolve({ kind: 'enter' as const, messages: [direct] }))
     expect(decision.kind).toBe('enter')
@@ -110,8 +115,8 @@ describe('session-reference real Loader composition', () => {
     const readLines: string[] = []
     let totalLines = Infinity
     for (let offset = 1; offset <= totalLines; offset += 7) {
-      const read = await ctx.tools.execute({
-        name: 'read', callId: ToolCallId(`read-${offset}`),
+      const read = await executeToolFixture(ctx, {
+        name: 'read', callId: brandString<ToolCallId>(`read-${offset}`),
         arguments: { file_path: notice.fullSnapshot.locator, offset, limit: 7 },
         signal: new AbortController().signal,
       })
@@ -135,10 +140,10 @@ describe('session-reference real Loader composition', () => {
     expect(await readdir(spillRoot)).toEqual([dirname(notice.fullSnapshot.locator).split(/[\\/]/).at(-1)])
 
     const captured = target.deriveMessages()
-    ctx.sessions.get(SessionId('reference-source'))!.append('user/message', createUserMessage({
+    ctx.sessions.get(brandString<SessionId>('reference-source'))!.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'LATER_SOURCE_MUTATION' }], source: { kind: 'user' },
     }), { surfaceOp: 'append' })
-    expect(Session.create(SessionId('replayed-target'), target.snapshotEvents()).deriveMessages()).toEqual(captured)
+    expect(Session.create(brandString<SessionId>('replayed-target'), target.snapshotEvents()).deriveMessages()).toEqual(captured)
     expect(await readFile(notice.fullSnapshot.locator, 'utf8')).toBe(transcript)
   })
 })

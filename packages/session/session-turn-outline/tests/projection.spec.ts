@@ -13,12 +13,13 @@ import { describe, expect, expectTypeOf, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createAssistantMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
 import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
-import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
 import type { Session, SessionEvent } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import * as SessionTurnOutlinePlugin from '@x1a0f3n9/dsh-session-turn-outline'
 import { turnOutlineProjectionDefinition } from '@x1a0f3n9/dsh-session-turn-outline/src/projection.ts'
 import type { TurnOutlineEntry, TurnOutlineState } from '@x1a0f3n9/dsh-session-turn-outline/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
@@ -31,7 +32,7 @@ async function harness(withOutlinePlugin: boolean): Promise<{ ctx: Context; sess
   await ctx.plugin(SessionStore)
   await ctx.plugin(SessionProjectionRegistry)
   if (withOutlinePlugin) await ctx.plugin(SessionTurnOutlinePlugin)
-  return { ctx, session: ctx.sessions.create(SessionId('outlined')) }
+  return { ctx, session: ctx.sessions.create(brandString<SessionId>('outlined')) }
 }
 
 /** Append one human prompt; returns its seq. */
@@ -97,7 +98,7 @@ describe('turn outline projection unit', () => {
     appendPrompt(session, 'prompt')
     appendAssistant(session, 1, 1, 'streamed but unsettled')
     expect(outlineOf(ctx, session)[0]?.response).toBe('')
-    expect(ctx.sessionProjections.stateOf(session, 'turnOutline')?.draft).toBe('streamed but unsettled')
+    expect(ctx.sessionProjections.checkpoint(session).turnOutline?.val).toMatchObject({ draft: 'streamed but unsettled' })
     endTurn(session, 1)
     expect(outlineOf(ctx, session)[0]?.response).toBe('streamed but unsettled')
   })

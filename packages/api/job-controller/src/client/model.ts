@@ -7,7 +7,7 @@
  */
 
 import { notifySubscribers } from '@x1a0f3n9/dsh-client-store'
-import type { JobId } from '@x1a0f3n9/dsh-jobs/brand'
+import type { JobId } from '@x1a0f3n9/dsh-jobs/types'
 import type { JobView } from '@x1a0f3n9/dsh-jobs/view'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { JobFollowFrame } from '../types.ts'

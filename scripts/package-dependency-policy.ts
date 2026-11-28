@@ -41,6 +41,7 @@ const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
   '@x1a0f3n9/dsh-typert-protocol',
   '@x1a0f3n9/dsh-util-code-language',
   '@x1a0f3n9/dsh-util-crypto',
+  '@x1a0f3n9/dsh-util-text-search',
   '@x1a0f3n9/dsh-util-values',
 ]
 
@@ -51,21 +52,67 @@ const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
  * prominent heading in the pull request description.
  */
 const SAFE_HOST_DEPENDENCY_EXPORTS = {
-  '@x1a0f3n9/dsh-credentials': ['credentialKey'],
+  '@x1a0f3n9/dsh-atomic-write': ['withFileLock', 'writeFileAtomic'],
   '@x1a0f3n9/dsh-deque': ['Deque'],
-  '@x1a0f3n9/dsh-llm': ['callConfigEquals'],
+  // Builds a dispatcher from the resolved proxy policy; the caller owns and closes it.
+  '@x1a0f3n9/dsh-http-proxy': ['createRouteDispatcher'],
+  // The Liveshare wire codec and identity helpers are stateless functions over caller-owned values.
+  '@x1a0f3n9/dsh-experimental-liveshare-protocol': [
+    'LIVESHARE_CAPABILITIES', 'LIVESHARE_PROTOCOL_VERSION', 'parseRelayFrame', 'parseShareAccessState',
+    'parseTunnelWorkerCommand', 'parseTunnelWorkerEvent', 'rawText', 'sendFrame', 'unsupportedFrameRefusal',
+    'viewerRequestFields', 'identityFromKey', 'identityKeyOf',
+  ],
+  // The shipped profile templates are plain data; a consumer reads their bundle names only.
+  '@x1a0f3n9/dsh-official-bundles': ['PROFILE_TEMPLATES'],
+  // Messages and assembled blocks are plain data. Each caller owns its assembler.
+  '@x1a0f3n9/dsh-llm': ['BlockAssembler', 'callConfigEquals', 'createUserMessage'],
   '@x1a0f3n9/dsh-session-format': ['sessionFormatLogFilename'],
+  '@x1a0f3n9/dsh-storage-domain': ['defineDomain'],
   '@x1a0f3n9/dsh-timeout': ['MAX_TIMER_DELAY_MS'],
+  // Both operate only on the caller's subprocess service and handle; the module memoizes only the binary path.
+  '@x1a0f3n9/dsh-util-ripgrep': ['readRipgrepLines', 'spawnRipgrep'],
   '@deepseek-ai/schemastery': ['default'],
 } as const satisfies HostDependencyExports
 
 /** Runtime exports that require every consumer to resolve the provider's shared peer instance. */
 const PEER_REQUIRED_HOST_EXPORTS = {
+  // Agent notifications must use the installed Agent and scope dispatch implementation.
+  '@x1a0f3n9/dsh-agent': ['emitAgentEvent'],
+  // Profile settings must match the installed Node provider's configuration schema.
+  '@x1a0f3n9/dsh-ptc-runtime-node/configuration': ['resolvePersistentExecution'],
+  // CUA mounts the installed provider and shares executor error classes with PTC.
+  '@x1a0f3n9/dsh-ptc-runtime-node': ['default'],
+  '@x1a0f3n9/dsh-tool-executor-ptc/run-code': ['RunCodeConfig', 'createRunCodeTool'],
+  // CUA checks UserQuestionError and preserves AttachmentError from image admission; longEdgeDimensions is pure
+  // arithmetic that rides the same peer.
+  '@x1a0f3n9/dsh-attachment': ['admitEncodedImages', 'longEdgeDimensions'],
+  '@x1a0f3n9/dsh-user-questions': ['UserQuestionError'],
+  // The tool registry and every subclass rely on `instanceof` against one HarnessError class.
+  '@x1a0f3n9/dsh-error': ['HarnessError'],
+  // The Remote plugin uses the injected credential service; its key helper follows that peer.
+  '@x1a0f3n9/dsh-credentials': ['credentialKey'],
   // `instanceof` checks need the translator's own class instance.
   '@x1a0f3n9/dsh-experimental-translator': ['TranslationError'],
-  '@x1a0f3n9/dsh-scope': ['carrierKeyOf', 'createScope', 'scopeOf', 'scopeTarget'],
-  '@x1a0f3n9/dsh-session': ['SESSION_FORMAT_VERSION'],
+  // Stateless; a safe classification would turn the forge panel's forge and worktree peers into dependencies.
+  '@x1a0f3n9/dsh-experimental-forge': ['changeRequestKey'],
+  '@x1a0f3n9/dsh-experimental-worktree': ['generatedWorktreeName', 'CREATED_RECORD', 'createdWorktreeSchema'],
+  // Stateless; the injected WebServer remains a peer.
+  '@x1a0f3n9/dsh-host-webserver': ['normalizeBindAddress'],
+  // The forge panel matches ctx.fs failures with `instanceof FsError`.
+  '@x1a0f3n9/dsh-fs': ['FsError'],
+  '@x1a0f3n9/dsh-scope': ['carrierKeyOf', 'createScope', 'scopeOf', 'scopeParentOf', 'scopeTarget'],
+  // appendPluginRecord writes through the Session class's private log; pluginRecordOf is stateless.
+  // The DeepSeek chat importer validates its seed with the installed Session log validation before storing it.
+  '@x1a0f3n9/dsh-session': ['SESSION_FORMAT_VERSION', 'appendPluginRecord', 'pluginRecordOf', 'validateSessionLog'],
   '@x1a0f3n9/dsh-session-persistence': ['SessionPersistenceNotFoundError'],
+  // Imported titles follow the installed title service's normalization.
+  '@x1a0f3n9/dsh-session-title': ['normalizeSessionTitle'],
+  // Error classes have instance identity; CUA and Liveshare throw the registry's own copy so `instanceof` against it matches.
+  '@x1a0f3n9/dsh-tools': ['defineTool', 'ToolArgsError', 'ToolContextUnavailableError', 'RUN_CODE_NAME'],
+  // Readers recognize a deadline's TimeoutReason only by `instanceof` against their own copy.
+  '@x1a0f3n9/dsh-timeout': ['deadline', 'timeoutOf'],
+  // Imported web tool results must render exactly like the installed web tools' results and cards.
+  '@x1a0f3n9/dsh-tool-web': ['fetchMetaFromValue', 'formatFetchOutput', 'formatSearchOutput', 'searchMetaFromValue'],
 } as const satisfies HostDependencyExports
 
 /** Exact import specifier to reviewed runtime exports. */

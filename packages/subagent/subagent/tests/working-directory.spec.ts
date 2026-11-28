@@ -8,13 +8,14 @@ import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { createUserMessage } from '@x1a0f3n9/dsh-llm'
-import { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
 import * as Spawn from '@x1a0f3n9/dsh-subagent-spawn-in-process'
 import * as Fork from '@x1a0f3n9/dsh-subagent-fork-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import SubagentRuntime from '../src/index.ts'
 import { TestSessionQuery } from './test-session-query.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'dsh-child-directory-'))
@@ -39,7 +40,7 @@ async function fixture() {
   const adapter = new MockAdapter([textResponse('parent'), textResponse('child'), textResponse('continued')])
   ctx.llm.registerAdapter(['mock'], adapter)
   const { agent: parent } = await ctx.agents.create({
-    sessionId: SessionId('directory-parent'),
+    sessionId: brandString<SessionId>('directory-parent'),
     meta: { cwd: origin },
     agentOptions: { provider: 'mock', model: 'mock' },
   })
@@ -71,7 +72,7 @@ describe('subagent working directories', () => {
     const started = await ctx.subagents.startActivation({
       delivery: 'caller',
       provider: 'spawn', label: 'directory child',
-      request: { parent, cwd: form === 'absolute' ? second : 'second', prompt: [{ type: 'text', text: 'child' }] },
+      parent, cwd: form === 'absolute' ? second : 'second', prompt: [{ type: 'text', text: 'child' }],
       signal: new AbortController().signal,
     })
     await vi.waitFor(() => { expect(ctx.agents.get(started.childId)).toBeUndefined() })
@@ -82,14 +83,14 @@ describe('subagent working directories', () => {
     await vi.waitFor(() => { expect(ctx.agents.get(started.childId)).toBeUndefined() })
     using observed = await ctx.sessionQuery.observeSession(started.childId)
     expect(observed.header.cwd).toBe(origin)
-    const last = observed.events.findLast(event => event.type === 'working-directory/change')
+    const last = observed.events.findLast(event => event.type === 'workspace-root/change')
     expect(last?.data).toMatchObject({ cwd: selected })
   })
 
   it('rolls back a local child whose setup realm has no directory service', async () => {
     const { ctx, parent, second, adapter } = await fixture()
     const beforeSessions = ctx.sessions.list().length
-    const childId = SessionId('missing-directory-service')
+    const childId = brandString<SessionId>('missing-directory-service')
     const create = ctx.agents.create.bind(ctx.agents)
     const creation = vi.spyOn(ctx.agents, 'create').mockImplementation(options => create({
       ...options,
@@ -99,9 +100,13 @@ describe('subagent working directories', () => {
       await expect(ctx.subagents.startActivation({
         delivery: 'caller',
         provider: 'spawn', label: 'unavailable directory service', childId,
-        request: { parent, cwd: second, prompt: [{ type: 'text', text: 'child' }] },
+        parent, cwd: second, prompt: [{ type: 'text', text: 'child' }],
         signal: new AbortController().signal,
-      })).rejects.toThrow(/subagents require the working-directory service/)
+      })).rejects.toMatchObject({
+        name: 'SubagentError',
+        code: 'WORKING_DIRECTORY_UNAVAILABLE',
+        message: expect.stringMatching(/subagents require the working-directory service/) as string,
+      })
 
       expect(ctx.agents.list().map(agent => agent.id)).toEqual([parent.id])
       expect(parent.session.snapshotEvents().filter(event => event.type === 'subagent/catalog')).toEqual([])

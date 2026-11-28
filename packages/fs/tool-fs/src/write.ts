@@ -6,7 +6,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool } from '@x1a0f3n9/dsh-tools'
+import { ToolArgsError, defineTool } from '@x1a0f3n9/dsh-tools'
 import type { DiffCallView, DiffResultView, ToolResult } from '@x1a0f3n9/dsh-tools'
 import type { FsWriteOutcome } from '@x1a0f3n9/dsh-fs'
 import type {} from '@x1a0f3n9/dsh-fs'
@@ -23,7 +23,7 @@ import type { FsSandboxController } from './sandbox.ts'
  * @returns the camelCased input; `content` passes through untouched.
  */
 export function parseWriteArgs(args: { file_path: string; content: string }): { filePath: string; content: string } {
-  if (args.file_path.trim().length === 0) throw new Error('file_path must be a non-empty string')
+  if (args.file_path.trim().length === 0) throw new ToolArgsError(['file_path must be a non-empty string'])
   return { filePath: args.file_path, content: args.content }
 }
 
@@ -65,9 +65,10 @@ export function applyWriteTool(ctx: Context, sandbox: FsSandboxController): void
     order: ctx.systemPrompt.getSectionOrder('TOOL_WRITE'),
     text: ({ scope }) => ctx.tools.get('write', scope) === undefined
       ? ''
-      : 'Read an existing file before overwriting it with write (the default fs-observation-policy requires it)'
+      : 'Read an existing file before overwriting it with write'
         + (ctx.tools.get('edit', scope) === undefined ? '' : ' and prefer edit for targeted changes')
         + '.',
+    retirement: 'The write tool is no longer available. Its guidance no longer applies.',
   })
 
   ctx.tools.register(defineTool({

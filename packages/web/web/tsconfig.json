@@ -18,10 +18,13 @@
       "path": "../../../vendor/schemastery"
     },
     {
-      "path": "../../llm/llm"
+      "path": "../../util/error"
     },
     {
-      "path": "../../settings/settings"
+      "path": "../../typert/protocol"
+    },
+    {
+      "path": "../../util/package-manifest"
     }
   ]
 }

@@ -25,11 +25,11 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-本包属于基础设施：Web 外壳与启动内核是它仅有的直接消费方。只要组合需要 React 渲染的 GUI，就需要它——`dsh-client-web` 启动名册，并在该服务一出现就调用 `ctx.uiRenderer.mount(container)`。
+本包属于基础设施：Web 外壳与启动内核是它仅有的直接消费方。只要组合需要 React 渲染的 GUI，就需要它——`dsh-client-web` 启动名册，并在该服务一出现就调用 `ctx.uiRenderer.mount(container)`，而启动审计仍对稳定后的名册予以接受或拒绝。
 
 ### 挂载做什么
 
-`mount(container)` 会安装 slot 渲染器、在存在时 hydrate 现有启动 DOM、在 layout 条目占用 `root` 之前保持该启动页、然后再渲染组装后的应用，并返回一个卸载 React 根的 disposer。渲染器执行全程序唯一一次上下文级 `renderSlot('root')` 调用；注册的根占用方拥有产品布局与文档元数据。
+`mount(container)` 同步安装已物化模块的样式，在存在启动 DOM 时 hydrate，在 layout 条目占用 `root` 之前保持该启动页，然后渲染应用。返回的 disposer 先卸载 React 再释放样式。每个 renderer 实例持有一个活动挂载；同时第二次挂载会被拒绝，旧 disposer 不会移除后续挂载。插件销毁也会释放活动挂载。渲染器执行唯一的上下文级 `renderSlot('root')`，根占用方拥有产品布局。
 
 ### 对业务插件
 
@@ -47,7 +47,11 @@ kind: "package-reference"
 
 ### 激活与挂载
 
-插件在 `slots`、`sessions` 与 `layout` 就绪后激活；它安装 `createSlotRenderer()` 并 reflect `uiRenderer` 服务。`mountApp` 会查找启动内核的 `[data-dsh-boot]` 元素：存在时经 `BootHandoff`（一个保留加载 DOM 的单帧透传）hydrate，否则创建全新的根节点并同步提交渲染。
+插件注入 `modules`，安装 Slot renderer，并发布 [`UiRenderer`](src/client/renderer.ts) 实例。其 [`DocumentStyles`](src/client/styles/document-styles.ts) 构造器只保留依赖；显式 `mount()` 订阅模块记录变化，并在 React 挂载前安装 CSS。后续物化、依赖变化和失效会同步更新资源。元信息及逐文件文本缓存由 renderer 持有，并以模块记录为键，替换后的记录不会复用旧文本。
+
+对于带有 `meta` 的模块，样式来自其可选的 `stylesheets` 字典：以样式在所属包内的路径为键，每份描述提供 `text(context)`。安装的每个 style 元素以 `data-plugin` 携带所属包名，以 `data-path` 携带该路径。已加载依赖的资源先于消费者；同一包内相同路径共用一个 style 节点。组件挂载和卸载不登记样式。失败只影响其自身的样式：模块的 `meta()` 或某份描述的 `text()` 抛错，或某路径已有同一包内另一模块提供的不同 CSS 时，renderer 不安装该样式，通过 `console.error` 报告一次，并照常安装其余样式。路径冲突时保留已安装的文本。失败的生产函数只会在替换后的模块记录上重新运行。实时替换期间，旧样式保留到被替换的插件完成卸载。
+
+`mountApp` 会查找启动内核的 `[data-dsh-boot]` 元素：存在时经 `BootHandoff` hydrate，它会保留加载 DOM 直到 `root` 出现有效注册；否则创建全新的根节点并同步提交渲染。
 
 ### Slot 绑定
 
@@ -92,6 +96,7 @@ React、React DOM、Cordis、ui-slots 与 ui-primitives 通过 Web 外壳的静�
 这些限制说明应用首帧何时出现、按区域就绪能走多远；它们是当前包约束。
 
 - **`uiRenderer` 出现后即挂载**：启动内核那时交出挂载点；root outlet 会等待第一次有效注册。
+- **仅支持主文档**：没有 Document Scope 或 Shadow DOM 放置，样式按模块而不是组件粒度保留。
 - **slot 渲染没有 Suspense 集成或逐 entry 惰性加载**：其余插件在挂载后仍作为普通 Cordis entry 到达。
 
 <a id="dev-note"></a>

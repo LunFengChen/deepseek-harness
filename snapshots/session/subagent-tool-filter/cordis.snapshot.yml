@@ -60,6 +60,8 @@
         id: parent
         plugins:
           - name: '@x1a0f3n9/dsh-tool-fs'
+            config:
+              applyPatch: true
           - name: '@x1a0f3n9/dsh-tool-fs-search'
             config:
               sampleOverCapGlobResults: false

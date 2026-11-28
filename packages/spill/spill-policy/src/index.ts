@@ -5,6 +5,7 @@
  * content and reports the reason through the logger.
  * @module @x1a0f3n9/dsh-spill-policy
  */
+import type {} from '@x1a0f3n9/dsh-tool-executor-ptc'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { createUserMessage, resolveImageAttachmentAccess } from '@x1a0f3n9/dsh-llm'

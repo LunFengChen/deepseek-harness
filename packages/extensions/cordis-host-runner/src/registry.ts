@@ -4,6 +4,7 @@
  */
 
 import type { Fiber } from '@deepseek-ai/cordis'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type {
   ApprovalRequestId, CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId,
@@ -153,7 +154,7 @@ export class DynamicCordisRegistry {
    */
   mintPluginId(prefix: string): string {
     let id: CordisDynamicPluginId
-    do id = `${prefix}-${this.nextPlugin++}` as CordisDynamicPluginId
+    do id = brandString<CordisDynamicPluginId>(`${prefix}-${this.nextPlugin++}`)
     while (this.plugins.has(id))
     return id
   }

@@ -4,9 +4,10 @@
  * Session's durable selection projection, then submit through the same
  * selectModel call. A switch made in either entry updates this shared state.
  */
+import type { ModelSelectionProjection } from '@x1a0f3n9/dsh-agent/types'
 import type { TrackProductEvent } from '@x1a0f3n9/dsh-client-product-analytics/client'
 import type {
-  ModelCatalogFailure, ModelProviderGroup, ModelSelection, ModelSelectionProjection,
+  ModelCatalogFailure, ModelProviderGroup, ModelSelection,
 } from '@x1a0f3n9/dsh-api-session-controller/types'
 import type { SessionId } from '@x1a0f3n9/dsh-api-remotes/client'
 import type { RemoteResult, TypertClientRemote } from '@x1a0f3n9/dsh-typert-protocol'

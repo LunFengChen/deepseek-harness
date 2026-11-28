@@ -6,12 +6,14 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import LlmRuntime, { createUserMessage, LlmAdapter, ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { GenerateOptions, LlmCallConfig, StreamChunk } from '@x1a0f3n9/dsh-llm'
 import * as LlmPiAi from '@x1a0f3n9/dsh-llm-pi-ai'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import type { Session, SessionSeq } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import SessionTitleService from '@x1a0f3n9/dsh-session-title'
 import * as providerPlugin from '@x1a0f3n9/dsh-session-title-first-prompt-llm'
 import { anthropicTextEvents, closeMockServers, mockServer } from '../../../llm/llm-pi-ai/tests/mock-server.ts'
@@ -56,6 +58,7 @@ async function loadComposition(
     "- name: '@x1a0f3n9/dsh-llm'",
     "- name: '@x1a0f3n9/dsh-session'",
     "- name: '@x1a0f3n9/dsh-session-projection'",
+    "- name: '@x1a0f3n9/dsh-agent'",
     "- name: '@x1a0f3n9/dsh-session-title'",
     '  config:',
     '    fallbackMaxWords: 5',
@@ -78,6 +81,7 @@ async function loadComposition(
     ['@x1a0f3n9/dsh-llm', LlmRuntime],
     ['@x1a0f3n9/dsh-session', SessionStore],
     ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
+    ['@x1a0f3n9/dsh-agent', AgentRegistry],
     ['@x1a0f3n9/dsh-session-title', SessionTitleService],
     ['@x1a0f3n9/dsh-session-title-first-prompt-llm', providerPlugin],
     ...entryModules,
@@ -109,7 +113,7 @@ async function promptThenRequest(
   id: string,
   config: LlmCallConfig,
 ): Promise<{ session: Session; messageSeq: SessionSeq }> {
-  const session = ctx.sessions.create(SessionId(id))
+  const session = ctx.sessions.create(brandString<SessionId>(id))
   session.append('turn/start', {
     turn: 1,
   })
@@ -185,7 +189,7 @@ describe('session-title Loader composition', () => {
     const { session, messageSeq } = await promptThenRequest(ctx, 'pi-ai-title', {
       provider: 'gateway',
       model: 'adaptive-model',
-      reasoningEffort: ReasoningEffortId('max'),
+      reasoningEffort: brandString<ReasoningEffortId>('max'),
     })
     await vi.waitFor(() => {
       expect(ctx.sessionTitle.get(session)?.source.kind).toBe('provider')

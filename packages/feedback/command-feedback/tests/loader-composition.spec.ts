@@ -6,13 +6,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent, AgentStatus } from '@x1a0f3n9/dsh-agent'
 import CommandRuntime from '@x1a0f3n9/dsh-commands'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import * as CommandFeedback from '@x1a0f3n9/dsh-command-feedback'
 import { getOrCreateAnonymousUserId } from '@x1a0f3n9/dsh-anonymous-user-id'
-import { unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { unsupportedModel, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -28,13 +30,14 @@ afterEach(async () => {
 /** Register one idle agent over a store-owned session, as an app's spine does. */
 async function agent(ctx: Context): Promise<Agent> {
   const scope = ctx.plugin(() => {})
-  const id = SessionId('feedback-loader-agent')
+  const id = brandString<SessionId>('feedback-loader-agent')
   const session = ctx.sessions.create(id)
   let status: AgentStatus = 'idle'
   const value: Agent = {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     ctx: scope.ctx,
     get status() { return status },
@@ -56,7 +59,9 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     vi.stubEnv('DSH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
+      "- name: '@x1a0f3n9/dsh-session-projection'",
       "- name: '@x1a0f3n9/dsh-agent'",
+      "- name: '@x1a0f3n9/dsh-session-projection'",
       "- name: '@x1a0f3n9/dsh-session'",
       "- name: '@x1a0f3n9/dsh-commands'",
       "- name: '@x1a0f3n9/dsh-command-feedback'",
@@ -68,7 +73,9 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
+      ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
       ['@x1a0f3n9/dsh-agent', AgentRegistry],
+      ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
       ['@x1a0f3n9/dsh-session', SessionStore],
       ['@x1a0f3n9/dsh-commands', CommandRuntime],
       ['@x1a0f3n9/dsh-command-feedback', CommandFeedback],

@@ -5,6 +5,8 @@
  * postmortem 0001.
  */
 
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
@@ -27,8 +29,10 @@ describe('dsh-tool-web real-load-path guard', () => {
 
   it('boots over ctx.web through the unwrapped module without an inject error', async () => {
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolExecutor)
     await ctx.plugin(WebRuntime, {})
 
     const loader = Object.create(Loader.prototype) as Loader

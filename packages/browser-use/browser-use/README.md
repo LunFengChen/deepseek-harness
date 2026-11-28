@@ -31,7 +31,7 @@ Mount the service once beside the chosen provider in a Cordis composition:
 - name: '@x1a0f3n9/dsh-browser-use'
 ```
 
-The service has no configuration. Provider plugins inject `browserUse` and call `ctx.browserUse.register(BrowserUseProviderName(name))`; the brand is exported from `@x1a0f3n9/dsh-browser-use/brand`. The returned effect disposer releases that registration.
+The service has no configuration. Provider plugins inject `browserUse` and call `ctx.browserUse.register(brandString<BrowserUseProviderName>(name))`, using `brandString` from `@x1a0f3n9/dsh-brand` and the type from `@x1a0f3n9/dsh-browser-use/types`. The returned effect disposer releases that registration.
 
 Providers stop admitting tool calls, close their resources, and await owned work before releasing the registration. `ctx.browserUse.providerName` reports the registered name until release.
 

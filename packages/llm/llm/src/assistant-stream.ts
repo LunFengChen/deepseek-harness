@@ -7,8 +7,7 @@
 
 import { assertNever, deepFreeze, snapshotJsonValue } from '@x1a0f3n9/dsh-util-values'
 import { BlockAssembler } from './assembler.ts'
-import type { ToolCallId } from './brand.ts'
-import type { ContentBlock, StreamChunk } from './types.ts'
+import type { ContentBlock, StreamChunk, ToolCallId } from './types.ts'
 
 /** One model chunk paired with its original Session timestamp. */
 export interface TimedStreamChunk {

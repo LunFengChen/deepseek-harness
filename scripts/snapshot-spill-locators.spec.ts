@@ -1,8 +1,9 @@
 import { Context } from '@deepseek-ai/cordis'
 import { LocalSpillStore } from '@x1a0f3n9/dsh-spill-local'
 import { LocalFileSystem } from '@x1a0f3n9/dsh-fs-local'
-import { SessionId } from '@x1a0f3n9/dsh-session'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -34,8 +35,8 @@ it.each([false, true])('keeps concurrent physical spill files private while reta
       await fork
       const content = `physical UTF-8 内容 ${index}`
       const ref = await ctx.spillStore.saveText({
-        owner: { sessionId: SessionId('same-session') },
-        source: { kind: 'tool', toolName: 'bash', callId: ToolCallId('same-call'), label: 'result' },
+        owner: { sessionId: brandString<SessionId>('same-session') },
+        source: { kind: 'tool', toolName: 'bash', callId: brandString<ToolCallId>('same-call'), label: 'result' },
         suggestedName: 'bash.txt', content,
       })
       expect(ref.bytes).toBe(Buffer.byteLength(content))

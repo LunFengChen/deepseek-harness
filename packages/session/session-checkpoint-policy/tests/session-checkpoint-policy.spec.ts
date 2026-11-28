@@ -1,9 +1,13 @@
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { agentEvents, type Agent } from '@x1a0f3n9/dsh-agent'
-import LlmRuntime, { ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk } from '@x1a0f3n9/dsh-llm'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import LlmRuntime, { type ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import SessionPersistence, { type SessionHandle, type SessionPersistenceSnapshot } from '@x1a0f3n9/dsh-session-persistence'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@x1a0f3n9/dsh-tools'
@@ -34,8 +38,10 @@ async function setup(): Promise<Context> {
   contexts.push(ctx)
   await ctx.plugin(SessionStore)
   await ctx.plugin(LlmRuntime)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolExecutor)
   await ctx.plugin(TestPersistence)
   await ctx.plugin(checkpointPolicy)
   return ctx
@@ -52,7 +58,7 @@ afterEach(async () => {
 describe('session-checkpoint-policy request boundary', () => {
   it('awaits the live session checkpoint before constructing the downstream model stream', async () => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('request-checkpoint'))
+    const session = ctx.sessions.create(brandString<SessionId>('request-checkpoint'))
     session.append('turn/start', { turn: 1 })
     const gate = Promise.withResolvers<undefined>()
     const order: string[] = []
@@ -88,14 +94,14 @@ describe('session-checkpoint-policy request boundary', () => {
     ctx.on('session/flush', () => { order.push('flush') })
     ctx.llm.registerAdapter(['mock'], new RecordingAdapter(order))
     await drain(ctx.llm.stream({
-      provider: 'mock', model: 'mock', messages: [], sessionId: SessionId('detached'),
+      provider: 'mock', model: 'mock', messages: [], sessionId: brandString<SessionId>('detached'),
     }))
     expect(order).toEqual(['adapter'])
   })
 
   it('does not dispatch the adapter when the checkpoint rejects', async () => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('request-failure'))
+    const session = ctx.sessions.create(brandString<SessionId>('request-failure'))
     const order: string[] = []
     ctx.on('session/flush', () => Promise.reject(new Error('disk unavailable')))
     ctx.llm.registerAdapter(['mock'], new RecordingAdapter(order))
@@ -107,14 +113,17 @@ describe('session-checkpoint-policy request boundary', () => {
 })
 
 describe('session-checkpoint-policy tool and step boundaries', () => {
-  it('awaits the checkpoint before a top-level tool body', async () => {
+  it('awaits the checkpoint before a top-level tool body', async ({ onTestFinished }) => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('tool-checkpoint'))
+    const session = ctx.sessions.create(brandString<SessionId>('tool-checkpoint'))
     const agent = { session } as Agent
     const gate = Promise.withResolvers<undefined>()
+    onTestFinished(() => { gate.resolve(undefined) })
+    const entered = Promise.withResolvers<undefined>()
     const order: string[] = []
     ctx.on('session/flush', async () => {
       order.push('flush:start')
+      entered.resolve(undefined)
       await gate.promise
       order.push('flush:end')
     })
@@ -124,26 +133,29 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
       execute: async () => { order.push('tool'); return null },
     })
 
-    const pending = ctx.tools.execute({
-      callId: ToolCallId('write-1'), name: 'write', arguments: {}, agent,
+    const pending = executeToolFixture(ctx, {
+      callId: brandString<ToolCallId>('write-1'), name: 'write', arguments: {}, agent,
       signal: new AbortController().signal,
     })
-    await Promise.resolve()
+    await entered.promise
     expect(order).toEqual(['flush:start'])
     gate.resolve(undefined)
     await expect(pending).resolves.toMatchObject({ isError: false })
     expect(order).toEqual(['flush:start', 'flush:end', 'tool'])
   })
 
-  it('does not dispatch when cancellation lands during the tool checkpoint', async () => {
+  it('does not dispatch when cancellation lands during the tool checkpoint', async ({ onTestFinished }) => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('tool-checkpoint-cancel'))
+    const session = ctx.sessions.create(brandString<SessionId>('tool-checkpoint-cancel'))
     const agent = { session } as Agent
     const controller = new AbortController()
     const gate = Promise.withResolvers<undefined>()
+    onTestFinished(() => { gate.resolve(undefined) })
+    const entered = Promise.withResolvers<undefined>()
     const order: string[] = []
     ctx.on('session/flush', async () => {
       order.push('flush:start')
+      entered.resolve(undefined)
       await gate.promise
       order.push('flush:end')
     })
@@ -153,11 +165,11 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
       execute: async () => { order.push('tool'); return null },
     })
 
-    const pending = ctx.tools.execute({
-      callId: ToolCallId('write-cancelled'), name: 'write', arguments: {}, agent,
+    const pending = executeToolFixture(ctx, {
+      callId: brandString<ToolCallId>('write-cancelled'), name: 'write', arguments: {}, agent,
       signal: controller.signal,
     })
-    await Promise.resolve()
+    await entered.promise
     expect(order).toEqual(['flush:start'])
     controller.abort('cancelled during checkpoint')
     gate.resolve(undefined)
@@ -175,7 +187,7 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
 
   it('turns a rejected checkpoint into an error result without running the tool body', async () => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('tool-failure'))
+    const session = ctx.sessions.create(brandString<SessionId>('tool-failure'))
     const agent = { session } as Agent
     let ran = false
     ctx.on('session/flush', () => Promise.reject(new Error('disk unavailable')))
@@ -184,8 +196,8 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
       output: { schema: { type: 'null' }, render: () => [] },
       execute: async () => { ran = true; return null },
     })
-    const result = await ctx.tools.execute({
-      callId: ToolCallId('write-2'), name: 'write', arguments: {}, agent,
+    const result = await executeToolFixture(ctx, {
+      callId: brandString<ToolCallId>('write-2'), name: 'write', arguments: {}, agent,
       signal: new AbortController().signal,
     })
     expect(result.isError).toBe(true)
@@ -195,7 +207,7 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
 
   it('reuses the outer checkpoint for a nested tool dispatch', async () => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('nested-tool'))
+    const session = ctx.sessions.create(brandString<SessionId>('nested-tool'))
     const agent = { session } as Agent
     let flushes = 0
     ctx.on('session/flush', () => { flushes += 1 })
@@ -204,8 +216,8 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
       output: { schema: { type: 'null' }, render: () => [] },
       execute: async () => null,
     })
-    await ctx.tools.execute({
-      callId: ToolCallId('nested-1'), name: 'nested', arguments: {}, agent,
+    await executeToolFixture(ctx, {
+      callId: brandString<ToolCallId>('nested-1'), name: 'nested', arguments: {}, agent,
       parent: Symbol('outer') as never,
       signal: new AbortController().signal,
     })
@@ -214,13 +226,13 @@ describe('session-checkpoint-policy tool and step boundaries', () => {
 
   it('checkpoints during pre-step processing', async () => {
     const ctx = await setup()
-    const session = ctx.sessions.create(SessionId('post-step'))
+    const session = ctx.sessions.create(brandString<SessionId>('post-step'))
     const agent = { session } as Agent
     const flushed: string[] = []
     ctx.on('session/flush', (current) => { flushed.push(current.id) })
     const signal = new AbortController().signal
     await agentEvents(ctx, agent).waterfall(
-      'agent/pre-step', { messages: [], turn: 1, step: 1, signal },
+      'agent/pre-step', { modelSelection: { provider: 'mock', model: 'mock' }, messages: [], turn: 1, step: 1, signal },
       () => Promise.resolve({ kind: 'enter', messages: [] }),
     )
     expect(flushed).toEqual([session.id])
@@ -233,10 +245,12 @@ describe('session-checkpoint-policy lifecycle', () => {
     contexts.push(ctx)
     await ctx.plugin(SessionStore)
     await ctx.plugin(LlmRuntime)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolExecutor)
     await ctx.plugin(TestPersistence)
-    const session = ctx.sessions.create(SessionId('disposed-policy'))
+    const session = ctx.sessions.create(brandString<SessionId>('disposed-policy'))
     let flushes = 0
     ctx.on('session/flush', () => { flushes += 1 })
     ctx.llm.registerAdapter(['mock'], new RecordingAdapter([]))

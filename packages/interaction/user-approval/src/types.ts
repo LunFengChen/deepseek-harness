@@ -8,7 +8,7 @@
 import type { Branded } from '@x1a0f3n9/dsh-brand'
 import type { Scoped } from '@x1a0f3n9/dsh-scope'
 import type { Agent } from '@x1a0f3n9/dsh-agent/types'
-import type { ToolCallId } from '@x1a0f3n9/dsh-llm/brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 
 /**
  * Pairs one `approval/asked` audit event with its `approval/decided`.

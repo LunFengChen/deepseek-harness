@@ -2,8 +2,9 @@ import { writeFile } from 'node:fs/promises'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@x1a0f3n9/dsh-agent-loop-testkit'
-import { createUserMessage, ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk  } from '@x1a0f3n9/dsh-llm'
-import { SessionId } from '@x1a0f3n9/dsh-session'
+import { createUserMessage, type ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk  } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
 import * as checkpointPolicy from '../../src/index.ts'
 
@@ -29,7 +30,7 @@ class CrashAdapter extends LlmAdapter {
     yield {
       type: 'block-end',
       index: 0,
-      block: { type: 'tool-call', id: ToolCallId('crash-call'), name: 'crash_tool', arguments: '{}' },
+      block: { type: 'tool-call', id: brandString<ToolCallId>('crash-call'), name: 'crash_tool', arguments: '{}' },
     }
     yield { type: 'finish', reason: { kind: 'tool-calls' } }
   }
@@ -53,7 +54,7 @@ ctx.tools.register({
 })
 
 const handle = await ctx.agents.create({
-  sessionId: SessionId('semantic-checkpoint-crash'),
+  sessionId: brandString<SessionId>('semantic-checkpoint-crash'),
   agentOptions: { provider: 'crash', model: 'crash' },
 })
 handle.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'exercise the crash boundary' }], source: { kind: 'user' } }))

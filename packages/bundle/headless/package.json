@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-headless",
   "description": "The dsh one-shot bundle: a direct core Agent/Session runner over dsh-base with no Host, HTTP, or browser layer",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -24,14 +24,19 @@
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/startup.js",
     "cordis.patch.yml",
     "lib/json-stream-*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dsh": {
@@ -55,7 +60,10 @@
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-query": "workspace:*",
     "@x1a0f3n9/dsh-fs": "workspace:*",
-    "@x1a0f3n9/dsh-subagent": "workspace:*"
+    "@x1a0f3n9/dsh-permission-presets": "workspace:*",
+    "@x1a0f3n9/dsh-sandbox-policy": "workspace:*",
+    "@x1a0f3n9/dsh-subagent": "workspace:*",
+    "@x1a0f3n9/dsh-user-approval": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -68,9 +76,18 @@
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-query": "workspace:*",
     "@x1a0f3n9/dsh-fs": "workspace:*",
-    "@x1a0f3n9/dsh-subagent": "workspace:*"
+    "@x1a0f3n9/dsh-permission-presets": "workspace:*",
+    "@x1a0f3n9/dsh-sandbox-policy": "workspace:*",
+    "@x1a0f3n9/dsh-subagent": "workspace:*",
+    "@x1a0f3n9/dsh-user-approval": "workspace:*"
   },
   "peerDependenciesMeta": {
+    "@x1a0f3n9/dsh-permission-presets": {
+      "optional": true
+    },
+    "@x1a0f3n9/dsh-sandbox-policy": {
+      "optional": true
+    },
     "@x1a0f3n9/dsh-subagent": {
       "optional": true
     }

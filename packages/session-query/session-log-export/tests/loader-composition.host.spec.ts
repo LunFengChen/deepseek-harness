@@ -8,8 +8,9 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import CommandRuntime from '@x1a0f3n9/dsh-commands'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import * as SessionLogDownload from '@x1a0f3n9/dsh-session-log-export'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -58,7 +59,7 @@ describe('session-log-download real Loader composition', () => {
     await context.loader.await()
 
     const session = (context.get('sessions') as SessionStore)
-      .create(SessionId('loader-session-export'), { meta: { createdAt: 1 } })
+      .create(brandString<SessionId>('loader-session-export'), { meta: { createdAt: 1 } })
     const agent = { session, status: 'idle', options: {} } as unknown as Agent
     expect(context.commands.list(agent)).toContainEqual({
       definitionId: '@x1a0f3n9/dsh-session-log-export',

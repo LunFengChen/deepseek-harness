@@ -4,7 +4,7 @@ import type {
   ToolCallBlock, ToolResultNode,
 } from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import { isAppendSurfaceEvent } from '@x1a0f3n9/dsh-session/surface'
-import type {} from '@x1a0f3n9/dsh-tools/types'
+import type {} from '@x1a0f3n9/dsh-tool-executor-ptc/client'
 import { PartialArguments } from '@x1a0f3n9/dsh-util-values'
 import type { ChatNode, ToolChatData } from '../contract/chat-nodes.ts'
 import { CHAT_SYNTHETIC_SEQ_OFFSETS, chatNode, contextLocation } from './common.ts'

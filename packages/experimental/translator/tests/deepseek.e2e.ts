@@ -2,14 +2,16 @@
 import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import { boot } from '@x1a0f3n9/dsh-app-boot'
 import LlmRuntime from '@x1a0f3n9/dsh-llm'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import * as JsonlPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
 import * as Official from '@x1a0f3n9/dsh-llm-deepseek-api-key'
+import DeepSeekAuth from '@x1a0f3n9/dsh-deepseek-auth'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import Translator from '../src/index.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const enabled = process.env.DSH_TRANSLATION_DEEPSEEK_LIVE === '1' && (process.env.DEEPSEEK_API_KEY?.length ?? 0) > 0
 
@@ -24,12 +26,14 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
       { id: 'llm', name: '@x1a0f3n9/dsh-llm' },
       { id: 'sessions', name: '@x1a0f3n9/dsh-session' },
       { id: 'storage', name: '@x1a0f3n9/dsh-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
+      { id: 'deepseek-auth', name: '@x1a0f3n9/dsh-deepseek-auth' },
       { id: 'official-live-owner', name: '@x1a0f3n9/dsh-llm-deepseek-api-key' },
       { id: 'translator', name: '@x1a0f3n9/dsh-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
     ]))
     const modules = new Map<string, unknown>([
       ['@x1a0f3n9/dsh-llm', LlmRuntime], ['@x1a0f3n9/dsh-session', SessionStore],
       ['@x1a0f3n9/dsh-session-persistence-jsonl', JsonlPersistence],
+      ['@x1a0f3n9/dsh-deepseek-auth', DeepSeekAuth],
       ['@x1a0f3n9/dsh-llm-deepseek-api-key', Official], ['@x1a0f3n9/dsh-experimental-translator', Translator],
     ])
     const ctx = await boot('paid-translation-live', configPath, [], (host) => {
@@ -47,7 +51,7 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
       host.loader.internal = source
     })
     close = async () => { await ctx.fiber.dispose() }
-    const session = ctx.sessions.create(SessionId('paid-live-translation'), { meta: { cwd: root } })
+    const session = ctx.sessions.create(brandString<SessionId>('paid-live-translation'), { meta: { cwd: root } })
     await using _writer = await ctx.sessionPersistence.create(session.header)
     expect(await ctx.translator.availableProviders()).toContain('deepseek-official')
     const result = await ctx.translator.translate(ctx.translator.resolve({ provider: 'deepseek-official', text: 'Hello world.',

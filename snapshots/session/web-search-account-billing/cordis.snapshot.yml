@@ -1,0 +1,29 @@
+# Keyless replay counterpart: the account stand-in and Search endpoint remain real; only the model adapter is
+# replaced by replay.
+- id: llm-deepseek
+  name: '@x1a0f3n9/dsh-llm-deepseek-api-key'
+  disabled: true
+
+- id: llm-deepseek-account
+  disabled: true
+
+- id: plugin-package-inventory-deepseek
+  disabled: true
+
+- insert:
+    - id: llm-replay
+      name: '@x1a0f3n9/dsh-llm-replay'
+      config:
+        providers:
+          - id: snapshot-other
+            name: Other provider
+            models:
+              - id: other-model
+
+    - id: web-search-billing-fixture
+      name: './web-search-billing-fixture.mjs'
+
+- id: web-deepseek-api
+  name: '@x1a0f3n9/dsh-web-deepseek-api'
+  config:
+    searchBilling: auto

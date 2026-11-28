@@ -10,7 +10,7 @@ import type { PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots'
 import type { SessionListState, SessionTarget } from '@x1a0f3n9/dsh-api-session-controller/client'
 import { shallowEqual } from '@x1a0f3n9/dsh-client-store'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
-import type { SessionStatusSnapshot } from '@x1a0f3n9/dsh-client-ui-session/client'
+import type { SessionStatusSnapshot } from '@x1a0f3n9/dsh-client-ui-session-status/client'
 import type { WorkflowRunKey } from './locales.ts'
 import type {
   WorkflowRunMemberData, WorkflowRunPhaseData, WorkflowRunStatus,

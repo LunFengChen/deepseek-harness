@@ -10,7 +10,7 @@
 import { Service, type Context } from '@deepseek-ai/cordis'
 import { RemoteStreamCarrierError, type ClientRemote } from '@x1a0f3n9/dsh-api-gateway/client'
 import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
-import type { JobId } from '@x1a0f3n9/dsh-jobs/brand'
+import type { JobId } from '@x1a0f3n9/dsh-jobs/types'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { JobKillRequest, JobKillValue, JobFollowFrame, JobFollowRequest, JobListFrame, JobListRequest } from '../types.ts'
 import type { ClientJobsModel, JobsSource } from './model.ts'

@@ -7,9 +7,11 @@ import { Context, LoggerLevel } from '@deepseek-ai/cordis'
 import LlmRuntime from '@x1a0f3n9/dsh-llm'
 import DeepSeekLlmApiExtensionRegistry from '@x1a0f3n9/dsh-deepseek-llm-api-extensions'
 import type { DeepSeekLlmApiExtensionRequest } from '@x1a0f3n9/dsh-deepseek-llm-api-extensions'
-import { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import * as DeepSeek from '@x1a0f3n9/dsh-llm-deepseek-api-key'
+import DeepSeekAuth from '@x1a0f3n9/dsh-deepseek-auth'
 import { adapter, assemble, options, sse, textEvents } from './helpers.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 declare module '@x1a0f3n9/dsh-deepseek-llm-api-extensions' {
   interface DeepSeekLlmApiExtensionMap {
@@ -34,6 +36,7 @@ async function boot() {
   cleanup.push(() => ctx.fiber.dispose())
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(DeepSeekAuth)
   await ctx.plugin(DeepSeek, { baseURL: 'https://messages.example.test/root' })
   return ctx
 }
@@ -83,7 +86,7 @@ describe('Messages request extensions', () => {
       return Promise.resolve(new Response(sse(textEvents)))
     })
     vi.stubGlobal('fetch', fetch)
-    const stream = ctx.llm.stream(options({ sessionId: SessionId('session-parity'), purpose: 'compaction' }))
+    const stream = ctx.llm.stream(options({ sessionId: brandString<SessionId>('session-parity'), purpose: 'compaction' }))
     for await (const chunk of stream) {
       expect(accepted).toHaveBeenCalledOnce()
       if (chunk.type === 'finish') expect(chunk.reason.kind).toBe('stop')

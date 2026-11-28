@@ -1,11 +1,13 @@
+import { unsupportedModel } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
 import { agentEvents, type Agent } from '@x1a0f3n9/dsh-agent'
 import { createUserMessage, freezeMessage } from '@x1a0f3n9/dsh-llm'
-import SessionStore, { Session, SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { Session, type SessionId } from '@x1a0f3n9/dsh-session'
 import type { UserMessage } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { inboxProjectionDefinition, ReactLoopInbox } from '../src/inbox.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 function unsupportedInbox(): Agent['inbox'] {
   const rejectMutation = (): never => {
@@ -18,13 +20,14 @@ function unsupportedInbox(): Agent['inbox'] {
 }
 
 function stubAgent(rawId: string, overrides: Partial<Agent> = {}): Agent {
-  const id = SessionId(rawId)
+  const id = brandString<SessionId>(rawId)
   const session = overrides.session ?? Session.create(id)
   const ctx = overrides.ctx ?? new Context()
   return {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     status: 'idle',
     ctx,
@@ -49,10 +52,10 @@ async function inboxAgent(rawId: string): Promise<{
   onTestFinished(() => ctx.fiber.dispose())
   await ctx.plugin(SessionStore)
   await ctx.plugin(SessionProjectionRegistry)
-  ctx.sessionProjections.register(inboxProjectionDefinition)
-  const session = ctx.sessions.create(SessionId(rawId))
+  const projection = await ctx.sessionProjections.register(inboxProjectionDefinition)
+  const session = ctx.sessions.create(brandString<SessionId>(rawId))
   const agent = stubAgent(rawId, { ctx, session })
-  const inbox = new ReactLoopInbox(ctx.sessionProjections, session, agentEvents(ctx, agent))
+  const inbox = new ReactLoopInbox(() => projection.stateOf(session), session, agentEvents(ctx, agent))
   Object.assign(agent, { inbox })
   return { ctx, session, agent, inbox }
 }
@@ -64,12 +67,12 @@ async function reconstructPersistedInbox(
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
   await ctx.plugin(SessionStore)
-  const session = ctx.sessions.create(SessionId(rawId))
+  const session = ctx.sessions.create(brandString<SessionId>(rawId))
   populate(session)
   await ctx.plugin(SessionProjectionRegistry)
-  ctx.sessionProjections.register(inboxProjectionDefinition)
+  const projection = await ctx.sessionProjections.register(inboxProjectionDefinition)
   const agent = stubAgent(rawId, { ctx, session })
-  const inbox = new ReactLoopInbox(ctx.sessionProjections, session, agentEvents(ctx, agent))
+  const inbox = new ReactLoopInbox(() => projection.stateOf(session), session, agentEvents(ctx, agent))
   try {
     void inbox.nextTurn
   } catch (error: unknown) {
@@ -88,18 +91,19 @@ async function readPersistedInbox(
   const session = ctx.sessions.create(SessionId(rawId))
   populate(session)
   await ctx.plugin(SessionProjectionRegistry)
+  const projection = await ctx.sessionProjections.register(inboxProjectionDefinition)
   const agent = stubAgent(rawId, { ctx, session })
-  return { session, inbox: new ReactLoopInbox(ctx.sessionProjections, session, agentEvents(ctx, agent)) }
+  return { session, inbox: new ReactLoopInbox(() => projection.stateOf(session), session, agentEvents(ctx, agent)) }
 }
 
 describe('ReactLoopInbox', () => {
-  it('reads the shared projection without owning its registration', async () => {
+  it('retains inbox reads after the shared registration is released', async () => {
     const ctx = new Context()
     onTestFinished(() => ctx.fiber.dispose())
     await ctx.plugin(SessionStore)
     await ctx.plugin(SessionProjectionRegistry)
-    const unregister = ctx.sessionProjections.register(inboxProjectionDefinition)
-    const session = ctx.sessions.create(SessionId('inbox-projection'))
+    const projection = await ctx.sessionProjections.register(inboxProjectionDefinition)
+    const session = ctx.sessions.create(brandString<SessionId>('inbox-projection'))
     const pending = createUserMessage({
       content: [{ type: 'text', text: 'pending' }],
       source: { kind: 'user' },
@@ -109,8 +113,8 @@ describe('ReactLoopInbox', () => {
     })
     const agent = stubAgent('inbox-projection', { ctx, session })
     const dispatch = agentEvents(ctx, agent)
-    const first = new ReactLoopInbox(ctx.sessionProjections, session, dispatch)
-    const second = new ReactLoopInbox(ctx.sessionProjections, session, dispatch)
+    const first = new ReactLoopInbox(() => projection.stateOf(session), session, dispatch)
+    const second = new ReactLoopInbox(() => projection.stateOf(session), session, dispatch)
 
     expect(first.nextTurn).toEqual([pending])
     expect(second.nextTurn).toEqual([pending])
@@ -118,10 +122,15 @@ describe('ReactLoopInbox', () => {
       'next-turn': [pending],
       'next-step': [],
     })
+    const row = ctx.sessionProjections.checkpoint(session).inbox
 
-    unregister()
-    expect(ctx.sessionProjections.stateOf(session, 'inbox')).toBeUndefined()
-    expect(() => first.nextTurn).toThrow('its projection registration is not active')
+    await projection.dispose()
+    expect(ctx.sessionProjections.checkpoint(session)).toHaveProperty('inbox', row)
+    expect(ctx.sessionProjections.checkpoint(ctx.sessions.create())).not.toHaveProperty('inbox')
+    expect(first.nextTurn).toEqual([pending])
+    first.clear()
+    expect(second.nextTurn).toEqual([])
+    expect(ctx.sessionProjections.snapshot(session).values.inbox).toBeUndefined()
   })
 
   it('rejects invalid durable coordinates and duplicate identities during reconstruction', async () => {
@@ -154,10 +163,10 @@ describe('ReactLoopInbox', () => {
     onTestFinished(() => ctx.fiber.dispose())
     await ctx.plugin(SessionStore)
     await ctx.plugin(SessionProjectionRegistry)
-    ctx.sessionProjections.register(inboxProjectionDefinition)
-    const parent = ctx.sessions.create(SessionId('inbox-fork-parent'))
+    const projection = await ctx.sessionProjections.register(inboxProjectionDefinition)
+    const parent = ctx.sessions.create(brandString<SessionId>('inbox-fork-parent'))
     const parentAgent = stubAgent('inbox-fork-parent', { ctx, session: parent })
-    const parentInbox = new ReactLoopInbox(ctx.sessionProjections, parent, agentEvents(ctx, parentAgent))
+    const parentInbox = new ReactLoopInbox(() => projection.stateOf(parent), parent, agentEvents(ctx, parentAgent))
     const queued = createUserMessage({
       content: [{ type: 'text', text: 'parent pending' }],
       source: { kind: 'user' },
@@ -168,9 +177,9 @@ describe('ReactLoopInbox', () => {
       source: { kind: 'user' },
     })
     parentInbox.append('next-step', nextStep)
-    const child = ctx.sessions.fork(parent, undefined, SessionId('inbox-fork-child'))
+    const child = ctx.sessions.fork(parent, undefined, brandString<SessionId>('inbox-fork-child'))
     const childAgent = stubAgent('inbox-fork-child', { ctx, session: child })
-    const childInbox = new ReactLoopInbox(ctx.sessionProjections, child, agentEvents(ctx, childAgent))
+    const childInbox = new ReactLoopInbox(() => projection.stateOf(child), child, agentEvents(ctx, childAgent))
 
     expect(child.inheritedEventCount).toBe(parent.snapshotEvents().length)
     expect(child.snapshotEvents().at(-1)).toMatchObject({
@@ -195,7 +204,7 @@ describe('ReactLoopInbox', () => {
       seed: child.snapshotEvents(),
     })
     const resumedAgent = stubAgent('inbox-fork-resume', { ctx, session: resumed })
-    const resumedInbox = new ReactLoopInbox(ctx.sessionProjections, resumed, agentEvents(ctx, resumedAgent))
+    const resumedInbox = new ReactLoopInbox(() => projection.stateOf(resumed), resumed, agentEvents(ctx, resumedAgent))
     expect(resumedInbox.nextTurn).toEqual([queued, own])
     expect(resumedInbox.nextStep).toEqual([nextStep])
   })
@@ -258,9 +267,10 @@ describe('ReactLoopInbox', () => {
     const ctx = new Context()
     await ctx.plugin(SessionStore)
     await ctx.plugin(SessionProjectionRegistry)
+    const projection = await ctx.sessionProjections.register(inboxProjectionDefinition)
     const live = ctx.sessions.create(SessionId('inbox-resume-source'))
     const liveAgent = stubAgent('inbox-resume-source', { ctx, session: live })
-    const liveInbox = new ReactLoopInbox(ctx.sessionProjections, live, agentEvents(ctx, liveAgent))
+    const liveInbox = new ReactLoopInbox(() => projection.stateOf(live), live, agentEvents(ctx, liveAgent))
     const queued = createUserMessage({
       content: [{ type: 'text', text: 'resume pending' }],
       source: { kind: 'user' },
@@ -271,7 +281,7 @@ describe('ReactLoopInbox', () => {
       seed: live.snapshotEvents(),
     })
     const resumedAgent = stubAgent('inbox-resume-child', { ctx, session: resumed })
-    const resumedInbox = new ReactLoopInbox(ctx.sessionProjections, resumed, agentEvents(ctx, resumedAgent))
+    const resumedInbox = new ReactLoopInbox(() => projection.stateOf(resumed), resumed, agentEvents(ctx, resumedAgent))
     expect(resumed.snapshotEvents().at(-1)?.type).toBe('session/end-seed')
     expect(resumed.snapshotEvents().at(-1)?.data).toEqual({})
     expect(resumedInbox.nextTurn).toEqual([queued])
@@ -286,7 +296,7 @@ describe('ReactLoopInbox', () => {
     let observed: readonly UserMessage[] | undefined
     ctx.on('session/event', (subject, event) => {
       if (subject === session && event.type === 'agent/inbox/spliced') {
-        observed = ctx.sessionProjections.stateOf(session, 'inbox')?.['next-turn']
+        observed = inbox.nextTurn
       }
     })
 

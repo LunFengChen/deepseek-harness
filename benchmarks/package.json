@@ -42,11 +42,12 @@
     "@x1a0f3n9/dsh-storage-domain": "workspace:*",
     "@x1a0f3n9/dsh-storage-json": "workspace:*",
     "@x1a0f3n9/dsh-subagent": "workspace:*",
+    "@x1a0f3n9/dsh-tool-testkit": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-token-meter": "workspace:*",
     "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
     "@x1a0f3n9/dsh-util-values": "workspace:*",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

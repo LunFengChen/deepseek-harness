@@ -13,9 +13,8 @@ import {
 } from '@agentclientprotocol/sdk'
 import { withFileLock, writeFileAtomic } from '@x1a0f3n9/dsh-atomic-write'
 import { startMockLlmServer } from '@x1a0f3n9/dsh-llm-mock-server'
-import { entryListSchema } from '@deepseek-ai/cordis-plugin-include'
+import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import { execa } from 'execa'
-import * as yaml from 'js-yaml'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { testProfileResolution } from './profiles/headless/tests/profile-resolution.ts'
 
@@ -144,9 +143,7 @@ function createProfileLifecycleFixture(): ProfileLifecycleFixture {
   writeFileSync(join(profileDir, 'cordis.patch.yml'), '[]\n')
   const linkTarget = join(profileDir, 'node_modules', 'dsh-lifecycle-bundle')
   mkdirSync(join(profileDir, 'node_modules'), { recursive: true })
-  try {
-    rmSync(linkTarget, { recursive: true, force: true })
-  } catch { /* fresh dir */ }
+  rmSync(linkTarget, { recursive: true, force: true })
   // Copy-free: a package.json redirecting via a relative main is enough for require.resolve.
   mkdirSync(linkTarget, { recursive: true })
   for (const file of ['package.json', 'cordis.patch.yml', 'plugin.mjs']) {
@@ -343,6 +340,20 @@ function startStartupProfile(fixture: StartupFixture, args: readonly string[]) {
 
 describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', () => {
   testProfileResolution('lib')
+
+  it.runIf(process.platform === 'win32')('resolves the installed entry before loading CLI dependencies', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'dsh-cli-alias-'))
+    try {
+      const alias = join(home, 'launcher')
+      symlinkSync(join(repoRoot, 'apps/cli/lib'), alias, 'junction')
+      const { stdout } = await execa(process.execPath, [
+        '--preserve-symlinks-main', join(alias, 'bin.js'), '--version',
+      ], { timeout: SPAWN_TIMEOUT_MS, env: { DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1' } })
+      expect(stdout).toBe(cliVersion)
+    } finally {
+      rmSync(home, { recursive: true, force: true })
+    }
+  }, SPAWN_TIMEOUT_MS + 5_000)
 
   it('requires a profile and rejects removed flags', async () => {
     const bare = await runBuiltBin()
@@ -1245,20 +1256,20 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
       )
       expect(code).toBe(0)
       expect(stderr).toBe('')
-      const rows = yaml.load(stdout, { schema: entryListSchema }) as Array<{ id?: string; name?: string }>
+      const rows = parseEntryYaml(stdout) as Array<{ id?: string; name?: string }>
       expect(rows.map(row => [row.id, row.name])).toEqual([
         ['sdk-app-startup', '@x1a0f3n9/dsh-sdk-app'],
         ['sdk-jsonrpc-server', '@x1a0f3n9/dsh-sdk-jsonrpc-server'],
         ['deepseek-llm-api-extensions', '@x1a0f3n9/dsh-deepseek-llm-api-extensions'],
         ['session-log-deepseek', '@x1a0f3n9/dsh-session-log-deepseek'],
         ['plugin-package-inventory-deepseek', '@x1a0f3n9/dsh-plugin-package-inventory-deepseek'],
+        ['deepseek-auth', '@x1a0f3n9/dsh-deepseek-auth'],
         ['llm-deepseek', '@x1a0f3n9/dsh-llm-deepseek-api-key'],
         ['sandbox', '@x1a0f3n9/dsh-sandbox-local'],
         ['filesystem', '@x1a0f3n9/dsh-fs-local'],
         ['attachment-local', '@x1a0f3n9/dsh-attachment-local'],
         ['tool-fs', '@x1a0f3n9/dsh-tool-fs'],
         ['working-directory', '@x1a0f3n9/dsh-working-directory'],
-        ['tool-working-directory', '@x1a0f3n9/dsh-tool-working-directory'],
         ['session-projection', '@x1a0f3n9/dsh-session-projection'],
         ['token-meter', '@x1a0f3n9/dsh-token-meter'],
         ['compaction-basic', '@x1a0f3n9/dsh-compaction-basic'],
@@ -1274,6 +1285,7 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
         ['session-title', '@x1a0f3n9/dsh-session-title'],
         ['system-prompt', '@x1a0f3n9/dsh-system-prompt'],
         ['tools', '@x1a0f3n9/dsh-tools'],
+        ['tool-executor-native', '@x1a0f3n9/dsh-tool-executor-native'],
         ['mcp-resources', '@x1a0f3n9/dsh-mcp-resources'],
         ['agent', '@x1a0f3n9/dsh-agent'],
         ['llm-retry', '@x1a0f3n9/dsh-llm-retry'],
@@ -1282,6 +1294,7 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
         ['persistent-bash', '@x1a0f3n9/dsh-tool-bash-persistent'],
         ['persistent-pwsh', '@x1a0f3n9/dsh-tool-pwsh-persistent'],
         ['sessions', '@x1a0f3n9/dsh-session-persistence-jsonl'],
+        ['session-checkpoint-policy', '@x1a0f3n9/dsh-session-checkpoint-policy'],
       ])
       expect(stdout).toContain('# == @x1a0f3n9/dsh-sdk-minimal')
       expect(stdout).not.toContain('@x1a0f3n9/dsh-base')

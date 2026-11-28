@@ -1,5 +1,6 @@
 /** Plan text and resource identities derived from logged native or PTC calls. */
-import type { ToolCallId } from '@x1a0f3n9/dsh-llm/brand'
+import type {} from '@x1a0f3n9/dsh-tool-executor-ptc/client'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { SessionAddress } from '@x1a0f3n9/dsh-api-session-controller/types'
 

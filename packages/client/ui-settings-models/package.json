@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-settings-models",
   "description": "Models settings and shared product-onboarding dialogs over existing settings and credential joins",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -45,7 +45,6 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@x1a0f3n9/dsh-host-webserver": "workspace:*",
     "@x1a0f3n9/dsh-api-remotes": "workspace:*",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
     "@x1a0f3n9/dsh-client-store": "workspace:*",
@@ -58,7 +57,9 @@
     "@x1a0f3n9/dsh-client-ui-renderer": "workspace:*",
     "@x1a0f3n9/dsh-util-values": "workspace:*",
     "@x1a0f3n9/dsh-remote-mock": "workspace:*",
-    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*"
+    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*",
+    "@x1a0f3n9/dsh-util-text-search": "workspace:*",
+    "@x1a0f3n9/dsh-client-config": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"
@@ -67,6 +68,9 @@
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

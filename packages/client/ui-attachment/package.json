@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-attachment",
   "description": "Dynamic attachment presentation plugin for conversation input, message-image, and trajectory image slots",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -34,7 +34,9 @@
         "@x1a0f3n9/dsh-client-ui-conversation",
         "@x1a0f3n9/dsh-client-ui-renderer",
         "@x1a0f3n9/dsh-client-ui-trajectory",
-        "@x1a0f3n9/dsh-client-ui-tool"
+        "@x1a0f3n9/dsh-client-ui-tool",
+        "@x1a0f3n9/dsh-client-ui-file-drag",
+        "@x1a0f3n9/dsh-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -45,6 +47,7 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-chat": "workspace:*",
@@ -57,13 +60,19 @@
     "react-dom": "^18.2.0",
     "@x1a0f3n9/dsh-attachment": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-tool": "workspace:*",
-    "clsx": "^2.0.0"
+    "clsx": "^2.0.0",
+    "@x1a0f3n9/dsh-client-ui-file-drag": "workspace:*",
+    "@x1a0f3n9/dsh-util-file-drag": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-context-menu": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

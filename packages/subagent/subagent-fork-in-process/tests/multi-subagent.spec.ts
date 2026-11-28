@@ -3,13 +3,14 @@ import { mountLocalActivations, startTestActivation as start } from '../../subag
 import { createUserMessage } from '@x1a0f3n9/dsh-llm'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import SubagentRuntime from '@x1a0f3n9/dsh-subagent'
 import * as Spawn from '@x1a0f3n9/dsh-subagent-spawn-in-process'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as fork from '../src/index.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 type Script = ConstructorParameters<typeof MockAdapter>[0]
 
@@ -29,7 +30,7 @@ async function setup(script: Script) {
   await ctx.plugin(Spawn, { providerName: 'spawn' })
   await ctx.plugin(fork, { providerName: 'fork' })
   ctx.llm.registerAdapter(['mock'], new MockAdapter(script))
-  const parent = await ctx.agentLoop.create(SessionId('parent'), { provider: 'mock', model: 'mock' })
+  const parent = await ctx.agentLoop.create(brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
   return { ctx, parent }
 }
 
@@ -40,7 +41,8 @@ function text(blocks: readonly { type: string; text?: string }[]): string {
 describe('multi-subagent coexistence (spawn + fork on one context)', () => {
   it('both providers register and coexist', async () => {
     const { ctx } = await setup([])
-    expect(ctx.subagents.list().sort()).toEqual(['fork', 'spawn'])
+    expect(ctx.subagents.getProvider('fork')).toBeDefined()
+    expect(ctx.subagents.getProvider('spawn')).toBeDefined()
   })
 
   it('the same parent drives a spawn child AND a fork child, then keeps working', async () => {

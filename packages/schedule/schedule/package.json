@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-schedule",
-  "description": "Host-wide durable reminders with shared management and original-Session delivery",
-  "version": "0.2.1-rc.3",
+  "description": "Host-wide durable reminders with shared management and delivery to existing or new Sessions",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -39,16 +39,19 @@
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-api-session-controller": "workspace:*",
-    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-llm": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-persistence": "workspace:*",
@@ -57,13 +60,15 @@
     "@x1a0f3n9/dsh-subagent": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
+    "@x1a0f3n9/dsh-util-time": "workspace:*",
     "@x1a0f3n9/dsh-workspace": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@js-temporal/polyfill": "0.5.1",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
@@ -71,20 +76,24 @@
     "@x1a0f3n9/dsh-agent-loop": "workspace:*",
     "@x1a0f3n9/dsh-agent-loop-testkit": "workspace:*",
     "@x1a0f3n9/dsh-api-session-controller": "workspace:*",
-    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-llm": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-persistence": "workspace:*",
     "@x1a0f3n9/dsh-session-persistence-jsonl": "workspace:*",
     "@x1a0f3n9/dsh-session-projection": "workspace:*",
+    "@x1a0f3n9/dsh-session-title": "workspace:*",
     "@x1a0f3n9/dsh-storage": "workspace:*",
     "@x1a0f3n9/dsh-storage-domain": "workspace:*",
     "@x1a0f3n9/dsh-storage-json": "workspace:*",
     "@x1a0f3n9/dsh-subagent": "workspace:*",
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
     "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
+    "@x1a0f3n9/dsh-util-time": "workspace:*",
     "@x1a0f3n9/dsh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@x1a0f3n9/dsh-goal": "workspace:*",
+    "@x1a0f3n9/dsh-goal-round-driver": "workspace:*"
   }
 }

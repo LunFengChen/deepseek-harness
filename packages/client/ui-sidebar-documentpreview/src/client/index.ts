@@ -1,3 +1,4 @@
+import type {} from '@x1a0f3n9/dsh-client-ui-context-menu/client'
 /**
  * Browser half: register `text` as a right-Sidebar tab type.
  *
@@ -20,6 +21,7 @@ import type {} from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
 import type {} from '@x1a0f3n9/dsh-api-gateway/client'
 import type {} from '@x1a0f3n9/dsh-api-workspace-files/remote'
 import type { WorkspaceFileParams } from '@x1a0f3n9/dsh-api-workspace-files/client'
+import { SummaryPreview, SummaryTitle } from './SummaryPreview.tsx'
 import { TextPreview } from './TextPreview.tsx'
 import type { TextPreviewInjected } from './TextPreview.tsx'
 import { TextTitle } from './TextTitle.tsx'
@@ -27,7 +29,7 @@ import { TEXTPREVIEW_ID, textDefinition } from './definition.ts'
 import { textFace } from './face.ts'
 import { createReadPage } from './rpc.ts'
 import { createTextStore } from './store.ts'
-import { en, zh } from './locales.ts'
+import { en, ja, es, fr, de, ru, pt, zh } from './locales.ts'
 import { DocumentPreviewRegistry } from './document/registry.ts'
 import { documentTabInfoFactory } from './document/contract.ts'
 import { apply as registerText } from './text/index.ts'
@@ -38,7 +40,9 @@ import { apply as registerPdf } from './pdf/index.ts'
 import { apply as registerCode } from './code/index.ts'
 import { apply as registerOffice } from './office/index.ts'
 import { apply as registerExcel } from './excel/index.ts'
-import { Config } from '../config.ts'
+import type { SyncedConfig } from '@x1a0f3n9/dsh-client-config/types'
+import type { DocumentPreviewConfig } from '../types.ts'
+import { EXCEL_DEFAULTS, OFFICE_DEFAULTS } from '../defaults.ts'
 
 // Values stay package-private unless another package needs them; the plugin
 // surface is `apply`, `inject`, and the store factory another registration may
@@ -66,6 +70,11 @@ declare module '@x1a0f3n9/dsh-client-ui-sidebar-right/client' {
     /** File line navigation supported by the text preview. */
     file: WorkspaceFileParams
   }
+
+  interface SidebarRightTabParamsMap {
+    /** Transient Markdown supplied when a compaction row is opened. */
+    'compaction-summary': { readonly summaryMarkdown: string }
+  }
 }
 
 declare module '@x1a0f3n9/dsh-client-ui-slots' {
@@ -79,19 +88,19 @@ declare module '@x1a0f3n9/dsh-client-ui-slots' {
  * Required browser services: the tab registry, the slot registry, copy, and the
  * workspace Remote for bytes and paged text reads.
  */
-export const inject = ['slots', 'locale', 'sidebarRightTabs', 'remote', 'remote.workspaceFiles', 'configForms', 'resources']
+export const inject = ['slots', 'locale', 'sidebarRightTabs', 'remote', 'remote.workspaceFiles', 'configForms', 'resources', 'fileDrag']
 
 /**
  * Client plugin body: register the type, its dictionaries, its body, and its chip title.
  * @param ctx - client root context carrying the registry, slots, copy, and file readers.
+ * @param config - Host-synced Office and Excel limits, read once here; an absent value uses the schema defaults.
  */
-export function apply(ctx: ClientContext): void {
-  const config = Config((globalThis as { __DSH_DOCUMENT_PREVIEW_CONFIG__?: unknown }).__DSH_DOCUMENT_PREVIEW_CONFIG__ ?? {})
+export function apply(ctx: ClientContext, config: SyncedConfig<DocumentPreviewConfig>): void {
   const previews = new DocumentPreviewRegistry()
   const disposePreviews = ctx.reflect.provide('documentPreviews', previews)
   ctx.effect(() => disposePreviews)
   ctx.effect(() => ctx.sidebarRightTabs.register(textDefinition()), 'ui-sidebar-documentpreview: text type')
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-sidebar-documentpreview: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-sidebar-documentpreview: dictionaries')
 
   const store = createTextStore()
   const face = textFace(
@@ -110,7 +119,8 @@ export function apply(ctx: ClientContext): void {
         'sidebar.right.tab.document.action': { kind: 'keyed', scope: 'session', inject: { hooks: { tabInfo: documentTabInfoFactory } } },
       },
       inject: (sessionId, actions): TextPreviewInjected => ({
-        ...face(sessionId, actions), hooks: { documentPreviews: source },
+        ...face(sessionId, actions),
+        hooks: { documentPreviews: source },
       }),
     },
     TextPreview,
@@ -124,7 +134,19 @@ export function apply(ctx: ClientContext): void {
   registerHtml(ctx)
   registerImage(ctx)
   registerPdf(ctx)
-  registerOffice(ctx, config.office)
-  registerExcel(ctx, config.excel)
+  registerOffice(ctx, config.office.get() ?? OFFICE_DEFAULTS)
+  registerExcel(ctx, config.excel.get() ?? EXCEL_DEFAULTS)
   registerCode(ctx)
+  const summaryId = '@x1a0f3n9/dsh-client-ui-sidebar-documentpreview/compaction'
+  const t = ctx.locale.bind('documentMarkdown')
+  ctx.effect(() => ctx.sidebarRightTabs.register({
+    id: summaryId, kind: 'compaction-summary',
+    priority: 'builtin', title: () => t('summary.title'),
+  }), 'ui-sidebar-documentpreview: compaction summaries')
+  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
+    name: 'sidebar.right.pane.tab', key: summaryId, locale: 'documentMarkdown',
+  }, SummaryPreview)), 'ui-sidebar-documentpreview: summary body')
+  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({
+    name: 'sidebar.right.pane.tab.title', key: summaryId, locale: 'documentMarkdown',
+  }, SummaryTitle)), 'ui-sidebar-documentpreview: summary title')
 }

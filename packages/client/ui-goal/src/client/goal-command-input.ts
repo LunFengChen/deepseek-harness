@@ -1,6 +1,5 @@
 import type { SessionEvent } from '@x1a0f3n9/dsh-session/types'
-import type { CommandId } from '@x1a0f3n9/dsh-commands/brand'
-import type {} from '@x1a0f3n9/dsh-commands/types'
+import type { CommandId } from '@x1a0f3n9/dsh-commands/types'
 import type {
   ConversationNodeDefinition,
 } from '@x1a0f3n9/dsh-client-ui-conversation/client'

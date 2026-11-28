@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url'
 import {
   initProfile,
   PROFILE_PATCH_FILENAME,
-  PROFILE_TEMPLATES,
   readProfileManifest,
   resolveProfileDir,
   writeProfileManifest,
 } from '@x1a0f3n9/dsh-app-boot'
+import { PROFILE_TEMPLATES } from '@x1a0f3n9/dsh-official-bundles'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { execa } from 'execa'
 import { initializeProfileFromDefault } from '../src/profile-boot.ts'

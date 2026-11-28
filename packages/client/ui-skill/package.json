@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-skill",
   "description": "Web skill references and the dedicated skill tool row",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -69,12 +69,16 @@
     "react-dom": "^18.2.0",
     "@x1a0f3n9/dsh-client-ui-sidebar-right": "workspace:*",
     "@x1a0f3n9/dsh-util-values": "workspace:*",
-    "@x1a0f3n9/dsh-util-workspace-path": "workspace:*"
+    "@x1a0f3n9/dsh-util-workspace-path": "workspace:*",
+    "@x1a0f3n9/dsh-util-text-search": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

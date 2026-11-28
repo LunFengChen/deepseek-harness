@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-tool",
   "description": "Client Tool call-tree renderer and keyed per-tool presentation slot",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -32,7 +32,8 @@
         "@x1a0f3n9/dsh-api-workspace-controller",
         "@x1a0f3n9/dsh-client-connection",
         "@x1a0f3n9/dsh-client-locale",
-        "@x1a0f3n9/dsh-client-ui-conversation"
+        "@x1a0f3n9/dsh-client-ui-conversation",
+        "@x1a0f3n9/dsh-api-session-controller"
       ],
       "platform": "web"
     }
@@ -46,12 +47,17 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@x1a0f3n9/dsh-spill-policy": "workspace:*",
+    "@x1a0f3n9/dsh-fs-patch": "workspace:*",
     "@x1a0f3n9/dsh-agent": "workspace:*",
     "@x1a0f3n9/dsh-llm": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-system-prompt": "workspace:*",
+    "@x1a0f3n9/dsh-tool-testkit": "workspace:*",
     "@x1a0f3n9/dsh-tools": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-native": "workspace:*",
+    "@x1a0f3n9/dsh-tool-executor-ptc": "workspace:*",
     "@x1a0f3n9/dsh-tool-jobs": "workspace:*",
     "@x1a0f3n9/dsh-tool-session-query": "workspace:*",
     "@x1a0f3n9/dsh-tool-terminal": "workspace:*",
@@ -77,12 +83,18 @@
     "clsx": "^2.0.0",
     "@x1a0f3n9/dsh-ptc-runtime": "workspace:*",
     "@x1a0f3n9/dsh-token-meter": "workspace:*",
-    "@x1a0f3n9/dsh-user-questions": "workspace:*"
+    "@x1a0f3n9/dsh-user-questions": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-context-menu": "workspace:*",
+    "@x1a0f3n9/dsh-api-session-controller": "workspace:*",
+    "@x1a0f3n9/dsh-session-projection": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

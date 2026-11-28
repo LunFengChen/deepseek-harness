@@ -1,3 +1,5 @@
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it } from 'vitest'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
@@ -15,8 +17,10 @@ afterEach(async () => {
 describe('ui-user-questions node plugin', () => {
   it('mounts no model-facing tool', async () => {
     ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolExecutor)
     await ctx.plugin(UserQuestionService)
 
     await ctx.plugin({ apply }).await()

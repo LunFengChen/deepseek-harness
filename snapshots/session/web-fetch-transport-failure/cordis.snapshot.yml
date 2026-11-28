@@ -1,0 +1,31 @@
+# Keyless replay counterpart: deterministic HTTP remains real; only the model
+# adapter is replaced by replay.
+- id: llm-deepseek
+  name: '@x1a0f3n9/dsh-llm-deepseek-api-key'
+  disabled: true
+
+- insert:
+    - id: llm-replay
+      name: '@x1a0f3n9/dsh-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: DeepSeek
+            models:
+              - id: deepseek-v4-flash
+              - id: deepseek-v4-pro
+
+    - id: web-fetch-transport-failure-fixture
+      name: './web-fetch-transport-failure-fixture.mjs'
+
+- id: web
+  name: '@x1a0f3n9/dsh-web'
+
+- id: web-fetch-http
+  name: '@x1a0f3n9/dsh-web-fetch-http'
+  disabled: true
+
+- id: tool-web
+  name: '@x1a0f3n9/dsh-tool-web'
+  config:
+    search: false

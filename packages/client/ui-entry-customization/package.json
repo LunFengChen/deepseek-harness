@@ -1,6 +1,6 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-entry-customization",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "description": "Customize plugin entries in the left sidebar, conversation views, and right sidebar, and quickly create new plugins.",
   "publishConfig": { "access": "public" },
   "repository": {
@@ -18,13 +18,22 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["locale/*.json", "lib/index.js", "lib/client.js", "lib/types/**/*.d.ts"],
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
   "license": "MIT",
   "peerDependencies": { "@deepseek-ai/cordis": "workspace:~" },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
     "@x1a0f3n9/dsh-client-product-analytics": "workspace:*",
+    "@x1a0f3n9/dsh-client-store": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-sidebar": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-conversation": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-sidebar-right": "workspace:*",

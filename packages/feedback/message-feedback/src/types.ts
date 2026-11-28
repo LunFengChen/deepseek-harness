@@ -6,7 +6,7 @@
  */
 
 import type { Branded } from '@x1a0f3n9/dsh-brand'
-import type { MessageId } from '@x1a0f3n9/dsh-llm/brand'
+import type { MessageId } from '@x1a0f3n9/dsh-llm/types'
 import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { FeedbackCategory } from '@x1a0f3n9/dsh-command-feedback/types'
 

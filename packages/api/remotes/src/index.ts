@@ -28,6 +28,7 @@ import type {} from '@x1a0f3n9/dsh-permission-presets/types'
 import type {} from '@x1a0f3n9/dsh-settings/types'
 import type {} from '@x1a0f3n9/dsh-user-approval'
 import type {} from '@x1a0f3n9/dsh-user-questions'
+import type {} from '@x1a0f3n9/dsh-web/types'
 export type {} from '@x1a0f3n9/dsh-api-session-controller/types'
 
 export { API_REMOTE_FORWARDED_EVENTS } from './remote-events.ts'

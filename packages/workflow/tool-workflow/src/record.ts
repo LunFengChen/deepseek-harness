@@ -10,7 +10,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { JobHandle } from '@x1a0f3n9/dsh-jobs'
-import type { WorkflowRunId } from '@x1a0f3n9/dsh-workflow'
+import type { WorkflowRunId } from '@x1a0f3n9/dsh-workflow/types'
 
 /** Job-ring taps for the background runs the tool tracks. */
 export interface WorkflowRecordMirror {

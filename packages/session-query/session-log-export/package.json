@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-session-log-export",
-  "description": "Web Session-log export command and shared download dialog",
-  "version": "0.2.1-rc.3",
+  "description": "Web Session-log ZIP export and Session Markdown copy",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -30,7 +30,10 @@
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "scripts": {
     "bundle": "tsdown",
@@ -57,16 +60,18 @@
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
     "@x1a0f3n9/dsh-client-store": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-commands": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-context-menu": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-conversation": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-layout": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-message-feedback": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-primitives": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-renderer": "workspace:*",
-    "@x1a0f3n9/dsh-client-ui-session": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-slots": "workspace:*",
     "@x1a0f3n9/dsh-commands": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-session-persistence": "workspace:*",
     "@x1a0f3n9/dsh-session-query": "workspace:*",
+    "@x1a0f3n9/dsh-session-title": "workspace:*",
     "react": "^18.2.0"
   },
   "dsh": {
@@ -74,9 +79,10 @@
       "inject": [
         "@x1a0f3n9/dsh-client-locale",
         "@x1a0f3n9/dsh-client-ui-commands",
+        "@x1a0f3n9/dsh-client-ui-context-menu",
         "@x1a0f3n9/dsh-client-ui-conversation",
-        "@x1a0f3n9/dsh-client-ui-renderer",
-        "@x1a0f3n9/dsh-client-ui-session"
+        "@x1a0f3n9/dsh-client-ui-layout",
+        "@x1a0f3n9/dsh-client-ui-renderer"
       ],
       "platform": "web"
     }

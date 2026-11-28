@@ -7,9 +7,10 @@
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
-import { SessionId } from '@x1a0f3n9/dsh-session'
-import { SpillLocator, SpillStore } from '@x1a0f3n9/dsh-spill'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { type SpillLocator, SpillStore } from '@x1a0f3n9/dsh-spill'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { SaveTextSpill, SpillRef } from '@x1a0f3n9/dsh-spill'
 
 /** Minimal concrete backend: records the last request, returns a fixed ref. */
@@ -19,7 +20,7 @@ class StubStore extends SpillStore {
   async saveText(input: SaveTextSpill): Promise<SpillRef> {
     this.last = input
     return {
-      locator: SpillLocator(`/stub/${input.suggestedName}`),
+      locator: brandString<SpillLocator>(`/stub/${input.suggestedName}`),
       bytes: Buffer.byteLength(input.content, 'utf8'),
       retrievalHint: 'Use the stub reader.',
     }
@@ -28,8 +29,8 @@ class StubStore extends SpillStore {
 
 function request(content: string): SaveTextSpill {
   return {
-    owner: { sessionId: SessionId('s1') },
-    source: { kind: 'tool', toolName: 'web_fetch', callId: ToolCallId('c1'), label: 'result' },
+    owner: { sessionId: brandString<SessionId>('s1') },
+    source: { kind: 'tool', toolName: 'web_fetch', callId: brandString<ToolCallId>('c1'), label: 'result' },
     suggestedName: 'web_fetch.txt',
     content,
   }

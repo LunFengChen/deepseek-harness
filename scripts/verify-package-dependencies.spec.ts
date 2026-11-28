@@ -235,6 +235,7 @@ describe('package dependency scope', () => {
       '@x1a0f3n9/dsh-typert-protocol',
       '@x1a0f3n9/dsh-util-code-language',
       '@x1a0f3n9/dsh-util-crypto',
+      '@x1a0f3n9/dsh-util-text-search',
       '@x1a0f3n9/dsh-util-values',
     ])
     expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@x1a0f3n9/dsh-deque']).toEqual(['Deque'])
@@ -242,11 +243,20 @@ describe('package dependency scope', () => {
     expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@x1a0f3n9/dsh-session/types']).toBeUndefined()
     expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@x1a0f3n9/dsh-typert-protocol']).toBeUndefined()
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-scope']).toEqual([
-      'carrierKeyOf', 'createScope', 'scopeOf', 'scopeTarget',
+      'carrierKeyOf', 'createScope', 'scopeOf', 'scopeParentOf', 'scopeTarget',
     ])
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-typert-protocol']).toBeUndefined()
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-experimental-translator'])
       .toEqual(['TranslationError'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-experimental-forge'])
+      .toEqual(['changeRequestKey'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-experimental-worktree'])
+      .toEqual(['generatedWorktreeName', 'CREATED_RECORD', 'createdWorktreeSchema'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-fs']).toEqual(['FsError'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-session'])
+      .toEqual(['SESSION_FORMAT_VERSION', 'appendPluginRecord', 'pluginRecordOf', 'validateSessionLog'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-session-title']).toEqual(['normalizeSessionTitle'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@x1a0f3n9/dsh-timeout']).toEqual(['deadline', 'timeoutOf'])
   })
 
   it('discovers the Client directory, dsh.client declarations, and configured Host packages', () => {
@@ -705,6 +715,36 @@ describe('face-aware source classification', () => {
     await expect(sourceFacts({ 'src/index.ts': 'export function apply() {}' }, {
       exports: { './node': './other/node.js' },
     })).rejects.toThrow('Host export ./node cannot map ./other/node.js to a source entry')
+  })
+
+  it.each(['./lib/assets/*', { default: './lib/assets/*.js' }])(
+    'does not classify the package-asset export %j as Host code', async (target) => {
+      const root = writeWorkspace({
+        'packages/client/ui-probe/package.json': {
+          name: '@x1a0f3n9/dsh-client-ui-probe',
+          dsh: { client: { platform: 'web' } },
+          exports: {
+            '.': { types: './lib/types/index.d.ts', default: './lib/index.js' },
+            './client': { types: './lib/types/client/index.d.ts', default: './lib/client.js' },
+            './assets/*': target,
+          },
+          ...CORDIS_PEER,
+        },
+        'packages/client/ui-probe/src/index.ts': 'export function apply() {}\n',
+        'packages/client/ui-probe/src/client/index.ts': "import art from './assets/art.webp'\nexport const image = art\n",
+      })
+
+      const state = await readPackageDependencyState(root, policy())
+
+      expect(state.facts.map(fact => fact.manifestPath)).toEqual(['packages/client/ui-probe/package.json'])
+      expect(collectPackageDependencyViolations(state)).toEqual([])
+    },
+  )
+
+  it('scans other subpaths below ./assets as Host exports', async () => {
+    await expect(sourceFacts({ 'src/index.ts': 'export function apply() {}' }, {
+      exports: { './assets/index': './lib/assets/index.js' },
+    })).rejects.toThrow('Host export ./assets/index has no source entry')
   })
 
   it('fails when a managed Host package has no Host entry', async () => {

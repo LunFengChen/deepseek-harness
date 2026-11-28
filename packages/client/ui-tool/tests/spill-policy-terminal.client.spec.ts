@@ -1,23 +1,29 @@
 /** Producer-to-UI regression for shell results bounded by the real spill policy. */
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { executeModelToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
+import * as PtcToolExecutor from '@x1a0f3n9/dsh-tool-executor-ptc'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import type { ToolResultNode } from '@x1a0f3n9/dsh-client-ui-chat/client'
-import { PtcRuntime } from '@x1a0f3n9/dsh-ptc-runtime'
+import { PtcInspectableValue, PtcRuntime } from '@x1a0f3n9/dsh-ptc-runtime'
 import type { PtcRunRequest, PtcRunSpec, PtcRunResult } from '@x1a0f3n9/dsh-ptc-runtime'
 import { estimateContent } from '@x1a0f3n9/dsh-token-meter/estimate'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
-import { Session, SessionId } from '@x1a0f3n9/dsh-session'
-import { SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@x1a0f3n9/dsh-spill'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { Session, type SessionId } from '@x1a0f3n9/dsh-session'
+import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@x1a0f3n9/dsh-spill'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import * as SpillPolicy from '@x1a0f3n9/dsh-spill-policy'
 import { formatSpillNotice } from '@x1a0f3n9/dsh-spill-policy/notice'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@x1a0f3n9/dsh-tools'
+import ToolRuntime from '@x1a0f3n9/dsh-tools'
+import { defineContentToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 import { PartialArguments } from '@x1a0f3n9/dsh-util-values'
 import { describe, expect, it } from 'vitest'
 import { isSpilledShellCall, terminalCardModel } from '../src/client/tool/models/terminal-card-model.ts'
 
 const spillReference = {
-  locator: SpillLocator('/spill/shell.txt'),
+  locator: brandString<SpillLocator>('/spill/shell.txt'),
   retrievalHint: 'Read the saved text.',
 }
 
@@ -39,8 +45,10 @@ const shellArgs = { command: 'fixture-output', description: 'Return shell output
 async function executeShell(text: string, nested: boolean, name = 'bash', maxInlineTokens = 256) {
   const ctx = new Context()
   try {
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ToolRuntime, { mode: nested ? 'ptc' : 'native' })
+    await ctx.plugin(ToolRuntime)
+    await ctx.plugin((nested ? 'ptc' : 'native') === 'ptc' ? PtcToolExecutor : NativeToolExecutor)
     ctx.provide('workingDirectory', { ensure: async () => process.cwd() })
     await ctx.plugin(MemorySpillStore)
     await ctx.plugin(SpillPolicy, { maxInlineTokens })
@@ -55,9 +63,10 @@ async function executeShell(text: string, nested: boolean, name = 'bash', maxInl
         async run(spec: PtcRunSpec): Promise<PtcRunResult> {
           const tool = spec.bindings.find(binding => binding.global === 'tools')?.functions[name]
           if (tool === undefined) throw new Error('missing fixture binding')
-          const blocks = await tool(shellArgs)
+          const resolved = await tool(shellArgs)
+          const blocks = resolved instanceof PtcInspectableValue ? resolved.value : resolved
           expect(blocks).toEqual([{ type: 'text', text }])
-          return { logs: [], value: true }
+          return { output: [{ type: 'text', text: 'true' }] }
         }
       }
       await ctx.plugin(BindingRuntime)
@@ -71,17 +80,17 @@ async function executeShell(text: string, nested: boolean, name = 'bash', maxInl
       },
       async execute() { return [{ type: 'text', text }] },
     })))
-    const session = Session.create(SessionId('spill-terminal'))
+    const session = Session.create(brandString<SessionId>('spill-terminal'))
     // Nested PTC registers retained-environment cleanup on the owning context.
     const agent = { ctx, session } as Agent
-    const callId = ToolCallId('shell-call')
-    const result = await ctx.tools.execute({
+    const callId = brandString<ToolCallId>('shell-call')
+    const result = await executeModelToolFixture(ctx, {
       callId,
       agent,
       signal: new AbortController().signal,
       name: nested ? 'run_code' : name,
       arguments: nested ? {
-        code: `const blocks = await tools.${name}(${JSON.stringify(shellArgs)}); return blocks[0].text === ${JSON.stringify(text)};`,
+        code: `const blocks = await tools.${name}(${JSON.stringify(shellArgs)}); inspect(blocks[0].text === ${JSON.stringify(text)});`,
         description: 'Dispatch shell fixture through the tool pipeline',
       } : shellArgs,
     })
@@ -90,7 +99,7 @@ async function executeShell(text: string, nested: boolean, name = 'bash', maxInl
 
     let block: ToolResultNode
     if (nested) {
-      expect(result.value).toMatchObject({ result: true })
+      expect(result.value).toMatchObject({ logs: ['true'] })
       const dispatches = session.snapshotEvents().filter(event => event.type === 'tool/ptc-dispatch')
       expect(dispatches).toHaveLength(1)
       const event = dispatches[0]!

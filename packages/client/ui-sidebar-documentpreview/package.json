@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-sidebar-documentpreview",
   "description": "Extensible Sidebar previews for Office documents, spreadsheets, Markdown, code, images, PDF, HTML, and plain text",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -36,7 +36,9 @@
         "@x1a0f3n9/dsh-client-ui-session",
         "@x1a0f3n9/dsh-api-remotes",
         "@x1a0f3n9/dsh-client-locale",
-        "@x1a0f3n9/dsh-client-ui-settings"
+        "@x1a0f3n9/dsh-client-ui-settings",
+        "@x1a0f3n9/dsh-client-ui-file-drag",
+        "@x1a0f3n9/dsh-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -50,6 +52,7 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@x1a0f3n9/dsh-api-gateway": "workspace:*",
     "@x1a0f3n9/dsh-api-remotes": "workspace:*",
@@ -64,9 +67,10 @@
     "@x1a0f3n9/dsh-client-ui-renderer": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-session": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-sidebar-files": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-sidebar-right": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-slots": "workspace:*",
-    "@x1a0f3n9/dsh-office-to-pdf": "workspace:*",
+    "@x1a0f3n9/dsh-office-kit": "workspace:*",
     "@x1a0f3n9/dsh-host-webserver": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
     "@x1a0f3n9/dsh-util-workspace-path": "workspace:*",
@@ -84,14 +88,20 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.0",
+    "@x1a0f3n9/dsh-client-ui-file-drag": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-context-menu": "workspace:*",
+    "@x1a0f3n9/dsh-client-config": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
     "lib/client.*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"

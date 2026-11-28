@@ -1,10 +1,22 @@
 - insert:
+    - id: office-kit
+      name: '@x1a0f3n9/dsh-office-kit'
+      config:
+        outputDirectory: !!js dshHomePath('office-kit', 'outputs')
+
+    - id: tool-office
+      name: '@x1a0f3n9/dsh-tool-office'
+
+    - id: workspace-dependencies
+      name: '@x1a0f3n9/dsh-tool-workspace-dependencies'
+      config:
+        source: !!js process.cwd() + '/runtime-source'
+        root: !!js process.cwd() + '/runtime-installed'
+
     - id: skill-office
       name: '@x1a0f3n9/dsh-skill-office'
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
-        node: !!js process.cwd() + '/office-node'
-        cli: !!js process.cwd() + '/render-cli.cjs'
 
 - id: tool-bash
   disabled: true
@@ -12,6 +24,13 @@
 - id: tool-pwsh
   disabled: true
 
-- id: tools
+- id: tool-executor-native
+  disabled: true
+
+- id: tool-executor-ptc
+  disabled: false
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
   config:
-    mode: ptc
+    executionMode: per-call

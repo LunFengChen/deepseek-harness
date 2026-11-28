@@ -45,13 +45,25 @@
               - id: deepseek-v4-pro
 
 - insert:
+    - id: office-kit
+      name: '@x1a0f3n9/dsh-office-kit'
+      config:
+        outputDirectory: !!js dshHomePath('office-kit', 'outputs')
+
+    - id: tool-office
+      name: '@x1a0f3n9/dsh-tool-office'
+
+    - id: workspace-dependencies
+      name: '@x1a0f3n9/dsh-tool-workspace-dependencies'
+      config:
+        source: !!js process.cwd() + '/runtime-source'
+        root: !!js process.cwd() + '/runtime-installed'
+
     - id: skill-office
       name: '@x1a0f3n9/dsh-skill-office'
       disabled: false
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
-        node: !!js process.cwd() + '/office-node'
-        cli: !!js process.cwd() + '/office-cli.js'
 
 - id: tool-bash
   disabled: true

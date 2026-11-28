@@ -1,8 +1,12 @@
 /** Explicit opt-in compatibility check against an installed Cua Driver executable. */
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { isAbsolute } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import ComputerUse from '@x1a0f3n9/dsh-computer-use'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
 import { expect, it } from 'vitest'
@@ -30,8 +34,10 @@ it.skipIf(executable === undefined || executable === '')(
     const ctx = new Context()
     try {
       await ctx.plugin(ComputerUse)
+      await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(SystemPrompt)
       await ctx.plugin(ToolRuntime)
+      await ctx.plugin(NativeToolExecutor)
       const provider = await ctx.plugin(Provider, {
         command: executable,
         args: driverArguments(),
@@ -43,10 +49,10 @@ it.skipIf(executable === undefined || executable === '')(
       expect(schemas.every(tool => tool.name.startsWith('mcp__cua-driver-mcp__'))).toBe(true)
       const permissions = ctx.tools.get('mcp__cua-driver-mcp__check_permissions')
       expect(permissions).toBeDefined()
-      const result = await ctx.tools.execute({
+      const result = await executeToolFixture(ctx, {
         name: 'mcp__cua-driver-mcp__check_permissions',
         arguments: { prompt: false },
-        callId: ToolCallId('installed-driver-permissions'),
+        callId: brandString<ToolCallId>('installed-driver-permissions'),
         signal,
       })
       expect(result.isError).toBe(false)

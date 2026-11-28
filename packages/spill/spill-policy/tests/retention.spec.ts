@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { AttachmentId } from '@x1a0f3n9/dsh-attachment'
+import type { AttachmentId } from '@x1a0f3n9/dsh-attachment/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import { retainContent, type RetainableBlock } from '../src/retention.ts'
 
 const text = (value: string): RetainableBlock => ({ type: 'text', text: value })
 const image = (name: string): RetainableBlock => ({
   type: 'image', attachment: {
-    attachmentId: AttachmentId(`sha256:${name.repeat(64)}`), mediaType: 'image/png',
+    attachmentId: brandString<AttachmentId>(`sha256:${name.repeat(64)}`), mediaType: 'image/png',
     width: 1, height: 1, bytes: 1,
   },
 })

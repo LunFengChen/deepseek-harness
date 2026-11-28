@@ -1,0 +1,15 @@
+- insert:
+    - id: worktree
+      name: '@x1a0f3n9/dsh-experimental-worktree'
+    - id: tool-worktree
+      name: '@x1a0f3n9/dsh-experimental-tool-worktree'
+    - id: forge
+      name: '@x1a0f3n9/dsh-experimental-forge'
+    - id: forge-github
+      name: '@x1a0f3n9/dsh-experimental-forge-github'
+    - id: forge-gitlab
+      name: '@x1a0f3n9/dsh-forge-gitlab'
+    - id: forge-session
+      name: '@x1a0f3n9/dsh-experimental-forge-session'
+    - id: forge-panel
+      name: '@x1a0f3n9/dsh-experimental-client-ui-forge'

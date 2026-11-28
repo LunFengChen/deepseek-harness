@@ -1,3 +1,4 @@
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,11 +11,12 @@ import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@x1a0f3n9/dsh-llm'
 import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@x1a0f3n9/dsh-llm'
-import SessionStore, { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { type SessionId } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
 import ToolRuntime from '@x1a0f3n9/dsh-tools'
 import * as retry from '../src/index.ts'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -62,8 +64,10 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
     ['@x1a0f3n9/dsh-llm', LlmRuntime],
     ['@x1a0f3n9/dsh-session', SessionStore],
     ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
+
     ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
     ['@x1a0f3n9/dsh-tools', ToolRuntime],
+    ['@x1a0f3n9/dsh-tool-executor-native', NativeToolExecutor],
     ['@x1a0f3n9/dsh-agent', AgentRegistry],
     ['@x1a0f3n9/dsh-llm-retry', retry],
     ['@x1a0f3n9/dsh-agent-loop', AgentLoop],
@@ -94,6 +98,7 @@ describe('real Loader composition', () => {
       "- name: '@x1a0f3n9/dsh-session-projection'",
       "- name: '@x1a0f3n9/dsh-system-prompt'",
       "- name: '@x1a0f3n9/dsh-tools'",
+      "- name: '@x1a0f3n9/dsh-tool-executor-native'",
       "- name: '@x1a0f3n9/dsh-agent'",
       "- name: '@x1a0f3n9/dsh-llm-retry'",
       "- name: '@x1a0f3n9/dsh-agent-loop'",
@@ -107,7 +112,7 @@ describe('real Loader composition', () => {
 
     const adapter = new TransientOnceAdapter()
     loaded.llm.registerAdapter(['mock'], adapter)
-    const agent = await loaded.agentLoop.create(SessionId('loader-retry'), { provider: 'mock', model: 'mock' })
+    const agent = await loaded.agentLoop.create(brandString<SessionId>('loader-retry'), { provider: 'mock', model: 'mock' })
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'recover' }], source: { kind: 'user' } }))
     await agent.whenIdle()
 

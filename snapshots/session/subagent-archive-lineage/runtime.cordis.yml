@@ -1,0 +1,5 @@
+- insert:
+    - id: workspace
+      name: '@x1a0f3n9/dsh-workspace'
+    - id: subagent-archive-lineage-fixture
+      name: './fixture.mjs'

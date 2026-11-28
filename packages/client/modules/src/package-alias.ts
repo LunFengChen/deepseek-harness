@@ -3,10 +3,10 @@
  * @module @x1a0f3n9/dsh-client-modules/package-alias
  */
 
-const OFFICIAL_PREFIX = '@deepseek-ai/dsh-'
+const OFFICIAL_PREFIX = '@x1a0f3n9/dsh-'
 const FORK_PREFIX = '@x1a0f3n9/dsh-'
 
-/** Community preset plugins whose upstream npm name is not `@deepseek-ai/dsh-*`. */
+/** Community preset plugins whose upstream npm name is not `@x1a0f3n9/dsh-*`. */
 const COMMUNITY_ALIAS_ROOTS = [
   ['dsh-context', '@x1a0f3n9/dsh-context'],
   ['dsh-better-sidebar', '@x1a0f3n9/dsh-better-sidebar'],

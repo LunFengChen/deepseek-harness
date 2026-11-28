@@ -1,0 +1,21 @@
+- id: llm-deepseek
+  name: '@x1a0f3n9/dsh-llm-deepseek-api-key'
+  config:
+    thinking: enabled
+    reasoningEffort: max
+
+- id: agent-default-model
+  name: '@x1a0f3n9/dsh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+
+- id: session-persistence-jsonl
+  name: '@x1a0f3n9/dsh-session-persistence-jsonl'
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: !!js 'process.env.DSH_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- insert:
+    - id: complete-prompt-update
+      name: '../../../packages/test-support/session-snapshot/tests/fixtures/complete-prompt-update.ts'

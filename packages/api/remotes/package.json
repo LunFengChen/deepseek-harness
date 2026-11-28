@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -49,7 +49,10 @@
     "lib/index.js",
     "lib/client.js",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "dependencies": {
     "@x1a0f3n9/dsh-deque": "workspace:*",
@@ -89,15 +92,22 @@
     "@x1a0f3n9/dsh-user-approval": "workspace:*",
     "@x1a0f3n9/dsh-user-questions": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "zod": "4.4.3",
+    "zod": "4.6.6",
     "@x1a0f3n9/dsh-command-feedback": "workspace:*",
     "@x1a0f3n9/dsh-api-terminal-controller": "workspace:*",
     "@x1a0f3n9/dsh-plugin-manager": "workspace:*",
+    "@x1a0f3n9/dsh-mcp-manager": "workspace:*",
     "@x1a0f3n9/dsh-plugin-market": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-connector-account": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-plugin-manager": "workspace:*",
-    "@x1a0f3n9/dsh-office-to-pdf": "workspace:*",
-    "@x1a0f3n9/dsh-api-account-controller": "workspace:*",
+    "@x1a0f3n9/dsh-office-kit": "workspace:*",
     "@x1a0f3n9/dsh-deepseek-account": "workspace:*",
-    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*"
+    "@x1a0f3n9/dsh-client-product-analytics": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-session-status": "workspace:*",
+    "@x1a0f3n9/dsh-agent-team": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-trajectory": "workspace:*",
+    "@x1a0f3n9/dsh-web": "workspace:*",
+    "@x1a0f3n9/dsh-action-cards": "workspace:*",
+    "@x1a0f3n9/dsh-plugin-recommendations": "workspace:*"
   }
 }

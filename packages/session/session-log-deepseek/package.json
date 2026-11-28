@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-session-log-deepseek",
   "description": "Incremental lossless session-log request extension for the official DeepSeek LLM API",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -30,7 +30,10 @@
     "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
@@ -55,6 +58,7 @@
     "@x1a0f3n9/dsh-llm-mock-server": "workspace:*",
     "@x1a0f3n9/dsh-message-feedback": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
-    "@x1a0f3n9/dsh-session-persistence-jsonl": "workspace:*"
+    "@x1a0f3n9/dsh-session-persistence-jsonl": "workspace:*",
+    "@x1a0f3n9/dsh-deepseek-auth": "workspace:*"
   }
 }

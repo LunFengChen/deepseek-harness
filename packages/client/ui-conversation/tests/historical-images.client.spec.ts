@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
-import { AttachmentId } from '@x1a0f3n9/dsh-attachment'
+import type { AttachmentId } from '@x1a0f3n9/dsh-attachment/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { SessionFace } from '@x1a0f3n9/dsh-api-session-controller/client'
 import { RemoteError, SlotTestRuntime } from '@x1a0f3n9/dsh-client-test-runtime'
 import { HistoricalImageCache } from '../src/client/conversation/historical-images.ts'
@@ -9,18 +10,20 @@ describe('HistoricalImageCache', () => {
   it('invalidates a pending image load when its Session binding is released', async () => {
     const read = Promise.withResolvers<Awaited<ReturnType<SessionFace['readAttachment']>>>()
     const runtime = await SlotTestRuntime.create()
+    const load = vi.fn(() => read.promise)
     const sessionId = await runtime.sessions.add({
       id: 's1',
-      session: { readAttachment: () => read.promise },
+      session: { readAttachment: load },
     })
     const reference = runtime.sessions.retain(sessionId)
     await reference.ready
     const cache = new HistoricalImageCache(runtime.ctx, runtime.ctx.sessions)
     const attachment = {
-      attachmentId: AttachmentId('image-1'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
+      attachmentId: brandString<AttachmentId>('image-1'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
     } as const
 
     const pending = cache.resolve(sessionId, attachment)
+    expect(load).toHaveBeenCalledExactlyOnceWith(attachment)
     reference.release()
     await runtime.flush()
     read.resolve({ ok: true, value: { attachment, data: Uint8Array.of(1) } })
@@ -42,7 +45,7 @@ describe('HistoricalImageCache', () => {
       await reference.ready
       const cache = new HistoricalImageCache(runtime.ctx, runtime.ctx.sessions)
       const attachment = {
-        attachmentId: AttachmentId('image-seeded'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
+        attachmentId: brandString<AttachmentId>('image-seeded'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
       } as const
 
       expect(cache.seed(sessionId, attachment, 'blob:seeded')).toBe(true)
@@ -81,7 +84,7 @@ describe('HistoricalImageCache', () => {
       await reference.ready
       const cache = new HistoricalImageCache(runtime.ctx, runtime.ctx.sessions)
       const attachment = {
-        attachmentId: AttachmentId('image-missing'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
+        attachmentId: brandString<AttachmentId>('image-missing'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
       } as const
 
       expect(cache.seed(sessionId, attachment, 'blob:seeded')).toBe(true)
@@ -99,7 +102,7 @@ describe('HistoricalImageCache', () => {
     const runtime = await SlotTestRuntime.create()
     const cache = new HistoricalImageCache(runtime.ctx, runtime.ctx.sessions)
     const attachment = {
-      attachmentId: AttachmentId('image-unknown'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
+      attachmentId: brandString<AttachmentId>('image-unknown'), mediaType: 'image/png', bytes: 1, width: 1, height: 1,
     } as const
     expect(cache.seed('missing' as never, attachment, 'blob:orphan')).toBe(false)
     await runtime.dispose()

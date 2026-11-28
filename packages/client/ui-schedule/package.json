@@ -1,7 +1,7 @@
 {
   "name": "@x1a0f3n9/dsh-client-ui-schedule",
   "description": "Host task management page and Session reminder catalog",
-  "version": "0.2.1-rc.3",
+  "version": "0.2.3-alpha.2",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -54,11 +54,14 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-api-remote-access": "workspace:*",
     "@x1a0f3n9/dsh-api-remotes": "workspace:*",
     "@x1a0f3n9/dsh-api-session-controller": "workspace:*",
     "@x1a0f3n9/dsh-api-workspace-controller": "workspace:*",
     "@x1a0f3n9/dsh-client-connection": "workspace:*",
     "@x1a0f3n9/dsh-client-locale": "workspace:*",
+    "@x1a0f3n9/dsh-client-store": "workspace:*",
     "@x1a0f3n9/dsh-client-test-runtime": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-conversation": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-layout": "workspace:*",
@@ -72,17 +75,22 @@
     "@x1a0f3n9/dsh-client-ui-workspace": "workspace:*",
     "@x1a0f3n9/dsh-schedule": "workspace:*",
     "@x1a0f3n9/dsh-session": "workspace:*",
+    "@x1a0f3n9/dsh-util-time": "workspace:*",
     "@x1a0f3n9/dsh-util-values": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "clsx": "^2.1.1",
     "@deepseek-ai/cordis": "workspace:~",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "@x1a0f3n9/dsh-util-text-search": "workspace:*"
   },
   "files": [
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

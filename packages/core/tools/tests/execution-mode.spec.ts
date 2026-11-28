@@ -1,30 +1,32 @@
 /** Covers fail-closed per-call classification and model-schema isolation. */
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { ToolExecutionPipeline } from '@x1a0f3n9/dsh-tools/pipeline'
 
+import * as NativeToolExecutor from '@x1a0f3n9/dsh-tool-executor-native'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
 import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
-import ToolRuntime, {
-  defineContentToolFixture,
-  type ToolDefinition,
-  type ToolExecutionInput,
-  type ToolExecutionMode,
-} from '@x1a0f3n9/dsh-tools'
+import ToolRuntime, { type ToolDefinition, type ToolExecutionInput, type ToolExecutionMode } from '@x1a0f3n9/dsh-tools'
+import { defineContentToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 
 const testToolSignal = new AbortController().signal
 
 async function setup() {
   const ctx = new Context()
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolExecutor)
   return ctx
 }
 
 function exec(name: string, args: unknown): ToolExecutionInput {
-  return { signal: testToolSignal, callId: ToolCallId('c1'), name, arguments: args }
+  return { signal: testToolSignal, callId: brandString<ToolCallId>('c1'), name, arguments: args }
 }
 
-describe('ToolRuntime.executionMode', () => {
+describe('ToolExecutionPipeline.executionMode', () => {
   it('returns parallel only for an explicit true classifier', async () => {
     const ctx = await setup()
     ctx.tools.register(defineContentToolFixture({
@@ -34,7 +36,7 @@ describe('ToolRuntime.executionMode', () => {
       isConcurrencySafe: () => true,
       async execute() { return [] },
     }))
-    expect(ctx.tools.executionMode(exec('safe', {}))).toEqual({ kind: 'parallel' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('safe', {}))).toEqual({ kind: 'parallel' })
   })
 
   it('defaults to exclusive for a tool with no isConcurrencySafe declaration', async () => {
@@ -45,12 +47,12 @@ describe('ToolRuntime.executionMode', () => {
       parameters: {},
       async execute() { return [] },
     }))
-    expect(ctx.tools.executionMode(exec('plain', {}))).toEqual({ kind: 'exclusive' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('plain', {}))).toEqual({ kind: 'exclusive' })
   })
 
   it('returns exclusive for an unknown tool', async () => {
     const ctx = await setup()
-    expect(ctx.tools.executionMode(exec('nonexistent', {}))).toEqual({ kind: 'exclusive' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('nonexistent', {}))).toEqual({ kind: 'exclusive' })
   })
 
   it('returns exclusive when the classifier returns false for these args', async () => {
@@ -62,8 +64,8 @@ describe('ToolRuntime.executionMode', () => {
       isConcurrencySafe: args => args.mode === 'read',
       async execute() { return [] },
     }))
-    expect(ctx.tools.executionMode(exec('rw', { mode: 'read' }))).toEqual({ kind: 'parallel' })
-    expect(ctx.tools.executionMode(exec('rw', { mode: 'write' }))).toEqual({ kind: 'exclusive' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('rw', { mode: 'read' }))).toEqual({ kind: 'parallel' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('rw', { mode: 'write' }))).toEqual({ kind: 'exclusive' })
   })
 
   it('classifies invalid defineContentToolFixture arguments as exclusive without throwing', async () => {
@@ -75,7 +77,7 @@ describe('ToolRuntime.executionMode', () => {
       isConcurrencySafe: () => true,
       async execute() { return [] },
     }))
-    expect(ctx.tools.executionMode(exec('needs-mode', {}))).toEqual({ kind: 'exclusive' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('needs-mode', {}))).toEqual({ kind: 'exclusive' })
   })
 
   it('treats a throwing raw classifier as exclusive', async () => {
@@ -89,7 +91,7 @@ describe('ToolRuntime.executionMode', () => {
       async execute() { return null },
     }
     ctx.tools.register(raw)
-    expect(ctx.tools.executionMode(exec('thrower', {}))).toEqual({ kind: 'exclusive' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('thrower', {}))).toEqual({ kind: 'exclusive' })
   })
 
   it('treats a truthy non-boolean raw result as exclusive', async () => {
@@ -103,7 +105,7 @@ describe('ToolRuntime.executionMode', () => {
       async execute() { return null },
     } as unknown as ToolDefinition
     ctx.tools.register(raw)
-    expect(ctx.tools.executionMode(exec('truthy', {}))).toEqual({ kind: 'exclusive' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('truthy', {}))).toEqual({ kind: 'exclusive' })
   })
 
   it('passes parsed arguments directly to a raw definition', async () => {
@@ -117,7 +119,7 @@ describe('ToolRuntime.executionMode', () => {
       isConcurrencySafe(args) { seen = args; return true },
       async execute() { return null },
     })
-    expect(ctx.tools.executionMode(exec('raw-safe', { anything: 1 }))).toEqual({ kind: 'parallel' })
+    expect(new ToolExecutionPipeline(ctx).executionMode(exec('raw-safe', { anything: 1 }))).toEqual({ kind: 'parallel' })
     expect(seen).toEqual({ anything: 1 })
   })
 

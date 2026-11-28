@@ -4,7 +4,8 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import { ToolCallId, createAssistantMessage, createToolResultMessage } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { type ToolCallId, createAssistantMessage, createToolResultMessage } from '@x1a0f3n9/dsh-llm'
 import type { Session } from '@x1a0f3n9/dsh-session'
 import type {} from '@x1a0f3n9/dsh-tools'
 import type {} from '@x1a0f3n9/dsh-fs'
@@ -34,7 +35,7 @@ export function startTurn(session: Session, turn: number): void {
 
 /** Log one settled tool call with an optional result `meta`. */
 export function toolCall(session: Session, turn: number, name: string, args: unknown, result: { meta?: unknown; isError?: boolean } = {}) {
-  const callId = ToolCallId(`call-${++callNumber}`)
+  const callId = brandString<ToolCallId>(`call-${++callNumber}`)
   const serialized = JSON.stringify(args)
   session.append('assistant/message', {
     stream: [], turn, step: 1,
