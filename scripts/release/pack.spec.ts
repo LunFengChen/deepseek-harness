@@ -226,7 +226,7 @@ describe('release pack CLI', () => {
 
   it('refuses the dsh family until a complete build staged the documentation', async () => {
     const root = fixture()
-    packageFixture(root, 'packages/util/alpha', '@deepseek-ai/alpha')
+    packageFixture(root, 'packages/util/alpha', '@x1a0f3n9/alpha')
     packageFixture(root, 'apps/cli', '@x1a0f3n9/dsh', { files: ['lib/index.js', 'src/bin.ts'] })
     for (const name of ['subagent-claude-code', 'subagent-codex']) packageFixture(root, `packages/subagent/${name}`, `@x1a0f3n9/dsh-${name}`)
     write(join(root, 'apps/cli/src/bin.ts'), 'export const bin = 1\n')
@@ -406,7 +406,7 @@ describe('release pack CLI', () => {
 
   it('validates every parallel tarball before recording the publish order', async () => {
     const root = fixture()
-    packageFixture(root, 'packages/util/alpha', '@deepseek-ai/alpha')
+    packageFixture(root, 'packages/util/alpha', '@x1a0f3n9/alpha')
     packageFixture(root, 'apps/cli', '@x1a0f3n9/dsh', { files: ['lib/index.js', 'src/bin.ts', 'docs'] })
     stagedDocumentation(root)
     // pnpmfile.test-fixture installs a docs tree without the generated index while the fixture packs.
