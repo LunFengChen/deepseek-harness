@@ -1,0 +1,67 @@
+# Temporary maintainer tool: inspect and approve the npm stages that hold the
+# 0.3.0-rc.1 publication. Dispatched by hand; delete this file once the release
+# is visible.
+name: Stage admin
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Inspect the staged publishes, or approve the ones from this release
+        required: true
+        default: list
+        type: choice
+        options:
+          - list
+          - approve
+
+permissions:
+  contents: read
+
+jobs:
+  stages:
+    name: Inspect or approve held npm stages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: List staged publishes
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npx --yes npm@11.15.0 stage list --json | tee stage-list.json
+
+      - name: Select this release's held versions
+        if: inputs.action == 'approve'
+        run: |
+          node -e '
+            const fs = require("node:fs")
+            const wanted = new Set([
+              "@x1a0f3n9/dsh-client-ui-connector-account",
+              "@x1a0f3n9/dsh-client-ui-jobs",
+              "@x1a0f3n9/dsh-experimental-computer-use-cua-driver-mcp",
+              "@x1a0f3n9/dsh-experimental-webworker-runtime",
+              "@x1a0f3n9/dsh-tool-pwsh-persistent",
+              "@x1a0f3n9/dsh-tool-workspace-dependencies",
+            ])
+            const items = JSON.parse(fs.readFileSync("stage-list.json", "utf8"))
+              .filter((item) => wanted.has(item.packageName) && item.version === "0.3.0-rc.1")
+            if (items.length === 0) throw new Error("no matching stages")
+            fs.writeFileSync("stage-ids.txt", items.map((item) => item.id).join("\n") + "\n")
+            for (const item of items) console.log(`${item.id} ${item.packageName}@${item.version} ${item.shasum}`)
+          '
+
+      - name: Approve held versions
+        if: inputs.action == 'approve'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          while read -r id; do
+            npx --yes npm@11.15.0 stage approve "$id"
+          done < stage-ids.txt
