@@ -1,12 +1,52 @@
-# DeepSeek Harness
+# DeepSeek Harness（xfdsh fork）
 
 [English](README.md) | 中文
 
-DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
+本仓库是 **xfdsh**，是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh`，由 [DeepSeek AI](https://deepseek.com) 开发）的 fork，跟随上游 `0.3.0-rc.1`。
+
+- harness 包使用 `@x1a0f3n9/dsh-*` scope；vendor 和 native 包保持 `@deepseek-ai/*`。
+- CLI 命令为 `xfdsh`；Web UI 默认监听 `http://127.0.0.1:7777`。
 
 它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
 
-文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+## 当前状态
+
+本 fork 已在上游 `0.3.0-rc.1` 上重建：harness scope 已改名，CLI 二进制名为 `xfdsh`，Web 默认端口为 7777。**尚未发布到 npm**，所以暂时没有 `npm install -g` / `npx` 的安装方式，请从源码运行。
+
+旧 fork 的额外功能（better-sidebar、failover-queue 等预置插件，以及 `~/.xfdsh` 配置目录拆分）正在新基线上逐步接回，**当前这棵代码树里还未生效**。
+
+## 从源码运行
+
+需要 Node.js 和 pnpm。
+
+```sh
+git clone -b dev-x1a0f3n9 https://github.com/LunFengChen/deepseek-harness.git
+cd deepseek-harness
+pnpm install
+pnpm run build
+pnpm start:web
+```
+
+`pnpm run build` 会准备仓库产物。`pnpm start:web` 会在 `http://127.0.0.1:7777` 启动 Web UI，并打印带令牌的地址；打开该地址即可登录。`pnpm dev:web` 会在源码修改时构建、启动并重建 client bundle。
+
+构建出的 CLI 二进制名为 `xfdsh`（见 `apps/cli/package.json`）。在包发布之前，系统里还没有全局的 `xfdsh` 命令。
+
+## 数据目录
+
+当前代码树使用单一 harness home：`DSH_HOME`（默认 `~/.dsh`），外加独立的 agents home：`DSH_AGENTS_HOME`（默认 `~/.agents`）。要隔离一次运行：
+
+```sh
+DSH_HOME=/path/to/home pnpm start:web
+```
+
+旧 fork 的拆分方式——配置和插件放 `~/.xfdsh`、会话放 `~/.dsh`——在这次重建中尚未生效。
+
+## 分支
+
+- `dev-x1a0f3n9` —— fork 主线，已在上游 `0.3.0-rc.1` 上重建。
+- `sync/upstream-0.3.0` —— 同一棵重建后的树，保留作同步分支。
+- `backup/dev-x1a0f3n9-pre-0.3.0` —— 重建前 `dev-x1a0f3n9` 的备份 tag。
+- `backup/wip-cleanup-20261213` —— 重建前未提交清理改动的备份分支。
 
 ## 开发者预览
 
@@ -14,56 +54,10 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
 
-<a id="run"></a>
-
-## 运行
-
-### 通过 `npm` 运行
-
-安装 `Node.js`，然后运行：
-
-```sh
-npx @deepseek-ai/dsh web
-```
-
-该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
-
-<a id="run-from-source"></a>
-
-### 从源码运行
-
-如需从仓库源码运行：
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
-pnpm install
-pnpm run build
-pnpm dsh web
-```
-
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
-
 ## 社区与支持
 
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="DeepSeek Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="DeepSeek Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
+- 通过 [GitHub Discussions](https://github.com/LunFengChen/deepseek-harness/discussions) 提交反馈或 bug 报告。
+- 上游项目：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。
 
 ## 参与贡献
 
@@ -76,18 +70,6 @@ pnpm dsh web
 `pnpm run dev:web` 会在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。完整表格见开发指南的「应用命令」一节。
 
 面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
-
-## 引用
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
 
 ## 许可证
 
