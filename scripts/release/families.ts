@@ -390,17 +390,18 @@ class DshFamily extends ReleaseFamily {
   }
 
   /**
-   * Point `alpha` and `canary` at named tags; leave `rc` and other versions on
-   * npm's `latest` default so `npm install` picks up the current build.
+   * Point `alpha` and `canary` at named tags and send every other version to
+   * npm's `latest` tag. npm rejects a prerelease publish without an explicit
+   * `--tag`, so `rc` cannot rely on the default.
    * @param version - package version from the packed manifest.
-   * @returns `alpha` or `canary`, or undefined for the latest channel.
+   * @returns `alpha`, `canary`, or `latest`.
    */
   override distTagForVersion(version: string): string | undefined {
     const separator = version.indexOf('-')
     if (separator === -1) return undefined
     const [channel] = version.slice(separator + 1).split('.')
     if (channel === 'alpha' || channel === 'canary') return channel
-    return undefined
+    return 'latest'
   }
 
   /**
