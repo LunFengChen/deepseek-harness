@@ -8,6 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { attempt, attemptEchoed, type CommandResult } from './process.ts'
 import { publishRelease } from './publish.ts'
+import { waitForRegistryVisibility } from './visibility.ts'
 import { cuaHelperSourceDigest } from '../cua-helper/build-inputs.ts'
 import { verifyCuaHelperTarball } from '../cua-helper/verify-tarball.ts'
 import { packedIdentity, readPublishOrder } from './tarball.ts'
@@ -26,6 +27,8 @@ vi.mock('./tarball.ts', async importOriginal => ({
 }))
 
 vi.mock('../cua-helper/verify-tarball.ts', () => ({ verifyCuaHelperTarball: vi.fn() }))
+
+vi.mock('./visibility.ts', () => ({ waitForRegistryVisibility: vi.fn() }))
 
 vi.mock('node:timers/promises', async importOriginal => ({
   ...await importOriginal<typeof import('node:timers/promises')>(),
@@ -86,9 +89,10 @@ function registry(
         : JSON.stringify(payload) ?? 'undefined'
       return { ...SUCCESS, stdout }
     }
-    expect(args).toHaveLength(4)
+    expect(args).toHaveLength(5)
     expect(args[0]).toBe('view')
     expect(args[3]).toBe('--json')
+    expect(args[4]).toBe('--prefer-online')
     const selector = args[1]
     if (selector === undefined) throw new Error('Missing npm view selector')
     if (args[2] === 'dist.integrity') {
@@ -102,6 +106,7 @@ function registry(
 beforeEach(() => {
   vi.resetAllMocks()
   vi.mocked(attemptEchoed).mockReturnValue(SUCCESS)
+  vi.mocked(waitForRegistryVisibility).mockResolvedValue(undefined)
   vi.mocked(sleep).mockResolvedValue(undefined)
   vi.spyOn(console, 'log').mockImplementation(() => {})
 })
@@ -127,7 +132,7 @@ describe('release publication channels', () => {
 
     await publishRelease(family, fixture.directory)
 
-    expect(attempt).toHaveBeenCalledExactlyOnceWith('npm', ['view', `${entry!.name}@${version}`, 'dist.integrity', '--json'])
+    expect(attempt).toHaveBeenCalledExactlyOnceWith('npm', ['view', `${entry!.name}@${version}`, 'dist.integrity', '--json', '--prefer-online'])
     expect(attemptEchoed).toHaveBeenCalledExactlyOnceWith('npm', [
       'publish', entry!.path, ...tag === undefined ? [] : ['--tag', tag],
     ])
@@ -245,7 +250,7 @@ describe('release publication channels', () => {
     await expect(publishRelease('vendor', fixture.directory, CHANNEL)).rejects.toThrow()
 
     expect(attemptEchoed).not.toHaveBeenCalled()
-    expect(attempt).toHaveBeenCalledWith('npm', ['view', `${entry.name}@${entry.version}`, 'dist.integrity', '--json'])
+    expect(attempt).toHaveBeenCalledWith('npm', ['view', `${entry.name}@${entry.version}`, 'dist.integrity', '--json', '--prefer-online'])
   })
 
   it('stops before the first upload when a later published version has no custom channel', async () => {
@@ -258,7 +263,7 @@ describe('release publication channels', () => {
 
     await expect(publishRelease('vendor', fixture.directory, CHANNEL)).rejects.toThrow()
 
-    expect(attempt).toHaveBeenCalledWith('npm', ['view', `${second!.name}@${second!.version}`, 'dist.integrity', '--json'])
+    expect(attempt).toHaveBeenCalledWith('npm', ['view', `${second!.name}@${second!.version}`, 'dist.integrity', '--json', '--prefer-online'])
     expect(attemptEchoed).not.toHaveBeenCalled()
     expect(sleep).not.toHaveBeenCalled()
   })
@@ -299,6 +304,54 @@ describe('release publication channels', () => {
       vi.mocked(attemptEchoed).mock.invocationCallOrder[0]!,
     )
     expect(sleep).not.toHaveBeenCalled()
+  })
+
+  it('waits for a successfully published version to become visible', async () => {
+    const fixture = packedRelease(['1.0.6-alpha.1'])
+    const entry = fixture.packages[0]!
+    registry()
+
+    await publishRelease('vendor', fixture.directory, CHANNEL)
+
+    expect(waitForRegistryVisibility).toHaveBeenCalledExactlyOnceWith(entry.name, entry.version)
+  })
+
+  it('waits out a registry hold instead of retrying a staged-version E409', async () => {
+    const fixture = packedRelease(['1.0.6-alpha.1'])
+    const entry = fixture.packages[0]!
+    const integrities = new Map<string, string>()
+    registry(new Map([[entry.name, { latest: '1.0.5', next: '1.0.5-rc.1' }]]), integrities)
+    vi.mocked(attemptEchoed).mockReturnValue({
+      status: 1,
+      stdout: '',
+      stderr: `npm error code E409 Cannot publish over previously staged version "${entry.version}".`,
+    })
+    vi.mocked(waitForRegistryVisibility).mockImplementation(async () => {
+      integrities.set(`${entry.name}@${entry.version}`, entry.integrity)
+    })
+
+    await publishRelease('vendor', fixture.directory, CHANNEL)
+
+    expect(attemptEchoed).toHaveBeenCalledExactlyOnceWith('npm', ['publish', entry.path, '--tag', CHANNEL])
+    expect(waitForRegistryVisibility).toHaveBeenCalledExactlyOnceWith(entry.name, entry.version)
+    expect(sleep).not.toHaveBeenCalled()
+  })
+
+  it('rejects a held version that becomes visible with different bytes', async () => {
+    const fixture = packedRelease(['1.0.6-alpha.1'])
+    const entry = fixture.packages[0]!
+    const integrities = new Map<string, string>()
+    registry(new Map([[entry.name, { latest: '1.0.5', next: '1.0.5-rc.1' }]]), integrities)
+    vi.mocked(attemptEchoed).mockReturnValue({
+      status: 1,
+      stdout: '',
+      stderr: `npm error code E409 Cannot publish over previously staged version "${entry.version}".`,
+    })
+    vi.mocked(waitForRegistryVisibility).mockImplementation(async () => {
+      integrities.set(`${entry.name}@${entry.version}`, 'sha512-different')
+    })
+
+    await expect(publishRelease('vendor', fixture.directory, CHANNEL)).rejects.toThrow('became visible with different content')
   })
 
   it('rejects different bytes already published at the requested version', async () => {

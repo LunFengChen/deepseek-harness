@@ -23,6 +23,7 @@ import { valid, validRange } from 'semver'
 import { releaseFamily } from './families.ts'
 import { attempt, attemptEchoed, isEntry } from './process.ts'
 import { packedIdentity, readPublishOrder, type PackedIdentity } from './tarball.ts'
+import { waitForRegistryVisibility } from './visibility.ts'
 
 /**
  * Registry codes that answer a write which did not settle, rather than a
@@ -74,7 +75,7 @@ function integrityOf(tarball: string): string {
  * @returns The registry state for that version.
  */
 function registryState(name: string, version: string): RegistryState {
-  const result = attempt('npm', ['view', `${name}@${version}`, 'dist.integrity', '--json'])
+  const result = attempt('npm', ['view', `${name}@${version}`, 'dist.integrity', '--json', '--prefer-online'])
   if (result.status !== 0) {
     const output = `${result.stdout}${result.stderr}`
     if (output.includes('E404') || output.includes('404 Not Found')) return { kind: 'absent' }
@@ -149,11 +150,35 @@ async function publishTarball(
     // requires a public access level on every release member.
     const result = attemptEchoed('npm', ['publish', tarball, ...tagArgs])
     const output = `${result.stdout}${result.stderr}`
-    if (result.status === 0) return
+    if (result.status === 0) {
+      // npm exits 0 while automated review (or a staged publish) still hides the
+      // version, so "published" means visible, not merely accepted.
+      await waitForRegistryVisibility(name, version)
+      return
+    }
 
     const settled = registryState(name, version)
     if (settled.kind === 'present' && settled.integrity === integrityOf(tarball)) {
       console.log(`release publish: ${name}@${version} landed despite a reported failure, continuing`)
+      return
+    }
+    // The registry already holds this version for review or stage approval.
+    // Publishing again cannot clear the hold, so wait it out instead of
+    // spending the retry budget on a permanent E409.
+    if (output.includes('previously staged version')) {
+      await waitForRegistryVisibility(name, version)
+      const landed = registryState(name, version)
+      if (landed.kind !== 'present') {
+        throw new Error(`${name}@${version} disappeared from the registry after it became visible`)
+      }
+      if (landed.integrity !== integrityOf(tarball)) {
+        throw new Error(
+          `${name}@${version} became visible with different content`
+          + `\n  registry: ${landed.integrity}\n  packed:   ${integrityOf(tarball)}`
+          + '\nThe held version was staged from different bytes; publish a new version instead of approving it.',
+        )
+      }
+      console.log(`release publish: ${name}@${version} became visible after the registry hold cleared`)
       return
     }
     if (tries === PUBLISH_ATTEMPTS || !isTransientFailure(output)) {
