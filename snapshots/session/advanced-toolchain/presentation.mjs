@@ -1,6 +1,6 @@
 /** Select PTC for the parent program, then restore native calls before child creation. */
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tool-registry-native'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
+import { NativeToolRegistry } from '@x1a0f3n9/dsh-tool-registry-native'
+import { PtcToolRegistry } from '@x1a0f3n9/dsh-tool-registry-ptc'
 
 export const name = 'advanced-toolchain-presentation'
 export const inject = ['tools']

@@ -1,5 +1,5 @@
 /** Exercise host reset and a tool that remains pending until its evaluation ends. */
-import { CodeResetFailedError, PtcToolRegistry, inject as executorInject } from '@deepseek-ai/dsh-tool-registry-ptc'
+import { CodeResetFailedError, PtcToolRegistry, inject as executorInject } from '@x1a0f3n9/dsh-tool-registry-ptc'
 
 export const name = 'ptc-host-reset-fixture'
 export const inject = executorInject

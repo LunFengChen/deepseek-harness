@@ -1,6 +1,6 @@
 /** Deterministic initial recording; replay reads the harvested Session through llm-replay. */
 import type { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@deepseek-ai/dsh-llm'
+import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@x1a0f3n9/dsh-llm'
 
 class SourceRecordingAdapter extends LlmAdapter {
   override async resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {

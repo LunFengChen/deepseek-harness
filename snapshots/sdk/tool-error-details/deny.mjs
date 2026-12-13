@@ -1,5 +1,5 @@
 /** A fixed error producer for SDK transport coverage; it does not enable Auto. */
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
+import { PtcToolRegistry } from '@x1a0f3n9/dsh-tool-registry-ptc'
 
 export const name = 'structured-denial-fixture'
 export const inject = ['tools']

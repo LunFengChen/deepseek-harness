@@ -1,4 +1,4 @@
-import { defineMod } from '@deepseek-ai/dsh-experimental-claude-code-mods'
+import { defineMod } from '@x1a0f3n9/dsh-experimental-claude-code-mods'
 
 /**
  * Scenario mod: adds prompt context and refuses forced Git pushes.
