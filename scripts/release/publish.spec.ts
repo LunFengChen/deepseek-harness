@@ -315,6 +315,23 @@ describe('release publication channels', () => {
   })
 })
 
+it('skips an excluded package before helper verification and publication', async () => {
+  const fixture = packedRelease(['1.0.0', '1.0.0'])
+  const helper = fixture.packages[0]!
+  const ordinary = fixture.packages[1]!
+  vi.mocked(packedIdentity).mockImplementation((path) => {
+    if (path === helper.path) return { name: '@x1a0f3n9/dsh-cua-macos', version: helper.version }
+    if (path === ordinary.path) return { name: '@x1a0f3n9/dsh-ordinary', version: ordinary.version }
+    throw new Error(`Unexpected tarball ${path}`)
+  })
+  registry()
+
+  await publishRelease('dsh', fixture.directory, undefined, ['@x1a0f3n9/dsh-cua-macos'])
+
+  expect(verifyCuaHelperTarball).not.toHaveBeenCalled()
+  expect(attemptEchoed).toHaveBeenCalledExactlyOnceWith('npm', ['publish', ordinary.path])
+})
+
 it('verifies helper sources from the repository root when publication is invoked from a subdirectory', async () => {
   const fixture = packedRelease(['1.0.0'])
   vi.mocked(packedIdentity).mockReturnValue({ name: '@x1a0f3n9/dsh-cua-macos', version: '1.0.0' })

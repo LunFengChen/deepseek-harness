@@ -173,11 +173,19 @@ async function publishTarball(
  * @param familyId - release family whose default channels apply when no override is supplied.
  * @param directory - packed artifact directory containing the publication order.
  * @param distTag - optional explicit npm channel, checked across the whole batch before uploading.
+ * @param excludedNames - package names this lane does not publish, such as native providers
+ * whose platform helpers only the tagged release lane stages.
  * @returns Resolves after every artifact has been published or verified as already present.
  */
-export async function publishRelease(familyId: string, directory: string, distTag?: string): Promise<void> {
+export async function publishRelease(
+  familyId: string,
+  directory: string,
+  distTag?: string,
+  excludedNames: readonly string[] = [],
+): Promise<void> {
   if (distTag !== undefined) validateDistTag(distTag)
   const family = releaseFamily(familyId)
+  const excluded = new Set(excludedNames)
 
   // Every entry in the order settles as either published or already present, so
   // one counter answers "how far along is this run" for whoever is watching a
@@ -185,6 +193,10 @@ export async function publishRelease(familyId: string, directory: string, distTa
   const order = readPublishOrder(directory).map((filename) => {
     const tarball = join(directory, filename)
     return { tarball, ...packedIdentity(tarball) }
+  }).filter((member) => {
+    if (!excluded.has(member.name)) return true
+    console.log(`release publish: ${member.name}@${member.version} is excluded from this lane`)
+    return false
   })
   for (const member of order) {
     if (member.name !== '@x1a0f3n9/dsh-cua-macos') continue
@@ -230,13 +242,26 @@ export async function publishRelease(familyId: string, directory: string, distTa
 /** Publish the family named by `--family` from the directory named by `--from`. */
 async function main(): Promise<void> {
   const { values } = parseArgs({
-    options: { family: { type: 'string' }, from: { type: 'string' }, 'dist-tag': { type: 'string' } },
+    options: {
+      family: { type: 'string' },
+      from: { type: 'string' },
+      'dist-tag': { type: 'string' },
+      exclude: { type: 'string', multiple: true },
+    },
     allowPositionals: false,
   })
   if (values.family === undefined || values.from === undefined) {
-    throw new Error('usage: publish.ts --family <dsh|vendor> --from <packed directory> [--dist-tag <tag>]')
+    throw new Error(
+      'usage: publish.ts --family <dsh|vendor> --from <packed directory>'
+      + ' [--dist-tag <tag>] [--exclude <package>]...',
+    )
   }
-  await publishRelease(values.family, resolve(process.cwd(), values.from), values['dist-tag'])
+  await publishRelease(
+    values.family,
+    resolve(process.cwd(), values.from),
+    values['dist-tag'],
+    values.exclude ?? [],
+  )
 }
 
 if (isEntry(import.meta.url)) await main()

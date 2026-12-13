@@ -237,7 +237,11 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           RELEASE_PUBLISH_ALLOW_REF: ${{ github.ref == 'refs/heads/dev-x1a0f3n9' && 'refs/heads/dev-x1a0f3n9' || '' }}
-        run: pnpm run release:publish --family dsh --from dist/npm
+        # The native CUA providers need notarized macOS and Windows helpers that
+        # this push lane does not build; release-publish.yml stages and publishes them.
+        run: >-
+          pnpm run release:publish --family dsh --from dist/npm
+          --exclude @x1a0f3n9/dsh-cua-macos --exclude @x1a0f3n9/dsh-cua-windows
 
   publish-xfcodeai:
     name: Publish to npm (@xfcodeai)
@@ -281,4 +285,8 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           RELEASE_PUBLISH_ALLOW_REF: ${{ github.ref == 'refs/heads/master' && 'refs/heads/master' || '' }}
-        run: pnpm run release:publish --family dsh --from dist/npm-xfcodeai
+        # The native CUA providers need notarized macOS and Windows helpers that
+        # this push lane does not build; release-publish.yml stages and publishes them.
+        run: >-
+          pnpm run release:publish --family dsh --from dist/npm-xfcodeai
+          --exclude @xfcodeai/dsh-cua-macos --exclude @xfcodeai/dsh-cua-windows
