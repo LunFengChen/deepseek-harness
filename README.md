@@ -9,15 +9,28 @@ This repository is **xfdsh**, a fork of [DeepSeek Harness](https://github.com/de
 
 It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
-## Status
+## Install
 
-This fork was rebuilt on upstream `0.3.0-rc.1`: the harness scope is renamed, the CLI bin is `xfdsh`, and the default Web port is 7777. **It is not published to npm yet**, so there is no `npm install -g` / `npx` path; run it from source.
+Install Node.js, then start the Web UI at `http://127.0.0.1:7777`.
 
-The previous fork's extra features (preset plugins such as better-sidebar and failover-queue, and the split `~/.xfdsh` config home) are being re-applied on top of the new base. They are **not active in this tree yet**.
+### npm
 
-## Run from source
+```sh
+npm install --global @x1a0f3n9/dsh
+xfdsh web
+```
 
-Requires Node.js and pnpm.
+The `dev-x1a0f3n9` line publishes `@x1a0f3n9/dsh`; the `master` line publishes the same packages as `@xfcodeai/dsh`. Both use the same commands.
+
+The command starts the Web UI at `http://127.0.0.1:7777` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See the [Web UI guide](docs/user/guide/index.md).
+
+One-off without a global install:
+
+```sh
+npx --package @x1a0f3n9/dsh xfdsh web
+```
+
+### Source
 
 ```sh
 git clone -b dev-x1a0f3n9 https://github.com/LunFengChen/deepseek-harness.git
@@ -27,9 +40,13 @@ pnpm run build
 pnpm start:web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm start:web` serves the Web UI at `http://127.0.0.1:7777` and prints a tokenized URL; open that URL to authenticate. `pnpm dev:web` builds, serves, and rebuilds client bundles on source edits.
+GitHub's default branch is `dev-x1a0f3n9`, so a clone without `-b` also lands here. `pnpm run build` prepares the repository artifacts; `pnpm start:web` serves the Web UI at `http://127.0.0.1:7777` and prints a tokenized URL to open. `pnpm dev:web` builds, serves, and rebuilds client bundles on source edits. Rebuild after a fresh clone, after pulling large changes, or when using the built `xfdsh` bin through `pnpm exec`.
 
-The built CLI binary is named `xfdsh` (`apps/cli/package.json`). A globally installed `xfdsh` is not available until the packages are published.
+## Status
+
+This fork was rebuilt on upstream `0.3.0-rc.1`: the harness scope is renamed, the CLI bin is `xfdsh`, and the default Web port is 7777.
+
+The previous fork's extra features (preset plugins such as better-sidebar and failover-queue, and the split `~/.xfdsh` config home) are being re-applied on top of the new base. They are **not active in this tree yet**.
 
 ## Data
 
@@ -43,7 +60,8 @@ The fork's earlier split — configuration and plugins in `~/.xfdsh`, sessions i
 
 ## Branches
 
-- `dev-x1a0f3n9` — the fork line, rebuilt on upstream `0.3.0-rc.1`.
+- `dev-x1a0f3n9` — the fork line, rebuilt on upstream `0.3.0-rc.1`; publishes `@x1a0f3n9/dsh`.
+- `master` — the release line; publishes the same tree as `@xfcodeai/dsh` after the rebuild is merged.
 - `sync/upstream-0.3.0` — the same rebuilt tree, kept as the sync branch.
 - `backup/dev-x1a0f3n9-pre-0.3.0` — tag of the pre-rebuild `dev-x1a0f3n9`.
 - `backup/wip-cleanup-20261213` — branch with the pre-rebuild uncommitted cleanup.
