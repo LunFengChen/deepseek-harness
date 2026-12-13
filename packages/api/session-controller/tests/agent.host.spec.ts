@@ -6,7 +6,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import type { Agent } from '@x1a0f3n9/dsh-agent'
 import { agentPresetProjectionDefinition } from '@x1a0f3n9/dsh-agent-preset-registry'
-import SessionStore, { SESSION_FORMAT_VERSION, type SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@x1a0f3n9/dsh-session'
 import type { SessionHeader } from '@x1a0f3n9/dsh-session'
 import { SessionAlreadyOwnedError } from '@x1a0f3n9/dsh-session-persistence'
 import type { SessionObservation } from '@x1a0f3n9/dsh-session-query'
@@ -454,16 +454,13 @@ describe('ApiSession Agent lookup and recovery', () => {
     const parentDispose = vi.fn(() => Promise.resolve())
     const childDispose = vi.fn(() => Promise.resolve())
     const parentAgent = unpublishedAgent(ctx, parentMeta)
-    const childAgent = unpublishedAgent(ctx, childMeta)
+    const childAgent = unpublishedAgent(ctx, { ...childMeta, parentSession: parentMeta.id })
     vi.spyOn(ctx.agents, 'resume').mockImplementation(async (options) => {
       if (options.resumeSessionId === childMeta.id) {
         return { agent: childAgent, dispose: childDispose }
       }
       return { agent: parentAgent, dispose: parentDispose }
     })
-    vi.spyOn(ctx.agents, 'isOwnedBy').mockImplementation((id, owner) => (
-      id === childMeta.id && owner.id === parentMeta.id
-    ))
 
     await expect(agents.resolveAgent(childMeta.id)).resolves.toEqual({ agent: childAgent })
     const originalGet = ctx.agents.get.bind(ctx.agents)

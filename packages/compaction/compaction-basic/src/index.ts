@@ -400,16 +400,81 @@ export class BasicCompactionEngine extends CompactionEngine {
     switch (trigger) {
       case 'pressure':
         return this.compactPressure(agent, header, signal, false)
-      case 'context-overflow': {
-        this.ctx.get('toolResultPruner')?.pruneSession(agent.session)
-        const measurement = this.ctx.tokenMeter.measure(agent.session)
-        const range = selectCompactableRange(agent.session, measurement, 0)
-        if (range === null) return null
-        return this.compactRegion(range.start, range.end, agent, signal)
-      }
+      case 'context-overflow':
+        return this.compactOverflow(agent, signal)
       /* v8 ignore next -- closed-union exhaustiveness guard */
       default:
         assertNever(trigger, 'compaction trigger')
+    }
+  }
+
+  /**
+   * Fold until estimated occupancy is under the routed model's context window.
+   * Pruning is optional so compaction-basic remains independently composable.
+   * Overflow always qualifies; it prefers newly aged-out history and keeps
+   * folding until occupancy is under the window or no useful span remains.
+   * @param agent - agent whose latest durable routed request is measured.
+   * @param signal - live turn cancellation signal forwarded to summarization.
+   * @returns the latest summary compaction result, or `null` when no summary ran.
+   */
+  private async compactOverflow(agent: Agent, signal: AbortSignal): Promise<CompactionResult | null> {
+    const target = routedTarget(agent.session)
+    if (target === undefined) return null
+    const policy = resolveTargetPolicy(this.config, target)
+    const meter = this.ctx.tokenMeter
+    let measurement = meter.measure(agent.session)
+    const prune = this.ctx.get('toolResultPruner')
+    if (prune !== undefined) {
+      prune.pruneSession(agent.session)
+      measurement = meter.measure(agent.session)
+    }
+    let occupancyWindow: number | undefined
+    try {
+      occupancyWindow = (await this.ctx.llm.resolveModelInfo(
+        target.provider,
+        target.model,
+        signal,
+      )).context?.contextWindow
+    } catch {
+      occupancyWindow = undefined
+    }
+    let allowCheckpointOnly = occupancyWindow !== undefined
+      && measurement.totalTokens >= occupancyWindow
+    const first = allowCheckpointOnly
+      ? selectOccupancyRange(agent.session, measurement, 0, occupancyWindow, true)
+      : (selectAgedOutRange(agent.session, measurement, 0)
+        ?? selectCompactableRange(agent.session, measurement, 0))
+    if (first === null) return null
+    const firstFold = await this.compactRangeAllowingNoShrink(
+      first,
+      agent,
+      signal,
+      allowCheckpointOnly,
+    )
+    allowCheckpointOnly = false
+    if (firstFold === null) return null
+    let result = firstFold
+    measurement = meter.measure(agent.session)
+    if (occupancyWindow === undefined || measurement.totalTokens < occupancyWindow) {
+      return result
+    }
+    let attempts = 1
+    for (;;) {
+      const range = selectOccupancyRange(
+        agent.session,
+        measurement,
+        0,
+        occupancyWindow,
+        allowCheckpointOnly,
+      )
+      if (range === null) return result
+      if (attempts > policy.compactionRetries) return result
+      const folded = await this.compactRangeAllowingNoShrink(range, agent, signal, true)
+      if (folded === null) return result
+      result = folded
+      attempts += 1
+      measurement = meter.measure(agent.session)
+      if (measurement.totalTokens < occupancyWindow) return result
     }
   }
 
@@ -425,61 +490,6 @@ export class BasicCompactionEngine extends CompactionEngine {
     const meter = this.ctx.tokenMeter
     let measurement = meter.measure(agent.session, header)
     const prune = this.ctx.get('toolResultPruner')
-
-    if (trigger === 'context-overflow') {
-      if (prune !== undefined) {
-        prune.pruneSession(agent.session)
-        measurement = meter.measure(agent.session)
-      }
-      let occupancyWindow: number | undefined
-      try {
-        occupancyWindow = (await this.ctx.llm.resolveModelInfo(
-          target.provider,
-          target.model,
-          signal,
-        )).context?.contextWindow
-      } catch {
-        occupancyWindow = undefined
-      }
-      let allowCheckpointOnly = occupancyWindow !== undefined
-        && measurement.totalTokens >= occupancyWindow
-      const first = allowCheckpointOnly
-        ? selectOccupancyRange(agent.session, measurement, 0, occupancyWindow, true)
-        : (selectAgedOutRange(agent.session, measurement, 0)
-          ?? selectCompactableRange(agent.session, measurement, 0))
-      if (first === null) return null
-      const firstFold = await this.compactRangeAllowingNoShrink(
-        first,
-        agent,
-        signal,
-        allowCheckpointOnly,
-      )
-      allowCheckpointOnly = false
-      if (firstFold === null) return null
-      let result = firstFold
-      measurement = meter.measure(agent.session)
-      if (occupancyWindow === undefined || measurement.totalTokens < occupancyWindow) {
-        return result
-      }
-      let attempts = 1
-      for (;;) {
-        const range = selectOccupancyRange(
-          agent.session,
-          measurement,
-          0,
-          occupancyWindow,
-          allowCheckpointOnly,
-        )
-        if (range === null) return result
-        if (attempts > policy.compactionRetries) return result
-        const folded = await this.compactRangeAllowingNoShrink(range, agent, signal, true)
-        if (folded === null) return result
-        result = folded
-        attempts += 1
-        measurement = meter.measure(agent.session)
-        if (measurement.totalTokens < occupancyWindow) return result
-      }
-    }
 
     const info = await this.ctx.llm.resolveModelInfo(target.provider, target.model, signal)
     assertNoActiveCompaction(agent.session, 'automatic pressure compaction')
@@ -517,7 +527,13 @@ export class BasicCompactionEngine extends CompactionEngine {
         spec.contextWindow,
         allowCheckpointOnly,
       )
-      if (range === null) return result
+      if (range === null) {
+        if (!requireBelowThreshold) return result
+        throw new Error(
+          'no safe compaction range can reduce context below threshold '
+          + `(${measurement.totalTokens} estimated tokens >= threshold ${spec.thresholdTokens})`,
+        )
+      }
       if (attempts > spec.compactionRetries) {
         throw new Error(
           `compaction still above threshold after ${spec.compactionRetries + 1} compaction attempts `

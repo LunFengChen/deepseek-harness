@@ -366,6 +366,7 @@ export class SessionTitleService extends Service {
     maxTitleBytes: z.number().step(1).min(1).required(),
   })
 
+  private titleProjectionHandle!: ProjectionHandle<SessionTitleSnapshot | null>
   private titleInputProjectionHandle!: ProjectionHandle<TitleInputState>
   private readonly config: ResolvedConfig
   private readonly ownerFiber: Fiber
@@ -427,19 +428,8 @@ export class SessionTitleService extends Service {
       state.active?.controller.abort(new Error('session disposed during title generation'))
       this.work.delete(session)
     })
-    ctx.on('session/truncated', (session) => {
-      const state = this.work.get(session)
-      if (state === undefined) return
-      if (state.pending !== undefined && state.pending.throughSeq >= session.seq) {
-        delete state.pending
-      }
-      if (state.active !== undefined && state.active.throughSeq >= session.seq) {
-        state.active.controller.abort(new Error('session truncated during title generation'))
-        delete state.active
-      }
-    })
 
-    await ctx.sessionProjections.register(titleProjectionDefinition)
+    this.titleProjectionHandle = await ctx.sessionProjections.register(titleProjectionDefinition)
 
     this.titleInputProjectionHandle = await ctx.sessionProjections.register<'titleInput', TitleInputState>({
       key: 'titleInput',
@@ -466,9 +456,8 @@ export class SessionTitleService extends Service {
   get(session: Session): SessionTitleSnapshot | undefined {
     // session/title is log-only and drops out of the live RAM window; the
     // projection cell is the fold that survives releaseLiveWindow.
-    const state = this.ctx.sessionProjections.stateOf(session, 'title')
-    if (state === undefined || state === null) return undefined
-    return titleSnapshotFromState(state)
+    const state = this.titleProjectionHandle.stateOf(session)
+    return state ?? undefined
   }
 
   /**

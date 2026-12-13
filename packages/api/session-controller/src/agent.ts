@@ -6,18 +6,16 @@ import { mkdir } from 'node:fs/promises'
 import type { Context } from '@deepseek-ai/cordis'
 import { installModelSelection } from '@x1a0f3n9/dsh-agent'
 import type {
-  Agent, AgentHandle, AgentOptions, AgentSetup, ModelSelection as AgentModelSelection, ModelSelectionRef,
+  Agent, AgentHandle, AgentOptions, AgentSetup,
 } from '@x1a0f3n9/dsh-agent'
 import type {} from '@x1a0f3n9/dsh-agent-default-model'
 import type {} from '@x1a0f3n9/dsh-agent-preset-registry'
 import { brandString } from '@x1a0f3n9/dsh-brand'
-import { ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
 import type { Session, SessionId } from '@x1a0f3n9/dsh-session'
 import type { SessionInspection } from '@x1a0f3n9/dsh-session-persistence'
 import { SessionQueryError, type SessionObservation } from '@x1a0f3n9/dsh-session-query'
 import { RemoteError, remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
 import type {} from '@x1a0f3n9/dsh-typert-registry'
-import type { ModelSelection } from './types.ts'
 
 /** Cold Session identity absent from persistence. */
 export class ApiSessionNotFound extends Error {}
@@ -160,7 +158,6 @@ export class ApiSessionAgentController {
   private readonly resumes = new Map<SessionId, Promise<Agent>>()
   private readonly claims = new Map<SessionId, Promise<void>>()
   private readonly handles = new Map<SessionId, AgentHandle>()
-  private readonly selections = new WeakMap<Agent, InstalledSelection>()
   private readonly imageAdmissionChains = new WeakMap<Agent, Promise<void>>()
 
   /** @param ctx - Host context carrying Agent, model, persistence, and Typert services. */
@@ -351,8 +348,8 @@ export class ApiSessionAgentController {
       if (this.resumes.has(id) || this.claims.has(id)) continue
       const agent = handle.agent
       if (agent.status === 'running') continue
-      if (hasApiSessionSubagentOwner(this.ctx, agent.session, agent)) continue
-      if (keepAgent !== undefined && this.ctx.agents.isOwnedBy(id, keepAgent)) continue
+      if (hasApiSessionSubagentOwner(agent.session)) continue
+      if (keepAgent !== undefined && agent.session.header.parentSession === keep) continue
       idle.push(id)
     }
     const overflow = idle.length - (API_SESSION_IDLE_ORDINARY_AGENT_CACHE_SIZE - 1)

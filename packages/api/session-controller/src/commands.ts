@@ -15,7 +15,7 @@ import type {
 import type { FileUploadReceiptId, StagedAttachment } from '@x1a0f3n9/dsh-client-file-upload/types'
 import type {} from '@x1a0f3n9/dsh-client-file-upload'
 import {
-  type ReasoningEffortId, assistantStreamChunks, createUserMessage, freezeMessage,
+  type ReasoningEffortId, createUserMessage, freezeMessage,
 } from '@x1a0f3n9/dsh-llm'
 import type { MessageId, MessageSource } from '@x1a0f3n9/dsh-llm'
 import { buildForkSeed } from '@x1a0f3n9/dsh-session/fork'
@@ -52,50 +52,18 @@ import type {
   SessionRenameValue,
   SessionSelectModelRequest,
   SessionSelectModelValue,
-  SessionDeleteFromRequest,
-  SessionDeleteFromValue,
   SessionUpdateQueueRequest,
   SessionUpdateQueueValue,
   SessionRequestId,
 } from './types.ts'
 
 type SessionPersistenceForDeletion = {
-  truncate(id: SessionId, length: SessionLogOffset): Promise<void>
   open?(id: SessionId, access: 'read' | 'write'): Promise<SessionHandle>
-}
-
-interface SessionReadState {
-  readonly id: SessionId
-  readonly header: SessionHeader
-  readonly events: readonly SessionEvent[]
 }
 
 type PromptContentCandidate =
   | SessionPromptRequest['content'][number]
   | Extract<SessionUpdateQueueRequest['action'], { readonly kind: 'edit' }>['content'][number]
-
-/**
- * Wait until an Agent reaches quiescence, or the deadline hits.
- * @param agent - Agent whose activity promise is awaited.
- * @param timeoutMs - maximum wait before treating the Agent as still busy.
- * @returns whether the Agent became idle in time.
- */
-async function waitForAgentIdle(agent: Agent, timeoutMs = 15_000): Promise<boolean> {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  try {
-    await Promise.race([
-      agent.whenIdle(),
-      new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(() => reject(new Error('deleteFrom idle wait timed out')), timeoutMs)
-      }),
-    ])
-    return true
-  } catch {
-    return false
-  } finally {
-    if (timer !== undefined) clearTimeout(timer)
-  }
-}
 
 /**
  * Whether prompt content carries non-whitespace text or an attachment.
@@ -581,85 +549,6 @@ export class SessionCommandController {
   }
 
   /**
-   * Rewrite one live Session to the prefix before the selected turn.
-   * A live turn is cancelled first so delete/rewind/regenerate can finish
-   * instead of leaving the UI blocked on an executing command card.
-   * @param request - Session identity and event sequence inside the turn to remove.
-   * @returns acknowledgement after durable and in-memory logs agree.
-   */
-  async deleteFrom(request: SessionDeleteFromRequest): Promise<SessionDeleteFromValue> {
-    const agent = await this.resolveAgent(request.sessionId)
-    if (hasApiSessionSubagentOwner(this.ctx, agent.session, agent)) {
-      throw apiSessionSubagentOwnershipError(request.sessionId)
-    }
-    if (agent.status === 'running') {
-      agent.cancel({ kind: 'user' }, { keepInbox: true })
-      this.ctx.get('commands')?.abortInflight(agent)
-      const stopped = await waitForAgentIdle(agent)
-      if (!stopped || agent.status === 'running') {
-        throw new RemoteError(
-          'session/agent-busy',
-          'cannot delete conversation history while the session is running',
-          { reason: 'DELETE_ACTIVE_TURN' },
-        )
-      }
-    }
-    let sequence: SessionSeq
-    try {
-      sequence = SessionSeq(request.fromSeq)
-    } catch (error: unknown) {
-      throw new RemoteError(
-        'gateway/bad-request',
-        `invalid deletion sequence: ${error instanceof Error ? error.message : String(error)}`,
-        {},
-      )
-    }
-    let length: SessionLogOffset
-    try {
-      length = retainedLengthWithoutWakeSplices(
-        agent.session.deletionStart(sequence),
-        agent.session.inheritedEventCount,
-        seq => agent.session.eventAt(SessionSeq(seq))?.type,
-      )
-    } catch (error: unknown) {
-      throw new RemoteError(
-        'gateway/bad-request',
-        error instanceof Error ? error.message : String(error),
-        {},
-      )
-    }
-    const persistence = this.ctx.get('sessionPersistence') as SessionPersistenceForDeletion | undefined
-    if (persistence === undefined) {
-      throw new RemoteError(
-        'gateway/internal',
-        'session persistence is unavailable; cannot delete conversation history',
-        {},
-      )
-    }
-    await agent.runMaintenance(async () => {
-      await persistence.truncate(agent.session.id, length)
-      if (agent.session.liveBaseSeq === 0) {
-        agent.session.truncate(length)
-      } else {
-        let prefix = await this.readPersistedPrefix(persistence, agent.session.id, length)
-        const stripped = retainedLengthWithoutWakeSplices(
-          SessionLogOffset(prefix.length),
-          agent.session.inheritedEventCount,
-          seq => prefix[seq]?.type,
-        )
-        if (stripped < prefix.length) {
-          length = stripped
-          await persistence.truncate(agent.session.id, length)
-          prefix = prefix.slice(0, Number(stripped))
-        }
-        agent.session.replacePersistedPrefix(prefix)
-      }
-      agent.inbox.clear()
-    })
-    return { accepted: true }
-  }
-
-  /**
    * Prefer the live log when it still starts at seq 0; otherwise reread the stored prefix.
    * @param sessionId - source Session identity.
    * @param observed - events from the opening observation.
@@ -682,33 +571,6 @@ export class SessionCommandController {
     }
     try {
       return (await handle.read(0)).events
-    } finally {
-      await handle.close().catch(() => {})
-    }
-  }
-
-  /**
-   * Reread the retained prefix after a durable truncate of a windowed live Session.
-   * @param persistence - backend that already rewrote the artifact.
-   * @param sessionId - Session identity.
-   * @param length - retained event count.
-   * @returns events `[0, length)`.
-   */
-  private async readPersistedPrefix(
-    persistence: SessionPersistenceForDeletion,
-    sessionId: SessionId,
-    length: SessionLogOffset,
-  ): Promise<readonly SessionEvent[]> {
-    const handle = await persistence.open?.(sessionId, 'read')
-    if (handle === undefined) {
-      throw new RemoteError(
-        'gateway/internal',
-        `session persistence cannot reread session "${sessionId}" after deletion`,
-        {},
-      )
-    }
-    try {
-      return (await handle.read(0, length)).events
     } finally {
       await handle.close().catch(() => {})
     }
@@ -774,116 +636,4 @@ function resolvePromptFileReceipts(
     return attachment
   })
   return { content: resolved, receiptIds: [...receiptIds] }
-}
-
-function hasPromptRequest(agent: Agent, requestId: SessionRequestId): boolean {
-  const matches = (message: UserMessage): boolean => {
-    const source = message.source
-    return source.kind === 'user' && 'rpcId' in source && source.rpcId === requestId
-  }
-  if (agent.inbox.nextTurn.some(matches) || agent.inbox.nextStep.some(matches)) return true
-  // oxlint-disable-next-line typescript/no-deprecated -- Existing Session history read; migration deferred.
-  return agent.session.snapshotEvents().some((event) => {
-    if (event.type !== 'user/message') return false
-    const source = event.data.source
-    return source.kind === 'user' && 'rpcId' in source && source.rpcId === requestId
-  })
-}
-function imageBlockIn(
-  content: unknown,
-  match: (ref: ImageAttachmentRef) => boolean,
-): ImageAttachmentRef | undefined {
-  if (!Array.isArray(content)) return undefined
-  for (const value of content) {
-    if (typeof value !== 'object' || value === null || Array.isArray(value)) continue
-    const block = value as { readonly type?: unknown; readonly attachment?: unknown }
-    if (block.type === 'image' && typeof block.attachment === 'object' && block.attachment !== null) {
-      const ref = block.attachment as ImageAttachmentRef
-      if (match(ref)) return ref
-    }
-  }
-  return undefined
-}
-
-/** Read only first-party declared content fields; unknown event payloads stay opaque. */
-function imageInEvent(
-  event: SessionEvent,
-  match: (ref: ImageAttachmentRef) => boolean,
-): ImageAttachmentRef | undefined {
-  const data = event.data as {
-    readonly content?: unknown
-    readonly message?: { readonly content?: unknown }
-    readonly inserted?: unknown
-    readonly summary?: unknown
-    readonly rawOutput?: unknown
-  }
-  // First-party event payloads can be present without their producer plugin mounted.
-  const type: string = event.type
-  switch (type) {
-    case 'user/message':
-    case 'tool/ptc-dispatch':
-      return imageBlockIn(data.content, match)
-    case 'system/message':
-    case 'developer/message':
-    case 'tool/result':
-    case 'team/message/queued':
-      return imageBlockIn(data.message?.content, match)
-    case 'agent/inbox/spliced': {
-      const messages = data.inserted
-      if (!Array.isArray(messages)) return undefined
-      for (const message of messages as readonly unknown[]) {
-        if (typeof message !== 'object' || message === null || Array.isArray(message)) continue
-        const found = imageBlockIn((message as { readonly content?: unknown }).content, match)
-        if (found !== undefined) return found
-      }
-      return undefined
-    }
-    case 'compaction/summary':
-      return imageBlockIn(data.summary, match) ?? imageBlockIn(data.rawOutput, match)
-    case 'assistant/message': {
-      const found = imageBlockIn(data.message?.content, match)
-      if (found !== undefined) return found
-      break
-    }
-    case 'assistant/attempt': break
-    default: return undefined
-  }
-  const assistant = event as SessionEvent<'assistant/message' | 'assistant/attempt'>
-  for (const chunk of assistantStreamChunks(assistant.data.stream, 'block-end')) {
-    const found = imageBlockIn([chunk.block], match)
-    if (found !== undefined) return found
-  }
-  return undefined
-}
-
-function referencedImage(
-  events: readonly SessionEvent[],
-  attachmentId: string,
-): ImageAttachmentRef | undefined {
-  for (const event of events) {
-    const found = imageInEvent(event, ref => String(ref.attachmentId) === attachmentId)
-    if (found !== undefined) return found
-  }
-  return undefined
-}
-
-/**
- * Move a turn-granular deletion offset back past contiguous pre-turn inbox splices.
- * @param length - retained prefix length from {@link Session.deletionStart}.
- * @param inheritedEventCount - fork-inherited prefix that deletion must keep.
- * @param eventTypeAt - event type at one seq, or undefined when that seq is not loaded.
- * @returns `length`, or the first seq after the last retained non-splice event.
- */
-function retainedLengthWithoutWakeSplices(
-  length: SessionLogOffset,
-  inheritedEventCount: SessionLogOffset,
-  eventTypeAt: (seq: number) => SessionEvent['type'] | undefined,
-): SessionLogOffset {
-  let next = Number(length)
-  const inherited = Number(inheritedEventCount)
-  while (next > inherited) {
-    if (eventTypeAt(next - 1) !== 'agent/inbox/spliced') break
-    next -= 1
-  }
-  return SessionLogOffset(next)
 }

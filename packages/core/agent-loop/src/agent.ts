@@ -610,15 +610,14 @@ export class ReactLoopAgent implements Agent {
 
     // A loop instance seeds output controls from its options until it logs its
     // own header; later steps re-resolve marked defaults.
-    const persistedHeader = session.requestHeader()
+    const maxTokens = this.options.maxTokens
     // Truncation can drop the header this instance already logged.
-    if (this.requestHeaderLogged && persistedHeader === undefined) {
+    if (this.requestHeaderLogged && session.requestHeader() === undefined) {
       this.requestHeaderLogged = false
     }
-    const maxTokens = this.options.maxTokens
     const persisted: Partial<LlmCallConfig> = this.requestHeaderLogged
       // oxlint-disable-next-line typescript/no-non-null-assertion -- the instance logged the header it now folds
-      ? requestProposal(persistedHeader!)
+      ? requestProposal(session.requestHeader()!)
       : maxTokens === undefined ? {} : { maxTokens }
     const { provider: _provider, model: _model, reasoningEffort: _effort, ...controls } = persisted
     const seedConfig = deepFreeze(structuredClone({ ...controls, ...selection }))

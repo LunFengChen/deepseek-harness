@@ -1,12 +1,6 @@
-/** Projection and profile-level management for the current Cordis Loader plugin entries. */
+/** Read-only projection of the current Cordis Loader plugin entries. */
 
-import { createRequire } from 'node:module'
-import { join } from 'node:path'
 import type { Context, FiberState } from '@deepseek-ai/cordis'
-import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
-import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
-import { writeProfilePluginOverride, type DshPluginCatalogEntry } from '@x1a0f3n9/dsh-app-boot'
-import type {} from '@x1a0f3n9/dsh-app-boot'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 // Type-only: the optional agent-preset roster resolved through `ctx.get`.
 import type {} from '@x1a0f3n9/dsh-agent-preset-registry'
@@ -18,10 +12,7 @@ import type {
   AgentPresetPluginGroup,
   PluginEntryId,
   PluginFiberPhase,
-  PluginInventoryCatalogEntry,
   PluginInventoryEntry,
-  PluginInventorySetEnabledRequest,
-  PluginInventorySetEnabledValue,
   PluginInventorySnapshot,
 } from './types.ts'
 
@@ -34,42 +25,6 @@ export type * from './types.ts'
  */
 export function pluginEntryId(value: string): PluginEntryId {
   return value as PluginEntryId
-}
-
-/**
- * Resolve a catalog package's version from a bundle layer's install tree.
- * @param packageDir - bundle package directory whose `node_modules` holds the catalog plugin.
- * @param packageName - catalog `packageName`.
- * @returns the non-empty version string, or `undefined` when the package is missing or has no version.
- */
-function catalogPackageVersion(packageDir: string, packageName: string): string | undefined {
-  let manifest: { version?: unknown }
-  try {
-    manifest = createRequire(join(packageDir, 'package.json'))(`${packageName}/package.json`) as {
-      version?: unknown
-    }
-  } catch {
-    // The bundle layer may not have installed this catalog package yet.
-    return undefined
-  }
-  return typeof manifest.version === 'string' && manifest.version !== '' ? manifest.version : undefined
-}
-
-/**
- * Match a catalog Loader id to a runtime entry, including include-prefixed ids.
- * Nested trees prefix `Entry.id` with the parent entry; catalog metadata stores
- * the local `options.id`.
- * @param entries - current Loader entries, including subtree members.
- * @param catalogId - bundle catalog `entryId`.
- * @returns the matching entry, or `undefined` when it is not mounted.
- */
-function findLoaderEntry(entries: Iterable<Entry>, catalogId: string): Entry | undefined {
-  let nested: Entry | undefined
-  for (const entry of entries) {
-    if (entry.id === catalogId) return entry
-    if (nested === undefined && entry.options.id === catalogId) nested = entry
-  }
-  return nested
 }
 
 /** Runtime mirror: FiberState is a cross-package const enum. */
@@ -92,51 +47,7 @@ const FIBER_PHASE = {
   [FIBER_STATE.UNLOADING]: 'unloading',
 } as const satisfies Record<FiberState, PluginFiberPhase>
 
-/** Project profile-bundle catalog metadata onto current Loader state. */
-function catalogEntries(ctx: Context): PluginInventoryCatalogEntry[] {
-  const runtime = ctx.get('dshProfile')
-  if (runtime === undefined) return []
-  const catalog: PluginInventoryCatalogEntry[] = []
-  const seen = new Set<string>()
-  for (const layer of runtime.profile.layers) {
-    for (const plugin of layer.plugins ?? []) {
-      if (seen.has(plugin.entryId)) {
-        throw new RemoteError('gateway/bad-request', `duplicate prebundled plugin entry id ${JSON.stringify(plugin.entryId)}`, {})
-      }
-      seen.add(plugin.entryId)
-      const entry = findLoaderEntry(ctx.loader.entries(), plugin.entryId)
-      const version = catalogPackageVersion(layer.packageDir, plugin.packageName)
-      catalog.push({
-        id: plugin.id,
-        entryId: pluginEntryId(plugin.entryId),
-        packageName: plugin.packageName,
-        ...version === undefined ? {} : { version },
-        ...plugin.title === undefined ? {} : { title: plugin.title },
-        ...plugin.description === undefined ? {} : { description: plugin.description },
-        ...plugin.author === undefined ? {} : { author: plugin.author },
-        ...plugin.homepage === undefined ? {} : { homepage: plugin.homepage },
-        required: plugin.required ?? false,
-        defaultEnabled: plugin.required || plugin.defaultEnabled === true,
-        installed: entry !== undefined,
-        enabled: entry === undefined ? false : !entry.disabled,
-      })
-    }
-  }
-  return catalog
-}
-
-/** Find one profile-bundle catalog entry by its Loader id. */
-function findCatalogEntry(ctx: Context, entryId: string): DshPluginCatalogEntry | undefined {
-  const runtime = ctx.get('dshProfile')
-  if (runtime === undefined) return undefined
-  for (const layer of runtime.profile.layers) {
-    const found = layer.plugins?.find(plugin => plugin.entryId === entryId)
-    if (found !== undefined) return found
-  }
-  return undefined
-}
-
-/** Service exposing Loader state and profile-owned prebundled plugin settings. */
+/** Remote-only service exposing the Loader's current non-group entry state. */
 export class PluginInventoryGateway extends TypertRemoteService {
   static inject = ['loader']
 
@@ -158,51 +69,11 @@ export class PluginInventoryGateway extends TypertRemoteService {
    */
   @Remote('list')
   async list(): Promise<PluginInventorySnapshot> {
-    const snapshot = await readPluginInventory(this.ctx)
-    const catalog = catalogEntries(this.ctx)
-    return { ...snapshot, ...catalog.length === 0 ? {} : { catalog } }
-  }
-
-  /**
-   * Enable or disable one package-owned prebundled entry and persist the
-   * choice in the active profile manifest.
-   * @param request - catalog Loader entry id and desired enablement.
-   * @returns the effective enablement after the Loader update.
-   * @throws RemoteError when the profile is unavailable, the entry is not cataloged, or the update fails.
-   */
-  @Remote('setEnabled')
-  async setEnabled(request: PluginInventorySetEnabledRequest): Promise<PluginInventorySetEnabledValue> {
-    const runtime = this.ctx.get('dshProfile')
-    if (runtime === undefined) {
-      throw new RemoteError('gateway/internal', 'profile plugin management is unavailable in this Host', {})
-    }
-    const catalog = findCatalogEntry(this.ctx, request.entryId)
-    if (catalog === undefined) {
-      throw new RemoteError('gateway/bad-request', `plugin entry ${JSON.stringify(request.entryId)} is not prebundled in this profile`, {})
-    }
-    if (catalog.required && !request.enabled) {
-      throw new RemoteError('gateway/bad-request', `required plugin ${JSON.stringify(request.entryId)} cannot be disabled`, {})
-    }
-    const entry = findLoaderEntry(this.ctx.loader.entries(), request.entryId)
-    if (entry === undefined) {
-      throw new RemoteError('gateway/internal', `prebundled plugin ${JSON.stringify(request.entryId)} is not installed`, {})
-    }
-    const previousEnabled = !entry.disabled
-    if (previousEnabled !== request.enabled) await entry.update({ disabled: !request.enabled })
-    try {
-      writeProfilePluginOverride(runtime.binName, runtime.profile.dir, request.entryId, request.enabled)
-    } catch (error) {
-      if (previousEnabled !== request.enabled) await entry.update({ disabled: !previousEnabled })
-      throw error
-    }
-    runtime.profile.pluginOverrides = {
-      ...(runtime.profile.pluginOverrides ?? {}),
-      [request.entryId]: request.enabled,
-    }
-    return { enabled: !entry.disabled }
+    return readPluginInventory(this.ctx)
   }
 }
 
+export default PluginInventoryGateway
 
 /** Read current Loader entries and optional preset compositions.
  * @param ctx Context with the Loader service.
@@ -248,5 +119,3 @@ export async function readPluginInventory(ctx: Context): Promise<PluginInventory
   )
   return { entries, agentPresets, ...management }
 }
-
-export default PluginInventoryGateway

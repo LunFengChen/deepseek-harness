@@ -114,9 +114,6 @@ export class TokenMeter extends Service {
     ctx.on('session/event', (session) => {
       if (this.states.has(session)) this._sync(session)
     })
-    ctx.on('session/truncated', (session) => {
-      this.states.delete(session)
-    })
   }
 
   /**

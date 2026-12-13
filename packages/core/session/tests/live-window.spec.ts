@@ -55,8 +55,6 @@ describe('Session live window', () => {
         'fork boundary 2 is outside the live RAM window of session "windowed-parent"',
         'INVALID_BOUNDARY',
       ))
-    expect(() => source.truncate(source.inheritedEventCount))
-      .toThrow(/outside the live window/)
   })
 
   it('adopts a persisted restore into the live window without retaining the full log', async () => {

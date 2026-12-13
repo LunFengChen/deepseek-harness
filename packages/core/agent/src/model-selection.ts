@@ -84,6 +84,10 @@ export const modelSelectionProjectionDefinition: Required<ProjectionDefinition<'
     const pending = sameModelSelection(state.pending, lastUsed) ? null : state.pending
     return sameModelSelection(state.lastUsed, lastUsed) && pending === state.pending ? state : { lastUsed, pending }
   },
+  bootstrapWindowed: (session) => {
+    const header = session.requestHeader()
+    return header === undefined ? { lastUsed: null, pending: null } : { lastUsed: selectionOfHeader(header), pending: null }
+  },
   wire: {
     viewSchema: z.object({ lastUsed: selectionSchema, next: selectionSchema }),
     view: state => ({ lastUsed: state.lastUsed, next: state.pending ?? state.lastUsed }),

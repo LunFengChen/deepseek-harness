@@ -279,9 +279,8 @@ function cursorBefore(offset: SessionLogOffset): SessionSeqCursor {
 
 /**
  * `ctx.sessionProjections`: the projection unit table and its drive. The
- * service subscribes to `session/event` and `session/truncated`; every
- * committed event passes every registered unit's `apply` (eager drive),
- * and a truncated log rebuilds cells from the retained prefix. A changed state reference
+ * service subscribes to `session/event` once; every committed event passes
+ * every registered unit's `apply` (eager drive). A changed state reference
  * computes the next client view; the change feed is notified only when its
  * raw result changes by `Object.is`.
  * Cells build lazily — a unit registered after events flowed, or a session
@@ -326,9 +325,6 @@ export class SessionProjectionRegistry extends Service {
     })
     ctx.on('session/event', (session: Session, event: SessionEvent) => {
       this.drive(session, event)
-    })
-    ctx.on('session/truncated', (session: Session) => {
-      this.forgetSession(session)
     })
   }
 
@@ -884,10 +880,6 @@ export class SessionProjectionRegistry extends Service {
     }
   }
 
-  /** Drop cached cells after the live log shrank below their watermarks. */
-  private forgetSession(session: Session): void {
-    for (const registration of this.registrations.values()) registration.cells.delete(session)
-  }
 
   /** Whether a cell is watermarked at or past the live log end. */
   private cellPastLog(cell: UnitCell, session: Session): boolean {
@@ -1017,6 +1009,7 @@ export class SessionProjectionRegistry extends Service {
               changes.push({ key, val: value })
               for (const listener of this.listeners) {
                 listener(session, key, value, event.seq)
+              }
             }
           } else {
             views[1] = undefined

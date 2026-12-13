@@ -1183,7 +1183,7 @@ describe('the session-persistence Agent Note: AgentLoop factory create/resume', 
     const handle = await ctx2.agents.resume({ resumeSessionId: sessionId })
     expect(handle.agent.session.liveBaseSeq).toBeGreaterThan(0)
     expect(() => ctx2.sessionProjections.snapshot(handle.agent.session)).not.toThrow()
-    expect(ctx2.sessionProjections.stateOf(handle.agent.session, 'turnBoundary')?.lastTurn).toBe(turns)
+    expect(ctx2.agents.turnBoundaryOf(handle.agent.session).lastTurn).toBe(turns)
     await ctx2.fiber.dispose()
   })
 

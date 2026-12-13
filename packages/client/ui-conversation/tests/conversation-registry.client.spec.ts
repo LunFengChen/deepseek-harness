@@ -65,8 +65,6 @@ function fakeSession(): SessionFace {
     loadOlder: () => Promise.reject(new Error('unused fake Session operation')),
     consumeOlder: () => { throw new Error('unused fake Session operation') },
     loadThrough: () => Promise.reject(new Error('unused fake Session operation')),
-    deleteFrom: () => Promise.reject(new Error('unused fake Session operation')),
-    resync: () => Promise.reject(new Error('unused fake Session operation')),
     command: () => Promise.reject(new Error('unused fake Session operation')),
   }
 }

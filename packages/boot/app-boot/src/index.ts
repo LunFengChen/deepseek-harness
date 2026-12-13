@@ -19,6 +19,7 @@ import Loader, {
 import Include, { applyEntryPatches, parseEntryYaml, stringifyEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import Group from '@deepseek-ai/cordis-plugin-group'
 import { dshHomePath, dshPath, dshSessionPath, resolveDshHome } from '@x1a0f3n9/dsh-home-paths'
+import { createLaunchEnvironmentSnapshot, type LaunchEnvironmentSnapshot } from '@x1a0f3n9/dsh-launch-environment'
 export { readBundlePatches, readProfilePatches, resolveTelemetryPatch, type ProfileContext, type ProfilePnpmInvocation } from './profile-context.ts'
 export { sanitizeProfile } from './profile-sanitize.ts'
 export { getDshRuntimeVersion, evaluatePluginCompatibility, pluginCompatibilityWarning, type PluginCompatibility } from './plugin-compatibility.ts'
@@ -73,8 +74,6 @@ export {
   composeEntries,
   createRuntimeResolution,
   ProfileRuntimeResolution,
-  DEFAULT_PROFILE_BUNDLES,
-  OPTIONAL_BUNDLES,
   ensureProfilePnpmfile,
   FORK_DSH_PACKAGE_PREFIX,
   forkDshPackageName,
@@ -1313,7 +1312,7 @@ export async function boot(
     ctx.provide('dshSessionPath', dshSessionPath)
     // Fiber.update() discards the restart promise. Observe it before the
     // waterfall returns; activation audits still report the failed fiber.
-    ctx.on('internal/update', (_config, _noSave, next: () => unknown) => {
+    ctx.on('internal/update', (_resolvedConfig, next: () => unknown) => {
       void Promise.resolve(next()).catch((error: unknown) => { ctx.logger.error(error) })
     }, { global: true, prepend: true })
     await ctx.plugin(Loader)

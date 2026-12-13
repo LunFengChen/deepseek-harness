@@ -190,8 +190,6 @@
     "@x1a0f3n9/dsh-client-ui-settings-agent-loop": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings-general": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings-models": "workspace:*",
-    "@x1a0f3n9/dsh-client-ui-settings-plugin-inventory": "workspace:*",
-    "@x1a0f3n9/dsh-client-ui-settings-plugins": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings-session-log": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings-shell": "workspace:*",
     "@x1a0f3n9/dsh-client-ui-settings-subagent": "workspace:*",

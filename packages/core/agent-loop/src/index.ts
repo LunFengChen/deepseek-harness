@@ -625,6 +625,7 @@ export class AgentLoop extends Service implements AgentFactory {
         try {
           assertLive()
           await this.appendUnstoredSuffix(stored, session)
+          if (stored !== undefined) session.releaseLiveWindow()
           assertLive()
           detachSession = agent.ctx.sessions.enter(session)
           agent.ctx.sessions.announce(session)
@@ -671,14 +672,11 @@ export class AgentLoop extends Service implements AgentFactory {
   async create(id: SessionId, options: AgentOptions = {}, meta: Pick<SessionHeader, 'cwd'> = {}): Promise<Agent> {
     using preparation = SessionPreparation.create(this.runtime.ctx.sessions.prepare(id, { meta }))
     const stored = await this.createStoredSession(preparation.session)
-    const initialized = await this.initializeAgent(this.ctx, {
+    return (await this.initializeAgent(this.ctx, {
       session: preparation.session,
       stored,
       agentOptions: options,
       source: 'startup',
-    })
-    if (stored !== undefined) preparation.session.releaseLiveWindow()
-    return initialized.agent
     })).agent
   }
 
@@ -754,55 +752,6 @@ export class AgentLoop extends Service implements AgentFactory {
     })()
     this.ownership.trackWrapper(published)
     return published
-  }
-
-  /** Prepare one Agent around an acquired Session, run setup, and publish it. */
-  private async setupAndPublish(
-    ownerCtx: Context,
-    id: SessionId,
-    preparation: SessionPreparation,
-    agentOptions: AgentOptions,
-    setup: AgentSetup | undefined,
-    signal: AbortSignal | undefined,
-    source: SessionStartSource,
-    stored?: StoredSession,
-    parentAgent?: Agent,
-  ): Promise<AgentHandle> {
-    using ownedPreparation = preparation
-    const session = ownedPreparation.session
-    let prepared: PreparedAgent
-    try {
-      prepared = this.prepare(ownerCtx, id, agentOptions, session, signal, stored?.handle, parentAgent)
-    } catch (error: unknown) {
-      await stored?.handle.close().catch(() => {})
-      throw error
-    }
-    return await this.initializeAgent(prepared, async () => {
-      const setupCommit = await raceAbort(setup?.(prepared.agent.ctx, prepared.agent), prepared.signal, id)
-      setupCommit?.commit()
-      await this.appendUnstoredSuffix(stored, session)
-      if (stored !== undefined) session.releaseLiveWindow()
-      return await prepared.publish(source)
-    })
-  }
-
-  private async initializeAgent(prepared: PreparedAgent, initialize: () => Promise<AgentHandle>): Promise<AgentHandle> {
-    try {
-      return await prepared.agent.runMaintenance(async () => {
-        try {
-          return await initialize()
-        } catch (error: unknown) {
-          // Teardown owns inbox cleanup and may already have removed its projection.
-          prepared.agent.cancel({ kind: 'disposed' }, { keepInbox: true })
-          throw error
-        }
-      })
-    } catch (error: unknown) {
-      // Rollback swallows a disposal rejection (a failing final handle close):
-      // the setup failure is the primary error the caller must see.
-      await prepared.dispose().catch(() => {})
-      throw error
-    }
   }
 
   /**

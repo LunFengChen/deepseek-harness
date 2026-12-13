@@ -28,7 +28,7 @@ import type {
   StreamChunk,
   TokenUsage,
 } from '@x1a0f3n9/dsh-llm'
-import SessionStore, { Session, type SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
+import SessionStore, { Session, SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
 import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import type { ProjectionCheckpoint } from '@x1a0f3n9/dsh-session-projection'
 import TokenMeter from '@x1a0f3n9/dsh-token-meter'

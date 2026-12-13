@@ -46,7 +46,7 @@ export class HistoryController {
       const suffix = await this.readSuffix(request.address, {
         maxMessages: spec.maxMessages,
         ...request.beforeSeq === undefined ? {} : { beforeSeq: request.beforeSeq },
-        throughSeq: request.throughSeq,
+        ...request.throughSeq === undefined ? {} : { throughSeq: request.throughSeq },
         signal,
       })
       if (suffix !== undefined) return this.pageFromSuffix(request.address, suffix, spec)

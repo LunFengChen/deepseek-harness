@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION, SessionId, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import { SESSION_FORMAT_VERSION, SessionId } from '@x1a0f3n9/dsh-session'
 import type { SessionEvent } from '@x1a0f3n9/dsh-session'
 import {
   SessionAlreadyExistsError,
@@ -320,16 +320,6 @@ describe('error vocabulary', () => {
 describe('SessionPersistenceRevision', () => {
   it('brands the backend token without changing its runtime value', () => {
     expect(SessionPersistenceRevision('rev:1')).toBe('rev:1')
-  })
-})
-
-describe('SessionPersistence.truncate', () => {
-  it('rejects unless a backend overrides the rewrite primitive', async () => {
-    await expect(SessionPersistence.prototype.truncate.call(
-      {} as SessionPersistence,
-      SessionId('unsupported'),
-      SessionLogOffset(0),
-    )).rejects.toThrow(/does not support destructive session deletion/)
   })
 })
 

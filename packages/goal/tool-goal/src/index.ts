@@ -249,7 +249,6 @@ export function apply(ctx: Context, config: Config): void {
         requireDirectHuman(ctx, execution)
         const goal = ctx.goals.edit(execution.agent, ref, {
           ...hasText(args.objective) ? { objective: args.objective } : {},
-          ...hasRoundCap(args.max_goal_rounds) ? { maxGoalRounds: args.max_goal_rounds } : {},
         })
         return Promise.resolve(goalValue(goal))
       }
@@ -323,7 +322,7 @@ export function apply(ctx: Context, config: Config): void {
         ? args.blocked_reason
         : args.action === 'edit' && hasText(args.objective)
           ? args.objective
-          : args.action === 'edit' && hasRoundCap(args.max_goal_rounds) ? args.max_goal_rounds : args.goal_id,
+          : args.goal_id,
     ),
   }))
 }

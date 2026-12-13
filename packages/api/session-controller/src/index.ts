@@ -43,8 +43,6 @@ import type {
   SessionControlFrame,
   SessionCreateRequest,
   SessionCreateValue,
-  SessionDeleteFromRequest,
-  SessionDeleteFromValue,
   SessionFollowFrame,
   SessionFollowRequest,
   SessionForkRequest,
@@ -435,15 +433,6 @@ export class SessionController extends TypertRemoteService {
   }
 
   /**
-   * Rewrite one live Session to the prefix before the selected turn.
-   * @param request - Session identity and event sequence inside the turn to remove.
-   * @returns acknowledgement after durable and in-memory logs agree.
-   */
-  @Remote('deleteFrom')
-  deleteFrom(request: SessionDeleteFromRequest): Promise<SessionDeleteFromValue> {
-    return this.commands.deleteFrom(request)
-  }
-
   /**
    * Admit one prompt after explicitly resuming its Session.
    * @param request - Session identity, prompt content, source metadata, and delivery mode.

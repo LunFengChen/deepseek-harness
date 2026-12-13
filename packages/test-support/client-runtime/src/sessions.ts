@@ -191,21 +191,6 @@ export class FixtureSession implements SessionFace {
     throw new Error(`test session "${this.sessionId}": rename is not stubbed — supply it on the fixture's session face`)
   }
 
-  /**
-   * Fail-loud stub; supply `deleteFrom` on the fixture's session face to exercise it.
-   * @returns never — always throws.
-   */
-  deleteFrom(): never {
-    throw new Error(`test session "${this.sessionId}": deleteFrom is not stubbed — supply it on the fixture's session face`)
-  }
-
-  /**
-   * Fail-loud stub; supply `resync` on the fixture's session face to exercise it.
-   * @returns never — always throws.
-   */
-  resync(): never {
-    throw new Error(`test session "${this.sessionId}": resync is not stubbed — supply it on the fixture's session face`)
-  }
 }
 
 /** Catalog fixture data remains available across live Client generations. */

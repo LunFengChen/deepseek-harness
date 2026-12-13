@@ -616,7 +616,7 @@ describe('require resolution', () => {
     const primitives = { marker: 'primitives' }
     const b = bench([row('dsh-context')], {
       'dsh-context': req => ({ dep: req('@x1a0f3n9/dsh-client-ui-primitives') }),
-    }, { seed: { '@x1a0f3n9/dsh-client-ui-primitives': primitives } })
+    }, { seed: [{ id: '@x1a0f3n9/dsh-client-ui-primitives', factory: () => primitives }] })
     const exports = await b.loader.import('dsh-context', '', {})
     expect((exports as { dep: unknown }).dep).toBe(primitives)
     expect(await b.loader.import('@x1a0f3n9/dsh-client-ui-primitives', '', {})).toBe(primitives)

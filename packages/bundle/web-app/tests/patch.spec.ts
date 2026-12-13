@@ -8,8 +8,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import * as yaml from 'js-yaml'
-import { entryListSchema } from '@deepseek-ai/cordis-plugin-include'
+import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 
 describe('dsh-web-app bundle', () => {
   it('mounts search-pool as an xfdsh prebundled plugin and overlays the web search provider', () => {
@@ -38,9 +37,8 @@ describe('dsh-web-app bundle', () => {
       ]),
     )
 
-    const parsed = yaml.load(
+    const parsed = parseEntryYaml(
       readFileSync(resolve(root, './cordis.patch.yml'), 'utf8'),
-      { schema: entryListSchema },
     )
     expect(Array.isArray(parsed)).toBe(true)
     const overlays = (parsed as { id?: string; config?: Record<string, unknown> }[])

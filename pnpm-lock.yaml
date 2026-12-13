@@ -108,8 +108,6 @@ overrides:
   '@deepseek-ai/dsh-client-ui-settings-agent-loop': workspace:@x1a0f3n9/dsh-client-ui-settings-agent-loop@*
   '@deepseek-ai/dsh-client-ui-settings-general': workspace:@x1a0f3n9/dsh-client-ui-settings-general@*
   '@deepseek-ai/dsh-client-ui-settings-models': workspace:@x1a0f3n9/dsh-client-ui-settings-models@*
-  '@deepseek-ai/dsh-client-ui-settings-plugin-inventory': workspace:@x1a0f3n9/dsh-client-ui-settings-plugin-inventory@*
-  '@deepseek-ai/dsh-client-ui-settings-plugins': workspace:@x1a0f3n9/dsh-client-ui-settings-plugins@*
   '@deepseek-ai/dsh-client-ui-settings-session-log': workspace:@x1a0f3n9/dsh-client-ui-settings-session-log@*
   '@deepseek-ai/dsh-client-ui-settings-shell': workspace:@x1a0f3n9/dsh-client-ui-settings-shell@*
   '@deepseek-ai/dsh-client-ui-settings-subagent': workspace:@x1a0f3n9/dsh-client-ui-settings-subagent@*
@@ -518,8 +516,6 @@ overrides:
   '@x1a0f3n9/dsh-client-ui-settings-agent-loop': workspace:@x1a0f3n9/dsh-client-ui-settings-agent-loop@*
   '@x1a0f3n9/dsh-client-ui-settings-general': workspace:@x1a0f3n9/dsh-client-ui-settings-general@*
   '@x1a0f3n9/dsh-client-ui-settings-models': workspace:@x1a0f3n9/dsh-client-ui-settings-models@*
-  '@x1a0f3n9/dsh-client-ui-settings-plugin-inventory': workspace:@x1a0f3n9/dsh-client-ui-settings-plugin-inventory@*
-  '@x1a0f3n9/dsh-client-ui-settings-plugins': workspace:@x1a0f3n9/dsh-client-ui-settings-plugins@*
   '@x1a0f3n9/dsh-client-ui-settings-session-log': workspace:@x1a0f3n9/dsh-client-ui-settings-session-log@*
   '@x1a0f3n9/dsh-client-ui-settings-shell': workspace:@x1a0f3n9/dsh-client-ui-settings-shell@*
   '@x1a0f3n9/dsh-client-ui-settings-subagent': workspace:@x1a0f3n9/dsh-client-ui-settings-subagent@*
@@ -4175,12 +4171,6 @@ importers:
       '@x1a0f3n9/dsh-client-ui-settings-models':
         specifier: workspace:@x1a0f3n9/dsh-client-ui-settings-models@*
         version: link:../../client/ui-settings-models
-      '@x1a0f3n9/dsh-client-ui-settings-plugin-inventory':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-settings-plugin-inventory@*
-        version: link:../../client/ui-settings-plugin-inventory
-      '@x1a0f3n9/dsh-client-ui-settings-plugins':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-settings-plugins@*
-        version: link:../../client/ui-settings-plugins
       '@x1a0f3n9/dsh-client-ui-settings-session-log':
         specifier: workspace:@x1a0f3n9/dsh-client-ui-settings-session-log@*
         version: link:../../client/ui-settings-session-log
@@ -7633,84 +7623,6 @@ importers:
       '@x1a0f3n9/dsh-util-text-search':
         specifier: workspace:@x1a0f3n9/dsh-util-text-search@*
         version: link:../../util/text-search
-      '@x1a0f3n9/dsh-util-values':
-        specifier: workspace:@x1a0f3n9/dsh-util-values@*
-        version: link:../../util/values
-      react:
-        specifier: ^18.2.0
-        version: 18.3.1
-
-  packages/client/ui-settings-plugin-inventory:
-    devDependencies:
-      '@deepseek-ai/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-      '@testing-library/react':
-        specifier: ^16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@x1a0f3n9/dsh-agent-preset-registry':
-        specifier: workspace:@x1a0f3n9/dsh-agent-preset-registry@*
-        version: link:../../preset/agent-preset-registry
-      '@x1a0f3n9/dsh-api-remotes':
-        specifier: workspace:@x1a0f3n9/dsh-api-remotes@*
-        version: link:../../api/remotes
-      '@x1a0f3n9/dsh-client-locale':
-        specifier: workspace:@x1a0f3n9/dsh-client-locale@*
-        version: link:../locale
-      '@x1a0f3n9/dsh-client-modules':
-        specifier: workspace:@x1a0f3n9/dsh-client-modules@*
-        version: link:../modules
-      '@x1a0f3n9/dsh-client-store':
-        specifier: workspace:@x1a0f3n9/dsh-client-store@*
-        version: link:../store
-      '@x1a0f3n9/dsh-client-test-runtime':
-        specifier: workspace:@x1a0f3n9/dsh-client-test-runtime@*
-        version: link:../../test-support/client-runtime
-      '@x1a0f3n9/dsh-client-ui-agent-preset':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-agent-preset@*
-        version: link:../ui-agent-preset
-      '@x1a0f3n9/dsh-client-ui-primitives':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-primitives@*
-        version: link:../ui-primitives
-      '@x1a0f3n9/dsh-client-ui-renderer':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-renderer@*
-        version: link:../ui-renderer
-      '@x1a0f3n9/dsh-client-ui-settings':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-settings@*
-        version: link:../ui-settings
-      '@x1a0f3n9/dsh-client-ui-slots':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-slots@*
-        version: link:../ui-slots
-      '@x1a0f3n9/dsh-package-manifest':
-        specifier: workspace:@x1a0f3n9/dsh-package-manifest@*
-        version: link:../../util/package-manifest
-      react:
-        specifier: ^18.2.0
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.2.0
-        version: 18.3.1(react@18.3.1)
-
-  packages/client/ui-settings-plugins:
-    devDependencies:
-      '@deepseek-ai/cordis':
-        specifier: workspace:~
-        version: link:../../../vendor/cordis
-      '@x1a0f3n9/dsh-client-locale':
-        specifier: workspace:@x1a0f3n9/dsh-client-locale@*
-        version: link:../locale
-      '@x1a0f3n9/dsh-client-test-runtime':
-        specifier: workspace:@x1a0f3n9/dsh-client-test-runtime@*
-        version: link:../../test-support/client-runtime
-      '@x1a0f3n9/dsh-client-ui-renderer':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-renderer@*
-        version: link:../ui-renderer
-      '@x1a0f3n9/dsh-client-ui-settings':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-settings@*
-        version: link:../ui-settings
-      '@x1a0f3n9/dsh-client-ui-slots':
-        specifier: workspace:@x1a0f3n9/dsh-client-ui-slots@*
-        version: link:../ui-slots
       '@x1a0f3n9/dsh-util-values':
         specifier: workspace:@x1a0f3n9/dsh-util-values@*
         version: link:../../util/values

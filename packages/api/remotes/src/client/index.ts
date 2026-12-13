@@ -63,11 +63,7 @@ export type {
   MarketQuery, MarketSearchResult, MarketSort, PluginDetail, PluginDetailDocumentId, PluginDetailOrigin,
 } from '@x1a0f3n9/dsh-plugin-market/types'
 export type { PluginInventorySnapshot } from '@x1a0f3n9/dsh-host-plugin-inventory/types'
-export type {
-  PluginInventoryCatalogEntry,
-  PluginInventorySetEnabledRequest,
-  PluginInventorySetEnabledValue,
-} from '@x1a0f3n9/dsh-host-plugin-inventory/types'
+export type {} from '@x1a0f3n9/dsh-host-plugin-inventory/types'
 export type {} from '@x1a0f3n9/dsh-agent-preset-registry/remote'
 export type {} from '@x1a0f3n9/dsh-user-questions/remote'
 export type {} from '@x1a0f3n9/dsh-commands/remote'

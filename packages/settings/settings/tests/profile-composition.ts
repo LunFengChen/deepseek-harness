@@ -1,7 +1,6 @@
 /** Mount source modules through a real profile, patch file, and reload coordinator. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import yaml from 'js-yaml'
 import { vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
 import { parseEntryYaml, stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
