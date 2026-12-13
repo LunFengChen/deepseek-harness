@@ -3,11 +3,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
+import { SESSION_FORMAT_VERSION, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
+import DeepSeekLlmApiExtensionRegistry from '@x1a0f3n9/dsh-deepseek-llm-api-extensions'
 import LlmRuntime, {
   AssistantStreamAccumulator,
   BlockAssembler,
@@ -19,7 +19,7 @@ import LlmRuntime, {
   LlmAdapter,
   StreamChunk,
   type ToolResultMessage,
-} from '@deepseek-ai/dsh-llm'
+} from '@x1a0f3n9/dsh-llm'
 import {
   type Config,
   type ReplayEntry,
@@ -37,7 +37,7 @@ import {
   resolveScriptedEntry,
 } from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-deepseek-llm-api-extensions/types' {
+declare module '@x1a0f3n9/dsh-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiExtensionMap {
     test_replay: { readonly version: 1 }
   }
@@ -233,8 +233,8 @@ async function drain(iter: AsyncIterable<StreamChunk>): Promise<StreamChunk[]> {
 describe('Session format package parity', () => {
   it('refuses catalog and Session version skew at module load', async () => {
     vi.resetModules()
-    vi.doMock('@deepseek-ai/dsh-session-format-catalog', async (importOriginal) => {
-      const actual = await importOriginal<typeof import('@deepseek-ai/dsh-session-format-catalog')>()
+    vi.doMock('@x1a0f3n9/dsh-session-format-catalog', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('@x1a0f3n9/dsh-session-format-catalog')>()
       return {
         ...actual,
         sessionFormatCatalog: {
@@ -247,7 +247,7 @@ describe('Session format package parity', () => {
       await expect(import('../src/index.ts'))
         .rejects.toThrow(`format catalog v${SESSION_FORMAT_VERSION + 1} does not match Session v${SESSION_FORMAT_VERSION}`)
     } finally {
-      vi.doUnmock('@deepseek-ai/dsh-session-format-catalog')
+      vi.doUnmock('@x1a0f3n9/dsh-session-format-catalog')
       vi.resetModules()
     }
   })
@@ -256,8 +256,8 @@ describe('Session format package parity', () => {
 describe('fixture format diagnostics', () => {
   it('attaches the header line to a restore-construction failure', async () => {
     vi.resetModules()
-    vi.doMock('@deepseek-ai/dsh-session-format-catalog', async (importOriginal) => {
-      const actual = await importOriginal<typeof import('@deepseek-ai/dsh-session-format-catalog')>()
+    vi.doMock('@x1a0f3n9/dsh-session-format-catalog', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('@x1a0f3n9/dsh-session-format-catalog')>()
       return {
         ...actual,
         createSessionFormatCatalogWithChildren: () => ({
@@ -275,15 +275,15 @@ describe('fixture format diagnostics', () => {
       expect(() => replay.parseSessionLog(sessionJsonl([])))
         .toThrow('session snapshot line 1: decoder exploded')
     } finally {
-      vi.doUnmock('@deepseek-ai/dsh-session-format-catalog')
+      vi.doUnmock('@x1a0f3n9/dsh-session-format-catalog')
       vi.resetModules()
     }
   })
 
   it('attaches the header line to a restore-finalization failure', async () => {
     vi.resetModules()
-    vi.doMock('@deepseek-ai/dsh-session-format-catalog', async (importOriginal) => {
-      const actual = await importOriginal<typeof import('@deepseek-ai/dsh-session-format-catalog')>()
+    vi.doMock('@x1a0f3n9/dsh-session-format-catalog', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('@x1a0f3n9/dsh-session-format-catalog')>()
       return {
         ...actual,
         createSessionFormatCatalogWithChildren: () => ({
@@ -306,15 +306,15 @@ describe('fixture format diagnostics', () => {
       expect(() => replay.parseSessionLog(sessionJsonl([])))
         .toThrow('session snapshot line 1: Session event 99 restore finalization failed')
     } finally {
-      vi.doUnmock('@deepseek-ai/dsh-session-format-catalog')
+      vi.doUnmock('@x1a0f3n9/dsh-session-format-catalog')
       vi.resetModules()
     }
   })
 
   it('falls back to the header when a source-range diagnostic has no matching physical prefix', async () => {
     vi.resetModules()
-    vi.doMock('@deepseek-ai/dsh-session-format-catalog', async (importOriginal) => {
-      const actual = await importOriginal<typeof import('@deepseek-ai/dsh-session-format-catalog')>()
+    vi.doMock('@x1a0f3n9/dsh-session-format-catalog', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('@x1a0f3n9/dsh-session-format-catalog')>()
       return {
         ...actual,
         createSessionFormatCatalogWithChildren: () => ({
@@ -337,15 +337,15 @@ describe('fixture format diagnostics', () => {
       expect(() => replay.parseSessionLog(sessionJsonl([])))
         .toThrow('session snapshot line 1: sourceEventSeqs synthetic unmatched failure')
     } finally {
-      vi.doUnmock('@deepseek-ai/dsh-session-format-catalog')
+      vi.doUnmock('@x1a0f3n9/dsh-session-format-catalog')
       vi.resetModules()
     }
   })
 
   it('maps a non-Error row failure to its physical row', async () => {
     vi.resetModules()
-    vi.doMock('@deepseek-ai/dsh-session-format-catalog', async (importOriginal) => {
-      const actual = await importOriginal<typeof import('@deepseek-ai/dsh-session-format-catalog')>()
+    vi.doMock('@x1a0f3n9/dsh-session-format-catalog', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('@x1a0f3n9/dsh-session-format-catalog')>()
       let row = 0
       return {
         ...actual,
@@ -374,7 +374,7 @@ describe('fixture format diagnostics', () => {
       expect(() => replay.parseSessionLog(sessionJsonl(events)))
         .toThrow('session snapshot line 3: row decoder exploded')
     } finally {
-      vi.doUnmock('@deepseek-ai/dsh-session-format-catalog')
+      vi.doUnmock('@x1a0f3n9/dsh-session-format-catalog')
       vi.resetModules()
     }
   })
@@ -388,8 +388,8 @@ describe('fixture format diagnostics', () => {
     ['out-of-range logical event', 'Session event 99 is malformed', 1],
   ])('maps a %s finalization diagnostic to its source line', async (_label, message, line) => {
     vi.resetModules()
-    vi.doMock('@deepseek-ai/dsh-session-format-catalog', async (importOriginal) => {
-      const actual = await importOriginal<typeof import('@deepseek-ai/dsh-session-format-catalog')>()
+    vi.doMock('@x1a0f3n9/dsh-session-format-catalog', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('@x1a0f3n9/dsh-session-format-catalog')>()
       return {
         ...actual,
         createSessionFormatCatalogWithChildren: () => ({
@@ -411,7 +411,7 @@ describe('fixture format diagnostics', () => {
       expect(() => replay.parseSessionLog(sessionJsonl([event])))
         .toThrow(`session snapshot line ${line}: ${message}`)
     } finally {
-      vi.doUnmock('@deepseek-ai/dsh-session-format-catalog')
+      vi.doUnmock('@x1a0f3n9/dsh-session-format-catalog')
       vi.resetModules()
     }
   })
@@ -428,7 +428,7 @@ describe('parseSessionLog', () => {
       message: {
         id: expect.stringMatching(/^v2-to-v3-system-/) as unknown,
         role: 'system',
-        source: { kind: 'plugin', plugin: '@deepseek-ai/dsh-system-prompt' },
+        source: { kind: 'plugin', plugin: '@x1a0f3n9/dsh-system-prompt' },
         content: [],
       },
     },

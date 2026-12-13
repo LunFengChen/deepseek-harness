@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import { buildForkSeed, SessionLogOffset, type SessionHeaderMeta, type SessionId } from '@deepseek-ai/dsh-session'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createLiveSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { MessageId } from '@x1a0f3n9/dsh-llm/types'
+import { buildForkSeed, SessionLogOffset, type SessionHeaderMeta, type SessionId } from '@x1a0f3n9/dsh-session'
+import { remoteMethods } from '@x1a0f3n9/dsh-typert-protocol'
 import MessageFeedbackService from '../src/index.ts'
 import type {
   MessageFeedbackItem,

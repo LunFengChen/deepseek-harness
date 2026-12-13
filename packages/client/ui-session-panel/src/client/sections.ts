@@ -1,7 +1,7 @@
 /** Projection of custom section slot registrations and registered activities into the unified panel roster, in the reader's order. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import { resolveSlotLabel, type StoredEntry } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { createSnapshotStore, type ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import { resolveSlotLabel, type StoredEntry } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { SessionPanelActivity } from './activities.ts'
 import type { SessionPanelSection } from './slots.ts'
 

@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@x1a0f3n9/dsh-client-test-runtime'
+import { createDocumentPortal } from '@x1a0f3n9/dsh-client-ui-renderer/src/client/document-portal.tsx'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { allowAllAccess, makeTranslate, RemoteError, sessionSnapshot } from '@deepseek-ai/dsh-client-test-runtime'
+import { allowAllAccess, makeTranslate, RemoteError, sessionSnapshot } from '@x1a0f3n9/dsh-client-test-runtime'
 import type {
   SessionListState, SessionSummary, SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SubagentAddress, SubagentCatalogEntry } from '@deepseek-ai/dsh-subagent/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
+} from '@x1a0f3n9/dsh-api-session-controller/client'
+import type { SubagentAddress, SubagentCatalogEntry } from '@x1a0f3n9/dsh-subagent/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { SessionStatusSnapshot } from '@x1a0f3n9/dsh-client-ui-session-status/client'
 import { SubagentHeaderLineage, type SubagentHeaderLineageProps } from '../src/client/SubagentHeaderLineage.tsx'
 import {
   CatalogTree, deriveCatalogs, levelPreparer, subagentActivities,

@@ -1,5 +1,5 @@
 /**
- * `fileOperation` and `fileOperations` with a caller-supplied machine. `@deepseek-ai/dsh-fs-local` runs every
+ * `fileOperation` and `fileOperations` with a caller-supplied machine. `@x1a0f3n9/dsh-fs-local` runs every
  * `FileSystem` operation through them, so its tests cover the file rules; these cover the defaults a caller leaves to
  * the module, machine answers a test host may not produce, such as a permission denial, a symbolic link or a FIFO,
  * and the result bound and write sandbox that an execution host's run supplies.
@@ -9,11 +9,11 @@ import * as fs from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import * as path from 'node:path'
 import { describe, expect, it, vi, type TestContext } from 'vitest'
-import { FsTargetKey } from '@deepseek-ai/dsh-fs'
+import { FsTargetKey } from '@x1a0f3n9/dsh-fs'
 import {
   fileOperation, fileOperationError, fileOperations,
   type FileOperationEnv, type FileOperationHooks, type FileOperationRequest, type FileOperationRunner,
-} from '@deepseek-ai/dsh-util-file-operations'
+} from '@x1a0f3n9/dsh-util-file-operations'
 
 /** A directory owned by one test and removed when it finishes. */
 async function testDirectory(context: TestContext): Promise<string> {

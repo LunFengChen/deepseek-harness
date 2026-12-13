@@ -3,10 +3,10 @@ import { createRef, useCallback, useMemo, useRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react'
 import { useTextInteraction } from '../src/client/chat/text-interaction.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { TextInteractionBinding } from '../src/client/chat/text-interaction.ts'
-import type { TextInteractionGesture, TextInteractionRequest } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { TextInteractionGesture, TextInteractionRequest } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const rect = (left: number, top: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height)
 let selectionRect = rect(100, 120, 40, 20)

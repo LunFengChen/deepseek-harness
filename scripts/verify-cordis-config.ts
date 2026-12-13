@@ -41,7 +41,7 @@ const appOverlayFiles = new Set([
 const metadataFields = ['id', 'name', 'group', 'inject', 'intercept', 'isolate'] as const
 
 /** The adaptive directory picker package (mounts a backend row at boot). */
-const CHOOSER_PACKAGE = '@deepseek-ai/dsh-host-directory-picker-auto'
+const CHOOSER_PACKAGE = '@x1a0f3n9/dsh-host-directory-picker-auto'
 
 /**
  * The packages the chooser mounts by runtime string (mirror of its exported
@@ -52,8 +52,8 @@ const CHOOSER_PACKAGE = '@deepseek-ai/dsh-host-directory-picker-auto'
  * are ordinary roster rows the yml scan already sees.
  */
 const CHOOSER_BACKEND_PACKAGES = [
-  '@deepseek-ai/dsh-host-directory-picker-native',
-  '@deepseek-ai/dsh-host-directory-picker-browse',
+  '@x1a0f3n9/dsh-host-directory-picker-native',
+  '@x1a0f3n9/dsh-host-directory-picker-browse',
 ]
 /** The shipped compositions that mount agent presets: bundle package directories in layer order. */
 const PRESET_COMPOSITIONS: readonly (readonly string[])[] = [
@@ -210,8 +210,8 @@ export function exclusivePlaneRowIds(rows: unknown): Set<string> {
     }
     if (!isRecord(value)) return
     if (typeof value.id === 'string' && typeof value.name === 'string'
-      && value.name !== '@deepseek-ai/dsh-tool-registry-native'
-      && value.name !== '@deepseek-ai/dsh-tool-registry-ptc') ids.add(value.id)
+      && value.name !== '@x1a0f3n9/dsh-tool-registry-native'
+      && value.name !== '@x1a0f3n9/dsh-tool-registry-ptc') ids.add(value.id)
     walk(value.insert)
     if (isCordisGroupEntry(value)) walk(value.config)
   }

@@ -1,7 +1,7 @@
 /**
  * The shared file operations run on this machine with its native publication hooks, plus the local-only windowed and
  * streamed reads. Streams decode incrementally, so they apply the text rules of {@link fileOperation} chunk by chunk.
- * @module @deepseek-ai/dsh-fs-local/fsio
+ * @module @x1a0f3n9/dsh-fs-local/fsio
  */
 
 import { randomUUID } from 'node:crypto'
@@ -10,11 +10,11 @@ import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import { basename } from 'node:path'
 import { homedir } from 'node:os'
-import { FsError, type FsTargetKey, fsErrorFromErrno } from '@deepseek-ai/dsh-fs'
+import { FsError, type FsTargetKey, fsErrorFromErrno } from '@x1a0f3n9/dsh-fs'
 import {
   fileOperation, fileOperationError,
   type FileOperationHooks, type FileOperationRequest, type FileOperationResults,
-} from '@deepseek-ai/dsh-util-file-operations'
+} from '@x1a0f3n9/dsh-util-file-operations'
 import { copyFileDaclWin32, replaceFileWin32 } from './win32.ts'
 
 /** A resolved local path: the absolute path shown to callers and its realpath identity. */

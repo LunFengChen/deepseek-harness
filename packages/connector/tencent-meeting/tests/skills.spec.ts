@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { renderSkillContent } from '@deepseek-ai/dsh-skill'
+import { renderSkillContent } from '@x1a0f3n9/dsh-skill'
 import { expect, it } from 'vitest'
 
 const entry = fileURLToPath(new URL('../skills/tencent-meeting/', import.meta.url))

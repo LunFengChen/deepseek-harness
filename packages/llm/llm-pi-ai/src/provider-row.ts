@@ -7,7 +7,7 @@
  *
  * ```yaml
  * - id: llm-pi-ai-team-gateway
- *   name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+ *   name: '@x1a0f3n9/dsh-llm-pi-ai/provider'
  *   config:
  *     provider: team-gateway
  *     displayName: Team Gateway
@@ -23,12 +23,12 @@
  * A row and the adapter row's dict, or several rows, may name one route; the declaration that comes last in the
  * composed entry list is the one in effect, and the dict takes the position of the adapter's row.
  *
- * @module @deepseek-ai/dsh-llm-pi-ai/provider
+ * @module @x1a0f3n9/dsh-llm-pi-ai/provider
  */
 import type { Context } from '@deepseek-ai/cordis'
 
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@x1a0f3n9/dsh-settings'
 import { ProviderConfig, resolveProfiles, rowProfile } from './config.ts'
 import type { ProviderRowConfig } from './config.ts'
 import type {} from './registry.ts'

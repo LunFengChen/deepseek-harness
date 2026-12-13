@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type {
   ChangeRequestRef, ForgeCommentId, ForgeFailure, ForgeReviewData, ForgeReviewId, ForgeReviewWrite, ForgeReviewWriteResult, ForgeThreadId,
-} from '@deepseek-ai/dsh-experimental-forge'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+} from '@x1a0f3n9/dsh-experimental-forge'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import ForgePanelController from '../src/index.ts'
 import type { ForgePanelState } from '../src/index.ts'
 import { bench, follow, git, pullUrl, repository, scratch, shellTurn } from './harness.ts'
 import type { Bench, Follower } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createLiveSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
 
 const cleanups: (() => Promise<void>)[] = []
 

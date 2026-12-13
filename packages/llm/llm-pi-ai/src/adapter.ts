@@ -47,7 +47,7 @@ import {
   offloadedImageText,
   requestImageHandleText,
   textOnlyImageText,
-} from '@deepseek-ai/dsh-llm'
+} from '@x1a0f3n9/dsh-llm'
 import type {
   GenerateOptions,
   ImageAttachmentAccess,
@@ -60,10 +60,10 @@ import type {
   ResolvedRetryPolicy,
   StreamChunk,
   ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import type { AttachmentStore, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { idleWatchdog, timeoutOf } from '@deepseek-ai/dsh-timeout'
+} from '@x1a0f3n9/dsh-llm'
+import type { AttachmentStore, ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { idleWatchdog, timeoutOf } from '@x1a0f3n9/dsh-timeout'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { requestImageTarget, toPiContext } from './context.ts'
 import { resolveImageRequestBudget } from './image-policy.ts'

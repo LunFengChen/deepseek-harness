@@ -1,8 +1,8 @@
 /** Check, sign-in, and sign-out of the dws account that the user's terminal shares, as the operations `ctx.cliAccounts` runs. */
 
 import z from 'zod'
-import type { CliOperationControl } from '@deepseek-ai/dsh-cli-account/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { CliOperationControl } from '@x1a0f3n9/dsh-cli-account/types'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type { DingtalkAccountState, DingtalkCommand, DingtalkOperationKind, DingtalkPhase } from './types.ts'
 
 /** `auth login --no-browser` prints the authorization link alone on an indented stderr line. */

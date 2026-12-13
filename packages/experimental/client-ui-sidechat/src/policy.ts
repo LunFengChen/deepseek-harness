@@ -4,7 +4,7 @@
  * and withdrawing that guidance once a non-side conversation branches from it.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import type {} from '@x1a0f3n9/dsh-system-prompt'
 
 const SIDECHAT_SECTION_NAME = 'sidechat:policy'
 

@@ -1,13 +1,13 @@
 /**
  * Internal Landlock and Seatbelt profile builders for the local sandbox
- * provider; `@deepseek-ai/dsh-util-bwrap` builds the bwrap profile.
+ * provider; `@x1a0f3n9/dsh-util-bwrap` builds the bwrap profile.
  *
- * @module @deepseek-ai/dsh-sandbox-local/profiles
+ * @module @x1a0f3n9/dsh-sandbox-local/profiles
  */
 
 import { grantArgs as landlockGrantArgs } from '@deepseek-ai/node-addon-system/landlock-run'
-import { workspaceWritableRoots, writableRoots } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
+import { workspaceWritableRoots, writableRoots } from '@x1a0f3n9/dsh-sandbox'
+import type { SandboxPolicy } from '@x1a0f3n9/dsh-sandbox'
 
 /**
  * Build the Landlock launcher grants for one file-effect policy.
@@ -32,7 +32,7 @@ function sbplString(path: string): string {
  * workspace-owned writable roots (workspace plus explicit extra directories)
  * come from the shared {@link writableRoots} helper (canonical, deduplicated)
  * so the Seatbelt grant and the in-process fs fence
- * (`@deepseek-ai/dsh-fs-sandbox`) can never drift apart; the helper adds the
+ * (`@x1a0f3n9/dsh-fs-sandbox`) can never drift apart; the helper adds the
  * documented Seatbelt temp areas.
  * @param policy - file-effect policy to express as an SBPL profile.
  * @returns sandbox-exec arguments before the trailing separator and command argv.

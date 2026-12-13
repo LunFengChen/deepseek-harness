@@ -1,6 +1,6 @@
 /** Per-test Context setup shared by the Session Store suites. */
 import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { onTestFinished } from 'vitest'
 import SessionStore from '../src/index.ts'
 

@@ -7,7 +7,7 @@ import { OfficeInput } from '../src/client/input.ts'
 import { usePreviewInteraction } from '../src/client/usePreviewInteraction.tsx'
 import { useOfficeSelection } from '../src/client/useOfficeSelection.tsx'
 import type { OfficeInteractionContext } from '../src/client/interaction.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { OfficeDocumentId } from '../src/types.ts'
 
 const cases = [

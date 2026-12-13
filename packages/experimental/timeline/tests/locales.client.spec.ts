@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
 import { describe, expect, it } from 'vitest'
 import { dictionaries, en } from '../src/client/locales.ts'
 

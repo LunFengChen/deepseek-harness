@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { connect } from 'node:net'
 import { Context } from '@deepseek-ai/cordis'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type { PeerScope } from '@x1a0f3n9/dsh-typert-protocol'
 import { expect, it, onTestFinished } from 'vitest'
 import WebServer from '../src/index.ts'
 

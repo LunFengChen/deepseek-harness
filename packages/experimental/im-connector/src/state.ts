@@ -1,6 +1,6 @@
 /** The `im_connector` storage domain: one record per bot. Secrets are credential records, never stored here. */
 import { z } from 'zod'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
+import { defineDomain, domainTable, type Domain } from '@x1a0f3n9/dsh-storage-domain'
 import type { ImBot, ImBotId } from './types.ts'
 
 /** Stored text of a bot id: the brand is re-applied at the read boundary. */

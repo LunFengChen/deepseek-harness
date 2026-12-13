@@ -21,27 +21,27 @@
  *
  * See packages/plan/plan-mode/README.md.
  *
- * @module @deepseek-ai/dsh-plan-mode
+ * @module @x1a0f3n9/dsh-plan-mode
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { UserQuestionError, type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
-import type { CommandDefinitionId, CommandId } from '@deepseek-ai/dsh-commands'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { Agent, PreStepDecision } from '@x1a0f3n9/dsh-agent'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
+import type { Session, UserMessage } from '@x1a0f3n9/dsh-session'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@x1a0f3n9/dsh-tools'
+import { AgentToolRegistry } from '@x1a0f3n9/dsh-tools/pipeline'
+import { UserQuestionError, type AskUserQuestionAnswer } from '@x1a0f3n9/dsh-user-questions'
+import type { CommandDefinitionId, CommandId } from '@x1a0f3n9/dsh-commands'
+import type {} from '@x1a0f3n9/dsh-agent-preset-registry'
+import type {} from '@x1a0f3n9/dsh-session-projection'
+import type { ProjectionDefinition, ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
 import { PlanModeError } from './error.ts'
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
   }
@@ -49,7 +49,7 @@ declare module '@deepseek-ai/dsh-llm' {
 export type * from './types.ts'
 export { PlanModeError, type PlanModeErrorCode } from './error.ts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@x1a0f3n9/dsh-session/types' {
   interface SessionEventMap {
     /**
      * Whether plan mode is in force from this point on: log-only, non-surface,
@@ -263,7 +263,7 @@ export class PlanModeController extends Service {
     // The command child activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-plan-mode'),
+        definitionId: brandString<CommandDefinitionId>('@x1a0f3n9/dsh-plan-mode'),
         name: 'plan',
         description: 'Enter or leave plan mode',
         input: { hint: '[off|message]', attachments: true },

@@ -1,9 +1,9 @@
 /** Provider, language, and external-service disclosure on the Plugins page. */
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-plugin-manager/client'
 import { useCallback, useEffect, useId } from 'react'
-import type { TranslationProvider } from '@deepseek-ai/dsh-experimental-translator/types'
-import { Button, SettingsForm, SettingsValueField, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { TranslationProvider } from '@x1a0f3n9/dsh-experimental-translator/types'
+import { Button, SettingsForm, SettingsValueField, Tag } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { NS, formLabels } from './locales.ts'
 import type { TranslationFormInjected } from './preferences-form.ts'
 import css from './Translation.module.css'

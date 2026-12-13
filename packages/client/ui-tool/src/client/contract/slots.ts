@@ -1,18 +1,18 @@
 /** Tool UI slot declarations and their composed component props. */
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, SessionIdOf,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { RemoteHostFacts } from '@x1a0f3n9/dsh-api-remotes/client'
 import type {
   OpenFileOptions, PreparingToolCall, StartedToolCall,
   ToolResultNode, UseDisclosure,
-} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { MessageImageLoader, MessageImageSource } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { AskUserQuestionAnswerItem, AskUserQuestionItem } from '@deepseek-ai/dsh-user-questions/types'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
+} from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type { MessageImageLoader, MessageImageSource } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type { AskUserQuestionAnswerItem, AskUserQuestionItem } from '@x1a0f3n9/dsh-user-questions/types'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
 import type { ToolFileInjected } from '../tool/file-menu.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     /**
      * Key by wire name, including custom tools; a typo never renders. Unclaimed keys use the generic row.

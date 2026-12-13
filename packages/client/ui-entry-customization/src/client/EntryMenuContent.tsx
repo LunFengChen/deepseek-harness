@@ -2,9 +2,9 @@
 import { useCallback } from 'react'
 import {
   Button, IconCheckOutlineRegular, IconPinOutlineRegular, IconPluginPinwheelOutlineRegular, IconPlusOutlineRegular, MenuItemButton, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar/client'
 import css from './EntryMenu.module.css'
 
 /** Navigation region whose More menu hosts one registration. */

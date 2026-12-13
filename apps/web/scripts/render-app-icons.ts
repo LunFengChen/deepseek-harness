@@ -13,7 +13,7 @@
  * the tile's own gradient to the edges, so no platform mask meets a seam.
  *
  * The committed PNGs are the output; rerun
- * `pnpm --filter @deepseek-ai/dsh-web-frontend run render:app-icons` after the
+ * `pnpm --filter @x1a0f3n9/dsh-web-frontend run render:app-icons` after the
  * tile artwork changes.
  * @module render-app-icons
  */
@@ -21,7 +21,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 
 /** Vector source owned by the desktop application; 1104 units square with the tile inset. */
 export const TILE_SOURCE = fileURLToPath(new URL('../../desktop/resources/icon.svg', import.meta.url))

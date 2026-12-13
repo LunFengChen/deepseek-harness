@@ -1,7 +1,7 @@
 /** Installed provider defaults for configuration surfaces. */
 
 import type { Provider } from '@earendil-works/pi-ai'
-import type { LlmConfigurableProvider } from '@deepseek-ai/dsh-llm'
+import type { LlmConfigurableProvider } from '@x1a0f3n9/dsh-llm'
 import { PROVIDER_DATA } from './provider-data.generated.ts'
 
 /**

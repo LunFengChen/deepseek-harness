@@ -3,7 +3,7 @@
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type {} from '../src/client/index.ts'
 import { LiveshareShareDialog, type LiveshareShareDialogProps } from '../src/client/ShareDialog.tsx'
 import { en, zh } from '../src/client/locales.ts'
@@ -11,7 +11,7 @@ import css from '../src/client/ShareDialog.module.css'
 import type {
   CreatedShare, OwnerIdentityStatus, OwnerRelayState, RelayConnectivityView, RelayPublishView, SharePermissions,
 } from '../src/share-api-types.ts'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import {
   accepted, ownerSharesDouble, refused, requestOf, type OwnerSharesDouble, type OwnerSharesOverrides,
 } from './owner-shares-double.client.ts'

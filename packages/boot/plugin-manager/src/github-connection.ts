@@ -2,7 +2,7 @@
 import { mkdir, mkdtemp, open } from 'node:fs/promises'
 import { join } from 'node:path'
 import { execa } from 'execa'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
+import { scrubbedParentEnv } from '@x1a0f3n9/dsh-subprocess'
 import { classifyInstallFailure } from './install-failure.ts'
 import { HTTP_USER_INFO, type ParsedInstallSpec } from './install-spec.ts'
 import type { PackageResult } from './types.ts'

@@ -1,27 +1,27 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, type SessionId, SessionLogOffset, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { Session } from '@deepseek-ai/dsh-session-store'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createUserMessage, type ToolCallId, LlmAdapter } from '@x1a0f3n9/dsh-llm'
+import type { GenerateOptions, StreamChunk } from '@x1a0f3n9/dsh-llm'
+import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
+import { buildSessionHeader, type SessionId, SessionLogOffset, type SessionEvent } from '@x1a0f3n9/dsh-session'
+import type { Session as SessionInterface } from '@x1a0f3n9/dsh-session'
+import { Session } from '@x1a0f3n9/dsh-session-store'
+import AgentRegistry, { agentEvents, type Agent } from '@x1a0f3n9/dsh-agent'
+import { defineContentToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import {
   checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint,
   unsupportedInbox, unsupportedModel,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as timeContext from '@deepseek-ai/dsh-time-context'
-import type { Config } from '@deepseek-ai/dsh-time-context'
+} from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import * as timeContext from '@x1a0f3n9/dsh-time-context'
+import type { Config } from '@x1a0f3n9/dsh-time-context'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     'compaction-basic': { kind: 'compaction-basic' } & ContextFormed
     'time-context-test': { kind: 'time-context-test' } & ContextFormed

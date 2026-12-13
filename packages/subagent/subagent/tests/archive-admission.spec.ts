@@ -1,19 +1,19 @@
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
+import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@x1a0f3n9/dsh-agent'
+import { createLiveSession, unsupportedModel, unsupportedInbox } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import type { Session } from '@x1a0f3n9/dsh-session'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import type { SessionActivity } from '@x1a0f3n9/dsh-workspace'
 import SubagentRuntime, { SUBAGENT_DESCRIPTOR_VERSION } from '../src/index.ts'
 import type { SubagentDescriptorData } from '../src/index.ts'
 import { TestSessionQuery } from './test-session-query.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 type CancelCall = [AgentCancelCause, CancelOptions | undefined]
 
@@ -292,7 +292,7 @@ describe('Subagent archive admission: lifetime', () => {
 })
 
 // The runtime knows only its own family; this suite merges a trailing one to observe ordering.
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@x1a0f3n9/dsh-workspace/types' {
   interface SessionActivityKindMap {
     probe: true
   }

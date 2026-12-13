@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-device-hub",
+  "name": "@x1a0f3n9/dsh-device-hub",
   "description": "Host device identities, authenticated presence, and the device directory",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -45,10 +45,10 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-api-remote-access",
-        "@deepseek-ai/dsh-client-resources",
-        "@deepseek-ai/dsh-client-ui-device-info"
+        "@x1a0f3n9/dsh-api-remotes",
+        "@x1a0f3n9/dsh-api-remote-access",
+        "@x1a0f3n9/dsh-client-resources",
+        "@x1a0f3n9/dsh-client-ui-device-info"
       ]
     }
   },
@@ -73,30 +73,30 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-error": "workspace:*"
+    "@x1a0f3n9/dsh-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-device-info": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
+    "@x1a0f3n9/dsh-host-webserver": "workspace:*",
+    "@x1a0f3n9/dsh-util-crypto": "workspace:*",
+    "@x1a0f3n9/dsh-client-connection": "workspace:*",
+    "@x1a0f3n9/dsh-api-remotes": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-slots": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-device-info": "workspace:*",
+    "@x1a0f3n9/dsh-client-test-runtime": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
+    "@x1a0f3n9/dsh-api-gateway": "workspace:*",
+    "@x1a0f3n9/dsh-api-remote-access": "workspace:*",
+    "@x1a0f3n9/dsh-client-resources": "workspace:*",
+    "@x1a0f3n9/dsh-error": "workspace:*",
+    "@x1a0f3n9/dsh-typert-registry": "workspace:*",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~"
   }

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ShortcutCatalogEntry, ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { GlobalStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ShortcutCatalogEntry, ShortcutCommandId } from '@x1a0f3n9/dsh-client-shortcuts/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { Menu, Modal, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { allowAllAccess, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { Menu, Modal, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import { allowAllAccess, makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import type {
@@ -16,7 +16,7 @@ import type {
 import { HeaderLeadingControls, type HeaderLeadingControlsProps } from '../src/client/HeaderLeadingControls.tsx'
 import { SidebarRoot } from '../src/client/SidebarRoot.tsx'
 import { en } from '../src/client/locales.ts'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
+import { en as commonEn } from '@x1a0f3n9/dsh-client-locale/src/locales/en.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']

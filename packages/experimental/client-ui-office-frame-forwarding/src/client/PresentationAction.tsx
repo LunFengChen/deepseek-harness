@@ -1,8 +1,8 @@
 /** Playback contribution inside the existing document toolbar. */
 import type { ReactNode } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { PresentationStore } from './presentation-store.ts'
-import { IconPlayOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconPlayOutlineRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { FileToolbarButton } from './primitives/FileToolbar.tsx'
 
 /** Document header props and its native view's shared controls. */

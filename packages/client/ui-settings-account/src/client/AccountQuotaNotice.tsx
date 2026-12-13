@@ -1,8 +1,8 @@
 /** Account-owned take-over of the frame-wide quota notice for account balances. */
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import { Button, Modal, Toast, IconWarningOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, HostObservable, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { QuotaNoticeOwnerProps } from '@deepseek-ai/dsh-client-ui-chat/client'
+import { Button, Modal, Toast, IconWarningOutlineRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { InjectFace, HostObservable, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { QuotaNoticeOwnerProps } from '@x1a0f3n9/dsh-client-ui-chat/client'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { PlatformPageClaim, PlatformPages } from './platform-pages.ts'
 

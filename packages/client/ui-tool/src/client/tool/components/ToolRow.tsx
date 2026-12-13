@@ -4,11 +4,11 @@ import {
   CodeBlock, DiffBlock, DisclosureRow, InspectButton, ReadBlock, SearchBlock,
   TerminalBlock, TextShimmer, WebBlock,
   diffTotals,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ContextMenuTriggerProps } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { PropsRenderSlots, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { OpenFileOptions, UseDisclosure } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { MessageImageLoader } from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ContextMenuTriggerProps } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
+import type { PropsRenderSlots, TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { OpenFileOptions, UseDisclosure } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type { MessageImageLoader } from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import { CHAT_DIFF_MAX_LINES, type DiffCardModel } from '../models/diff-card-model.ts'
 import { CHAT_READ_MAX_LINES, type ReadCardModel } from '../models/read-card-model.ts'
 import type { ImageCardModel } from '../models/image-card-model.ts'

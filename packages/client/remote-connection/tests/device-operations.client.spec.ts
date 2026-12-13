@@ -1,8 +1,8 @@
 /** Confirmed device sign-out gestures and their shell notices. */
 import { expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeviceId, DeviceLogoutResult } from '@deepseek-ai/dsh-device-hub/types'
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { DeviceId, DeviceLogoutResult } from '@x1a0f3n9/dsh-device-hub/types'
+import { RemoteError, type RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import { DeviceOperations } from '../src/client/device-operations.ts'
 
 const phone = brandString<DeviceId>('phone')

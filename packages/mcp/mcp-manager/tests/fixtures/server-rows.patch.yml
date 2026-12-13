@@ -4,7 +4,7 @@
 # name the dictionary entry holds.
 - insert:
     - id: mcp-manager
-      name: '@deepseek-ai/dsh-mcp-manager'
+      name: '@x1a0f3n9/dsh-mcp-manager'
       config:
         servers:
           listed:
@@ -13,7 +13,7 @@
             args: ['-e', 'process.stdin.resume()']
 
     - id: mcp-server-silent
-      name: '@deepseek-ai/dsh-mcp-manager/server'
+      name: '@x1a0f3n9/dsh-mcp-manager/server'
       config:
         serverName: silent
         transport: stdio
@@ -21,13 +21,13 @@
         args: ['-e', 'process.stdin.resume()']
 
     - id: mcp-server-incomplete
-      name: '@deepseek-ai/dsh-mcp-manager/server'
+      name: '@x1a0f3n9/dsh-mcp-manager/server'
       config:
         serverName: incomplete
         transport: stdio
 
     - id: mcp-server-copied
-      name: '@deepseek-ai/dsh-mcp-manager/server'
+      name: '@x1a0f3n9/dsh-mcp-manager/server'
       config:
         serverName: copied
         transport: stdio
@@ -35,7 +35,7 @@
         enabled: false
 
     - id: mcp-server-listed
-      name: '@deepseek-ai/dsh-mcp-manager/server'
+      name: '@x1a0f3n9/dsh-mcp-manager/server'
       config:
         serverName: listed
         transport: stdio

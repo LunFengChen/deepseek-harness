@@ -3,13 +3,13 @@
  * [`root-augmentation.ts`](root-augmentation.ts) and [`client-augmentation.ts`](client-augmentation.ts) augment. The
  * check compiles the two augmentation files in both orders.
  */
-import type { GlobalStandardProps as RootSeats, SlotMap as RootSlots } from '@deepseek-ai/dsh-client-ui-slots'
+import type { GlobalStandardProps as RootSeats, SlotMap as RootSlots } from '@x1a0f3n9/dsh-client-ui-slots'
 import type {
   GlobalStandardProps as ClientSeats,
   OwnerOf,
   PropsRenderSlots,
   SlotMap as ClientSlots,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { Equal, Expect } from './assert.ts'
 
 export type RootSlotKeys = Expect<Equal<keyof RootSlots, 'consumer.root' | 'consumer.client'>>

@@ -57,7 +57,7 @@ describe('profile package metadata service', () => {
     const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'dsh-package-service-refresh-')))
     roots.push(root)
     const installAnchor = join(root, 'install', 'package.json')
-    file(installAnchor, JSON.stringify({ name: '@deepseek-ai/dsh', version: '0.0.0' }))
+    file(installAnchor, JSON.stringify({ name: '@x1a0f3n9/dsh', version: '0.0.0' }))
     const profileDir = join(root, 'profiles', 'test')
     initProfile(profileDir, ['extra'])
     const bundleDir = join(profileDir, 'node_modules', 'extra')
@@ -256,7 +256,7 @@ describe('profile package metadata service', () => {
     }
     const removed: RuntimeResolution = { ...initial, linkedRoots: [] }
     const relinked: RuntimeResolution = { ...initial, linkedRoots: [{ ...linked, realPath: linkedB }] }
-    const key = '@deepseek-ai/dsh-app-boot/profile-resolution'
+    const key = '@x1a0f3n9/dsh-app-boot/profile-resolution'
     const previous = getEnvironmentData(key)
     const ctx = new Context()
     contexts.push(ctx)
@@ -302,7 +302,7 @@ describe('profile package metadata service', () => {
     const first = join(root, 'first')
     const firstAnchor = pkg(first, '1.0.0')
     const initial = resolution(profilesDir, profileDir, first, firstAnchor, '1.0.0')
-    const key = '@deepseek-ai/dsh-app-boot/profile-resolution'
+    const key = '@x1a0f3n9/dsh-app-boot/profile-resolution'
     const previous = getEnvironmentData(key)
     const ctx = new Context()
     contexts.push(ctx)

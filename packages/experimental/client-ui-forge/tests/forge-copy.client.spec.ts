@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, renderHook } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import { en } from '../src/client/locales.ts'
 import { useForgeCopy } from '../src/client/forge-copy.ts'
 

@@ -1,4 +1,4 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -7,18 +7,18 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
+import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
+import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@x1a0f3n9/dsh-llm'
+import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@x1a0f3n9/dsh-llm'
+import { type SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import ToolRuntime from '@x1a0f3n9/dsh-tools'
 import * as retry from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -63,17 +63,17 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
+    ['@x1a0f3n9/dsh-llm', LlmRuntime],
+    ['@x1a0f3n9/dsh-session-store', SessionStore],
+    ['@x1a0f3n9/dsh-session-data-persisted', PersistedSessionDataService],
+    ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
 
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-llm-retry', retry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
+    ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
+    ['@x1a0f3n9/dsh-tools', ToolRuntime],
+    ['@x1a0f3n9/dsh-tool-registry-native', NativeToolRegistry],
+    ['@x1a0f3n9/dsh-agent', AgentRegistry],
+    ['@x1a0f3n9/dsh-llm-retry', retry],
+    ['@x1a0f3n9/dsh-agent-loop', AgentLoop],
   ])
   context.loader.internal = {
     version: 'v2',
@@ -96,16 +96,16 @@ describe('real Loader composition', () => {
   // to trip the default 5s budget on cold caches.
   it('loads provider-supplied policy and records recovery through the shipping loop', { timeout: 60_000 }, async () => {
     const loaded = await loadYaml([
-      "- name: '@deepseek-ai/dsh-llm'",
-      "- name: '@deepseek-ai/dsh-session-store'",
-      "- name: '@deepseek-ai/dsh-session-data-persisted'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-system-prompt'",
-      "- name: '@deepseek-ai/dsh-tools'",
-      "- name: '@deepseek-ai/dsh-tool-registry-native'",
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-llm-retry'",
-      "- name: '@deepseek-ai/dsh-agent-loop'",
+      "- name: '@x1a0f3n9/dsh-llm'",
+      "- name: '@x1a0f3n9/dsh-session-store'",
+      "- name: '@x1a0f3n9/dsh-session-data-persisted'",
+      "- name: '@x1a0f3n9/dsh-session-projection'",
+      "- name: '@x1a0f3n9/dsh-system-prompt'",
+      "- name: '@x1a0f3n9/dsh-tools'",
+      "- name: '@x1a0f3n9/dsh-tool-registry-native'",
+      "- name: '@x1a0f3n9/dsh-agent'",
+      "- name: '@x1a0f3n9/dsh-llm-retry'",
+      "- name: '@x1a0f3n9/dsh-agent-loop'",
     ])
 
     const unloaded = [...loaded.loader.entries()]

@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { compactionRows } from './compaction-preview.ts'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
 import type { PerformanceUsageMode } from '../../chat-settings.ts'
 import { NS } from '../locale.ts'
 import { AssistantNodeView, type AssistantNodeInjected } from './AssistantNodeView.tsx'

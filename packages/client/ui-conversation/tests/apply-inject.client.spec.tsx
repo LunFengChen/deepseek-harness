@@ -1,37 +1,37 @@
 // @vitest-environment jsdom
-import { syncedConfig } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyMenus, inject as injectMenus } from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import { syncedConfig } from '@x1a0f3n9/dsh-client-test-runtime'
+import { apply as applyMenus, inject as injectMenus } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
 import { render, cleanup } from '@testing-library/react'
 import { $getRoot, $isTextNode, PASTE_COMMAND } from 'lexical'
 import { createUserTextFixture } from './user-text-component-fixture.client.tsx'
 import { registerComposerKeymap } from '../src/client/input/editor/keymap.ts'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { CommandContribution, CommandUiContract } from '@deepseek-ai/dsh-client-ui-commands/client'
-import type { SessionRequestId } from '@deepseek-ai/dsh-api-session-controller/types'
-import type { ISession, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import * as messageQuotes from '@deepseek-ai/dsh-message-quotes/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { CommandContribution, CommandUiContract } from '@x1a0f3n9/dsh-client-ui-commands/client'
+import type { SessionRequestId } from '@x1a0f3n9/dsh-api-session-controller/types'
+import type { ISession, SessionReference } from '@x1a0f3n9/dsh-api-session-controller/client'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import * as messageQuotes from '@x1a0f3n9/dsh-message-quotes/client'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
 import {
   SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages,
-} from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionBehaviorOverrides } from '@deepseek-ai/dsh-client-test-runtime'
+} from '@x1a0f3n9/dsh-client-test-runtime'
+import type { SessionBehaviorOverrides } from '@x1a0f3n9/dsh-client-test-runtime'
 import {
   apply, inject, type ComposerBarInjected, type ConversationInjected, type ConversationShellInjected,
   type ConversationSessionHeaderInjected, type ConversationSessionInjected, type ViewTab,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+} from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { WorkspaceId } from '@x1a0f3n9/dsh-workspace/types'
 import { createConversationStore } from '../src/client/stores.ts'
 import type { SessionInputShell } from '../src/client/input/facade.ts'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import { SessionSeq } from '@deepseek-ai/dsh-session/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { InboxWireState } from '@deepseek-ai/dsh-agent/types'
+import { RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
+import { SessionSeq } from '@x1a0f3n9/dsh-session/types'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { InboxWireState } from '@x1a0f3n9/dsh-agent/types'
 import { continuationTurn } from './continuation-fixture.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     'quote-probe': { kind: 'single'; scope: 'session' }
   }

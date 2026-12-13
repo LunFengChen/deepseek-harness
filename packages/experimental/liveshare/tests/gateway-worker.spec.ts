@@ -13,7 +13,7 @@ import type {
   TunnelShareSpec,
   TunnelWorkerCommand,
   TunnelWorkerEvent,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 import { RELAY_TRANSIENT_ATTEMPT_LIMIT, RELAY_TRANSIENT_WINDOW_MS } from '../src/owner-gateway/relay-refusal.ts'
 import { INITIAL_RETRY_BACKOFF, RETRY_BACKOFF_MAX_MS } from '../src/owner-gateway/retry-backoff.ts'
 import { runGatewayWorker } from '../src/owner-gateway/worker.ts'

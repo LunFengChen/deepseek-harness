@@ -1,6 +1,6 @@
 /** Single change request review resource addresses, titles, and type definitions. */
 import { describe, expect, it } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import {
   REVIEW_ID, REVIEW_KIND, parseReviewAddress, reviewAddress, reviewDefinition, reviewTitle,
 } from '../src/client/review-address.ts'

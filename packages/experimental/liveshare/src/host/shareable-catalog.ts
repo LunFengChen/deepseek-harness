@@ -10,7 +10,7 @@
  * agree. {@link shareableEndpointOffer} keeps plugin keys and endpoint names, which is all an authorization
  * decision and the owner's selection check read. {@link shareableViewerCatalog} adds the registering
  * package, its localized titles, and method descriptions for the share dialog.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/shareable-catalog
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/host/shareable-catalog
  */
 
 import { createRequire } from 'node:module'

@@ -1404,7 +1404,7 @@ export const en: Record<ForgePanelKey, string> = {
   'reviewPage.chatQuotes': '{count} quotes to send',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Forge panel tab, changes view, header button, worktree option and creation card, and action notices. */
     forgePanel: ForgePanelKey

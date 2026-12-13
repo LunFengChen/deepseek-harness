@@ -378,7 +378,7 @@ export const pt = {
   'details.runtimeUnavailable': 'Dados de execução não estão disponíveis para esta instância DOM',
 } satisfies Record<keyof typeof en, string>
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Copy owned by the Slot inspector tab. */
     slotInspector: keyof typeof zh

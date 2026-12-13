@@ -1,6 +1,6 @@
 - insert:
     - id: skill-badge
-      name: '@deepseek-ai/dsh-skill-badge'
+      name: '@x1a0f3n9/dsh-skill-badge'
 
 - id: skill-filesystem
   config:

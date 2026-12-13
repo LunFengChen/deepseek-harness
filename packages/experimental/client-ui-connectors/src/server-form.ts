@@ -1,5 +1,5 @@
 /** The server form's draft, and its conversion from and to an entry, a server row's config, with credential references. */
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import type { DraftEntry, DraftProblem, DraftRow, ServerDraft } from './types.ts'
 
 export type { AuthKind, DraftEntry, DraftProblem, DraftRow, ServerDraft, Transport } from './types.ts'

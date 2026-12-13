@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+  "name": "@x1a0f3n9/dsh-office-frame-forwarding-bundle",
   "description": "Experimental native read-only Office preview; disabled by default, renders only in Desktop",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -41,8 +41,8 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-client-ui-office-frame-forwarding": "workspace:*",
-    "@deepseek-ai/dsh-frame-forwarding": "workspace:*"
+    "@x1a0f3n9/dsh-client-ui-office-frame-forwarding": "workspace:*",
+    "@x1a0f3n9/dsh-frame-forwarding": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

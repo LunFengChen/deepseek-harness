@@ -1,11 +1,11 @@
 /** Pane-local directory caches, expansion preferences, refresh settings, and navigator choices. */
 import { describe, expect, it } from 'vitest'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import { RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
 import { createFilesStore, locateFile } from '../src/client/store.ts'
 import type { FilesTreeState } from '../src/client/store.ts'
 import { DEFAULT_NAVIGATOR_WIDTH } from '../src/client/store.ts'
 import type { DirLevel, FilesSearchResult } from '../src/client/store.ts'
-import type { PaneId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { PaneId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 
 const ROOT = '/work/app'
 const PANE = 'pane-1' as PaneId

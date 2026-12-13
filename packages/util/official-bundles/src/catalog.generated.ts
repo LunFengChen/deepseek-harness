@@ -5,7 +5,7 @@ import type { OfficialBundleCatalogEntry } from './index.ts'
 /** Official on-demand entries in `ON_DEMAND_BUNDLES` order, independent of installed packages and registry availability. */
 export const OFFICIAL_ON_DEMAND_CATALOG: readonly OfficialBundleCatalogEntry[] = [
   {
-    packageName: '@deepseek-ai/dsh-subagent-claude-code',
+    packageName: '@x1a0f3n9/dsh-subagent-claude-code',
     meta: {
       title: { 'de': 'Claude Code-Subagent', 'en': 'Claude Code subagent', 'es': 'Subagente Claude Code', 'fr': 'Sous-agent Claude Code', 'ja': 'Claude Code \u30B5\u30D6\u30A8\u30FC\u30B8\u30A7\u30F3\u30C8', 'pt': 'Claude Code subagente', 'ru': '\u0421\u0443\u0431\u0430\u0433\u0435\u043D\u0442 Claude Code', 'zh': 'Claude Code \u5B50\u667A\u80FD\u4F53' },
       description: { 'de': 'Delegieren Sie eine Aufgabe an Claude Code, indem Sie dessen native Authentifizierung und Einstellungen verwenden.', 'en': 'Delegate one task to Claude Code using its native authentication and settings.', 'es': 'Delegue una tarea a Claude Code utilizando su autenticaci\u00F3n y configuraci\u00F3n nativas.', 'fr': 'D\u00E9l\u00E9guez une t\u00E2che \u00E0 Claude Code \u00E0 l\u2019aide de son authentification et de ses param\u00E8tres natifs.', 'ja': 'Claude Code \u306E\u30CD\u30A4\u30C6\u30A3\u30D6\u306E\u8A8D\u8A3C\u3068\u8A2D\u5B9A\u3092\u4F7F\u7528\u3057\u3066\u3001\u5358\u72EC\u306E\u30BF\u30B9\u30AF\u3092\u59D4\u6D3E\u3057\u307E\u3059\u3002', 'pt': 'Delegue uma tarefa a Claude Code usando sua autentica\u00E7\u00E3o e configura\u00E7\u00F5es nativas.', 'ru': '\u0414\u0435\u043B\u0435\u0433\u0438\u0440\u0443\u0439\u0442\u0435 \u043E\u0434\u043D\u0443 \u0437\u0430\u0434\u0430\u0447\u0443 Claude Code, \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044F \u0435\u0433\u043E \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u0443\u044E \u0430\u0443\u0442\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0446\u0438\u044E \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438.', 'zh': '\u4F7F\u7528 Claude Code \u539F\u751F\u8BA4\u8BC1\u548C\u8BBE\u7F6E\u59D4\u6D3E\u5355\u4E2A\u4EFB\u52A1\u3002' },
@@ -13,7 +13,7 @@ export const OFFICIAL_ON_DEMAND_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-subagent-codex',
+    packageName: '@x1a0f3n9/dsh-subagent-codex',
     meta: {
       title: { 'de': 'Codex-Subagent', 'en': 'Codex subagent', 'es': 'Subagente Codex', 'fr': 'Sous-agent Codex', 'ja': 'Codex \u30B5\u30D6\u30A8\u30FC\u30B8\u30A7\u30F3\u30C8', 'pt': 'Codex subagente', 'ru': '\u0421\u0443\u0431\u0430\u0433\u0435\u043D\u0442 Codex', 'zh': 'Codex \u5B50\u667A\u80FD\u4F53' },
       description: { 'de': 'Delegieren Sie eine Aufgabe an Codex, indem Sie dessen native Authentifizierung und Einstellungen verwenden.', 'en': 'Delegate one task to Codex using its native authentication and settings.', 'es': 'Delegue una tarea a Codex utilizando su autenticaci\u00F3n y configuraci\u00F3n nativas.', 'fr': 'D\u00E9l\u00E9guez une t\u00E2che \u00E0 Codex \u00E0 l\u2019aide de son authentification et de ses param\u00E8tres natifs.', 'ja': 'Codex \u306E\u30CD\u30A4\u30C6\u30A3\u30D6\u306E\u8A8D\u8A3C\u3068\u8A2D\u5B9A\u3092\u4F7F\u7528\u3057\u3066\u3001\u5358\u72EC\u306E\u30BF\u30B9\u30AF\u3092\u59D4\u6D3E\u3057\u307E\u3059\u3002', 'pt': 'Delegue uma tarefa a Codex usando sua autentica\u00E7\u00E3o e configura\u00E7\u00F5es nativas.', 'ru': '\u0414\u0435\u043B\u0435\u0433\u0438\u0440\u0443\u0439\u0442\u0435 \u043E\u0434\u043D\u0443 \u0437\u0430\u0434\u0430\u0447\u0443 Codex, \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u044F \u0435\u0433\u043E \u0432\u0441\u0442\u0440\u043E\u0435\u043D\u043D\u0443\u044E \u0430\u0443\u0442\u0435\u043D\u0442\u0438\u0444\u0438\u043A\u0430\u0446\u0438\u044E \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438.', 'zh': '\u4F7F\u7528 Codex \u539F\u751F\u8BA4\u8BC1\u548C\u8BBE\u7F6E\u59D4\u6D3E\u5355\u4E2A\u4EFB\u52A1\u3002' },
@@ -25,7 +25,7 @@ export const OFFICIAL_ON_DEMAND_CATALOG: readonly OfficialBundleCatalogEntry[] =
 /** Official connector entries in `CONNECTOR_BUNDLES` order, independent of installed packages and registry availability. */
 export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] = [
   {
-    packageName: '@deepseek-ai/dsh-feishu',
+    packageName: '@x1a0f3n9/dsh-feishu',
     meta: {
       title: { 'de': 'Feishu', 'en': 'Feishu', 'es': 'Feishu', 'fr': 'Feishu', 'ja': 'Feishu', 'pt': 'Feishu', 'ru': 'Feishu', 'zh': '\u98DE\u4E66' },
       description: { 'de': 'Verwenden Sie Dokumente, Nachrichten und weitere autorisierte Funktionen von Feishu in Unterhaltungen.', 'en': 'Use Feishu documents, messages, and other authorized features in conversations.', 'es': 'Use documentos, mensajes y otras funciones autorizadas de Feishu en las conversaciones.', 'fr': 'Utilisez les documents, les messages et les autres fonctionnalit\u00E9s autoris\u00E9es de Feishu dans les conversations.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067 Feishu \u306E\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u3001\u30E1\u30C3\u30BB\u30FC\u30B8\u3001\u305D\u306E\u4ED6\u306E\u627F\u8A8D\u6E08\u307F\u6A5F\u80FD\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use documentos, mensagens e outros recursos autorizados do Feishu nas conversas.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u044B, \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F \u0438 \u0434\u0440\u0443\u0433\u0438\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043D\u043D\u044B\u0435 \u0444\u0443\u043D\u043A\u0446\u0438\u0438 Feishu \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528\u98DE\u4E66\u6587\u6863\u3001\u6D88\u606F\u53CA\u5176\u4ED6\u5DF2\u6388\u6743\u7684\u529F\u80FD\u3002' },
@@ -33,7 +33,7 @@ export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-wecom',
+    packageName: '@x1a0f3n9/dsh-wecom',
     meta: {
       title: { 'de': 'WeCom', 'en': 'WeCom', 'es': 'WeCom', 'fr': 'WeCom', 'ja': 'WeCom', 'pt': 'WeCom', 'ru': 'WeCom', 'zh': '\u4F01\u4E1A\u5FAE\u4FE1' },
       description: { 'de': 'Verwenden Sie Dokumente, Kalender, Besprechungen, Aufgaben und Nachrichten von WeCom in Unterhaltungen.', 'en': 'Use WeCom docs, calendar, meetings, to-dos, and messages in conversations.', 'es': 'Use documentos, calendario, reuniones, tareas pendientes y mensajes de WeCom en las conversaciones.', 'fr': 'Utilisez les documents, le calendrier, les r\u00E9unions, les t\u00E2ches et les messages de WeCom dans les conversations.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067 WeCom \u306E\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u3001\u30AB\u30EC\u30F3\u30C0\u30FC\u3001\u4F1A\u8B70\u3001ToDo\u3001\u30E1\u30C3\u30BB\u30FC\u30B8\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use documentos, agenda, reuni\u00F5es, tarefas e mensagens do WeCom nas conversas.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u044B, \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C, \u0432\u0441\u0442\u0440\u0435\u0447\u0438, \u0437\u0430\u0434\u0430\u0447\u0438 \u0438 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u044F WeCom \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528\u4F01\u4E1A\u5FAE\u4FE1\u7684\u6587\u6863\u3001\u65E5\u7A0B\u3001\u4F1A\u8BAE\u3001\u5F85\u529E\u548C\u6D88\u606F\u3002' },
@@ -41,7 +41,7 @@ export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-dingtalk',
+    packageName: '@x1a0f3n9/dsh-dingtalk',
     meta: {
       title: { 'de': 'DingTalk', 'en': 'DingTalk', 'es': 'DingTalk', 'fr': 'DingTalk', 'ja': 'DingTalk', 'pt': 'DingTalk', 'ru': 'DingTalk', 'zh': '\u9489\u9489' },
       description: { 'de': 'Verwenden Sie Kalender, Aufgaben, Dokumente, KI-Tabellen, Gruppenchats und Kontakte von DingTalk in Unterhaltungen.', 'en': 'Use DingTalk calendar, to-dos, docs, AI tables, group chats, and contacts in conversations.', 'es': 'Use el calendario, las tareas pendientes, los documentos, las tablas de IA, los chats de grupo y los contactos de DingTalk en las conversaciones.', 'fr': 'Utilisez le calendrier, les t\u00E2ches, les documents, les tableaux IA, les discussions de groupe et les contacts de DingTalk dans les conversations.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067 DingTalk \u306E\u30AB\u30EC\u30F3\u30C0\u30FC\u3001ToDo\u3001\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u3001AI \u30C6\u30FC\u30D6\u30EB\u3001\u30B0\u30EB\u30FC\u30D7\u30C1\u30E3\u30C3\u30C8\u3001\u9023\u7D61\u5148\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use agenda, tarefas, documentos, tabelas de IA, chats em grupo e contatos do DingTalk nas conversas.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C, \u0437\u0430\u0434\u0430\u0447\u0438, \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442\u044B, \u0418\u0418-\u0442\u0430\u0431\u043B\u0438\u0446\u044B, \u0433\u0440\u0443\u043F\u043F\u043E\u0432\u044B\u0435 \u0447\u0430\u0442\u044B \u0438 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u044B DingTalk \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528\u9489\u9489\u7684\u65E5\u7A0B\u3001\u5F85\u529E\u3001\u6587\u6863\u3001AI \u8868\u683C\u3001\u7FA4\u804A\u548C\u901A\u8BAF\u5F55\u3002' },
@@ -49,7 +49,7 @@ export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-tencent-meeting',
+    packageName: '@x1a0f3n9/dsh-tencent-meeting',
     meta: {
       title: { 'de': 'Tencent Meeting', 'en': 'Tencent Meeting', 'es': 'Tencent Meeting', 'fr': 'Tencent Meeting', 'ja': 'Tencent Meeting', 'pt': 'Tencent Meeting', 'ru': 'Tencent Meeting', 'zh': '\u817E\u8BAF\u4F1A\u8BAE' },
       description: { 'de': 'Verwenden Sie Besprechungen, Aufzeichnungen, Protokolle und Besprechungsberichte von Tencent Meeting in Unterhaltungen.', 'en': 'Use Tencent Meeting meetings, recordings, minutes, and meeting reports in conversations.', 'es': 'Use las reuniones, grabaciones, actas e informes de reuniones de Tencent Meeting en las conversaciones.', 'fr': 'Utilisez les r\u00E9unions, les enregistrements, les comptes rendus et les rapports de r\u00E9union de Tencent Meeting dans les conversations.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067 Tencent Meeting \u306E\u4F1A\u8B70\u3001\u9332\u753B\u3001\u8B70\u4E8B\u9332\u3001\u4F1A\u8B70\u30EC\u30DD\u30FC\u30C8\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use reuni\u00F5es, grava\u00E7\u00F5es, atas e relat\u00F3rios de reuni\u00E3o do Tencent Meeting nas conversas.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0432\u0441\u0442\u0440\u0435\u0447\u0438, \u0437\u0430\u043F\u0438\u0441\u0438, \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u044B \u0438 \u043E\u0442\u0447\u0451\u0442\u044B \u043E \u0432\u0441\u0442\u0440\u0435\u0447\u0430\u0445 Tencent Meeting \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528\u817E\u8BAF\u4F1A\u8BAE\u7684\u4F1A\u8BAE\u3001\u5F55\u5236\u3001\u7EAA\u8981\u548C\u4F1A\u8BAE\u62A5\u544A\u3002' },
@@ -57,7 +57,7 @@ export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-notion',
+    packageName: '@x1a0f3n9/dsh-notion',
     meta: {
       title: { 'de': 'Notion', 'en': 'Notion', 'es': 'Notion', 'fr': 'Notion', 'ja': 'Notion', 'pt': 'Notion', 'ru': 'Notion', 'zh': 'Notion' },
       description: { 'de': 'Verwenden Sie Seiten, Datenbanken und weitere autorisierte Inhalte von Notion in Unterhaltungen.', 'en': 'Use Notion pages, databases, and other authorized content in conversations.', 'es': 'Use p\u00E1ginas, bases de datos y otro contenido autorizado de Notion en las conversaciones.', 'fr': 'Utilisez les pages, les bases de donn\u00E9es et les autres contenus autoris\u00E9s de Notion dans les conversations.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067 Notion \u306E\u30DA\u30FC\u30B8\u3001\u30C7\u30FC\u30BF\u30D9\u30FC\u30B9\u3001\u305D\u306E\u4ED6\u306E\u627F\u8A8D\u6E08\u307F\u30B3\u30F3\u30C6\u30F3\u30C4\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use p\u00E1ginas, bancos de dados e outros conte\u00FAdos autorizados do Notion nas conversas.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B, \u0431\u0430\u0437\u044B \u0434\u0430\u043D\u043D\u044B\u0445 \u0438 \u0434\u0440\u0443\u0433\u043E\u0439 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043D\u043D\u044B\u0439 \u043A\u043E\u043D\u0442\u0435\u043D\u0442 Notion \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528 Notion \u9875\u9762\u3001\u6570\u636E\u5E93\u53CA\u5176\u4ED6\u5DF2\u6388\u6743\u7684\u5185\u5BB9\u3002' },
@@ -65,7 +65,7 @@ export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-tencent-docs',
+    packageName: '@x1a0f3n9/dsh-tencent-docs',
     meta: {
       title: { 'de': 'Tencent Docs', 'en': 'Tencent Docs', 'es': 'Tencent Docs', 'fr': 'Tencent Docs', 'ja': 'Tencent Docs', 'pt': 'Tencent Docs', 'ru': 'Tencent Docs', 'zh': '\u817E\u8BAF\u6587\u6863' },
       description: { 'de': 'Verwenden Sie Tencent Docs-Inhalte, auf die Sie Zugriff haben, in Unterhaltungen.', 'en': 'Use the Tencent Docs content you can access in conversations.', 'es': 'Use en las conversaciones el contenido de Tencent Docs al que tiene acceso.', 'fr': 'Utilisez dans les conversations le contenu Tencent Docs auquel vous avez acc\u00E8s.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067\u3001\u30A2\u30AF\u30BB\u30B9\u6A29\u306E\u3042\u308B Tencent Docs \u306E\u30B3\u30F3\u30C6\u30F3\u30C4\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use nas conversas o conte\u00FAdo do Tencent Docs ao qual voc\u00EA tem acesso.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0432\u0430\u043C \u043A\u043E\u043D\u0442\u0435\u043D\u0442 Tencent Docs.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528\u4F60\u6709\u6743\u9650\u7684\u817E\u8BAF\u6587\u6863\u5185\u5BB9\u3002' },
@@ -73,7 +73,7 @@ export const OFFICIAL_CONNECTOR_CATALOG: readonly OfficialBundleCatalogEntry[] =
     },
   },
   {
-    packageName: '@deepseek-ai/dsh-linear',
+    packageName: '@x1a0f3n9/dsh-linear',
     meta: {
       title: { 'de': 'Linear', 'en': 'Linear', 'es': 'Linear', 'fr': 'Linear', 'ja': 'Linear', 'pt': 'Linear', 'ru': 'Linear', 'zh': 'Linear' },
       description: { 'de': 'Verwenden Sie Issues, Projekte und Kommentare von Linear in Unterhaltungen.', 'en': 'Use Linear issues, projects, and comments in conversations.', 'es': 'Use incidencias, proyectos y comentarios de Linear en las conversaciones.', 'fr': 'Utilisez les tickets, les projets et les commentaires de Linear dans les conversations.', 'ja': '\u4F1A\u8A71\u306E\u4E2D\u3067 Linear \u306E Issue\u3001\u30D7\u30ED\u30B8\u30A7\u30AF\u30C8\u3001\u30B3\u30E1\u30F3\u30C8\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002', 'pt': 'Use issues, projetos e coment\u00E1rios do Linear nas conversas.', 'ru': '\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0437\u0430\u0434\u0430\u0447\u0438, \u043F\u0440\u043E\u0435\u043A\u0442\u044B \u0438 \u043A\u043E\u043C\u043C\u0435\u043D\u0442\u0430\u0440\u0438\u0438 Linear \u0432 \u0431\u0435\u0441\u0435\u0434\u0430\u0445.', 'zh': '\u5728\u5BF9\u8BDD\u4E2D\u4F7F\u7528 Linear \u7684\u8BAE\u9898\u3001\u9879\u76EE\u4E0E\u8BC4\u8BBA\u3002' },

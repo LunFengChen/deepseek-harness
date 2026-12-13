@@ -6,7 +6,7 @@
  * Issue codes: `credentials` — the platform refuses the application id or secret.
  */
 import { DEFAULT_TOKEN_URL } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
-import type { ImBotReadiness } from '@deepseek-ai/dsh-im-connector'
+import type { ImBotReadiness } from '@x1a0f3n9/dsh-im-connector'
 import { z } from 'zod'
 import type { BindingPoster } from './binding.ts'
 

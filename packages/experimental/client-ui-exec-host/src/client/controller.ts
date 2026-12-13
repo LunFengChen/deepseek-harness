@@ -1,8 +1,8 @@
 /** Per-Session state of the New Session execution-host option, read through the generated `execHostOption` Remote. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { createSnapshotStore, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { ExecHostOptionListing, ExecHostOptionSelection, ExecHostOptionState } from '../types.ts'
 
 /** What the option shows for one Session. */

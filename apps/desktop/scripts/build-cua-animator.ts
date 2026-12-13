@@ -10,7 +10,7 @@ import { matchingArchitecture, nativeBuildEnvironment } from './native-package-b
  * @param target - Packaging platform and CPU.
  */
 export function buildCuaAnimator(root: string, target: { platform: string; arch: string }): void {
-  const plugin = join(root, 'node_modules/@deepseek-ai/dsh-cua-animations')
+  const plugin = join(root, 'node_modules/@x1a0f3n9/dsh-cua-animations')
   if (!existsSync(join(plugin, 'package.json'))) return
   const native = join(plugin, 'native')
   execFileSync(process.execPath, [join(native, 'build.mjs'), '--arch', target.arch],

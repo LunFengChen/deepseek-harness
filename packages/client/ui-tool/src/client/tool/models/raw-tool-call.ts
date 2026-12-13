@@ -1,5 +1,5 @@
 /** Shared narrowing for raw Tool call and result fields consumed by card models. */
-import type { ToolResultNode } from '@deepseek-ai/dsh-client-ui-chat/client'
+import type { ToolResultNode } from '@x1a0f3n9/dsh-client-ui-chat/client'
 import type { ToolCallBlock } from './tool-call-model.ts'
 
 /** A parsed, in-window Tool call whose arguments are a JSON object. */

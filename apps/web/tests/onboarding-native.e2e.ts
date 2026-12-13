@@ -1,5 +1,5 @@
 // The Host's native-onboarding setting must reach the assembled browser before its dialogs register.
-import { credentialKeyId, credentialKeyScope } from '@deepseek-ai/dsh-credentials'
+import { credentialKeyId, credentialKeyScope } from '@x1a0f3n9/dsh-credentials'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'

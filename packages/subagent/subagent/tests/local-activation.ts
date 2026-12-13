@@ -5,8 +5,8 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { type SubagentStartRequest } from '@deepseek-ai/dsh-subagent'
+import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import { type SubagentStartRequest } from '@x1a0f3n9/dsh-subagent'
 import { onTestFinished } from 'vitest'
 
 /**

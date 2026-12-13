@@ -1,7 +1,7 @@
 /** Local result capture: fold errors and the diagnostic for how the accounting turn ended. */
 
 import { describe, expect, it } from 'vitest'
-import { SessionLogOffset, type SessionEvent, type TurnEndReason } from '@deepseek-ai/dsh-session'
+import { SessionLogOffset, type SessionEvent, type TurnEndReason } from '@x1a0f3n9/dsh-session'
 import { captureLocalResult, foldLocalResult, type LocalActivation } from '../src/activation.ts'
 import { AssistantOutputFold, finalAssistantOutput } from '../src/assistant-output.ts'
 

@@ -20,19 +20,19 @@
  * registering into one already depends on it for the declaration. The types
  * therefore live with their declarer.
  */
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RightbarOwnerProps } from '@deepseek-ai/dsh-client-ui-layout/client'
+import type { ShortcutCatalogEntry } from '@x1a0f3n9/dsh-client-shortcuts/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { RightbarOwnerProps } from '@x1a0f3n9/dsh-client-ui-layout/client'
 // The locale plugin's own merge carries the shared `common` vocabulary that the
 // lookup chain consults after this namespace misses.
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { PaneId, TabId, TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SlotHookFactory } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
+import type { PaneId, TabId, TabRecord } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
+import type { SlotHookFactory } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { TabHookContext } from '../tab-info.ts'
 import type { SidebarRightKey } from '../locales.ts'
 import type { SidebarRightNavigationParams, SidebarRightResourceParams, SidebarRightTabParamsFor } from './params.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Right-Sidebar chrome, docking-kit vocabulary, and guide copy. */
     sidebarRight: SidebarRightKey

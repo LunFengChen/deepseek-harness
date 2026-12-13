@@ -1,10 +1,10 @@
 /** Office presents retained conversion results and font notices around the shared PDF view. */
 import { useCallback, useEffect, type ReactNode } from 'react'
-import type { PropsLocale, PropsRenderSlots, PropsStore, SlotHookFactory } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import { Button, FileTypeIcon, classifyFileType } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { pathPartsOf } from '@deepseek-ai/dsh-util-workspace-path'
-import type { UseSidebarRightTabInfo } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
+import type { PropsLocale, PropsRenderSlots, PropsStore, SlotHookFactory } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
+import { Button, FileTypeIcon, classifyFileType } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import { pathPartsOf } from '@x1a0f3n9/dsh-util-workspace-path'
+import type { UseSidebarRightTabInfo } from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
 import type { DocumentBodyOwner, DocumentPreviewProps, DocumentContent } from '../document/contract.ts'
 import { officeFallback } from './fallback.ts'
 import { hostFileOf } from '../rpc.ts'
@@ -25,7 +25,7 @@ export interface OfficeNativeOwner extends Pick<DocumentBodyOwner, 'resourceAddr
   readonly onNativeUnavailable: () => void
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** Native controls alongside the shared document reload action. */
     'sidebar.right.tab.document.office.native.action': {
@@ -114,7 +114,7 @@ function OfficeFallbackBody(props: OfficeBodyProps): ReactNode {
       ? 'sidebar.right.tab.document.office.spreadsheet' : 'sidebar.right.tab.document.office.pdf', {
       resourceAddress, content: { kind: 'bytes', data: file.data }, wrap: props.wrap, scrollportRef: props.scrollportRef,
       addResource: props.addResource, setResources: props.setResources,
-    }, { entryKey: '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office', hookContext: props.useTabInfo })}
+    }, { entryKey: '@x1a0f3n9/dsh-client-ui-sidebar-documentpreview/office', hookContext: props.useTabInfo })}
   </div>
 }
 

@@ -1,6 +1,6 @@
 /** A parse Worker failure surfaces as a fetch failure of its index. */
 import { Context, Service } from '@deepseek-ai/cordis'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import { remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
 import { expect, it, onTestFinished, vi } from 'vitest'
 
 /** Clone cache directory of services whose tests read no repository; nothing creates it. */

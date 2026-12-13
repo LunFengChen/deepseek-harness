@@ -1,5 +1,5 @@
 /** Pure derivation of one logged `cua` call's collapsed-row label and argument excerpt. */
-import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
+import type { ToolCallViewProps } from '@x1a0f3n9/dsh-client-ui-tool/client'
 
 type CuaCallArguments = ToolCallViewProps['block']['args']
 type Params = Readonly<Record<string, unknown>>

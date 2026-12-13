@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-frame-forwarding",
+  "name": "@x1a0f3n9/dsh-frame-forwarding",
   "description": "Experimental native frame forwarding: transferable channels whose producer processes present frames through Desktop shared textures",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -58,8 +58,8 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-shared-texture"
+        "@x1a0f3n9/dsh-api-remotes",
+        "@x1a0f3n9/dsh-shared-texture"
       ],
       "platform": "web"
     }
@@ -69,15 +69,15 @@
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
+    "@x1a0f3n9/dsh-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-shared-texture": "workspace:*",
+    "@x1a0f3n9/dsh-api-remotes": "workspace:*",
+    "@x1a0f3n9/dsh-shared-texture": "workspace:*",
     "@deepseek-ai/libreoffice-kit": "0.2.5",
     "node-api-headers": "1.9.0"
   }

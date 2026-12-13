@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /** The Client plugin mounts its Remote, provides the renderer-side service in the Desktop document, and relays channel states. */
 import { Context } from '@deepseek-ai/cordis'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/client'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
+import type { SharedTextureClientExport, SharedTextureLease } from '@x1a0f3n9/dsh-shared-texture/client'
 import { afterEach, expect, test, vi } from 'vitest'
 import * as plugin from '../src/client/mount.ts'
 import type { FrameRxEvent } from '../src/client/api.ts'
@@ -10,7 +10,7 @@ import type { FrameRxId } from '../src/types.ts'
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); Reflect.deleteProperty(document, 'fullscreenElement') })
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-frame-forwarding', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@x1a0f3n9/dsh-frame-forwarding', descriptors: [] }
 const rx = 'rx-1' as FrameRxId
 
 test('exports the mount, its injections, and the renderer-side classes at runtime', () => {

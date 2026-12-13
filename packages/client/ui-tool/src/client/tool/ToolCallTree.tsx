@@ -1,8 +1,8 @@
 /** Root/subcall Tool composition with one keyed atomic dispatch path. */
 import { memo, useCallback, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react'
 import clsx from 'clsx'
-import type { ToolCallBlock } from '@deepseek-ai/dsh-client-ui-chat/client'
-import { DisclosureRow, IconEllipsisOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { ToolCallBlock } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import { DisclosureRow, IconEllipsisOutlineRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { ToolCallOwnerProps, ToolCallPhaseProps, ToolTreeProps } from '../contract/slots.ts'
 import { ProgramCallRow } from './components/ProgramCallRow.tsx'
 import { classifyTool, toolRowModel } from './models/tool-call-model.ts'

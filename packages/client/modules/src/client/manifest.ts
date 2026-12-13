@@ -35,14 +35,14 @@
  * composes the wire.
  */
 
-import type { SyncedConfigValues } from '@deepseek-ai/dsh-client-config/types'
+import type { SyncedConfigValues } from '@x1a0f3n9/dsh-client-config/types'
 import type {} from '@deepseek-ai/cordis'
 import type {
   DshClientManifest, ClientModuleMetaFactory,
   DshClientModuleManifest,
-} from '@deepseek-ai/dsh-package-manifest'
-import type { ScriptRealm, ScriptRealmRegistryHost } from '@deepseek-ai/dsh-client-script-realm/client'
-export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@deepseek-ai/dsh-package-manifest'
+} from '@x1a0f3n9/dsh-package-manifest'
+import type { ScriptRealm, ScriptRealmRegistryHost } from '@x1a0f3n9/dsh-client-script-realm/client'
+export type { ClientAsyncRequireOptions, ClientBundleRequire } from '@x1a0f3n9/dsh-package-manifest'
 import type { ClientEntries } from './entries.ts'
 import type { ClientModuleSystem } from './system.ts'
 

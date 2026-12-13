@@ -2,12 +2,12 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import {
   Button, IconGlobeOutlineRegular, IconRemoteConnectionOutlineRegular, isBehindModal, Modal,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { DeviceInfo } from '@deepseek-ai/dsh-device-hub/types'
-import type {} from '@deepseek-ai/dsh-device-hub/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { LocaleSnapshot } from '@x1a0f3n9/dsh-client-locale/client'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { InjectFace, PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { DeviceInfo } from '@x1a0f3n9/dsh-device-hub/types'
+import type {} from '@x1a0f3n9/dsh-device-hub/client'
 import type { DeviceOperationsFace } from './device-operations.ts'
 import type {} from './device-locales.ts'
 import type { RemoteConnectionExtensionProps } from './slots.ts'

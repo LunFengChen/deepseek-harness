@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { createPresentationStore } from '../src/client/presentation-store.ts'
 import { Preview as PreviewBody, type PreviewProps } from '../src/client/Preview.tsx'
-import { observableHook } from '@deepseek-ai/dsh-client-ui-renderer/src/client/bindings.tsx'
+import { observableHook } from '@x1a0f3n9/dsh-client-ui-renderer/src/client/bindings.tsx'
 import { RetainedViews } from '../src/client/RetainedViews.tsx'
 import { RetainedOfficeViews } from '../src/client/retained-views.ts'
 

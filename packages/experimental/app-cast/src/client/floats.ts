@@ -1,5 +1,5 @@
 /** Floating preview panels of the displayed captures: their recorded rectangles, stacking, and user arrangement. */
-import { createSnapshotStore, shallowEqual, type ObservableSnapshot, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore, shallowEqual, type ObservableSnapshot, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import type { AppCastId, AppCastState } from '../types.ts'
 import {
   DEFAULT_RATIO, drawnRect, initialShape, placedRect, reshapedRect, type FloatBounds, type FloatRect,

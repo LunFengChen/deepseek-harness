@@ -5,8 +5,8 @@
  * collapsed on every mount.
  */
 import { useCallback, useId, useState } from 'react'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-settings/client'
 import type { FontRole } from '../theme-settings.ts'
 import type { createFontRowStore } from './settings-store.ts'
 import { FontFamilyRow } from './FontFamilyRow.tsx'

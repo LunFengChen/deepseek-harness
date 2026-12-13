@@ -2,17 +2,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   IconCheckOutlineRegular, IconQueueOutlineRegular, IconQuoteOutlineRegular, StateDot, Toast, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ChatNode, ChatSnapshot } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ConversationViewsProps, WorkspaceSelectedHandler } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type {} from '@deepseek-ai/dsh-message-quotes/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { MessageId } from '@x1a0f3n9/dsh-api-remotes/client'
+import type { ChatNode, ChatSnapshot } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-session-status/client'
+import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ConversationViewsProps, WorkspaceSelectedHandler } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-workspace/client'
+import type {} from '@x1a0f3n9/dsh-message-quotes/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { SidechatArchiveConfirm, SidechatNotice, SidechatRenameTarget } from './control.ts'
 import { SidechatArchiveModal, SidechatRenameModal } from './dialogs.tsx'
 import { parseSidechatAddress } from './resource.ts'
@@ -24,7 +24,7 @@ import css from './views.module.css'
 function SidechatChatView({ renderSlot }: ConversationViewsProps) {
   return <>{renderSlot('conversation.session', { view: 'chat' })}</>
 }
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** Replace the embedded child Conversation; receives its Session scope and no owner data. Absence leaves the tab body empty. */
     'sidechat.conversation': { kind: 'single'; scope: 'session' }

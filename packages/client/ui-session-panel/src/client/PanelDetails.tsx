@@ -4,7 +4,7 @@
  * Factory, so the rows of every section describe themselves alike.
  */
 import type { ReactNode } from 'react'
-import { IconClockOutlineRegular, IconDatabaseOutlineRegular, StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconClockOutlineRegular, IconDatabaseOutlineRegular, StateDot } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { PanelDetailsFact, PanelDetailsProps } from './slots.ts'
 import css from './PanelDetails.module.css'
 

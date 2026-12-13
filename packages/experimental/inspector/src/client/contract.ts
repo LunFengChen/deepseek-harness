@@ -1,5 +1,5 @@
 /** Public Developer tools bottom-panel tab contract. */
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 
 /**
  * Root-scoped list slot declared by the Inspector bottom panel's single `shell.bottom` entry.
@@ -18,7 +18,7 @@ export type DevtoolsTabSlot = typeof DEVTOOLS_TAB_SLOT
 /** Composed runtime props every contributed tab component receives; add its own locale and inject faces. */
 export type DevtoolsTabProps = PropsRuntime<DevtoolsTabSlot>
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** Contributed bodies of the Developer tools bottom-panel tabs, ordered by the slot ledger. */
     'devtools.bottom.tab': { kind: 'list'; scope: 'root' }

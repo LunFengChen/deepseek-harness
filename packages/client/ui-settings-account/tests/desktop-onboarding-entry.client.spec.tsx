@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { GlobalStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { responsiveHooks, themeHooks } from '@x1a0f3n9/dsh-client-test-runtime'
 import type { AccountSnapshot } from '../src/client/AccountSection.tsx'
 import { DesktopOnboardingEntry } from '../src/client/DesktopOnboardingEntry.tsx'
 import type { DesktopOnboardingState } from '../src/client/onboarding-contract.ts'
 import { zh, type AccountKey } from '../src/client/locales.ts'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { createDocumentPortal } from '@x1a0f3n9/dsh-client-ui-renderer/src/client/document-portal.tsx'
 
 let appRoot: HTMLDivElement
 

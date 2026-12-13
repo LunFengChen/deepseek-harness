@@ -2,7 +2,7 @@
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Http } from '@deepseek-ai/cordis-plugin-http'
 import QQBot, { type QQConfig } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
-import type { ImConnectorPlatform } from '@deepseek-ai/dsh-im-connector'
+import type { ImConnectorPlatform } from '@x1a0f3n9/dsh-im-connector'
 import { bindBot, type BindingPoster } from './binding.ts'
 import { QqBotOptions } from './options.ts'
 import { checkApp } from './readiness.ts'

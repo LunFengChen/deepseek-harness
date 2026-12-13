@@ -10,12 +10,12 @@
  * Image references are read with the grammar the Chat renderer uses — CommonMark with GFM and TeX math —
  * so text the page shows literally, such as a code span or an escaped `\![x](...)`, grants nothing, and a
  * relative destination resolves from the Session's current `workingDirectory`, as the page resolves it.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/viewer-image
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/host/viewer-image
  */
 
 import { isAbsolute, resolve } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import { FsError, type FsInfo, type FsTarget } from '@deepseek-ai/dsh-fs'
+import { FsError, type FsInfo, type FsTarget } from '@x1a0f3n9/dsh-fs'
 import type { ViewerAssetBody, ViewerImageRefusalCode } from '../viewer-channel.ts'
 import type { Definition, Nodes, Paragraph } from 'mdast'
 import { fromMarkdown } from 'mdast-util-from-markdown'
@@ -24,8 +24,8 @@ import { mathFromMarkdown } from 'mdast-util-math'
 import { gfm } from 'micromark-extension-gfm'
 import { math } from 'micromark-extension-math'
 // Type-only: pulls the `workingDirectory` projection value into `SessionProjectionMap`.
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
+import type {} from '@x1a0f3n9/dsh-working-directory'
+import type { ProjectionSnapshot } from '@x1a0f3n9/dsh-session-projection'
 import { isRecord } from './wire-json.ts'
 
 /** Outcome of one image read: the image bytes, or the refusal the page reports. */

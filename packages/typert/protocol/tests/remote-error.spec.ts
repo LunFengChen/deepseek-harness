@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import { RemoteError, remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
 
 describe('RemoteError', () => {
   it('is a HarnessError that keeps its Remote code, details, and cause', () => {

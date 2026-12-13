@@ -5,8 +5,8 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ChangeRequestReviewer, ChangeRequestSnapshot, ForgeCheckId, ForgeReviewerCandidate } from '@deepseek-ai/dsh-experimental-forge/types'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { ChangeRequestReviewer, ChangeRequestSnapshot, ForgeCheckId, ForgeReviewerCandidate } from '@x1a0f3n9/dsh-experimental-forge/types'
 import type { ChangeRequestActions } from '../src/client/ChangeRequestCard.tsx'
 import { en } from '../src/client/locales.ts'
 import css from '../src/client/review-page/ReviewPage.module.css'

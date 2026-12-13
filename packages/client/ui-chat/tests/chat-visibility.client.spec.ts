@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CommandId } from '@x1a0f3n9/dsh-commands/types'
 import type { ChatNode } from '../src/client/contract/chat-nodes.ts'
 import { isVisibleChatNode } from '../src/client/contract/chat-visibility.ts'
 

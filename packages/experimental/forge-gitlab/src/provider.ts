@@ -1,6 +1,6 @@
 /** GitLab implementation of the forge provider contract, read and written through the GitLab CLI on the host. */
 
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@x1a0f3n9/dsh-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateRequest, ChangeRequestActivity, ChangeRequestDescription, ChangeRequestIssue, ChangeRequestKey,
   ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeActionFailure, ForgeCommitList, ForgeFailure, ForgeProvider,
@@ -8,7 +8,7 @@ import type {
   ForgeRepository, ForgeRerunRequest, ForgeReviewData, ForgeReviewerCandidate, ForgeReviewersRequest, ForgeReviewRequest,
   ForgeReviewResult, ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewerCapability, ForgeViewerFilter, ForgeViewerList,
   ForgeViewerQuery, MergeRequest,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@x1a0f3n9/dsh-experimental-forge'
 import { z } from 'zod'
 import { readActivity, withListedCommitNames } from './activity.ts'
 import { GitLabApi } from './api.ts'

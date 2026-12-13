@@ -1,9 +1,9 @@
 /** Real helper dispatch over private in-memory transport, without changing the Harness process cwd. */
 import { readFile, symlink, writeFile } from 'node:fs/promises'
 import { describe, expect, it, vi } from 'vitest'
-import { LocalSandboxProvider } from '@deepseek-ai/dsh-sandbox-local'
-import { SubprocessExecutableNotFoundError } from '@deepseek-ai/dsh-subprocess'
-import { LocalSubprocessRuntime } from '@deepseek-ai/dsh-subprocess-local'
+import { LocalSandboxProvider } from '@x1a0f3n9/dsh-sandbox-local'
+import { SubprocessExecutableNotFoundError } from '@x1a0f3n9/dsh-subprocess'
+import { LocalSubprocessRuntime } from '@x1a0f3n9/dsh-subprocess-local'
 import { z } from 'zod'
 import { createHelperHarness as helper } from './fixtures/helper.ts'
 import { hunkSchema, moveOptionsSchema, moveResultSchema, deleteResultSchema, targetSchema, writeBytesResultSchema, writeResultSchema, editResultSchema, infoSchema, entriesSchema } from '../src/schemas.ts'

@@ -16,26 +16,26 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestErrorAction,
-} from '@deepseek-ai/dsh-agent'
-import { AgentModel, agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@x1a0f3n9/dsh-agent'
+import { AgentModel, agentEvents, assembleContextFor } from '@x1a0f3n9/dsh-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@x1a0f3n9/dsh-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals } from '@deepseek-ai/dsh-session-store'
-import { renderContextSections } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { ToolBatchExecutionError } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
+} from '@x1a0f3n9/dsh-llm'
+import { assertNever, deepFreeze } from '@x1a0f3n9/dsh-util-values'
+import type { Scope } from '@x1a0f3n9/dsh-scope'
+import { createScope } from '@x1a0f3n9/dsh-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@x1a0f3n9/dsh-session'
+import { ToolCallRecovery } from '@x1a0f3n9/dsh-session'
+import { canonicalHeader, headerEquals } from '@x1a0f3n9/dsh-session-store'
+import { renderContextSections } from '@x1a0f3n9/dsh-system-prompt'
+import type { PromptAssembly } from '@x1a0f3n9/dsh-system-prompt'
+import { ToolBatchExecutionError } from '@x1a0f3n9/dsh-tools'
+import { ToolStep } from '@x1a0f3n9/dsh-tools/pipeline'
 import type { Context } from '@deepseek-ai/cordis'
 import { ReactLoopInbox, type InboxProjectionState } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'

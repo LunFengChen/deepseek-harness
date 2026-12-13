@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-fs'
+import type {} from '@x1a0f3n9/dsh-tools'
 
 export const name = 'workspace-context-global-failure'
 export const inject = ['fs']

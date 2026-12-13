@@ -2,18 +2,18 @@
 
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import {
   createUserMessage, createMessage, LlmAdapter,
   type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type SystemPromptUpdate, type SystemMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { SessionId, Session } from '@deepseek-ai/dsh-session'
-import { renderContextSnapshot, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import type { ToolExecHostService } from '@deepseek-ai/dsh-tool-exec-host'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+} from '@x1a0f3n9/dsh-llm'
+import type { SessionId, Session } from '@x1a0f3n9/dsh-session'
+import { renderContextSnapshot, renderPrompt } from '@x1a0f3n9/dsh-system-prompt'
+import type { ToolExecHostService } from '@x1a0f3n9/dsh-tool-exec-host'
+import type { WorkingDirectoryService } from '@x1a0f3n9/dsh-working-directory'
 import * as HarnessDevContext from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const SOURCE_PROMPT = 'The runtime context names the DeepSeek Harness implementation checkout. The checkout location and current working directory are separate values and may differ; never infer the working directory from the checkout path. Use pwd to determine the current working directory. Use this checkout only to inspect or extend DSH itself.'
 const WEB_GUIDANCE = 'When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI. '
@@ -306,6 +306,6 @@ describe('harness-dev-context', () => {
   })
 })
 
-function admittedMessages(assembly: import('@deepseek-ai/dsh-system-prompt').PromptAssembly) {
+function admittedMessages(assembly: import('@x1a0f3n9/dsh-system-prompt').PromptAssembly) {
   return assembly.systemUpdates(false).map(update => update.message)
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
-import { stubConfigForm, type StubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
+import type { SettingsPathOpView } from '@x1a0f3n9/dsh-api-remotes/client'
+import { stubConfigForm, type StubConfigForm } from '@x1a0f3n9/dsh-client-test-runtime'
 import { AgentLoopCardController, type AgentLoopSettings } from '../src/client/agent-loop-card-controller.ts'
 
 /** Make the stub behave like a Host that accepts every write. */

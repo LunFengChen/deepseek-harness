@@ -11,9 +11,9 @@ import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
 
-const BUNDLE = '@deepseek-ai/dsh-client-ui-connectors'
-const FEISHU = '@deepseek-ai/dsh-feishu'
-const WECOM = '@deepseek-ai/dsh-wecom'
+const BUNDLE = '@x1a0f3n9/dsh-client-ui-connectors'
+const FEISHU = '@x1a0f3n9/dsh-feishu'
+const WECOM = '@x1a0f3n9/dsh-wecom'
 const EXPECTED = fileURLToPath(new URL('./expected/connectors-tab/connectors-tab.expected.md', import.meta.url))
 const EXPECTED_PAGE = fileURLToPath(new URL('./expected/connectors-tab/connector-page.expected.md', import.meta.url))
 

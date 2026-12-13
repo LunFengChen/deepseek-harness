@@ -3,17 +3,17 @@
  * selected file's turn-start and turn-end comparison drawn unified or side by
  * side, wrapped or scrolling, and controls to open the file itself.
  */
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
+import { selectSessionDirectory } from '@x1a0f3n9/dsh-api-session-controller/client/directories'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   IconChevronDownOutlineRegular, IconCompareSplitOutlineRegular, IconInspectOutlineRegular,
   IconNowrapFillRegular, IconWrapFillRegular, Menu, PathLabel, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import { fileAddressFor, resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
-import type { WorkspaceChangedFile } from '@deepseek-ai/dsh-workspace-changes/types'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import { fileAddressFor, resolveWorkspacePath } from '@x1a0f3n9/dsh-util-workspace-path'
+import type { WorkspaceChangedFile } from '@x1a0f3n9/dsh-workspace-changes/types'
 import { changedFileUrl, changesDiffUrl, changesSummaryUrl, parseChangesReviewAddress } from '../changes.ts'
 import type { ChangesDiffStore } from './changes-diff.ts'
 import type { ChangesSummaryStore } from './changes-summary.ts'

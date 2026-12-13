@@ -1,7 +1,7 @@
 /** The forge panel's extension slots and the props their owners pass. */
 
-import type { WorkspaceSelectedHandler } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { ChangeRequestRef, ChangeRequestState } from '@deepseek-ai/dsh-experimental-forge/types'
+import type { WorkspaceSelectedHandler } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type { ChangeRequestRef, ChangeRequestState } from '@x1a0f3n9/dsh-experimental-forge/types'
 import type { ForgeLensFile } from '../types.ts'
 import type { ChangesTarget } from './changes-address.ts'
 import type { ForgeLineAnnotation } from './changes-service.ts'
@@ -76,7 +76,7 @@ export interface ForgeReviewConversationProps {
   readonly onWorkspaceSelected: WorkspaceSelectedHandler
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** The review detail's conversation about one change request, in the Session its chat tab shows. */
     'forge.review.conversation': { kind: 'single'; scope: 'session'; owner: ForgeReviewConversationProps }

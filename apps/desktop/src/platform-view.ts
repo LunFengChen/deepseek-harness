@@ -2,8 +2,8 @@
 import type { EventEmitter } from 'node:events'
 import { createHash, randomUUID } from 'node:crypto'
 import { WebContentsView, session, shell, type Session, type View, type WebFrameMain } from 'electron'
-import type { PlatformSession } from '@deepseek-ai/dsh-deepseek-account'
-import { mergePlatformCookies, platformClientHeaders } from '@deepseek-ai/dsh-deepseek-account/client-metadata'
+import type { PlatformSession } from '@x1a0f3n9/dsh-deepseek-account'
+import { mergePlatformCookies, platformClientHeaders } from '@x1a0f3n9/dsh-deepseek-account/client-metadata'
 import { desktopClientMetadata } from './client-metadata.ts'
 
 import { PLATFORM_IPC, type PlatformLocale } from './platform-ipc.ts'

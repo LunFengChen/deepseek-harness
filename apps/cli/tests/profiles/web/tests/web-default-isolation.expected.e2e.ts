@@ -1,13 +1,13 @@
 /** Real Web startup, mounted plugin package identities, and delivered Client graph isolation. */
 
 import { FiberState } from '@deepseek-ai/cordis'
-import type { WebBootGraph } from '@deepseek-ai/dsh-client-modules/client'
+import type { WebBootGraph } from '@x1a0f3n9/dsh-client-modules/client'
 import { expect, it } from 'vitest'
 import { modulePackage } from './runtime-roster.ts'
 import { experimentalRuntimeReferences } from './runtime-roster-isolation.ts'
 import { withDefaultWeb, webGet } from './default-web-process.ts'
 
-const experimentalName = '@deepseek-ai/dsh-experimental-client-ui-voice-input'
+const experimentalName = '@x1a0f3n9/dsh-experimental-client-ui-voice-input'
 
 it('boots default Web with the shipped Schedule rows, without experimental modules, time context, or an active built-in Browser', async (test) => {
   await withDefaultWeb(test, async ({ url, request }) => {
@@ -24,29 +24,29 @@ it('boots default Web with the shipped Schedule rows, without experimental modul
     expect(roster.client).toEqual(delivered)
     expect(roster.hostRemoteEndpoints).toContain('fileReferences/list')
     expect(roster.entries).toEqual(expect.arrayContaining([
-      expect.objectContaining({ name: '@deepseek-ai/dsh-host-webserver', state: FiberState.ACTIVE }),
-      expect.objectContaining({ name: '@deepseek-ai/dsh-client-modules', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-host-webserver', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-client-modules', state: FiberState.ACTIVE }),
     ]))
     expect(roster.entries.some(entry => entry.name.endsWith('/runtime-roster-observer.js') && entry.state === FiberState.ACTIVE)).toBe(true)
     expect(roster.plugins.length).toBeGreaterThan(roster.entries.length)
-    expect(roster.modules.some(url => modulePackage(url) === '@deepseek-ai/dsh')).toBe(true)
+    expect(roster.modules.some(url => modulePackage(url) === '@x1a0f3n9/dsh')).toBe(true)
     expect(roster.client.entries.length).toBeGreaterThan(0)
-    const browser = roster.entries.find(entry => entry.name === '@deepseek-ai/dsh-client-ui-sidebar-browser')
+    const browser = roster.entries.find(entry => entry.name === '@x1a0f3n9/dsh-client-ui-sidebar-browser')
     expect(browser).toBeDefined()
     expect(browser!.state).toBeUndefined()
-    expect(delivered.entries.some(entry => entry.id === '@deepseek-ai/dsh-client-ui-sidebar-browser')).toBe(false)
+    expect(delivered.entries.some(entry => entry.id === '@x1a0f3n9/dsh-client-ui-sidebar-browser')).toBe(false)
     // The shipped composition mounts the Host Schedule service and its task
     // page; the clock stays preset-level, so neither plane carries a row for it.
     expect(roster.entries).toEqual(expect.arrayContaining([
-      expect.objectContaining({ name: '@deepseek-ai/dsh-agent-team', state: FiberState.ACTIVE }),
-      expect.objectContaining({ name: '@deepseek-ai/dsh-tool-agent-team', state: FiberState.ACTIVE }),
-      expect.objectContaining({ name: '@deepseek-ai/dsh-client-ui-agent-team', state: FiberState.ACTIVE }),
-      expect.objectContaining({ name: '@deepseek-ai/dsh-schedule', state: FiberState.ACTIVE }),
-      expect.objectContaining({ name: '@deepseek-ai/dsh-client-ui-schedule', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-agent-team', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-tool-agent-team', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-client-ui-agent-team', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-schedule', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@x1a0f3n9/dsh-client-ui-schedule', state: FiberState.ACTIVE }),
     ]))
-    expect(delivered.entries.some(entry => entry.id === '@deepseek-ai/dsh-client-ui-schedule')).toBe(true)
-    expect(roster.entries.some(entry => entry.name === '@deepseek-ai/dsh-time-context')).toBe(false)
-    expect(delivered.entries.some(entry => entry.id === '@deepseek-ai/dsh-time-context')).toBe(false)
+    expect(delivered.entries.some(entry => entry.id === '@x1a0f3n9/dsh-client-ui-schedule')).toBe(true)
+    expect(roster.entries.some(entry => entry.name === '@x1a0f3n9/dsh-time-context')).toBe(false)
+    expect(delivered.entries.some(entry => entry.id === '@x1a0f3n9/dsh-time-context')).toBe(false)
     expect(experimentalRuntimeReferences(roster)).toEqual([])
 
     const contaminated = await request('mount-experimental')

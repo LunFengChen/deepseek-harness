@@ -10,35 +10,35 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { isDeepStrictEqual } from 'node:util'
 import type { PtcDispatchLog } from './runtime-types.ts'
 import { symbols, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { createUserMessage, HarnessError, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import { errorMessage } from '@deepseek-ai/dsh-error'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { extractTextContent } from '@x1a0f3n9/dsh-llm/message'
+import { createUserMessage, HarnessError, resolveImageAttachmentAccess } from '@x1a0f3n9/dsh-llm'
+import { errorMessage } from '@x1a0f3n9/dsh-error'
 
-import type { ContentBlock, MessageId, ToolCallId, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { PtcImage, PtcInspectableValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcJsonValue, PtcOutput } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import { approveEscalation, ESCALATION_TARGETS, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { deepFreeze, snapshotJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { ContentBlock, MessageId, ToolCallId, ToolSchema } from '@x1a0f3n9/dsh-llm'
+import { PtcImage, PtcInspectableValue } from '@x1a0f3n9/dsh-ptc-runtime'
+import type { PtcJsonValue, PtcOutput } from '@x1a0f3n9/dsh-ptc-runtime'
+import type { PtcBindingFunction, PtcRunResult, PtcRunSandbox, PtcRuntime } from '@x1a0f3n9/dsh-ptc-runtime'
+import { approveEscalation, ESCALATION_TARGETS, validateEscalationArgs } from '@x1a0f3n9/dsh-sandbox'
+import type { SandboxExecutionPolicy } from '@x1a0f3n9/dsh-sandbox'
+import type {} from '@x1a0f3n9/dsh-user-approval'
+import type {} from '@x1a0f3n9/dsh-working-directory'
+import type {} from '@x1a0f3n9/dsh-sandbox-policy'
+import { deepFreeze, snapshotJsonValue, type JsonValue } from '@x1a0f3n9/dsh-util-values'
 import {
   defineTool, parameterSchemaSpecToJsonSchema, projectToolSchema, RUN_CODE_NAME, TOOL_ABORTED, ToolArgsError,
   ToolContextUnavailableError,
-} from '@deepseek-ai/dsh-tools'
-import type { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
+} from '@x1a0f3n9/dsh-tools'
+import type { ToolExecutionPipeline } from '@x1a0f3n9/dsh-tools/pipeline'
+import { scopeTarget } from '@x1a0f3n9/dsh-scope'
 import { WorkspaceRootChanged, type PtcCalls } from './ptc-calls.ts'
 import { CodeRunFailedError, ToolCallLimitExceededError } from './errors.ts'
 import { substituteProgramImages } from './program-images.ts'
 import type { Config } from './config.ts'
 import type {
   ToolDefinition, ToolHostMode, ToolExecution, ToolExecutionFailure, ToolExecutionResult, ToolRunContext,
-} from '@deepseek-ai/dsh-tools'
+} from '@x1a0f3n9/dsh-tools'
 import type {} from './types.ts'
 
 /** The model-facing name of the PTC mode tool. */
@@ -80,7 +80,7 @@ const TYPESCRIPT_FUNCTION_FLAVOR = runCodeFlavor('TypeScript', TYPESCRIPT_OUTPUT
 export function requirePtcRuntime(ctx: Context): PtcRuntime {
   const runtime = ctx.get('ptcRuntime')
   if (runtime === undefined) {
-    throw new ToolContextUnavailableError('dsh-tools: mode "ptc" requires a PTC runtime — load a ctx.ptcRuntime implementation (e.g. @deepseek-ai/dsh-ptc-runtime-node) or load @deepseek-ai/dsh-tool-registry-native')
+    throw new ToolContextUnavailableError('dsh-tools: mode "ptc" requires a PTC runtime — load a ctx.ptcRuntime implementation (e.g. @x1a0f3n9/dsh-ptc-runtime-node) or load @x1a0f3n9/dsh-tool-registry-native')
   }
   return requireRuntimeLanguage(runtime)
 }

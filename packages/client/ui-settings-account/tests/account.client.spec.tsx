@@ -2,9 +2,9 @@
 import { cleanup, fireEvent, render, screen, act, within } from '@testing-library/react'
 import { useMemo, useSyncExternalStore } from 'react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { AccountDetails, AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
-import type { ThemeSnapshot } from '@deepseek-ai/dsh-client-ui-theme/client'
+import type { GlobalStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { AccountDetails, AccountView, SignInAttemptId } from '@x1a0f3n9/dsh-deepseek-account/types'
+import type { ThemeSnapshot } from '@x1a0f3n9/dsh-client-ui-theme/client'
 import type { PlatformBridge } from '../src/client/PlatformOverlay.tsx'
 import { createPlatformPages, type PlatformPages } from '../src/client/platform-pages.ts'
 import { AccountPlatformHost } from '../src/client/AccountPlatformHost.tsx'
@@ -16,7 +16,7 @@ import type {} from '../src/client/index.ts'
 import { en, zh, type AccountKey } from '../src/client/locales.ts'
 import css from '../src/client/AccountSection.module.css'
 import type { AccountAvatarSnapshot } from '../src/client/account-avatar.ts'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { createDocumentPortal } from '@x1a0f3n9/dsh-client-ui-renderer/src/client/document-portal.tsx'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 

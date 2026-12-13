@@ -1,5 +1,5 @@
 /** Provider-independent inputs to the experimental translation service. */
-import type { SessionId, SessionSeq } from '@deepseek-ai/dsh-session/types'
+import type { SessionId, SessionSeq } from '@x1a0f3n9/dsh-session/types'
 
 /** Anonymous browser endpoint selected for one translation. */
 export type AnonymousTranslationProvider = 'google' | 'bing'
@@ -77,7 +77,7 @@ export interface TranslationResultRecord {
   readonly text: string
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@x1a0f3n9/dsh-session/types' {
   interface PluginRecordMap {
     /** Provider-independent translation input, retained before dispatch. */
     'plugin:translator/request': TranslationRequestRecord

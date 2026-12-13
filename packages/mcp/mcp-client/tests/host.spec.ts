@@ -2,12 +2,12 @@
 
 import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import Tools from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { McpClientHost, type ConfigInput } from '@deepseek-ai/dsh-mcp-client'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import Tools from '@x1a0f3n9/dsh-tools'
+import { NativeToolRegistry } from '@x1a0f3n9/dsh-tools/pipeline'
+import { McpClientHost, type ConfigInput } from '@x1a0f3n9/dsh-mcp-client'
 import { authorize, oauthWorld } from './oauth-fixture.ts'
 import { startHttpMcpFixture } from './http-fixture.ts'
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { StoredEntry } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { StoredEntry } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { SessionPanelActivity } from '../src/client/activities.ts'
 import { orderSections, projectSections } from '../src/client/sections.ts'
 import type { SessionPanelSection } from '../src/client/slots.ts'

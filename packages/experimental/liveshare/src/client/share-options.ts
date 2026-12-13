@@ -1,11 +1,11 @@
 /**
  * Choice lists the share dialog's create form and stored-share edit panel both present.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/share-options
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/client/share-options
  */
 
-import type { SegmentedControlOption } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { SegmentedControlOption } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import { SESSION_MODES, type ViewerSessionMode } from './viewer-capabilities.ts'
 

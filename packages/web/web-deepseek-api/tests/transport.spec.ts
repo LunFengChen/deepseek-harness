@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import type { DeepSeekAuthCandidate } from '@deepseek-ai/dsh-deepseek-auth'
-import { WebError } from '@deepseek-ai/dsh-web'
+import { credentialRef } from '@x1a0f3n9/dsh-credentials'
+import type { DeepSeekAuthCandidate } from '@x1a0f3n9/dsh-deepseek-auth'
+import { WebError } from '@x1a0f3n9/dsh-web'
 import { customGuidance } from './guidance.ts'
 import {
   dispatchDeepSeekWeb, hasDeepSeekWebCredential, isDeepSeekWebAuthReady, type DeepSeekWebAuthSource,

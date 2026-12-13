@@ -2,18 +2,18 @@
  * Optional DeepSeek cloud synthesizer. Each text goes to `/v1/tools/tts`, authenticated through `ctx.deepseekAuth`
  * with the DeepSeek account sign-in first and the API key second, and comes back as streamed 24 kHz PCM. Activation
  * sends no text and contacts no service.
- * @module @deepseek-ai/dsh-text-to-speech-deepseek
+ * @module @x1a0f3n9/dsh-text-to-speech-deepseek
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
+import type {} from '@x1a0f3n9/dsh-credentials'
+import { DeepSeekAuthError } from '@x1a0f3n9/dsh-deepseek-auth'
 import type {
   DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved, DeepSeekAuthorization,
-} from '@deepseek-ai/dsh-deepseek-auth'
-import { SpeechSynthesisError } from '@deepseek-ai/dsh-text-to-speech'
-import type { SynthesisAvailability, SynthesisInput } from '@deepseek-ai/dsh-text-to-speech/types'
-import { idleWatchdog, timeoutOf } from '@deepseek-ai/dsh-timeout'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-deepseek-auth'
+import { SpeechSynthesisError } from '@x1a0f3n9/dsh-text-to-speech'
+import type { SynthesisAvailability, SynthesisInput } from '@x1a0f3n9/dsh-text-to-speech/types'
+import { idleWatchdog, timeoutOf } from '@x1a0f3n9/dsh-timeout'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { CredentialAvailability } from './availability.ts'
 import { Config, resolveOptions, type ResolvedOptions } from './config.ts'
 import { describeTransport, openSynthesis } from './request.ts'

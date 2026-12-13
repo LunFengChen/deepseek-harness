@@ -1,4 +1,4 @@
-/** Content-block structure helpers. @module @deepseek-ai/dsh-llm/content */
+/** Content-block structure helpers. @module @x1a0f3n9/dsh-llm/content */
 
 import type { ContentBlock, ToolSchema, ToolUpdate, ToolHistory } from './types.ts'
 import type { RequestMessage } from './types.ts'
@@ -6,8 +6,8 @@ import type { Message } from './message.ts'
 import type { MessageId } from './types.ts'
 import type {
   AttachmentStore, FileAttachmentRef, ImageAttachmentRef, ImageMediaType, RequestImageAttachment,
-} from '@deepseek-ai/dsh-attachment'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-attachment'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 
 export { requiredImageOffload } from './request-images.ts'
 

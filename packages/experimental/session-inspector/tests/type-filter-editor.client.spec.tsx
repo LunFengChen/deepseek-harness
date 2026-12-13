@@ -2,9 +2,9 @@
 /** Drafts and asynchronous candidates cannot change the applied filter without confirmation. */
 
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import { afterEach, expect, it, vi } from 'vitest'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
+import { createDocumentPortal } from '@x1a0f3n9/dsh-client-ui-renderer/src/client/document-portal.tsx'
 import { TypeFilter } from '../src/client/views/TypeFilter.tsx'
 import { en } from '../src/client/locales.ts'
 

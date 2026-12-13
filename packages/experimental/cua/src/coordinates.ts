@@ -1,5 +1,5 @@
 /** Agent-owned mapping from observed screenshot pixels or integer ratios to native window coordinates. */
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import { z } from 'zod'
 import type { CuaAppHandle, CuaOperation, CuaWindowInfo } from './types.ts'
 import { NativeError } from './native-client.ts'

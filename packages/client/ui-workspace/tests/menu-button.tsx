@@ -1,6 +1,6 @@
 /** Inert factory content for row placement and label tests; menu gestures belong to ui-context-menu. */
-import type { ContextMenuButtonProps } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { PropsRenderFactories } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ContextMenuButtonProps } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
+import type { PropsRenderFactories } from '@x1a0f3n9/dsh-client-ui-slots/client'
 
 /** Factory placeholder retaining only the caller's accessible label. */
 export const renderMenuButton: PropsRenderFactories['renderFactorySlot'] = (_name, owner) => {

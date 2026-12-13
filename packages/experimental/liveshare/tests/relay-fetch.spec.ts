@@ -9,7 +9,7 @@ const calls = vi.hoisted(() => ({
   proxyLookups: [] as ({ value: string } | undefined)[][],
 }))
 
-vi.mock('@deepseek-ai/dsh-http-proxy', () => ({
+vi.mock('@x1a0f3n9/dsh-http-proxy', () => ({
   createRouteDispatcher: async (env: { get(name: string): { value: string } | undefined }, options: Record<string, unknown>) => {
     calls.create.push({ options })
     calls.proxyLookups.push([env.get('HTTPS_PROXY'), env.get('DSH_RELAY_FETCH_TEST_UNSET')])

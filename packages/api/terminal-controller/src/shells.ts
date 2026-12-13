@@ -1,5 +1,5 @@
 /** Shell selection and executable verification use the target execution provider. */
-import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessRuntime } from '@x1a0f3n9/dsh-subprocess'
 import type { TerminalShell } from './types.ts'
 
 /**

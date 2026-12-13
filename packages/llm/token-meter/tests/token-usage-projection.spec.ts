@@ -1,21 +1,21 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenUsage } from '@deepseek-ai/dsh-llm'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextPressureProjection, TokenUsageProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RetryId } from '@deepseek-ai/dsh-llm-retry/types'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { TokenUsage } from '@x1a0f3n9/dsh-llm'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import type { Session, SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import TokenMeter from '@x1a0f3n9/dsh-token-meter'
+import type { ContextPressureProjection, TokenUsageProjection } from '@x1a0f3n9/dsh-token-meter/client'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { RetryId } from '@x1a0f3n9/dsh-llm-retry/types'
+import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@x1a0f3n9/dsh-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

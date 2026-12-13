@@ -1,6 +1,6 @@
 /** The `cua-app-icon` provider reads one application's icon and reads it again when asked to refresh. */
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { RemoteError, type RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type { CuaApplicationId } from '../src/access-types.ts'
 import { appIconAddress, appIconResource } from '../src/client/app-icon-resource.ts'

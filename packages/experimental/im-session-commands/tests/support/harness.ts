@@ -8,16 +8,16 @@ import type { Context } from '@deepseek-ai/cordis'
 import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
 import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import type { ChatRef, Fragment, InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
+import CommandRuntime from '@x1a0f3n9/dsh-commands'
 import {
   ImMessageKey, type ImConfig, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSendResult,
   type ImSourceConfig,
-} from '@deepseek-ai/dsh-im/src/api.ts'
-import { Config as ImConfigSchema } from '@deepseek-ai/dsh-im/src/config.ts'
-import { ImError } from '@deepseek-ai/dsh-im/src/error.ts'
-import { ImIntake } from '@deepseek-ai/dsh-im/src/intake.ts'
-import { ImSourceRegistry } from '@deepseek-ai/dsh-im/src/sources.ts'
-import { ImStore } from '@deepseek-ai/dsh-im/src/store.ts'
+} from '@x1a0f3n9/dsh-im/src/api.ts'
+import { Config as ImConfigSchema } from '@x1a0f3n9/dsh-im/src/config.ts'
+import { ImError } from '@x1a0f3n9/dsh-im/src/error.ts'
+import { ImIntake } from '@x1a0f3n9/dsh-im/src/intake.ts'
+import { ImSourceRegistry } from '@x1a0f3n9/dsh-im/src/sources.ts'
+import { ImStore } from '@x1a0f3n9/dsh-im/src/store.ts'
 import {
   boot, cleanRoots, type BootOptions, type SessionsHarness,
 } from '../../../im/tests/support/sessions-harness.ts'

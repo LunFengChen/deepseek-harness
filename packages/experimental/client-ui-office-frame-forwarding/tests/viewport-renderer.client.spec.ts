@@ -1,7 +1,7 @@
 /** Whole-window scheduling stays serial while view changes remain synchronous. */
 import { afterEach, expect, test, vi } from 'vitest'
 import { ViewportRenderer, renderWindow } from '../src/client/viewport-renderer.ts'
-import type { FrameForwardingViewport } from '@deepseek-ai/dsh-frame-forwarding/types'
+import type { FrameForwardingViewport } from '@x1a0f3n9/dsh-frame-forwarding/types'
 
 // The production editor output limit keeps the full overscan of the scenarios below.
 const settings = { operationTimeoutMs: 30000, overscanViewports: 0.5, reanchorHysteresis: 0.25, zoomSettleMs: 120, creditRetryLimit: 3,

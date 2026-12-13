@@ -7,13 +7,13 @@ import { mkdir, realpath, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { resolveExampleMode, runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
+import { resolveExampleMode, runLoaderSmoke } from '@x1a0f3n9/dsh-loader-smoke'
 
 const repo = fileURLToPath(new URL('../../../../', import.meta.url))
 const overlay = fileURLToPath(new URL('./fixtures/headless-exec-host.patch.yml', import.meta.url))
 // Source runs start the source daemon, so they test the exec-host package's current source without a build.
 const daemon = resolveExampleMode() === 'src'
-  ? { daemon: fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-exec-host/src/daemon-entry.ts')) }
+  ? { daemon: fileURLToPath(import.meta.resolve('@x1a0f3n9/dsh-exec-host/src/daemon-entry.ts')) }
   : {}
 const processTimeoutMs = 60_000
 const task = 'Read answer-source.txt on host dev and on the local host, and add their values.'
@@ -67,7 +67,7 @@ describe('tool execution hosts through the headless profile', { retry: 0 }, () =
         await writeFile(join(dev, 'answer-source.txt'), 'marker: DEV\nvalue: 25\n')
         await writeFile(join(cwd, 'style.patch.json'), JSON.stringify([
           { id: 'exec-host-local', config: { handle: 'dev', displayName: 'Dev machine', cwd: dev, ...daemon } },
-          { insert: [{ id: 'tool-exec-host', name: '@deepseek-ai/dsh-tool-exec-host', config }] },
+          { insert: [{ id: 'tool-exec-host', name: '@x1a0f3n9/dsh-tool-exec-host', config }] },
         ]))
       },
     })

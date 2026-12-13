@@ -3,8 +3,8 @@
  * when a call carries a Session: the last `sandbox/mode` record decides the standing mode, and the header directory is
  * the Session's local workspace.
  */
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
 
 /** One record appended to the fake Session's log. */
 export interface SessionRecord {

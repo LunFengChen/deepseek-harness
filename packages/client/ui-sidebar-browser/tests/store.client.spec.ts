@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { BrowserNavigation } from '../src/client/browser/BrowserNavigation.ts'
 import { createBrowserStore } from '../src/client/browser/store.ts'
 

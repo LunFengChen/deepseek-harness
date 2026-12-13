@@ -1,5 +1,5 @@
 /** Pure transitions and status projection for live Computer Use applications shown in the Session panel. */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { CuaApplicationId, CuaSessionApp, CuaSessionAppStatus } from './access-types.ts'
 
 /** How long an application stays `running` after its latest qualifying operation while an operating Session is running. */

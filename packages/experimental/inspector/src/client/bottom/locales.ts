@@ -24,7 +24,7 @@ export const en: Record<keyof typeof zh, string> = {
   retry: 'Retry',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Shared Inspector frontend copy. */
     inspectorPanel: keyof typeof zh

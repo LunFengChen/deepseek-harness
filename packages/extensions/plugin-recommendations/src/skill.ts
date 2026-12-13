@@ -1,10 +1,10 @@
 /** On-demand catalog of the shipped optional plugins and the official connectors, for explicit product-use needs. */
 import { readFile } from 'node:fs/promises'
-import { bundleCatalogEntry } from '@deepseek-ai/dsh-plugin-manager/catalog'
+import { bundleCatalogEntry } from '@x1a0f3n9/dsh-plugin-manager/catalog'
 import type { Context } from '@deepseek-ai/cordis'
-import { BUNDLED_SKILL_RANK, type SkillCandidate } from '@deepseek-ai/dsh-skill'
-import type { BundleInfo } from '@deepseek-ai/dsh-plugin-manager/types'
-import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG, type OfficialBundleCatalogEntry } from '@deepseek-ai/dsh-official-bundles'
+import { BUNDLED_SKILL_RANK, type SkillCandidate } from '@x1a0f3n9/dsh-skill'
+import type { BundleInfo } from '@x1a0f3n9/dsh-plugin-manager/types'
+import { HIDDEN_BUNDLES, OFFICIAL_CONNECTOR_CATALOG, type OfficialBundleCatalogEntry } from '@x1a0f3n9/dsh-official-bundles'
 
 /** Fixed opening of the skill's catalog entry: the product questions the shipped optional plugins answer. */
 const DESCRIPTION_OPENING = 'Check DSH’s plugins when the user asks how to do something in this app, whether it can, or says a capability is missing or should change: input, thinking or title display, session search, terminals, worktrees, desktop control, automation, access, approvals, badges or signatures, plugin sources'

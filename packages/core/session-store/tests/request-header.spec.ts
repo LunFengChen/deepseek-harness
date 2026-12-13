@@ -3,15 +3,15 @@ import { fixtureSession } from './fixtures.ts'
 /** Request-header canonicalization and equality, the request-header and request-context state definitions, and their Session reads. */
 
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { EpochHeader, RequestContext, SessionEvent } from '@deepseek-ai/dsh-session'
+import { type SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { EpochHeader, RequestContext, SessionEvent } from '@x1a0f3n9/dsh-session'
 import {
   canonicalHeader, headerEquals, requestContextStateDefinition, requestHeaderStateDefinition,
 } from '../src/request-header.ts'
 import { toolHistoryStateDefinition } from '../src/tool-history.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createUserMessage, type ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
+import type { ToolSchema } from '@x1a0f3n9/dsh-llm'
 
 const CONFIG = { provider: 'mock', model: 'm' }
 

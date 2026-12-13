@@ -37,7 +37,7 @@ const en = {
 
 type DeviceLocaleKey = keyof typeof en
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Device management in Remote connection settings. */
     remoteDevices: DeviceLocaleKey

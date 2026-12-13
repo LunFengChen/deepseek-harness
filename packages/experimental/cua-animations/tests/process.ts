@@ -1,6 +1,6 @@
 /** Scripted managed processes: the test plays each animator on the other end of its standard streams. */
 import { PassThrough } from 'node:stream'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessRuntime, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessRuntime, SubprocessSpawnSpec } from '@x1a0f3n9/dsh-subprocess'
 import { expect, vi } from 'vitest'
 
 /** One instruction as the animator reads it. */

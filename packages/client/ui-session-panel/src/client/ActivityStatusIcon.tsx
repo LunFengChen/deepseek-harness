@@ -5,7 +5,7 @@
  * the exact same outer ring diameter (12.25px) and stroke weight (1.17px).
  */
 import type { ReactNode } from 'react'
-import { StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { StateDot } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { SessionPanelActivityItemStatus } from './activities.ts'
 import css from './ActivityStatusIcon.module.css'
 

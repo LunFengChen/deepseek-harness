@@ -1,15 +1,15 @@
 /** Automatically show live previews of the on-screen Session's CUA windows in floating panels above the application. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
+import type { ConnectionHandle } from '@x1a0f3n9/dsh-client-connection/client'
+import type {} from '@x1a0f3n9/dsh-api-remotes/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-layout/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-plugin-manager/client'
+import type {} from '@x1a0f3n9/dsh-frame-forwarding/client'
 import type { AppCastId, AppCastState } from '../types.ts'
 import { frameAttacher, type AttachDisplay } from './display.ts'
 import { FloatLayer } from './FloatLayer.tsx'
@@ -18,7 +18,7 @@ import type { FloatBounds, FloatRect } from './float-geometry.ts'
 import { AppCastClient } from './runtime.ts'
 import { zh, en, ja, es, fr, de, ru, pt } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap { appCast: import('./locales.ts').AppCastKey }
 }
 
@@ -88,7 +88,7 @@ function register(ctx: Context, reconnectDelay: () => number): void {
     dismiss: (state) => { runtime.dismiss(state) },
     retry: (state) => { runtime.retry(state) },
     // Permission state, requests and settings navigation belong to the Computer Use page alone.
-    openPermissions: () => { ctx.get('pluginNavigation')?.openBundle('@deepseek-ai/dsh-cua-bundle') },
+    openPermissions: () => { ctx.get('pluginNavigation')?.openBundle('@x1a0f3n9/dsh-cua-bundle') },
     attach: frameAttacher(ctx.frameForwarding, report),
     reducedMotion: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   }

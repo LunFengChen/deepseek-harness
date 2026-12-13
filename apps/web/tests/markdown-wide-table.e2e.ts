@@ -5,12 +5,12 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium, webkit } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished } from 'vitest'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
+import { createMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
 import {
   SESSION_FORMAT_VERSION,
-} from '@deepseek-ai/dsh-session'
+} from '@x1a0f3n9/dsh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
-import type {} from '@deepseek-ai/dsh-session-title'
+import type {} from '@x1a0f3n9/dsh-session-title'
 import {
   assertFixtureInventory,
   compareOrRefreshGolden,

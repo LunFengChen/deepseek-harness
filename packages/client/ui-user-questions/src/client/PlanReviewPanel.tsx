@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import {
   Button, extractMarkdownPlainText, IconEditOutlineRegular, StateDot,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { PendingQuestion, PlanReview, QuestionComposerProps } from './contract/slots.ts'
 import css from './PlanReviewPanel.module.css'
 

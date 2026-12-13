@@ -1,9 +1,9 @@
-import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { buildSessionHeader, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
+import { buildSessionHeader, type SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { Session as SessionInterface } from '@x1a0f3n9/dsh-session'
 
 /** A fresh Memory-backed provider owned by the calling test. */
 async function memoryFixtureContext(): Promise<Context> {
@@ -12,18 +12,18 @@ async function memoryFixtureContext(): Promise<Context> {
   await fixtureCtx.plugin(MemorySessionDataService)
   return fixtureCtx
 }
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SessionTitleProviderId } from '@x1a0f3n9/dsh-session-title/types'
 import SessionTitleService, {
   type Config,
   type SessionTitleProvider,
   type SessionTitleProviderRequest,
   type SessionTitleProviderResult,
-} from '@deepseek-ai/dsh-session-title'
+} from '@x1a0f3n9/dsh-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

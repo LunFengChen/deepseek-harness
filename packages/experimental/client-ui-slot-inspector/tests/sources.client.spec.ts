@@ -2,12 +2,12 @@
 /** Live Slot declaration tree source. */
 
 import { afterEach, expect, it } from 'vitest'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import type { HostObservable, LiveCompositionNode } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-experimental-inspector/client'
+import { SlotTestRuntime } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { HostObservable, LiveCompositionNode } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-experimental-inspector/client'
 import { createSlotTreeSource } from '../src/client/sources.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotFactoryMap {
     'test.factory': { scope: 'root' }
   }

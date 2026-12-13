@@ -1,6 +1,6 @@
 /** Locale bundles for the web-search provider's settings page. */
 
-import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SettingsFormLabels } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 /** Locale keys the page renders. */
 export type WebSearchSettingsLocaleKey =

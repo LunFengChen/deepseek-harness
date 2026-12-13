@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-cua-bundle",
+  "name": "@x1a0f3n9/dsh-cua-bundle",
   "description": "Optional Computer Use for macOS and Windows",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -46,11 +46,11 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-app-cast": "workspace:*",
-    "@deepseek-ai/dsh-computer-use": "workspace:*",
-    "@deepseek-ai/dsh-cua": "workspace:*",
-    "@deepseek-ai/dsh-cua-animations": "workspace:*",
-    "@deepseek-ai/dsh-frame-forwarding": "workspace:*"
+    "@x1a0f3n9/dsh-app-cast": "workspace:*",
+    "@x1a0f3n9/dsh-computer-use": "workspace:*",
+    "@x1a0f3n9/dsh-cua": "workspace:*",
+    "@x1a0f3n9/dsh-cua-animations": "workspace:*",
+    "@x1a0f3n9/dsh-frame-forwarding": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
@@ -61,7 +61,7 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~"
   },
   "optionalDependencies": {
-    "@deepseek-ai/dsh-cua-macos": "workspace:*",
-    "@deepseek-ai/dsh-cua-windows": "workspace:*"
+    "@x1a0f3n9/dsh-cua-macos": "workspace:*",
+    "@x1a0f3n9/dsh-cua-windows": "workspace:*"
   }
 }

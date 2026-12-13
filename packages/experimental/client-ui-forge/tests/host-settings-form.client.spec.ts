@@ -1,6 +1,6 @@
 /** The staged host list of a provider row: what a typed host stages, what is refused, and what one save writes. */
 import { expect, it, vi } from 'vitest'
-import { stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
+import { stubConfigForm } from '@x1a0f3n9/dsh-client-test-runtime'
 import { HostSettingsForm, typedHost, type HostSettings } from '../src/client/host-settings-form.ts'
 
 /** A form over a row that serves `gitlab.com`, with the hosts `taken` by other rows. */

@@ -2,7 +2,7 @@
  * Hard-coded grouping of the built-in tools into activities, and the activity a program call's
  * sub-calls share. The program call's header row names that activity.
  */
-import type { ToolCallBlock } from '@deepseek-ai/dsh-client-ui-chat/client'
+import type { ToolCallBlock } from '@x1a0f3n9/dsh-client-ui-chat/client'
 
 /**
  * What a group of related tools does; each has a `tool.activity.*` title and a header-row icon.

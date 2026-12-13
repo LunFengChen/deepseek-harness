@@ -19,8 +19,8 @@ import {
   ConnectionIndicator, Tooltip, useModalLayer,
   IconAgentPresetOutlineMedium, IconArchiveOutlineMedium, IconCloseOutlineRegular, IconDataOutlineMedium,
   IconRemoteConnectionOutlineMedium, IconSettingsOutlineMedium, IconUserOutlineMedium,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ConnectionIndicatorState } from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ConnectionIndicatorState } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { SettingsRootComponentProps, SettingsSectionRow } from './shell-contract.ts'
 import css from './SettingsRoot.module.css'
 import { DesktopUpdateIndicator } from './DesktopUpdateIndicator.tsx'

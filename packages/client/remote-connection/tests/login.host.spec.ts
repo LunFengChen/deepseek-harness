@@ -1,22 +1,22 @@
 /** QR login credentials, owner-only management, and anonymous exchange. */
 import { Context } from '@deepseek-ai/cordis'
-import type { WebResourceRoute, WebRoute, WebServer } from '@deepseek-ai/dsh-host-webserver'
-import type { Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import DeviceHub from '@deepseek-ai/dsh-device-hub'
-import * as Token from '@deepseek-ai/dsh-host-authentication-token'
+import type { WebResourceRoute, WebRoute, WebServer } from '@x1a0f3n9/dsh-host-webserver'
+import type { Principal, RemoteInvocation } from '@x1a0f3n9/dsh-typert-protocol'
+import DeviceHub from '@x1a0f3n9/dsh-device-hub'
+import * as Token from '@x1a0f3n9/dsh-host-authentication-token'
 import { IncomingMessage, type ServerResponse } from 'node:http'
 import { Socket } from 'node:net'
 import { EventEmitter, once } from 'node:events'
 import { Duplex } from 'node:stream'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
+import * as Connection from '@x1a0f3n9/dsh-client-connection'
 import { MemoryCredentials } from '../../../credentials/credentials/tests/memory.ts'
 import RemoteConnection from '../src/index.ts'
 import { LoginTickets } from '../src/login-tickets.ts'
 import { RemoteBrowserAuth } from '../src/remote-auth.ts'
 import type { RemoteLoginTicket } from '../src/types.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface PrincipalMap {
     /** Non-owner exercising direct QR invitation calls. */
     'qr-test-guest': { readonly kind: 'qr-test-guest' }

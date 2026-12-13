@@ -5,8 +5,8 @@ import { once } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
-import { runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
+import { startMockLlmServer } from '@x1a0f3n9/dsh-llm-mock-server'
+import { runLoaderSmoke } from '@x1a0f3n9/dsh-loader-smoke'
 import { describe, expect, it } from 'vitest'
 
 const binScript = fileURLToPath(new URL('../../../../../../apps/cli/src/bin.ts', import.meta.url))
@@ -147,7 +147,7 @@ describe('headless credential policy', { retry: 0 }, () => {
       })
       // What the Models page stores: the person's providers as an override of the adapter row, in the profile's own patch.
       const profilePatch = JSON.stringify([
-        { id: 'llm-pi-ai', name: '@deepseek-ai/dsh-llm-pi-ai', config: { providers: { 'my-gateway': gateway('MY_GATEWAY_API_KEY') } } },
+        { id: 'llm-pi-ai', name: '@x1a0f3n9/dsh-llm-pi-ai', config: { providers: { 'my-gateway': gateway('MY_GATEWAY_API_KEY') } } },
         { id: 'agent-default-model', config: { provider: selected, model: 'headless-auth-model' } },
       ]) + '\n'
       const profilePatchPath = (cwd: string): string => join(cwd, '.dsh', 'profiles', 'headless', 'cordis.patch.yml')
@@ -165,7 +165,7 @@ describe('headless credential policy', { retry: 0 }, () => {
           await writeFile(profilePatchPath(cwd), profilePatch)
           // What a deployment writes: one provider row for each of its routes, in the home patch.
           await writeFile(join(cwd, '.dsh', 'cordis.patch.yml'), JSON.stringify([{ insert: [{
-            id: `llm-pi-ai-dsh-hub-${hubRoute}`, name: '@deepseek-ai/dsh-llm-pi-ai/provider',
+            id: `llm-pi-ai-dsh-hub-${hubRoute}`, name: '@x1a0f3n9/dsh-llm-pi-ai/provider',
             config: { provider: hubRoute, ...gateway('HUB_GATEWAY_API_KEY') },
           }] }]))
         },

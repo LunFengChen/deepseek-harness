@@ -1,11 +1,11 @@
 /** Session rows dragged from the Session list onto a composer become Session references in its draft. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { ReferenceInsert } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SessionDragType } from '@deepseek-ai/dsh-client-ui-workspace/client'
-import { formatSessionReferenceMention } from '@deepseek-ai/dsh-session-reference/grammar'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionSummary } from '@x1a0f3n9/dsh-api-session-controller/client'
+import { createSnapshotStore, type ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { ReferenceInsert } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type { SessionDragType } from '@x1a0f3n9/dsh-client-ui-workspace/client'
+import { formatSessionReferenceMention } from '@x1a0f3n9/dsh-session-reference/grammar'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { NS, type ReferenceKey } from './locales.ts'
 import {
   ComposerDrop, SessionDropZone,

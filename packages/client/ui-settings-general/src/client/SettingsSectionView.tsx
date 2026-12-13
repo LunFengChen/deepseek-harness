@@ -1,8 +1,8 @@
 /** The `settings.section.view` Factory: one settings page entry, wherever a surface shows it. */
 import type { ReactNode } from 'react'
-import type { FactoryComponentPropsOf } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { FactoryComponentPropsOf } from '@x1a0f3n9/dsh-client-ui-slots/client'
 // Type-only: the Factory and `settings.section` declarations.
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-settings/client'
 
 /**
  * Render the requested entry with the caller's leave action.

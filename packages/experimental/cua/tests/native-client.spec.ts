@@ -1,18 +1,18 @@
 /** Controlled connection streams exercise the platform-independent native protocol client. */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import { PassThrough, Writable } from 'node:stream'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
 import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tool-registry-native'
-import Tools, { defineTool } from '@deepseek-ai/dsh-tools'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import { NativeToolRegistry } from '@x1a0f3n9/dsh-tool-registry-native'
+import Tools, { defineTool } from '@x1a0f3n9/dsh-tools'
 import type { NativeChannel, NativePrepare, NativePrepareObserver } from '../src/native-client.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import { NativeClient, NativeError } from '../src/native-client.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const shared = vi.hoisted(() => ({ create: vi.fn() }))
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-slots",
+  "name": "@x1a0f3n9/dsh-client-ui-slots",
   "description": "Slot registry pure core: typed ordinary Slots and reusable Component Factories, derived props, Store seats, and renderer installation",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -35,7 +35,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@deepseek-ai/dsh-client-store": "workspace:*",
+    "@x1a0f3n9/dsh-client-store": "workspace:*",
     "react": "^19.3.1",
     "@deepseek-ai/cordis": "workspace:~"
   },

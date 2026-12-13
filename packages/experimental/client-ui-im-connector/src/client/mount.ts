@@ -3,14 +3,14 @@
  * its `main` page, the outcome notices in `shell.overlay`, and the summary on the IM bundle's Plugins page.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type {} from '@deepseek-ai/dsh-client-ui-im-connector/remote'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@x1a0f3n9/dsh-api-remotes/client'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
+import type { MainPanelId } from '@x1a0f3n9/dsh-client-ui-layout/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-plugin-manager/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-im-connector/remote'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import { botsActions, type BotsPageInjected } from './actions.ts'
 import { BotsIcon } from './BotsIcon.tsx'
 import { BotsPage } from './BotsPage.tsx'
@@ -29,7 +29,7 @@ export const inject = ['remote', 'slots', 'locale']
 export const PAGE_INJECT = ['remote.imConnector', 'remote.agentPresets', 'remote.models', 'slots', 'locale', 'layout']
 
 /** Package name of the IM bundle whose Plugins page shows the summary. */
-export const IM_BUNDLE = '@deepseek-ai/dsh-im-bundle'
+export const IM_BUNDLE = '@x1a0f3n9/dsh-im-bundle'
 
 /** Identity shared by the sidebar entry and its `main` page. */
 export const PANEL_ID = 'im-bots' as MainPanelId

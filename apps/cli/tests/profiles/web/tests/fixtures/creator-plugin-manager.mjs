@@ -1,5 +1,5 @@
 /** Test-only IPC assertions over real Creator presets and profile management. */
-import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeModelToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 
 export const inject = ['agents', 'agentPresets', 'tools', 'pluginManager', 'permissionPresets']
 

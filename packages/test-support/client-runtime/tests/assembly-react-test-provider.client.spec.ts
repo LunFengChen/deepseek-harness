@@ -7,17 +7,17 @@ import * as ReactJsxRuntime from 'react/jsx-runtime'
 import * as ReactDom from 'react-dom'
 import * as ReactDomClient from 'react-dom/client'
 import * as ReactVirtual from '@tanstack/react-virtual'
-import { createClientModuleSystem } from '@deepseek-ai/dsh-client-modules/client'
+import { createClientModuleSystem } from '@x1a0f3n9/dsh-client-modules/client'
 import type {
   ClientBundleRegistration, ClientModuleLoader, ClientModuleLoaderTarget, WebBootGraph,
-} from '@deepseek-ai/dsh-client-modules/client'
+} from '@x1a0f3n9/dsh-client-modules/client'
 import { describe, expect, it } from 'vitest'
 import {
   REACT_TEST_PROVIDER_ENTRY, REACT_TEST_PROVIDER_ID, mountReactTestProvider,
 } from '../src/assembly/react-test-provider.ts'
 
-const BOOTSTRAP_ID = '@deepseek-ai/dsh-client-modules'
-const PRODUCT_ROW = '@deepseek-ai/dsh-client-ui-react'
+const BOOTSTRAP_ID = '@x1a0f3n9/dsh-client-modules'
+const PRODUCT_ROW = '@x1a0f3n9/dsh-client-ui-react'
 const CONSUMER = 'test/react-consumer'
 const BYSTANDER = 'test/bystander'
 const PROVIDED_IDS = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@tanstack/react-virtual'] as const

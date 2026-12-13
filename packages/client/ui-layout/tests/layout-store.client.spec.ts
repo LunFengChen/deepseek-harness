@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import { createLayoutStore, saveLayoutWidths } from '../src/client/stores.ts'
 import type { MainPanelId } from '../src/client/service.ts'
 

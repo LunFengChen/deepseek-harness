@@ -1,9 +1,9 @@
 /** Application casting Client entry. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
+import type { SyncedConfig } from '@x1a0f3n9/dsh-client-config/types'
 import { DEFAULT_RECONNECT_DELAY_MS } from '../defaults.ts'
 import type { AppCastClientConfig } from '../types.ts'
-import remote from '@deepseek-ai/dsh-app-cast/remote'
+import remote from '@x1a0f3n9/dsh-app-cast/remote'
 import { mountAppCast } from './mount.ts'
 export { inject } from './mount.ts'
 

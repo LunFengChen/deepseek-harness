@@ -2,7 +2,7 @@
 /** The review tab body and title under their resource seats. */
 import { render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import { en } from '../src/client/locales.ts'
 import { reviewAddress } from '../src/client/review-address.ts'
 import { ReviewTabBody, ReviewTabTitle, type ReviewTabBodyProps, type ReviewTabTitleProps } from '../src/client/ReviewTab.tsx'

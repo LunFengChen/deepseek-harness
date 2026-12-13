@@ -201,7 +201,7 @@ describe.skipIf(MODE === 'record')('web e2e: paced read-aloud of a settled reply
   it('states how reading is billed and links the speech synthesis guide in the bundle details', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-read-aloud-details'))
     await page.getByRole('button', { name: 'Plugins', exact: true }).click()
-    const card = page.locator('[data-plugin-package="@deepseek-ai/dsh-read-aloud-bundle"]')
+    const card = page.locator('[data-plugin-package="@x1a0f3n9/dsh-read-aloud-bundle"]')
     await card.getByRole('button').first().click()
     const guide = page.getByRole('link', { name: 'Speech synthesis guide', exact: true })
     await guide.waitFor({ timeout: 15_000 })

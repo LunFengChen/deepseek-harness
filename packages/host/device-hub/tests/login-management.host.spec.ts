@@ -1,8 +1,8 @@
 /** Device logout requests through an authenticated manager and independently registered issuers. */
 import { setImmediate } from 'node:timers/promises'
 import type { Context } from '@deepseek-ai/cordis'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { PeerScope } from '@x1a0f3n9/dsh-typert-protocol'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import { expect, it, vi } from 'vitest'
 import { newDeviceId } from '../src/identity.ts'
 import type { DeviceId, DeviceLogoutProvider, DeviceRevokeResult } from '../src/types.ts'

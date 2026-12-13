@@ -1,9 +1,9 @@
 /** Deterministic Messages image preparation for Files references and bounded inline fallback. */
 
-import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { contentHasImage, LlmError, offloadedImageText, projectOffloadedImages } from '@deepseek-ai/dsh-llm'
-import { requestImageBudgetFailure, uniqueRequestImageRefs } from '@deepseek-ai/dsh-llm/message'
-import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@deepseek-ai/dsh-llm'
+import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@x1a0f3n9/dsh-attachment'
+import { contentHasImage, LlmError, offloadedImageText, projectOffloadedImages } from '@x1a0f3n9/dsh-llm'
+import { requestImageBudgetFailure, uniqueRequestImageRefs } from '@x1a0f3n9/dsh-llm/message'
+import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@x1a0f3n9/dsh-llm'
 import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import { resolveRequestImageTarget } from './request-pricing.ts'
 import type { DeepSeekFileId } from './file-id.ts'

@@ -13,38 +13,38 @@
     # and screenshots) and the projections that approval, sandbox policy, and the
     # Agent registry derive from it.
     - id: session
-      name: '@deepseek-ai/dsh-session-store'
+      name: '@x1a0f3n9/dsh-session-store'
 
     - id: session-persistence-jsonl
-      name: '@deepseek-ai/dsh-session-persistence-jsonl'
+      name: '@x1a0f3n9/dsh-session-persistence-jsonl'
       config:
         root: !!js dshHomePath('sessions')
 
     # Session data for the Agent factory: in-memory Session logs stored through
     # the persistence backend above.
     - id: session-data-persisted
-      name: '@deepseek-ai/dsh-session-data-persisted'
+      name: '@x1a0f3n9/dsh-session-data-persisted'
 
     - id: session-projection
-      name: '@deepseek-ai/dsh-session-projection'
+      name: '@x1a0f3n9/dsh-session-projection'
 
     - id: attachment-local
-      name: '@deepseek-ai/dsh-attachment-local'
+      name: '@x1a0f3n9/dsh-attachment-local'
 
     - id: working-directory
-      name: '@deepseek-ai/dsh-working-directory'
+      name: '@x1a0f3n9/dsh-working-directory'
 
     # Durable KV storage for the provider's application grants.
     - id: storage
-      name: '@deepseek-ai/dsh-storage'
+      name: '@x1a0f3n9/dsh-storage'
 
     - id: storage-json
-      name: '@deepseek-ai/dsh-storage-json'
+      name: '@x1a0f3n9/dsh-storage-json'
       config:
         root: !!js dshHomePath('storages')
 
     - id: storage-domain
-      name: '@deepseek-ai/dsh-storage-domain'
+      name: '@x1a0f3n9/dsh-storage-domain'
       config:
         backend: json
 
@@ -53,73 +53,73 @@
     # root is its Agent's working directory, which the cua-mcp row sets to the
     # workspace below; this row's root covers calls without a Session.
     - id: subprocess
-      name: '@deepseek-ai/dsh-subprocess-local'
+      name: '@x1a0f3n9/dsh-subprocess-local'
 
     - id: sandbox
-      name: '@deepseek-ai/dsh-sandbox-local'
+      name: '@x1a0f3n9/dsh-sandbox-local'
 
     - id: sandbox-policy
-      name: '@deepseek-ai/dsh-sandbox-policy'
+      name: '@x1a0f3n9/dsh-sandbox-policy'
       config:
         mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
         workspaceRoot: !!js process.env.DSH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')
 
     - id: approval
-      name: '@deepseek-ai/dsh-user-approval'
+      name: '@x1a0f3n9/dsh-user-approval'
       config:
         policy: !!js "(process.env.DSH_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'"
 
     - id: fs-sandbox
-      name: '@deepseek-ai/dsh-fs-sandbox'
+      name: '@x1a0f3n9/dsh-fs-sandbox'
 
     # Tool execution and the Agent that owns the connection.
     - id: tools
-      name: '@deepseek-ai/dsh-tools'
+      name: '@x1a0f3n9/dsh-tools'
 
     - id: tool-registry-native
-      name: '@deepseek-ai/dsh-tool-registry-native'
+      name: '@x1a0f3n9/dsh-tool-registry-native'
 
     - id: system-prompt
-      name: '@deepseek-ai/dsh-system-prompt'
+      name: '@x1a0f3n9/dsh-system-prompt'
       config:
         personaPrefix: ''
 
     - id: user-questions
-      name: '@deepseek-ai/dsh-user-questions'
+      name: '@x1a0f3n9/dsh-user-questions'
 
     # The Agent registry creates the connection Agent through the agent-loop
     # factory; no model adapter is mounted on the llm hub, so no turn can run.
     - id: llm
-      name: '@deepseek-ai/dsh-llm'
+      name: '@x1a0f3n9/dsh-llm'
 
     - id: agent
-      name: '@deepseek-ai/dsh-agent'
+      name: '@x1a0f3n9/dsh-agent'
 
     - id: agent-loop
-      name: '@deepseek-ai/dsh-agent-loop'
+      name: '@x1a0f3n9/dsh-agent-loop'
 
     # A composed preset selects cua_run_code for the connection's Agent; the
     # empty preset keeps every model-facing row out of this profile.
     - id: cua-mcp-presets
-      name: '@deepseek-ai/dsh-agent-preset-registry'
+      name: '@x1a0f3n9/dsh-agent-preset-registry'
       config:
         default: cua-mcp
 
     - id: cua-mcp-preset
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@x1a0f3n9/dsh-agent-preset'
       config:
         id: cua-mcp
         plugins: []
 
     - id: cua-mcp-computer-use
-      name: '@deepseek-ai/dsh-computer-use'
+      name: '@x1a0f3n9/dsh-computer-use'
 
     # One native provider per Host: macOS, and native Windows (not WSL). Both
     # are optional dependencies that an installation on another platform can
     # lack, so each row is disabled off its own Host.
     # Screenshots target a fixed request image because no model route exists here.
     - id: cua-mcp-provider
-      name: '@deepseek-ai/dsh-cua-macos'
+      name: '@x1a0f3n9/dsh-cua-macos'
       disabled: !!js process.platform !== 'darwin'
       config:
         agentPreset: ptc
@@ -128,7 +128,7 @@
           maxBytes: 2097152
 
     - id: cua-mcp-provider-windows
-      name: '@deepseek-ai/dsh-cua-windows'
+      name: '@x1a0f3n9/dsh-cua-windows'
       disabled: !!js process.platform !== 'win32'
       config:
         agentPreset: ptc
@@ -142,7 +142,7 @@
     # workspace-write; the default stays inside the Harness home whatever
     # directory the client started the server in.
     - id: cua-mcp
-      name: '@deepseek-ai/dsh-cua-mcp'
+      name: '@x1a0f3n9/dsh-cua-mcp'
       config:
         consent: !!js process.env.DSH_CUA_CONSENT ?? 'elicit'
         workspace: !!js process.env.DSH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')

@@ -2,7 +2,7 @@
  * Static comparison of every plugin row of the shipped `sdk-preset` profile with the Desktop composition, read from
  * `dsh --dump-config` without booting. The agent preset declarations must be equal. A Host row compares with the
  * Desktop Host row of the same id, and a row enabled on one side only is reported. Rows switched off on both sides
- * are not compared, and neither are Desktop rows of browser UI plugins (`@deepseek-ai/dsh-client-ui-*`), which a
+ * are not compared, and neither are Desktop rows of browser UI plugins (`@x1a0f3n9/dsh-client-ui-*`), which a
  * composition without a browser cannot mount. Record differences in `presetConfigParityExceptions`.
  */
 import { expect, it, type TestContext } from 'vitest'
@@ -67,7 +67,7 @@ it('detects a one-sided Host row change, an SDK-only row, and a row only Desktop
   const changed = hostDifferences(await sdk([
     { id: 'hmr', disabled: true },
     { id: 'subagent-model-selection-settings', disabled: true },
-    { insert: [{ id: 'parity-sdk-only', name: '@deepseek-ai/dsh-tool-present' }] },
+    { insert: [{ id: 'parity-sdk-only', name: '@x1a0f3n9/dsh-tool-present' }] },
   ]), desktop)
   const failure = (): void => { assertParity(['config'], changed, presetConfigParityExceptions) }
   expect(failure).toThrow('config hmr:/disabled (differs)')

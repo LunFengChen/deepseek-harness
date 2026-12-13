@@ -1,23 +1,23 @@
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { ContextFormed } from '@x1a0f3n9/dsh-llm'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
 import {
   CompactionEngine,
   compactCheckpointSource,
   isCompactCheckpointSource,
-} from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult, CompactionTrigger } from '@deepseek-ai/dsh-compaction'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { CompactionAgentContext } from '@deepseek-ai/dsh-compaction'
-import type { ManualCompactAgentContext } from '@deepseek-ai/dsh-compaction'
+} from '@x1a0f3n9/dsh-compaction'
+import type { CompactionResult, CompactionTrigger } from '@x1a0f3n9/dsh-compaction'
+import { type SessionId } from '@x1a0f3n9/dsh-session'
+import type { Session } from '@x1a0f3n9/dsh-session-store'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { CompactionAgentContext } from '@x1a0f3n9/dsh-compaction'
+import type { ManualCompactAgentContext } from '@x1a0f3n9/dsh-compaction'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     'other': { kind: 'other' } & ContextFormed
   }

@@ -1,5 +1,5 @@
 /** Provider-neutral speech synthesis inputs, audio facts, and registration metadata. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@x1a0f3n9/dsh-brand'
 
 /** Configured identity of one synthesis provider. */
 export type SynthesisProviderId = Branded<'SynthesisProviderId'>

@@ -1,13 +1,13 @@
 /**
  * The Session working directory as required runtime context.
- * @module @deepseek-ai/dsh-working-directory-context
+ * @module @x1a0f3n9/dsh-working-directory-context
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
-import { WorkingDirectoryError } from '@deepseek-ai/dsh-working-directory'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-system-prompt'
+import type {} from '@x1a0f3n9/dsh-tool-exec-host'
+import { WorkingDirectoryError } from '@x1a0f3n9/dsh-working-directory'
 
 /** Cordis plugin name. */
 export const name = 'working-directory-context'

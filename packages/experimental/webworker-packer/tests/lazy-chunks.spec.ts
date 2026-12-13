@@ -11,10 +11,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, type TestContext } from 'vitest'
-import { parseTar } from '@deepseek-ai/dsh-experimental-webworker-runtime/src/storage/tar.ts'
+import { parseTar } from '@x1a0f3n9/dsh-experimental-webworker-runtime/src/storage/tar.ts'
 import { MANIFEST_PATH, packVfsImage, type PackOptions } from '../src/pack.ts'
 
-const SUBJECT = '@deepseek-ai/dsh-lazy-chunk-fixture'
+const SUBJECT = '@x1a0f3n9/dsh-lazy-chunk-fixture'
 const PREFIX = `node_modules/${SUBJECT}/lib`
 
 function fixture(test: TestContext, files: Record<string, string>): PackOptions {

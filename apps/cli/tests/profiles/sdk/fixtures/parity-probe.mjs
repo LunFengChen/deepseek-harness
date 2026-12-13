@@ -1,5 +1,5 @@
 /** A real extra registration used to detect one-sided profile additions. */
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@x1a0f3n9/dsh-tools'
 
 export const inject = ['tools']
 

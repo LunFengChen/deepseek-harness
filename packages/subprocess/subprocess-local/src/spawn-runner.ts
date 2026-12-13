@@ -1,6 +1,6 @@
 /** One-shot Linux exec bootstrap and Windows Job-owning subprocess runner. */
 
-import { SUBPROCESS_CONTROL_FD } from '@deepseek-ai/dsh-subprocess/control'
+import { SUBPROCESS_CONTROL_FD } from '@x1a0f3n9/dsh-subprocess/control'
 import { closeSync } from 'node:fs'
 import {
   closeHandleChecked,
@@ -10,11 +10,11 @@ import {
   spawnCurrentTokenJobProcess,
   terminateJob,
   Win32Error,
-} from '@deepseek-ai/dsh-win32-process'
+} from '@x1a0f3n9/dsh-win32-process'
 import type {
   CurrentTokenProcessBindings,
   NativePtr,
-} from '@deepseek-ai/dsh-win32-process'
+} from '@x1a0f3n9/dsh-win32-process'
 import { loadLinuxExecve } from './linux-execve.ts'
 import {
   consumeLinuxLaunchRequest,

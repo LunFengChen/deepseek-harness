@@ -8,7 +8,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { PlatformError, Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
 import type { InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
 import { createTextMode, FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@x1a0f3n9/dsh-session'
 import {
   ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImMessageEvent,
   type ImOutcome, type ImSourceInput,

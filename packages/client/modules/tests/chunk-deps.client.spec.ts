@@ -53,7 +53,7 @@ function bench(
     load(registration) { target.pendingQueue.push(registration) },
     create() { throw new Error('the bench creates its module system directly') },
   }
-  const system = createClientModuleSystem(target, { id: '@deepseek-ai/dsh-client-modules', exports: {} }, {
+  const system = createClientModuleSystem(target, { id: '@x1a0f3n9/dsh-client-modules', exports: {} }, {
     boot: {
       rev: 'graph',
       entries: [{ id: OWNER, url: entryUrl(), rev: '0' }],

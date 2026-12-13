@@ -2,11 +2,11 @@
 /** The subagent row control in the Session panel: open the row's subagent in the right Sidebar. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionListState, SessionProjectionSnapshot, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SubagentCatalogEntry } from '@deepseek-ai/dsh-subagent/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { SessionListState, SessionProjectionSnapshot, SessionSummary } from '@x1a0f3n9/dsh-api-session-controller/client'
+import type { SubagentCatalogEntry } from '@x1a0f3n9/dsh-subagent/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { SubagentRowActions, type SubagentRowActionsProps } from '../src/client/SubagentRowActions.tsx'
 import { en } from '../src/client/locales.ts'
 

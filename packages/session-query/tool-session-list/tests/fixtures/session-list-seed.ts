@@ -3,11 +3,11 @@
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@deepseek-ai/dsh-workspace'
+import { SessionId } from '@x1a0f3n9/dsh-session'
+import { createLiveSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type {} from '@x1a0f3n9/dsh-session-title'
+import type {} from '@x1a0f3n9/dsh-storage-domain'
+import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@x1a0f3n9/dsh-workspace'
 
 /** Loader fixture identity. */
 export const name = 'session-list-seed'

@@ -1,10 +1,10 @@
 /** Recover cards from `action-card` blocks in answers, and decisions from `action-cards/decision` events and earlier plugin records. */
 import { z } from 'zod'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AssistantMessage } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { AssistantMessage } from '@x1a0f3n9/dsh-llm'
+import { SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import { pluginRecordOf } from '@x1a0f3n9/dsh-session-store'
+import type { ProjectionDefinition } from '@x1a0f3n9/dsh-session-projection'
 import { actionCardFences } from './fence.ts'
 import type { ActionCardId } from './types.ts'
 

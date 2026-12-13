@@ -3,13 +3,13 @@
  * by `job.list` frames, and per-job accumulated output views fed by
  * `job.follow` frames. Pure data plus subscriptions — transport wiring stays
  * in the client service, UI stays in slot components.
- * @module @deepseek-ai/dsh-api-job-controller/client/model
+ * @module @x1a0f3n9/dsh-api-job-controller/client/model
  */
 
-import { notifySubscribers } from '@deepseek-ai/dsh-client-store'
-import type { JobId } from '@deepseek-ai/dsh-jobs/types'
-import type { JobView } from '@deepseek-ai/dsh-jobs/view'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { notifySubscribers } from '@x1a0f3n9/dsh-client-store'
+import type { JobId } from '@x1a0f3n9/dsh-jobs/types'
+import type { JobView } from '@x1a0f3n9/dsh-jobs/view'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { JobFollowFrame } from '../types.ts'
 
 /** Bounded per-job render tail, in UTF-16 code units. */

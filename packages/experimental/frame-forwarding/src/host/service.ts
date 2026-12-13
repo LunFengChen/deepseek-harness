@@ -1,5 +1,5 @@
 /** The `frameForwarding` Host service operations, its Host-only channel values, and their Cordis Context declaration. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@x1a0f3n9/dsh-brand'
 import type { FrameForwardingCapabilities, FrameRxId } from '../types.ts'
 
 /**

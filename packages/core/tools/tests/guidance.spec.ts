@@ -1,16 +1,16 @@
 /** Tool guidance: the system prompt section `ctx.tools.register()` registers with a tool. */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import * as NativeRoot from '@x1a0f3n9/dsh-tool-registry-native'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition, ToolGuidance } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createScope, type Scope } from '@x1a0f3n9/dsh-scope'
+import { type SessionId } from '@x1a0f3n9/dsh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import ToolRuntime from '@x1a0f3n9/dsh-tools'
+import type { ToolDefinition, ToolGuidance } from '@x1a0f3n9/dsh-tools'
 
 const contexts: Context[] = []
 afterEach(async () => {

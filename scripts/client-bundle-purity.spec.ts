@@ -11,7 +11,7 @@ import { build, type Rolldown, type TsdownBundle, type UserConfig } from 'tsdown
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { clientBundle, requestedExternals, staticLinked } from '../packages/client/tsdown.client.ts'
 import { STATIC_MODULE_MANIFEST_EXPORT } from '../packages/client/web/src/platform.ts'
-import type { DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
+import type { DshClientModuleManifest } from '@x1a0f3n9/dsh-package-manifest'
 import { cssIdentifier } from './test-css-identifier.ts'
 
 type ResolveId = (source: string) => null | { id: string; external: boolean }
@@ -44,12 +44,12 @@ function packageDir(packagePath: string): string {
 }
 
 /** A representative dynamic bundle using the shared client baseline. */
-const REQUESTING_PACKAGE = '@deepseek-ai/dsh-client-ui-conversation'
+const REQUESTING_PACKAGE = '@x1a0f3n9/dsh-client-ui-conversation'
 const REQUESTING_PACKAGE_DIR = packageDir('client/ui-conversation')
 
 /** Workspace Client packages in the build baseline that Client code requests by root and by `/client` subpath. */
 const BASELINE_CLIENT_PACKAGES = [
-  '@deepseek-ai/dsh-client-ui-slots', '@deepseek-ai/dsh-client-ui-primitives', '@deepseek-ai/dsh-client-ui-dockkit',
+  '@x1a0f3n9/dsh-client-ui-slots', '@x1a0f3n9/dsh-client-ui-primitives', '@x1a0f3n9/dsh-client-ui-dockkit',
 ]
 
 function clientConfigs(dir = REQUESTING_PACKAGE_DIR) {
@@ -62,17 +62,17 @@ describe('client bundle build faces', () => {
   it('names both configs and the loader registration after the package directory manifest', () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-client-manifest-'))
     onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
-    writeFileSync(join(root, 'package.json'), JSON.stringify({ name: '@deepseek-ai/dsh-client-fixture' }))
+    writeFileSync(join(root, 'package.json'), JSON.stringify({ name: '@x1a0f3n9/dsh-client-fixture' }))
     const configs = clientBundle(root, ['lib/types/index.js'])({ env: { DSH_BUILD_FACE: 'client' } })
     expect(configs.map(config => config.name)).toEqual([
-      '@deepseek-ai/dsh-client-fixture', '@deepseek-ai/dsh-client-fixture/client',
+      '@x1a0f3n9/dsh-client-fixture', '@x1a0f3n9/dsh-client-fixture/client',
     ])
     const outputOptions = configs[1]?.outputOptions
     if (typeof outputOptions !== 'object' || typeof outputOptions.banner !== 'function') {
       throw new Error('client banner missing')
     }
     expect(outputOptions.banner({ isEntry: true, fileName: 'client.js', imports: [] as string[] } as Rolldown.RenderedChunk))
-      .toBe('window.__ModuleLoader__.load({ id: "@deepseek-ai/dsh-client-fixture", factory: (require) => {')
+      .toBe('window.__ModuleLoader__.load({ id: "@x1a0f3n9/dsh-client-fixture", factory: (require) => {')
   })
 
   it('rejects a package directory without a named manifest', () => {
@@ -241,7 +241,7 @@ describe('static Client dependency delivery', () => {
 
   it('keeps shared Client library imports as ordinary imports and requires them from the manifest factory', async () => {
     const dependencies = [
-      '@deepseek-ai/dsh-client-store', ...BASELINE_CLIENT_PACKAGES, ...BASELINE_CLIENT_PACKAGES.map(id => `${id}/client`),
+      '@x1a0f3n9/dsh-client-store', ...BASELINE_CLIENT_PACKAGES, ...BASELINE_CLIENT_PACKAGES.map(id => `${id}/client`),
     ]
     const root = fixture([
       ...dependencies.map((id, index) => `import * as dependency${index} from ${JSON.stringify(id)}`),
@@ -449,39 +449,39 @@ describe('client bundle purity gate', () => {
   const resolveId = purityResolveId()
 
   it('leaves default externals and non-scoped specifiers alone', () => {
-    expect(resolveId('@deepseek-ai/dsh-client-store')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-client-ui-slots')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-client-ui-primitives')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-client-store')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-client-ui-slots')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-client-ui-primitives')).toBeNull()
     expect(resolveId('react')).toBeNull()
     expect(resolveId('zod')).toBeNull()
   })
 
   it('rejects the retired web-react platform package', () => {
-    expect(() => resolveId('@deepseek-ai/dsh-client-web-react')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-client-web-react/store')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-web-react')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-web-react/store')).toThrow(/purity/)
   })
 
   it('lets inline-safe libraries inline', () => {
-    expect(resolveId('@deepseek-ai/dsh-session/types')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-brand')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-deque')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-util-time')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-util-values')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-util-code-language')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-token-meter/client')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-token-meter')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-token-meter/client/internal')).toThrow(/purity/)
-    expect(resolveId('@deepseek-ai/dsh-host-open-in-app/shared')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-native-command/types')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-native-command')).toThrow('client bundle purity')
-    expect(() => resolveId('@deepseek-ai/dsh-host-open-in-app')).toThrow(/purity/)
-    expect(resolveId('@deepseek-ai/dsh-plugin-manager/registry')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-plugin-manager/grammar')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-plugin-manager/grammar/internal')).toThrow(/purity/)
-    expect(resolveId('@deepseek-ai/dsh-api-session-controller/client/directories')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-api-session-controller/client')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-plugin-manager')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-plugin-manager/registry/internal')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-session/types')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-brand')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-deque')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-util-time')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-util-values')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-util-code-language')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-token-meter/client')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-token-meter')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-token-meter/client/internal')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-host-open-in-app/shared')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-native-command/types')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-native-command')).toThrow('client bundle purity')
+    expect(() => resolveId('@x1a0f3n9/dsh-host-open-in-app')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-plugin-manager/registry')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-plugin-manager/grammar')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-plugin-manager/grammar/internal')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-api-session-controller/client/directories')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-api-session-controller/client')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-plugin-manager')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-plugin-manager/registry/internal')).toThrow(/purity/)
   })
 
   it('omits unused RRULE code from a Cron-only browser import', async () => {
@@ -506,24 +506,24 @@ describe('client bundle purity gate', () => {
   })
 
   it('admits only the pure spill notice entry, not its Host policy', () => {
-    expect(resolveId('@deepseek-ai/dsh-spill-policy/notice')).toBeNull()
-    expect(resolveId('@deepseek-ai/dsh-output-retention')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-spill-policy')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-spill-policy/notice/internal')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-spill-policy/notice')).toBeNull()
+    expect(resolveId('@x1a0f3n9/dsh-output-retention')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-spill-policy')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-spill-policy/notice/internal')).toThrow(/purity/)
   })
 
   it('inlines only the plugin market index source address entry', () => {
-    expect(resolveId('@deepseek-ai/dsh-plugin-market-index/source')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-plugin-market-index')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-plugin-market-index/source/internal')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-plugin-market-index/source')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-plugin-market-index')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-plugin-market-index/source/internal')).toThrow(/purity/)
   })
 
   it.each(['file-drag'])('inlines the stateless %s entry without admitting its subpaths or UI plugin', (name) => {
-    expect(resolveId(`@deepseek-ai/dsh-util-${name}`)).toBeNull()
-    expect(() => resolveId(`@deepseek-ai/dsh-util-${name}/internal`)).toThrow(/purity/)
-    expect(() => resolveId(`@deepseek-ai/dsh-client-ui-${name}`)).toThrow(/purity/)
+    expect(resolveId(`@x1a0f3n9/dsh-util-${name}`)).toBeNull()
+    expect(() => resolveId(`@x1a0f3n9/dsh-util-${name}/internal`)).toThrow(/purity/)
+    expect(() => resolveId(`@x1a0f3n9/dsh-client-ui-${name}`)).toThrow(/purity/)
     const deps = clientConfigs()[0]?.deps as { neverBundle: (specifier: string) => boolean }
-    expect(deps.neverBundle(`@deepseek-ai/dsh-util-${name}`)).toBe(false)
+    expect(deps.neverBundle(`@x1a0f3n9/dsh-util-${name}`)).toBe(false)
   })
 
   it('inlines the browser-safe Timer entry while sharing Cordis through the module table', () => {
@@ -538,27 +538,27 @@ describe('client bundle purity gate', () => {
   })
 
   it('lets exact generated Remote contributions inline without admitting their package implementation', () => {
-    expect(resolveId('@deepseek-ai/dsh-goal/remote')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-goal')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-goal/client')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-goal/remote/nested')).toThrow(/purity/)
+    expect(resolveId('@x1a0f3n9/dsh-goal/remote')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-goal')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-goal/client')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-goal/remote/nested')).toThrow(/purity/)
   })
 
   it('throws on any other @deepseek-ai leak', () => {
-    expect(() => resolveId('@deepseek-ai/dsh-agent')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-client-web')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-agent')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-web')).toThrow(/purity/)
   })
 
   it('throws on cross-plugin value imports — bare plugin names and /client subpaths alike', () => {
-    expect(() => resolveId('@deepseek-ai/dsh-client-connection')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-client-ui-session')).toThrow(/purity/)
-    expect(() => resolveId('@deepseek-ai/dsh-client-ui-layout/client')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-connection')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-ui-session')).toThrow(/purity/)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-ui-layout/client')).toThrow(/purity/)
   })
 
   it('admits package-specific requests only for the declaring bundle', () => {
     const requesting = purityResolveId(packageDir('api/session-controller'))
-    expect(requesting('@deepseek-ai/dsh-api-gateway/client')).toBeNull()
-    expect(() => resolveId('@deepseek-ai/dsh-api-gateway/client')).toThrow(/purity/)
+    expect(requesting('@x1a0f3n9/dsh-api-gateway/client')).toBeNull()
+    expect(() => resolveId('@x1a0f3n9/dsh-api-gateway/client')).toThrow(/purity/)
   })
 
   it('externalizes the baseline independently of each package manifest', () => {
@@ -568,7 +568,7 @@ describe('client bundle purity gate', () => {
     }
 
     for (const bundle of [requesting, plain]) {
-      for (const specifier of ['react', 'zod', '@tanstack/react-virtual', '@deepseek-ai/dsh-client-store']) {
+      for (const specifier of ['react', 'zod', '@tanstack/react-virtual', '@x1a0f3n9/dsh-client-store']) {
         expect(bundle.neverBundle(specifier)).toBe(true)
       }
       expect(bundle.neverBundle('zod/v3')).toBe(false)
@@ -580,18 +580,18 @@ describe('client bundle purity gate', () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-client-subpath-request-'))
     onTestFinished(() => { rmSync(root, { recursive: true, force: true }) })
     writeFileSync(join(root, 'package.json'), JSON.stringify({
-      name: '@deepseek-ai/dsh-client-fixture',
-      dsh: { client: { platform: 'web', external: ['@deepseek-ai/dsh-api-gateway'] } },
+      name: '@x1a0f3n9/dsh-client-fixture',
+      dsh: { client: { platform: 'web', external: ['@x1a0f3n9/dsh-api-gateway'] } },
     }))
     const deps = clientConfigs(root)[0]?.deps as { neverBundle: (specifier: string) => boolean }
-    for (const specifier of [...BASELINE_CLIENT_PACKAGES, '@deepseek-ai/dsh-api-gateway']) {
+    for (const specifier of [...BASELINE_CLIENT_PACKAGES, '@x1a0f3n9/dsh-api-gateway']) {
       expect(deps.neverBundle(specifier)).toBe(true)
       expect(deps.neverBundle(`${specifier}/client`)).toBe(true)
     }
-    expect(purityResolveId(root)('@deepseek-ai/dsh-api-gateway/client')).toBeNull()
+    expect(purityResolveId(root)('@x1a0f3n9/dsh-api-gateway/client')).toBeNull()
     // Only the `/client` suffix names the same row; other subpaths stay outside the request.
-    expect(deps.neverBundle('@deepseek-ai/dsh-client-ui-slots/src/client/index.ts')).toBe(false)
-    expect(() => resolveId('@deepseek-ai/dsh-client-ui-slots/src/client/index.ts')).toThrow(/purity/)
+    expect(deps.neverBundle('@x1a0f3n9/dsh-client-ui-slots/src/client/index.ts')).toBe(false)
+    expect(() => resolveId('@x1a0f3n9/dsh-client-ui-slots/src/client/index.ts')).toThrow(/purity/)
   })
 
   it('compiles both spellings of a baseline Client package to module-table requires without inlining it', async () => {
@@ -635,7 +635,7 @@ describe('client bundle purity gate', () => {
 })
 
 describe('client bundle experimental input isolation', () => {
-  const experimental = '@deepseek-ai/dsh-experimental-client-ui-voice-input'
+  const experimental = '@x1a0f3n9/dsh-experimental-client-ui-voice-input'
   const experimentalDir = packageDir('experimental/client-ui-voice-input')
 
   function fixture() {
@@ -715,7 +715,7 @@ describe('client bundle experimental input isolation', () => {
 
   it.each(['static', 'dynamic'] as const)('keeps retained-name experimental %s inputs outside ordinary artifacts', async (kind) => {
     const { root, owner, entry, prototype } = fixture()
-    const name = '@deepseek-ai/dsh-tool-terminal'
+    const name = '@x1a0f3n9/dsh-tool-terminal'
     writeFileSync(join(root, 'prototype/package.json'), JSON.stringify({ name, type: 'module' }))
     writeFileSync(entry, `export { marker } from ${JSON.stringify(importPath(entry, prototype))}\n`)
     await expect(bundle(owner, config(kind))).rejects.toThrow(/client bundle isolation.*experimental/)
@@ -818,21 +818,21 @@ describe('client bundle experimental input isolation', () => {
 
 describe('client bundle module requests', () => {
   it('requests what the declaration lists', () => {
-    const requests = requestedExternals('@deepseek-ai/dsh-client-fixture', {
-      external: ['react', 'react/jsx-runtime', '@deepseek-ai/dsh-client-ui-slots'],
+    const requests = requestedExternals('@x1a0f3n9/dsh-client-fixture', {
+      external: ['react', 'react/jsx-runtime', '@x1a0f3n9/dsh-client-ui-slots'],
     })
 
     expect([...requests].sort()).toEqual([
-      '@deepseek-ai/dsh-client-ui-slots', 'react', 'react/jsx-runtime',
+      '@x1a0f3n9/dsh-client-ui-slots', 'react', 'react/jsx-runtime',
     ])
   })
 
   it('requests nothing when the declaration is absent', () => {
-    expect(requestedExternals('@deepseek-ai/dsh-client-fixture', {}).size).toBe(0)
+    expect(requestedExternals('@x1a0f3n9/dsh-client-fixture', {}).size).toBe(0)
   })
 
   it('rejects a malformed declaration instead of reading past it', () => {
-    expect(() => requestedExternals('@deepseek-ai/dsh-client-fixture', { external: 'react' }))
+    expect(() => requestedExternals('@x1a0f3n9/dsh-client-fixture', { external: 'react' }))
       .toThrow(/dsh\.client\.external must be a string array/)
   })
 })
@@ -874,7 +874,7 @@ describe('client bundle debug artifacts', () => {
 
     const source = transform('../src/client/GoalBar.tsx', clientSourceMapPath('client/ui-goal'))
     expect(source).toBe('../../../packages/client/ui-goal/src/client/GoalBar.tsx')
-    const resolved = new URL(source, 'https://dsh.test/plugins/@deepseek-ai/dsh-client-ui-goal/client.js.map')
+    const resolved = new URL(source, 'https://dsh.test/plugins/@x1a0f3n9/dsh-client-ui-goal/client.js.map')
     expect(resolved.pathname).toBe('/packages/client/ui-goal/src/client/GoalBar.tsx')
   })
 
@@ -899,7 +899,7 @@ describe('client bundle debug artifacts', () => {
     const sourceMapPath = clientSourceMapPath('client/connection')
     const workspaceSource = transform('../src/rpc.ts', sourceMapPath)
     expect(workspaceSource).toBe('../../../packages/client/connection/src/rpc.ts')
-    const resolved = new URL(workspaceSource, 'https://dsh.test/plugins/@deepseek-ai/dsh-client-connection/client.js.map')
+    const resolved = new URL(workspaceSource, 'https://dsh.test/plugins/@x1a0f3n9/dsh-client-connection/client.js.map')
     expect(resolved.pathname).toBe('/packages/client/connection/src/rpc.ts')
 
     const dependencySource = '../../../../node_modules/.pnpm/zod@4.6.6/node_modules/zod/index.js'

@@ -14,12 +14,12 @@
  *   exclusions use the same relative syntax, because its consumer is the same
  *   workspace tree.
  *
- * @module @deepseek-ai/dsh-api-workspace-files/types
+ * @module @x1a0f3n9/dsh-api-workspace-files/types
  */
 
 // Import the protocol module so the declaration at the end of this file
 // augments its error map rather than defining an unrelated ambient module.
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@x1a0f3n9/dsh-typert-protocol'
 
 /** Identity and freshness of one workspace file, without its content. */
 export interface WorkspaceFileStat {
@@ -204,7 +204,7 @@ export type WorkspaceFileWatchFrame =
   | { readonly kind: 'ready' }
   | { readonly kind: 'change'; readonly change: WorkspaceFileChange }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Search cannot run: missing subprocess, launch/execution failure, or configured timeout. */
     'workspace-file/search-failed': Record<string, never>
@@ -249,4 +249,4 @@ export interface DesktopFileOpenValue {
   readonly opened: true
 }
 
-export type { NativeFileApplication } from '@deepseek-ai/dsh-native-command/types'
+export type { NativeFileApplication } from '@x1a0f3n9/dsh-native-command/types'

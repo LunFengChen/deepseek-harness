@@ -1,13 +1,13 @@
 /**
  * Select built-in tool execution for every Agent in the mounting scope.
  * @module
- * @deprecated Mount @deepseek-ai/dsh-tool-registry-native or @deepseek-ai/dsh-tool-registry-ptc directly.
+ * @deprecated Mount @x1a0f3n9/dsh-tool-registry-native or @x1a0f3n9/dsh-tool-registry-ptc directly.
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
+import * as PtcToolRegistry from '@x1a0f3n9/dsh-tool-registry-ptc'
 
 /** Cordis plugin name. */
 export const name = 'tool-presentation'
@@ -46,7 +46,7 @@ export const Config: z<Config> = z.object({
  * Declare the tool presentation for every agent this composition covers.
  * @param ctx - the mounting composition's scope context (a preset's standing scope).
  * @param config - the selected presentation.
- * @deprecated Mount @deepseek-ai/dsh-tool-registry-native or @deepseek-ai/dsh-tool-registry-ptc directly.
+ * @deprecated Mount @x1a0f3n9/dsh-tool-registry-native or @x1a0f3n9/dsh-tool-registry-ptc directly.
  */
 // oxlint-disable-next-line typescript/no-deprecated -- The compatibility plugin still accepts this configuration.
 export function apply(ctx: Context, config: Config): void {

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import type {} from '@deepseek-ai/dsh-plugin-manager'
+import type {} from '@x1a0f3n9/dsh-plugin-manager'
 import {
   acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
   fixtureUserPrompts, launchWebScaffold, watchConsole, type WebScaffold,
@@ -13,7 +13,7 @@ import { connectFreshWorkspace, newEnglishPage } from './support.ts'
 
 const directory = fileURLToPath(new URL('../../../snapshots/web/plugin-recommendations', import.meta.url))
 const fixture = join(directory, 'session.v4.jsonl')
-const voiceBundle = '@deepseek-ai/dsh-experimental-voice-input-bundle'
+const voiceBundle = '@x1a0f3n9/dsh-experimental-voice-input-bundle'
 
 describe('official plugin recommendation in a conversation', () => {
   let scaffold: WebScaffold

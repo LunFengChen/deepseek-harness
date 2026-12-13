@@ -2,7 +2,7 @@
 /** The write hook of the changes view where no control reaches: a write asked for while the scope is read again. */
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import { useLocalWrites, type LocalWritesDeps } from '../src/client/local-writes.ts'
 import type { ForgeDiffFile, ForgeLocalWriteResult } from '../src/types.ts'
 

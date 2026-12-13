@@ -1,7 +1,7 @@
 /** Source Session access layering: refusals, preparation, turn control, and child authorization. */
 
 import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
+import { createScope } from '@x1a0f3n9/dsh-scope'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { activateSession, createSourceAccess } from '../src/host/source-access.ts'
 

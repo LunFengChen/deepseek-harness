@@ -1,5 +1,5 @@
 /** Each `cua` method maps to an action label, its held modifiers, and a typed detail where the arguments name what it used. */
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import { PartialArguments } from '@x1a0f3n9/dsh-util-values'
 import { expect, it } from 'vitest'
 import { cuaActionModel, type CuaActionKind } from '../src/client/actions/action-model.ts'
 import { en } from '../src/client/actions/locales.ts'

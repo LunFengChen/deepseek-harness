@@ -1,14 +1,14 @@
 /** One-shot session-lineage and event-relationship tracing helpers. */
 
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
-import { isSurfaceEvent, snapshotSessionEvent } from '@deepseek-ai/dsh-session'
+import { currentSessionMessageProjections } from '@x1a0f3n9/dsh-session-format-catalog/message-projections'
+import { isSurfaceEvent, snapshotSessionEvent } from '@x1a0f3n9/dsh-session'
 import type {
   SessionEvent,
   SessionId,
   SessionSeq,
   SurfaceEvent,
-} from '@deepseek-ai/dsh-session'
-import { foldSurface } from '@deepseek-ai/dsh-session-store'
+} from '@x1a0f3n9/dsh-session'
+import { foldSurface } from '@x1a0f3n9/dsh-session-store'
 import { SessionQueryError } from './config.ts'
 import type {
   SessionEventRecord,

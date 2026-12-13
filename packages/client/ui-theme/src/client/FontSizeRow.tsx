@@ -8,10 +8,10 @@
  */
 import {
   IconChevronDownOutlineRegular, IconChevronUpOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { FONT_SIZE_SPECS, type FontRole } from '../theme-settings.ts'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-settings/client'
 import type { createFontRowStore } from './settings-store.ts'
 import css from './FontSizeRow.module.css'
 

@@ -6,29 +6,29 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
 import {
   checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageSource } from '@deepseek-ai/dsh-llm'
+} from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { GoalId } from '@x1a0f3n9/dsh-goal/types'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { ContextFormed, MessageSource } from '@x1a0f3n9/dsh-llm'
 import {
   SESSION_FORMAT_VERSION,
   type SessionEvent,
   type SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { goalToolTurnProjectionDefinition } from '@deepseek-ai/dsh-tool-goal/src/projection.ts'
-import type { GoalToolTurnState } from '@deepseek-ai/dsh-tool-goal/src/projection.ts'
+} from '@x1a0f3n9/dsh-session'
+import SessionStore, { type Session } from '@x1a0f3n9/dsh-session-store'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import { goalToolTurnProjectionDefinition } from '@x1a0f3n9/dsh-tool-goal/src/projection.ts'
+import type { GoalToolTurnState } from '@x1a0f3n9/dsh-tool-goal/src/projection.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

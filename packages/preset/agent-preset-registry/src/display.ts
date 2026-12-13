@@ -4,7 +4,7 @@
  * user-authored metadata is never translated. A pure fold with no runtime imports, so
  * browser bundles inline it and the Host uses the same single home for which
  * shipped id carries which copy key.
- * @module @deepseek-ai/dsh-agent-preset-registry/display
+ * @module @x1a0f3n9/dsh-agent-preset-registry/display
  */
 
 import type { BuiltInPresetCopyKey, PresetDisplaySource, PresetDisplayText } from './types.ts'

@@ -7,11 +7,11 @@
  * the text as model input. Every reply goes through `event.reply`; the first reply and outcome of each handled
  * message are persisted in `im_session_commands`, so a redelivery replays the recorded answer without recomputing.
  *
- * @module @deepseek-ai/dsh-im-session-commands
+ * @module @x1a0f3n9/dsh-im-session-commands
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import type { ImMessageEvent, ImOutcome } from '@deepseek-ai/dsh-im'
+import type {} from '@x1a0f3n9/dsh-storage-domain'
+import type { ImMessageEvent, ImOutcome } from '@x1a0f3n9/dsh-im'
 import { SessionCommands } from './commands.ts'
 import type { SessionCommandsConfig } from './config.ts'
 

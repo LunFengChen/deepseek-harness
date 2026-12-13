@@ -12,7 +12,7 @@
  * The page holds no credential and no code, reads no cookie, and writes nothing to the URL, to storage,
  * or to a log.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/owner-login
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/client/owner-login
  */
 
 import { readOwnerIdentity, type OwnerIdentityStatus } from './owner-identity.ts'

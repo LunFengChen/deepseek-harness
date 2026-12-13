@@ -2,9 +2,9 @@
  * Shared-frame routing, channel states, and failure containment over the Client `sharedTexture` service and the
  * `frameForwarding` Remote.
  */
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { SharedTextureClientExport, SharedTextureLease } from '@x1a0f3n9/dsh-shared-texture/client'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type {
   FrameChannelSnapshot, FrameConnectionId, FrameForwardingFrameMetadata, FrameForwardingViewport, FrameRxId,
   FrameViewportResult,

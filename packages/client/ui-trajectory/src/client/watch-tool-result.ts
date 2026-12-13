@@ -1,8 +1,8 @@
 /** Selected-result subscriptions retain no history-sized Client cache. */
-import type { ClientRemote } from '@deepseek-ai/dsh-api-gateway/client'
+import type { ClientRemote } from '@x1a0f3n9/dsh-api-gateway/client'
 import type { SessionToolResultValue } from '../types.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 
 /** Observe one result until the inspector releases it; undefined denotes unavailable. */
 export type WatchToolResult = (seq: number, publish: (value: JsonValue | undefined) => void) => () => void

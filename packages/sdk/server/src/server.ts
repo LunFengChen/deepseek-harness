@@ -2,10 +2,10 @@
  * JSON-RPC methods and notifications for out-of-process harness SDKs.
  * The surrounding context owns plugins, persistence, and configured adapters.
  *
- * @module @deepseek-ai/dsh-sdk-jsonrpc-server/server
+ * @module @x1a0f3n9/dsh-sdk-jsonrpc-server/server
  */
 
-import type {} from '@deepseek-ai/dsh-fs'
+import type {} from '@x1a0f3n9/dsh-fs'
 import { FiberState, type Context, type Fiber } from '@deepseek-ai/cordis'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { resolve } from 'node:path'
@@ -13,23 +13,23 @@ import { QueryActivity } from './query-activity.ts'
 import { SdkUserQuestionBridge } from './user-questions.ts'
 import { queryCommand } from './query-input.ts'
 import { queryCommandImages, queryContent } from './query-content.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
-import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { WorkingDirectoryError } from '@deepseek-ai/dsh-working-directory'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-permission-presets'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { Agent, AgentHandle } from '@x1a0f3n9/dsh-agent'
+import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
+import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@x1a0f3n9/dsh-llm'
+import type { SessionId, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import { canonicalClientTimeZone } from '@x1a0f3n9/dsh-util-time'
+import { WorkingDirectoryError } from '@x1a0f3n9/dsh-working-directory'
+import type { WorkingDirectoryService } from '@x1a0f3n9/dsh-working-directory'
+import type {} from '@x1a0f3n9/dsh-user-approval'
+import type {} from '@x1a0f3n9/dsh-permission-presets'
 
-import type {} from '@deepseek-ai/dsh-schedule'
-import type {} from '@deepseek-ai/dsh-mcp-manager'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type { SubagentRunEndInfo } from '@deepseek-ai/dsh-subagent'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import type {} from '@x1a0f3n9/dsh-schedule'
+import type {} from '@x1a0f3n9/dsh-mcp-manager'
+import type {} from '@x1a0f3n9/dsh-agent-preset-registry'
+import type { SubagentRunEndInfo } from '@x1a0f3n9/dsh-subagent'
+import DeepSeekAuth from '@x1a0f3n9/dsh-deepseek-auth'
+import * as LlmDeepSeek from '@x1a0f3n9/dsh-llm-deepseek-api-key'
 import type {
   ApprovalRequestParams,
   CommandExecution,
@@ -49,9 +49,9 @@ import type {
   SdkEncodedImageBlock,
   SubagentFinishedNotification,
   SubagentStartedNotification,
-} from '@deepseek-ai/dsh-sdk-protocol'
+} from '@x1a0f3n9/dsh-sdk-protocol'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     /** SDK prompt with its canonical user time zone, when one was reported or sampled. */
     'sdk-user': { kind: 'user'; clientTimeZone?: string }

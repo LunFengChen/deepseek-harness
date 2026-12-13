@@ -2,14 +2,14 @@
  * The stored share's editable permission, fork switch, and plugin-endpoint selection, with the one
  * save that submits all three through the host.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/ShareEditPanel
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/client/ShareEditPanel
  */
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Button } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { CreatedShare } from '../share-api-types.ts'
 import type { NS } from './locales.ts'
 import type { OwnerShares } from './owner-shares.ts'

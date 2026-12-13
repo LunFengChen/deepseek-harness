@@ -3,8 +3,8 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ChangeEve
 import clsx from 'clsx'
 import {
   FileTypeIcon, IconChevronDownOutlineRegular, IconFolderCloseRegular, Input, MarqueeText, Menu, Tooltip, useHoverMarquee,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { ForgeDiffFile } from '../types.ts'
 import { Counts, countsColumn } from './DiffFile.tsx'
 import { changedFileTree, filesInTreeOrder, filterFileTree, viewedNodes, type ChangedFileNode } from './file-tree.ts'

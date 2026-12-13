@@ -5,8 +5,8 @@ import * as nodePath from 'node:path'
 import {
   type ExecHostCapabilities, type ExecHostContext, type ExecHostDefineOptions, type ExecHostFunction,
   type ExecHostHandlers, type ExecHostInfo, type ExecHostRunner, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+} from '@x1a0f3n9/dsh-exec-host'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 
 /** Message limits of the stand-in connection. */
 const LIMITS = { maxMessageBytes: 64 * 1024 }

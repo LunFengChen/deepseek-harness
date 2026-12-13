@@ -21,21 +21,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import {
   FileTypeIcon, IconNowrapFillRegular, IconPauseOutlineRegular, IconPlayOutlineRegular,
   IconRefreshOutlineRegular, IconWrapFillRegular, Menu, Tooltip, classifyFileType,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { pathPartsOf } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import { pathPartsOf } from '@x1a0f3n9/dsh-util-workspace-path'
 // The `files` page type's parameters travel with an open of that kind.
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-files/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar-files/client'
 import type { TextInjected } from './face.ts'
 import { revealableDirectory } from './directory-handoff.ts'
 import { emptyFailureRecourse, failureLine, namesDirectory } from './failure-line.ts'
 import { LoadingIndicator } from './LoadingIndicator.tsx'
 import { PreviewFrame } from './PreviewFrame.tsx'
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
+import { selectSessionDirectory } from '@x1a0f3n9/dsh-api-session-controller/client/directories'
 import { hostFileOf } from './rpc.ts'
 import type { TextStore } from './store.ts'
 import type { DocumentContent, DocumentScrollNavigation } from './document/contract.ts'

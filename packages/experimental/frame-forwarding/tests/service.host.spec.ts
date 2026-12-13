@@ -2,8 +2,8 @@
 import { receiverAddon } from './desktop-receiver.ts'
 import { totalmem } from 'node:os'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { remoteMethods } from '@x1a0f3n9/dsh-typert-protocol'
 import { afterEach, expect, test, vi } from 'vitest'
 import { windowBudget } from '../src/config.ts'
 import FrameForwarding, {

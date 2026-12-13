@@ -7,19 +7,19 @@
  */
 import type {
   ClientBundleRegistration, ClientModuleLoaderTarget, DshWindow, WebBootGraph,
-} from '@deepseek-ai/dsh-client-modules/client'
-import { createClientModuleSystem } from '@deepseek-ai/dsh-client-modules/client'
-import { AppWebEntry } from '@deepseek-ai/dsh-client-web'
+} from '@x1a0f3n9/dsh-client-modules/client'
+import { createClientModuleSystem } from '@x1a0f3n9/dsh-client-modules/client'
+import { AppWebEntry } from '@x1a0f3n9/dsh-client-web'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mountReactTestProvider, REACT_TEST_PROVIDER_ID } from '../src/assembly/react-test-provider.ts'
 
-const BOOTSTRAP_ID = '@deepseek-ai/dsh-client-modules'
-const PRODUCT_ROW = '@deepseek-ai/dsh-client-ui-react'
+const BOOTSTRAP_ID = '@x1a0f3n9/dsh-client-modules'
+const PRODUCT_ROW = '@x1a0f3n9/dsh-client-ui-react'
 const CONSUMER = 'test/react-page-consumer'
 const OTHER_PROVIDER = 'test/other-react-provider'
 
 // The product seed reads compiled manifests this source-only page has none of; the page supplies its registrations.
-vi.mock('@deepseek-ai/dsh-client-web/src/seed.ts', () => ({ getStaticModules: () => [] }))
+vi.mock('@x1a0f3n9/dsh-client-web/src/seed.ts', () => ({ getStaticModules: () => [] }))
 
 const win = globalThis as DshWindow
 

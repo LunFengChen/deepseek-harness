@@ -1,2 +1,2 @@
 /** Resolvable stand-in for the generated `./remote` contribution when this package has no built `lib/`. */
-export default { package: '@deepseek-ai/dsh-deepseek-chat-import', descriptors: [] }
+export default { package: '@x1a0f3n9/dsh-deepseek-chat-import', descriptors: [] }

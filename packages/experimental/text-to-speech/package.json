@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-text-to-speech",
+  "name": "@x1a0f3n9/dsh-text-to-speech",
   "description": "Experimental speech synthesis with independently registered providers",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -37,12 +37,12 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@x1a0f3n9/dsh-settings": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~"
   },
   "peerDependenciesMeta": {
@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@x1a0f3n9/dsh-settings": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~"
   }
 }

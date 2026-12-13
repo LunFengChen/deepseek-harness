@@ -2,10 +2,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader, { Group, type Entry, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import LlmRuntime, { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
-import * as ProviderRow from '@deepseek-ai/dsh-llm-pi-ai/provider'
-import type { PiAiProviderRegistration } from '@deepseek-ai/dsh-llm-pi-ai'
+import LlmRuntime, { LlmAdapter } from '@x1a0f3n9/dsh-llm'
+import * as LlmPiAi from '@x1a0f3n9/dsh-llm-pi-ai'
+import * as ProviderRow from '@x1a0f3n9/dsh-llm-pi-ai/provider'
+import type { PiAiProviderRegistration } from '@x1a0f3n9/dsh-llm-pi-ai'
 import { PiAiProviderRegistry, type PiAiRowRoutes } from '../src/registry.ts'
 
 class StubAdapter extends LlmAdapter {

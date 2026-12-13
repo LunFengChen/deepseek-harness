@@ -1,7 +1,7 @@
 /** The sign-in states a provider row's page keeps for its hosts. */
 import { expect, it, vi } from 'vitest'
-import type { ForgeReadiness } from '@deepseek-ai/dsh-experimental-forge/types'
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { ForgeReadiness } from '@x1a0f3n9/dsh-experimental-forge/types'
+import { RemoteError, type RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import { HostSignInStates, type HostReadinessRead } from '../src/client/host-sign-in.ts'
 
 const READY: ForgeReadiness = { state: 'ready', message: null, signIn: null }

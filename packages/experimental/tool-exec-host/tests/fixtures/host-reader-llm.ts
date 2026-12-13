@@ -4,7 +4,7 @@
  * the sum of the files' `value:` lines.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter, ToolCallId, type GenerateOptions, type StreamChunk, type ToolSchema } from '@deepseek-ai/dsh-llm'
+import { LlmAdapter, ToolCallId, type GenerateOptions, type StreamChunk, type ToolSchema } from '@x1a0f3n9/dsh-llm'
 
 const HOST = 'dev'
 const FILE = 'answer-source.txt'

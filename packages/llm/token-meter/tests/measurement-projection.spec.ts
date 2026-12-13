@@ -1,18 +1,18 @@
 /** Recovery facts survive JSON checkpoints while positional prices are rebuilt independently. */
 import { Context } from '@deepseek-ai/cordis'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, type Session as SessionInterface, type SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+import { createAssistantMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import { buildSessionHeader, type Session as SessionInterface, type SessionId, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import SessionStore, { Session } from '@x1a0f3n9/dsh-session-store'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session'
+import TokenMeter from '@x1a0f3n9/dsh-token-meter'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { measurementProjectionDefinition } from '../src/measurement-projection.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import {
   MemorySessionDataService, checkpointRowsOf, createLiveSession, createUnpublishedSession, restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@x1a0f3n9/dsh-agent-loop-testkit'
 
 async function harness() {
   const ctx = new Context()

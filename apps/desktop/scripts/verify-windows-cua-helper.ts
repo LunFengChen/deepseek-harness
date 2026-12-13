@@ -8,7 +8,7 @@ import { join } from 'node:path'
  * @throws If the provider is missing its regular helper executable.
  */
 export function verifyWindowsCuaHelper(root: string, arch: 'arm64' | 'x64'): void {
-  const helper = join(root, 'node_modules/@deepseek-ai/dsh-cua-windows/native/bin', `win-${arch}`, 'dsh-cua-windows.exe')
+  const helper = join(root, 'node_modules/@x1a0f3n9/dsh-cua-windows/native/bin', `win-${arch}`, 'dsh-cua-windows.exe')
   if (!lstatSync(helper, { throwIfNoEntry: false })?.isFile()) {
     throw new Error(`desktop runtime: expected a regular file at ${helper}; check the Windows CUA provider tarball in the package set`)
   }

@@ -5,25 +5,25 @@
  * inherited root registry.
  */
 
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { apply, Config, inject, name } from '@deepseek-ai/dsh-agent-tool-presentation'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { createScope } from '@x1a0f3n9/dsh-scope'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import { PtcRuntime } from '@x1a0f3n9/dsh-ptc-runtime'
+import type { PtcRunRequest, PtcRunResult } from '@x1a0f3n9/dsh-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, defineTool } from '@x1a0f3n9/dsh-tools'
+import { ToolStep } from '@x1a0f3n9/dsh-tools/pipeline'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { apply, Config, inject, name } from '@x1a0f3n9/dsh-agent-tool-presentation'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 /** A runtime that never runs anything: presentation never dispatches. */
 class StubRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@x1a0f3n9/dsh-ptc-runtime').PtcRunRequest): import('@x1a0f3n9/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
 

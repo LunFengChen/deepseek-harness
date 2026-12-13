@@ -1,5 +1,5 @@
 /** Publication order and shutdown of the credential-derived availability. */
-import type { SynthesisAvailability } from '@deepseek-ai/dsh-text-to-speech/types'
+import type { SynthesisAvailability } from '@x1a0f3n9/dsh-text-to-speech/types'
 import { expect, it } from 'vitest'
 import { CredentialAvailability } from '../src/availability.ts'
 

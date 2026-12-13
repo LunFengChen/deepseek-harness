@@ -1,8 +1,8 @@
 /** Model-visible names of the local and registered execution hosts. @module */
-import type { ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { ToolArgsError, type ToolHostId } from '@deepseek-ai/dsh-tools'
+import type { ExecHostRegistry } from '@x1a0f3n9/dsh-exec-host'
+import { HarnessError } from '@x1a0f3n9/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { ToolArgsError, type ToolHostId } from '@x1a0f3n9/dsh-tools'
 
 /** One execution host as the model names it. */
 export interface ExecHostAlias {

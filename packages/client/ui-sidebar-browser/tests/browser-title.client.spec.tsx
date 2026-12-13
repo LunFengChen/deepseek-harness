@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
 import { render } from '@testing-library/react'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { BrowserNavigation } from '../src/client/browser/BrowserNavigation.ts'
 import type { BrowserTitleProps } from '../src/client/view/BrowserTitle.tsx'
 import { BrowserTitle } from '../src/client/view/BrowserTitle.tsx'

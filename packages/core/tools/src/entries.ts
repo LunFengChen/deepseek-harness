@@ -1,6 +1,6 @@
 /** Flat registrations and live inclusions shared by registry implementations. @module */
-import { AnonymousEntries, NamedEntries } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
+import { AnonymousEntries, NamedEntries } from '@x1a0f3n9/dsh-scope'
+import type { ScopeKey } from '@x1a0f3n9/dsh-scope'
 import { assertSupportedJsonSchema } from './json-schema.ts'
 import { RUN_CODE_NAME, ToolCompositionError } from './contracts.ts'
 import type { ToolDefinition } from './contracts.ts'

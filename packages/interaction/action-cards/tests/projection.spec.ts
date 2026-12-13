@@ -1,14 +1,14 @@
 import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createAssistantMessage, createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createAssistantMessage, createUserMessage, type ContentBlock } from '@x1a0f3n9/dsh-llm'
 import {
   SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, type SessionEvent, type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@x1a0f3n9/dsh-session'
+import { appendPluginRecord } from '@x1a0f3n9/dsh-session-store'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { CheckpointRows } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { actionCardProjection, type ActionCardState } from '../src/projection.ts'
 import type { ActionCardDecision, ActionCardId } from '../src/types.ts'
 import { ACTION, fixture, proposal } from './fixture.ts'
@@ -21,7 +21,7 @@ async function memoryFixtureContext(): Promise<Context> {
   return fixtureCtx
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@x1a0f3n9/dsh-session/types' {
   interface PluginRecordMap {
     /** The record that held decisions before the `action-cards/decision` event. */
     'plugin:action-cards/decision': ActionCardDecision

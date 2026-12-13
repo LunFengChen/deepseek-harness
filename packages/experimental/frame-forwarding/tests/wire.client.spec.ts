@@ -3,8 +3,8 @@
  * sequence.
  */
 import { afterEach, expect, test, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/client'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SharedTextureClientExport, SharedTextureLease } from '@x1a0f3n9/dsh-shared-texture/client'
 import type { FrameChannelState, FrameConnectionId, FrameRxId } from '../src/types.ts'
 import type { FrameChannelReceiver, FrameForwardingFrameLease, FrameRxEvent } from '../src/client/api.ts'
 import { FrameRx } from '../src/client/rx.ts'

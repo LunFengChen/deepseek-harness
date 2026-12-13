@@ -3,13 +3,13 @@
  * indexes, and registers the managed wecom-cli and its authorization with `ctx.cliAccounts`, which tells the model the
  * CLI's absolute path once the guides are in place and shows the authorization on the Plugins page. The CLI's
  * authorization is shared with the user's own terminal.
- * @module @deepseek-ai/dsh-wecom
+ * @module @x1a0f3n9/dsh-wecom
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-cli-account'
-import type {} from '@deepseek-ai/dsh-upstream-skills'
+import type {} from '@x1a0f3n9/dsh-cli-account'
+import type {} from '@x1a0f3n9/dsh-upstream-skills'
 import { perform } from './account.ts'
 import { PROGRAM, resolveCliExecutable } from './directory.ts'
 import { dictionaries, type WecomTextKey } from './locales.ts'

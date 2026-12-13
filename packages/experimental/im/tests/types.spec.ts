@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@x1a0f3n9/dsh-session'
 import {
   ImChatKey, ImMessageKey, ImSourceId, splitKey,
   type ImActivity, type ImConfig, type ImOutcome, type ImOutputRenderer,

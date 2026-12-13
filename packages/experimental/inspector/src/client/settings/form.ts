@@ -1,10 +1,10 @@
 /** Staged form over the Host entry's live Inspector fields. */
 
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { SnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import {
   SettingsFormModel,
   type SettingsFieldSpec, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { MAX_STALL_PROFILES } from '../../shared/stalls.ts'
 
 /** Switches of the Host entry. */

@@ -2,10 +2,10 @@
 import { Socket } from 'node:net'
 import type { Duplex } from 'node:stream'
 import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type { ConnectionTrustRequest, PeerScope } from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-device-hub'
-import type { DeviceId, DeviceLogin } from '@deepseek-ai/dsh-device-hub/types'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { ConnectionTrustRequest, PeerScope } from '@x1a0f3n9/dsh-client-connection'
+import type {} from '@x1a0f3n9/dsh-device-hub'
+import type { DeviceId, DeviceLogin } from '@x1a0f3n9/dsh-device-hub/types'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import type { BrowserSessionCredential } from './browser-auth.ts'
 
 interface Login {

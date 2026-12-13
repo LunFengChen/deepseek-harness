@@ -3,10 +3,10 @@
  * children and is recorded in the creator's catalog; a member's full name is
  * the slash-separated path of names from the root, whose own name is `lead`.
  *
- * @module @deepseek-ai/dsh-subagent/names
+ * @module @x1a0f3n9/dsh-subagent/names
  */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
 import { SubagentError } from './error.ts'
 
 /** The root agent's fixed name; no child may take it. */

@@ -1,13 +1,13 @@
 /** GitHub implementation of the forge provider contract. */
 
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@x1a0f3n9/dsh-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateRequest, ChangeRequestActivity, ChangeRequestBrief, ChangeRequestDescription, ChangeRequestKey,
   ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeActionFailure,
   ForgeCommitList, ForgeFailure, ForgeViewerCapability, ForgeViewerFilter, ForgeViewerList, ForgeViewerQuery,
   ForgeProvider, ForgeReadiness, ForgeRepository, ForgeRerunRequest, ForgeReviewData, ForgeReviewerCandidate, ForgeReviewersRequest,
   ForgeReviewRequest, ForgeReviewResult, ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewedFiles, ForgeViewedRequest, MergeRequest,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@x1a0f3n9/dsh-experimental-forge'
 import { listCommits } from './commits.ts'
 import type { GraphqlReader } from './commits.ts'
 import { REFUSED, sendMutation, type GraphqlWriter } from './mutation.ts'

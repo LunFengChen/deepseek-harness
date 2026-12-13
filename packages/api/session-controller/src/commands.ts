@@ -1,30 +1,30 @@
 /** Session commands whose activation policy is explicit at each Remote method. */
 
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
 import { continuationProjectionDefinition, type ContinuationState } from './continuation.ts'
 
 import { modelAvailable } from './catalog.ts'
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, ModelSelection as AgentModelSelection } from '@deepseek-ai/dsh-agent'
-import { AttachmentError } from '@deepseek-ai/dsh-attachment'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { Agent, ModelSelection as AgentModelSelection } from '@x1a0f3n9/dsh-agent'
+import { AttachmentError } from '@x1a0f3n9/dsh-attachment'
 import type {
   AttachmentAdmissionPart,
-} from '@deepseek-ai/dsh-attachment'
-import type { FileUploadReceiptId, StagedAttachment } from '@deepseek-ai/dsh-client-file-upload/types'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
+} from '@x1a0f3n9/dsh-attachment'
+import type { FileUploadReceiptId, StagedAttachment } from '@x1a0f3n9/dsh-client-file-upload/types'
+import type {} from '@x1a0f3n9/dsh-client-file-upload'
 import {
   type ReasoningEffortId, createUserMessage, freezeMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { SessionTitleInvalidError } from '@deepseek-ai/dsh-session-title'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+} from '@x1a0f3n9/dsh-llm'
+import type { MessageId, MessageSource } from '@x1a0f3n9/dsh-llm'
+import { SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { Session, SessionEvent, SessionHeader, SessionId, UserMessage } from '@x1a0f3n9/dsh-session'
+import { SessionQueryError, type SessionObservation } from '@x1a0f3n9/dsh-session-query'
+import { SessionTitleInvalidError } from '@x1a0f3n9/dsh-session-title'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
+import { RemoteError, remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
+import type { Workspace } from '@x1a0f3n9/dsh-workspace'
 import {
   ApiSessionAgentController,
   ApiSessionCwdConflict,

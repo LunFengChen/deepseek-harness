@@ -1,6 +1,6 @@
 /** Bot list state of the IM bots page and the Remote actions it takes. */
-import type { TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { TypertClientRemote } from '@x1a0f3n9/dsh-typert-protocol'
+import { createSnapshotStore, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import type {
   ImBotCreateRequest, ImBotId, ImBotReadinessView, ImBotUpdateRequest, ImBotView, ImConnectorSnapshot,
   ImProvisionFrame, ImProvisionStart,

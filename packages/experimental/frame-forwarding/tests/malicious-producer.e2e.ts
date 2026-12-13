@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { loadFrameForwardingBindings } from '../src/host/native.ts'
 import type { FrameForwardingBindings, FrameForwardingReceiverEvent } from '../src/host/native.ts'
 import { FrameForwarder } from '../src/host/forwarder.ts'
-import type { SharedTextureNativeSink, SharedTextureService } from '@deepseek-ai/dsh-shared-texture'
+import type { SharedTextureNativeSink, SharedTextureService } from '@x1a0f3n9/dsh-shared-texture'
 import { buildFakeSink, type FakeSinkAddon } from './fake-sink.ts'
 
 type Event = FrameForwardingReceiverEvent

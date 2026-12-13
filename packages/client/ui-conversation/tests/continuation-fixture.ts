@@ -1,8 +1,8 @@
 /** Admitted input and a settled turn for manual-continuation tests. */
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { TurnEndReason } from '@deepseek-ai/dsh-session/types'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session/types'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import { SessionSeq } from '@x1a0f3n9/dsh-session/types'
+import type { TurnEndReason } from '@x1a0f3n9/dsh-session/types'
 
 /**
  * Build one settled turn with ordinary user input.

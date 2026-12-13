@@ -16,7 +16,7 @@
       name: './mock-llm.ts'
 
     - id: latest-reminder
-      name: '@deepseek-ai/dsh-latest-reminder'
+      name: '@x1a0f3n9/dsh-latest-reminder'
       config:
         language: zh
 

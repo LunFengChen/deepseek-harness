@@ -1,6 +1,6 @@
 /** Tools that a provider adds to individual Agents as their state changes. @module */
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type { ScopeKey } from '@x1a0f3n9/dsh-scope'
 import type { ToolDefinition } from './contracts.ts'
 import { NativeToolRegistry } from './native-registry.ts'
 

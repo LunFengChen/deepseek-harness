@@ -3,14 +3,14 @@
 
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, fireEvent } from '@testing-library/react'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-experimental-inspector/client'
+import { SlotTestRuntime } from '@x1a0f3n9/dsh-client-test-runtime'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { resolveSlotLabel } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-experimental-inspector/client'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as applyHost } from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     'renderer.slot.inspector.detail': {
       kind: 'list'
@@ -50,7 +50,7 @@ async function createRuntime(): Promise<{ runtime: SlotTestRuntime; locale: Loca
 async function setup() {
   const anchor = document.createElement('div')
   anchor.setAttribute('data-slot', 'sidebar')
-  anchor.setAttribute('data-plugin', '@deepseek-ai/dsh-client-ui-test')
+  anchor.setAttribute('data-plugin', '@x1a0f3n9/dsh-client-ui-test')
   const content = document.createElement('div')
   anchor.append(content)
   const scrollIntoView = vi.fn()
@@ -128,7 +128,7 @@ it('switches the persistent highlight to the chosen DOM occurrence', async () =>
   const { container, content } = await setup()
   const secondAnchor = document.createElement('div')
   secondAnchor.setAttribute('data-slot', 'sidebar')
-  secondAnchor.setAttribute('data-plugin', '@deepseek-ai/dsh-client-ui-test')
+  secondAnchor.setAttribute('data-plugin', '@x1a0f3n9/dsh-client-ui-test')
   const secondContent = document.createElement('div')
   secondAnchor.append(secondContent)
   await act(async () => {

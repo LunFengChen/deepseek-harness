@@ -2,9 +2,9 @@
 /** Inspector configuration on the Plugins page: registration while the Host serves the entry, staged edits, and the refused limit pair. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, within } from '@testing-library/react'
-import { SlotTestRuntime, stubConfigForm, type StubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { apply as settingsApply, inject as settingsInject } from '@deepseek-ai/dsh-client-ui-settings/client'
+import { SlotTestRuntime, stubConfigForm, type StubConfigForm } from '@x1a0f3n9/dsh-client-test-runtime'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { apply as settingsApply, inject as settingsInject } from '@x1a0f3n9/dsh-client-ui-settings/client'
 import { InspectorSettingsForm, type InspectorSettings } from '../src/client/settings/form.ts'
 import { en } from '../src/client/settings/locales.ts'
 import { registerInspectorSettings } from '../src/client/settings/settings.tsx'
@@ -12,7 +12,7 @@ import { apply as applyClient, inject as clientInject } from '../src/client/plug
 
 const ENTRY_ID = 'experimental-inspector'
 /** The Inspector row of the Developer tools bundle, as the Plugins page keys row configuration. */
-const ROW_KEY = '@deepseek-ai/dsh-experimental-inspector-profile#experimental-inspector'
+const ROW_KEY = '@x1a0f3n9/dsh-experimental-inspector-profile#experimental-inspector'
 const DEFAULTS: InspectorSettings = {
   captureFetch: true, traceSkill: true, profileStalls: true,
   stallThresholdMs: 200, stallHeartbeatIntervalMs: 50, stallWindowMs: 10_000, stallMaxCaptureMs: 10_000, maxStallProfiles: 20,

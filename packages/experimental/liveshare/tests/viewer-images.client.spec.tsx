@@ -6,7 +6,7 @@
 
 import { act, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MarkdownText, type MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MarkdownText, type MarkdownLabels } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import {
   apply,
   installViewerImages,

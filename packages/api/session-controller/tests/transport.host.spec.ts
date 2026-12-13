@@ -1,20 +1,20 @@
 import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionHeader, SurfaceIntent } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
-import SessionStore, { Session as SessionClass } from '@deepseek-ai/dsh-session-store'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { snapshotSubagentDescriptor } from '@deepseek-ai/dsh-subagent'
-import { subagentIdentityProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/projection.ts'
+import { createLiveSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { createScope } from '@x1a0f3n9/dsh-scope'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { Session, SessionEvent, SessionHeader, SurfaceIntent } from '@x1a0f3n9/dsh-session'
+import { ArraySessionData } from '@x1a0f3n9/dsh-session-data'
+import SessionStore, { Session as SessionClass } from '@x1a0f3n9/dsh-session-store'
+import type { SessionObservation } from '@x1a0f3n9/dsh-session-query'
+import { snapshotSubagentDescriptor } from '@x1a0f3n9/dsh-subagent'
+import { subagentIdentityProjectionDefinition } from '@x1a0f3n9/dsh-subagent/src/projection.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HistoryController } from '../src/history/controller.ts'
 import { WebController } from '../src/web/controller.ts'
 import {
   attachStoredSession, installSessionReadTestServices, mountTestPersistence, observationData, storeSession, testSessionPersistence,
 } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const signal = (): AbortSignal => new AbortController().signal
 

@@ -4,9 +4,9 @@
  * shared handler records which Peer each call spoke for.
  */
 import { Context } from '@deepseek-ai/cordis'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import { Peer } from '@x1a0f3n9/dsh-client-connection'
+import type { PeerScope } from '@x1a0f3n9/dsh-typert-protocol'
+import type { ShareRpcActor } from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 import type { ViewerReadConnection } from '../src/host/viewer-read.ts'
 import type { ShareViewerPrincipal } from '../src/host/viewer-principal.ts'
 

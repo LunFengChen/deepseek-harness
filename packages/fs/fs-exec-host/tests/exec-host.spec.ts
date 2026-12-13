@@ -13,12 +13,12 @@ import { Context } from '@deepseek-ai/cordis'
 import ExecHostRegistry, {
   ExecHostError, type ExecHostContext, type ExecHostDefineOptions, type ExecHostFunction, type ExecHostHandlers,
   type ExecHostHandle, type ExecHostRunner, type ExecHostSandbox, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import { FsError, FsTargetKey, FsVersion, type FsErrorCode, type FsTarget } from '@deepseek-ai/dsh-fs'
-import { parsePatch, type PatchHunk } from '@deepseek-ai/dsh-fs-patch'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+} from '@x1a0f3n9/dsh-exec-host'
+import { serveConnection } from '@x1a0f3n9/dsh-exec-host/src/daemon.ts'
+import { LocalFileSystem } from '@x1a0f3n9/dsh-fs-local'
+import { FsError, FsTargetKey, FsVersion, type FsErrorCode, type FsTarget } from '@x1a0f3n9/dsh-fs'
+import { parsePatch, type PatchHunk } from '@x1a0f3n9/dsh-fs-patch'
+import type { SandboxExecutionPolicy } from '@x1a0f3n9/dsh-sandbox'
 import { ExecHostFiles, type ExecHostFileOperations } from '../src/index.ts'
 
 /**

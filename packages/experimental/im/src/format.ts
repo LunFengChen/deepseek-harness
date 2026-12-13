@@ -15,7 +15,7 @@
  */
 import type { Context } from '@deepseek-ai/cordis'
 import { h, toText, type Element, type UserRef } from '@deepseek-ai/cordis-plugin-im-core'
-import type { ContentBlock, UserMessage } from '@deepseek-ai/dsh-llm'
+import type { ContentBlock, UserMessage } from '@x1a0f3n9/dsh-llm'
 import type { ImConfig, ImFormatOptions, ImHistory, ImMessage } from './api.ts'
 import { mediaKindOf, mediaLabel, mediaRefAt, mediaRefs, type ImMediaStore } from './media.ts'
 

@@ -2,8 +2,8 @@
  * Browser-safe values of the `imConnector` Remote: bots without their secrets, run states, readiness reports and
  * provisioning frames. Runtime code lives in `index.ts`.
  */
-import type {} from '@deepseek-ai/dsh-typert-protocol'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type {} from '@x1a0f3n9/dsh-typert-protocol'
+import type { Branded } from '@x1a0f3n9/dsh-brand'
 
 /** Local id of one connector bot (`bot-<hex>`); the same brand as the connector's own bot id. */
 export type ImBotId = Branded<'ImBotId'>
@@ -154,7 +154,7 @@ export type ImBotReadinessView =
   | { kind: 'incomplete'; issues: ImBotIssueView[] }
   | { kind: 'unknown'; error: string }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The request is invalid: an empty field, options the platform refuses, or a missing secret. */
     'imConnector/configuration': Record<string, never>

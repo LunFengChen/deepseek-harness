@@ -1,9 +1,9 @@
 /** Atomic composer quote node and whole-node removal command. */
 
 import type { JSX } from 'react'
-import { QuotePreview } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { formatQuoteText } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { QuotePreview } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import { formatQuoteText } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { QuoteSummary } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type {
   EditorConfig, LexicalEditor, LexicalNode, NodeKey, SerializedLexicalNode, Spread,
 } from 'lexical'

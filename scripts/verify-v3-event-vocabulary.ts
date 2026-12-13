@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import ts from 'typescript'
-import { RELEASED_V3_EVENT_TYPES } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { RELEASED_V3_EVENT_TYPES } from '@x1a0f3n9/dsh-session-format-v3-to-v4'
 import { isEntry } from './release/process.ts'
 
 const WRITER_PATH = 'packages/core/session/src/types.ts'

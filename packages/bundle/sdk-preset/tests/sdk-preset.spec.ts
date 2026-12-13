@@ -42,7 +42,7 @@ describe('dsh-sdk-preset bundle', () => {
       id: 'agent-preset-registry', disabled: false, config: { default: 'standard' },
     })
     expect(patches.flatMap(patch => patch.insert ?? [])).toEqual([
-      { id: 'subagent-model-selection-settings', name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings' },
+      { id: 'subagent-model-selection-settings', name: '@x1a0f3n9/dsh-tool-subagent/model-selection-settings' },
     ])
     const named = ['sdk-app-startup', 'hmr', 'agent-preset-registry']
     const others = patches.filter(patch => patch.id !== undefined && !named.includes(patch.id))
@@ -53,7 +53,7 @@ describe('dsh-sdk-preset bundle', () => {
   it('declares one preset per listed file and depends on exactly the packages its rows name', () => {
     const declarations = presetPatches.map(file => read(file).flatMap(patch => patch.insert ?? []))
     for (const rows of declarations) {
-      expect(rows.map(row => row.name)).toEqual(['@deepseek-ai/dsh-agent-preset'])
+      expect(rows.map(row => row.name)).toEqual(['@x1a0f3n9/dsh-agent-preset'])
     }
     expect(declarations.map(rows => (rows[0]!.config as { id: string }).id)).toContain('standard')
     expect(Object.keys(manifest.dependencies ?? {}).sort()).toEqual([...packages([...read(ownPatch!), ...declarations.flat()])].sort())

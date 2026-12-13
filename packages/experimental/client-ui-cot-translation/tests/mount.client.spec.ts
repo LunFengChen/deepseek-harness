@@ -1,20 +1,20 @@
 /** The optional namespace and both UI contributions leave with the plugin. */
 import assert from 'node:assert/strict'
 import { Context, Service } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { expect, it, vi } from 'vitest'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { InjectParams, StoredEntry } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { RemoteError, type RemoteResult, type TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { SlotRegistry } from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import type { InjectParams, StoredEntry } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { stubConfigForm } from '@x1a0f3n9/dsh-client-test-runtime'
+import { RemoteError, type RemoteResult, type TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import type { CotTranslationPreferences, CotTranslationSnapshot } from '../src/preferences.ts'
 import type { TranslationBodyInjected } from '../src/client/TranslationBody.tsx'
 import type { TranslationFormInjected } from '../src/client/preferences-form.ts'
 import { inject, mountTranslation } from '../src/client/mount.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-experimental-client-ui-cot-translation', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@x1a0f3n9/dsh-experimental-client-ui-cot-translation', descriptors: [] }
 const sourceSessionId = brandString<SessionId>('reasoning-source')
 
 async function fixture(failure = false, preferences: CotTranslationPreferences = { provider: 'bing', targetLanguage: 'auto' }) {
@@ -104,7 +104,7 @@ it('registers translated reasoning and preferences, adopts accepted choices, and
     b.setCatalog({ maxTextChars: 12, availableProviders: ['bing', 'google'], preferences: { provider: 'bing', targetLanguage: 'ja' } })
     b.scope.publish({ value: { provider: 'bing', targetLanguage: 'ja' } })
     await vi.waitFor(() => { expect(body.hooks.preferences.getSnapshot()).toEqual({ provider: 'bing', targetLanguage: 'ja' }) })
-    expect(b.ctx.slots.entries('plugins.bundle.config')[0]?.options).toMatchObject({ key: '@deepseek-ai/dsh-experimental-cot-translation-bundle' })
+    expect(b.ctx.slots.entries('plugins.bundle.config')[0]?.options).toMatchObject({ key: '@x1a0f3n9/dsh-experimental-cot-translation-bundle' })
     expect(b.ctx.slots.entries('plugins.bundle.config')[0]!.inject!()).toHaveProperty('hooks.translationForm')
     const request = { text: 'original', provider: 'bing' as const, targetLanguage: 'ja' }, signal = new AbortController().signal
     expect(await body.translate(request, signal)).toBe('translated')
@@ -131,7 +131,7 @@ it.each(['limits', 'registration'])('rolls back the Remote when %s fails', async
 
 it('loads the browser entry through its generated optional Remote contribution', async () => {
   const b = await fixture()
-  vi.doMock('@deepseek-ai/dsh-experimental-client-ui-cot-translation/remote', () => ({ default: contribution }))
+  vi.doMock('@x1a0f3n9/dsh-experimental-client-ui-cot-translation/remote', () => ({ default: contribution }))
   try {
     const browser = await import('../src/client/index.ts')
     expect(browser.inject).toEqual(inject)
@@ -142,7 +142,7 @@ it('loads the browser entry through its generated optional Remote contribution',
     expect(b.unmount).toHaveBeenCalledOnce()
   } finally {
     await b.ctx.fiber.dispose()
-    vi.doUnmock('@deepseek-ai/dsh-experimental-client-ui-cot-translation/remote')
+    vi.doUnmock('@x1a0f3n9/dsh-experimental-client-ui-cot-translation/remote')
   }
 })
 

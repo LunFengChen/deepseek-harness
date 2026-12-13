@@ -1,6 +1,6 @@
 /** The application preview layer: each displayed capture in its own floating panel above the application. */
 import type { ReactNode } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { CastLayerInjected } from './mount.ts'
 import { Panel } from './Panel.tsx'
 import css from './FloatLayer.module.css'

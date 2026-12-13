@@ -5,13 +5,13 @@ import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, R
 import {
   Button, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, JsonTree,
   IconCursorOutlineRegular, IconInspectOutlineRegular, IconScreenshotOutlineRegular, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { JsonTreeLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { JsonTreeLabels } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type {
   HostObservable, InjectFace, LiveCompositionNode, LiveSlotNode, PropsLocale,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { DevtoolsTabProps } from '@deepseek-ai/dsh-experimental-inspector/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-layout/client'
+import type { DevtoolsTabProps } from '@x1a0f3n9/dsh-experimental-inspector/client'
 import {
   SlotHighlightController, SlotOverlayController, SlotPickerSession,
   revealOccurrence, sampleRenderedTargets, selectorOf, type SlotOccurrence, type SlotTarget,

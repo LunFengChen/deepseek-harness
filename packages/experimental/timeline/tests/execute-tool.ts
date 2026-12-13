@@ -1,5 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
-import type { ToolExecutionInput, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
+import type { ToolExecutionInput, ToolExecutionResult } from '@x1a0f3n9/dsh-tools'
 
 /** Dispatch one fixture call through the selected root tool registry. */
 export async function executeTool(

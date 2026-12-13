@@ -1,7 +1,7 @@
 /** General Settings row for performance and usage detail. */
 
 import { useCallback } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { PerformanceUsageMode } from '../../chat-settings.ts'
 import type { PerformanceUsageInjected } from '../contract/slots.ts'
 import type { ChatKey } from '../locale.ts'

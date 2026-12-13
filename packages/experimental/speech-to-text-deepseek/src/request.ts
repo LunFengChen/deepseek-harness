@@ -1,6 +1,6 @@
 /** One HTTP request to the DeepSeek speech recognition API and the classification of its outcome. */
 import { z } from 'zod'
-import type { SpeechFailureCode } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
+import type { SpeechFailureCode } from '@x1a0f3n9/dsh-experimental-speech-to-text/types'
 
 /** Classified result of one request; diagnostics carry the status and the service's message, never credentials or audio. */
 export type AttemptOutcome =

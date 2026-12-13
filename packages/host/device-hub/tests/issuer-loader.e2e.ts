@@ -7,14 +7,14 @@ import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
-import type { DeviceId, DeviceLifecycleEvent } from '@deepseek-ai/dsh-device-hub/types'
-import WebServer from '@deepseek-ai/dsh-host-webserver'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import * as Connection from '@x1a0f3n9/dsh-client-connection'
+import type { DeviceId, DeviceLifecycleEvent } from '@x1a0f3n9/dsh-device-hub/types'
+import WebServer from '@x1a0f3n9/dsh-host-webserver'
 import { expect, it, onTestFinished } from 'vitest'
 import DeviceHub from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@x1a0f3n9/dsh-device-hub/types' {
   interface DeviceKindMap {
     sensor: true
   }

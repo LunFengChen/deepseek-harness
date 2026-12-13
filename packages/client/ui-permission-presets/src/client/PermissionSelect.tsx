@@ -6,15 +6,15 @@ import {
   PermissionIconFullAccessMedium, PermissionIconFullAccessRegular, PermissionIconReadOnlyMedium,
   PermissionIconReadOnlyRegular, PermissionIconWorkspaceWriteMedium, PermissionIconWorkspaceWriteRegular,
   RiskConfirmation,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { MenuEntry } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { PresetOption } from '@deepseek-ai/dsh-permission-presets/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { PresetOption } from '@x1a0f3n9/dsh-permission-presets/client'
 // Type-only: pulls the conversation-owned permission slot declaration and
 // the standard session projection hook into this package's Client face.
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import type { PermissionCatalogState } from './catalog.ts'
 import { PERMISSION_ACCESS_NS } from './locales.ts'
 import {

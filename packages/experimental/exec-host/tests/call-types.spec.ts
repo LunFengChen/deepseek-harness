@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
+import type { FileSystem } from '@x1a0f3n9/dsh-fs'
 import { ExecHostHandle } from '../src/handle.ts'
 import type {
   ExecHostRegistry, ExecHostContext, ExecHostContextFiles, ExecHostDefineOptions, ExecHostFunction, ExecHostRunner,

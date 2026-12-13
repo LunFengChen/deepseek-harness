@@ -1,6 +1,6 @@
 /** Staged host list of a provider row, using the shared Plugins form model. */
-import { SettingsFormModel, type SettingsFormScope, type SettingsFormShell } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { SettingsFormModel, type SettingsFormScope, type SettingsFormShell } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { SnapshotStore } from '@x1a0f3n9/dsh-client-store'
 
 /** The live-editable field of a forge provider's Config. */
 export interface HostSettings {

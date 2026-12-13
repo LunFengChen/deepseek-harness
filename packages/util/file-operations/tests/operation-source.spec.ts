@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import * as path from 'node:path'
 import vm from 'node:vm'
 import { describe, expect, it } from 'vitest'
-import { fileOperation, type FileOperationEnv, type FileOperationRequest } from '@deepseek-ai/dsh-util-file-operations'
+import { fileOperation, type FileOperationEnv, type FileOperationRequest } from '@x1a0f3n9/dsh-util-file-operations'
 
 type RemoteFunction = (request: FileOperationRequest, env: FileOperationEnv) => Promise<unknown>
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { revealableDirectory } from '../src/client/directory-handoff.ts'
 
 const SESSION = 's-1' as SessionId

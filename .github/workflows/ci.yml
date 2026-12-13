@@ -58,7 +58,7 @@ jobs:
           dest: ${{ runner.temp }}/setup-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Install only publisher production dependencies
         working-directory: publisher-isolated
-        run: pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
+        run: pnpm --filter @x1a0f3n9/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
       - name: Load publisher without Desktop or root development dependencies
         working-directory: publisher-isolated/apps/desktop-publisher
         run: node --import tsx tests/isolated-install.mjs
@@ -530,7 +530,7 @@ jobs:
 
       - name: Install benchmark browser and hosted dependencies
         if: matrix.phase == 'last'
-        run: pnpm --filter @deepseek-ai/dsh-benchmarks exec playwright install --with-deps chromium
+        run: pnpm --filter @x1a0f3n9/dsh-benchmarks exec playwright install --with-deps chromium
 
       - name: Run performance benchmarks
         env:
@@ -1032,7 +1032,7 @@ jobs:
           if [[ "$PLAYWRIGHT_INSTALL_MODE" == with-deps ]]; then deps=(--with-deps); fi
           (
             status=0
-            pnpm --filter @deepseek-ai/dsh-web-frontend exec playwright install "${deps[@]}" chromium webkit || status=$?
+            pnpm --filter @x1a0f3n9/dsh-web-frontend exec playwright install "${deps[@]}" chromium webkit || status=$?
             echo "$status" > "$RUNNER_TEMP/playwright-install.status"
           ) > "$RUNNER_TEMP/playwright-install.log" 2>&1 &
           echo "$!" > "$RUNNER_TEMP/playwright-install.pid"

@@ -46,7 +46,7 @@ function writeHelper(packageRoot: string, arch: Arch, options: { bytes?: Buffer;
 /** A copied runtime holding the helper. */
 function runtime(arch: Arch, options?: { bytes?: Buffer; record?: object | null }) {
   const root = temporaryDirectory()
-  return { root, helper: writeHelper(join(root, 'node_modules/@deepseek-ai/dsh-app-cast'), arch, options) }
+  return { root, helper: writeHelper(join(root, 'node_modules/@x1a0f3n9/dsh-app-cast'), arch, options) }
 }
 
 it.each(['arm64', 'x64'] as const)('accepts the win32-%s helper its build record describes', (arch) => {
@@ -97,7 +97,7 @@ it('packs the built Windows helper, which Git ignores, with its record and licen
   const [pnpm, ...prefix] = pnpmCommand()
   await execa(pnpm, [...prefix, `--config.userconfig=${userconfig}`, 'pack', '--out', 'package.tgz'],
     { cwd: source, env: { ...environment, CI: 'true' }, extendEnv: false, timeout: 60_000 })
-  const installed = join(root, 'runtime/node_modules/@deepseek-ai/dsh-app-cast')
+  const installed = join(root, 'runtime/node_modules/@x1a0f3n9/dsh-app-cast')
   mkdirSync(installed, { recursive: true })
   // A relative archive name keeps GNU tar from reading a Windows drive letter as a remote host.
   const listing = await execa('tar', ['-tzf', 'package.tgz'], { cwd: source })

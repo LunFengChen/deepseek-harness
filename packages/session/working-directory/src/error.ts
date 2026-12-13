@@ -1,13 +1,13 @@
 /** Machine-routable Session working-directory failures. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 
 /**
  * Every {@link WorkingDirectoryError} code:
  * - `WORKING_DIRECTORY_INVALID` — a requested directory is empty or otherwise malformed.
  * - `WORKING_DIRECTORY_NOT_FOUND` — the requested directory does not exist or is not a directory; the caller picks another path.
  * - `WORKING_DIRECTORY_UNAVAILABLE` — neither the current directory nor the original project exists, the owning service is
- *   disposed or not mounted, or `@deepseek-ai/dsh-working-directory-context` is disposed during a prompt assembly.
+ *   disposed or not mounted, or `@x1a0f3n9/dsh-working-directory-context` is disposed during a prompt assembly.
  */
 export const WORKING_DIRECTORY_ERROR_CODES = [
   'WORKING_DIRECTORY_INVALID',

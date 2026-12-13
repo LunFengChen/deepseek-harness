@@ -24,7 +24,7 @@ function repository(): string {
   }))
   writeFileSync(join(web, 'presets/standard.patch.yml'), '- insert: []\n')
   writeFileSync(join(sdk, 'package.json'), `${JSON.stringify({
-    name: '@deepseek-ai/dsh-sdk-preset', files: ['lib/index.js', 'cordis.patch.yml', 'src'],
+    name: '@x1a0f3n9/dsh-sdk-preset', files: ['lib/index.js', 'cordis.patch.yml', 'src'],
     dsh: { bundle: { patch: ['./cordis.patch.yml'] } }, license: 'MIT',
   }, null, 2)}\n`)
   return root
@@ -71,7 +71,7 @@ describe('generated SDK preset patches', () => {
     expect(sdkPresetPatchDrift(expected, root)).toEqual([])
     const manifest = readFileSync(join(root, 'packages/bundle/sdk-preset/package.json'), 'utf8')
     expect(JSON.parse(manifest)).toEqual({
-      name: '@deepseek-ai/dsh-sdk-preset',
+      name: '@x1a0f3n9/dsh-sdk-preset',
       files: ['lib/index.js', 'cordis.patch.yml', 'presets/standard.patch.yml', 'src'],
       dsh: { bundle: { patch: ['./cordis.patch.yml', './presets/standard.patch.yml'] } },
       license: 'MIT',

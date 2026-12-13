@@ -1,5 +1,5 @@
 /**
- * `@deepseek-ai/dsh-im-connector-lark` — Feishu / Lark bots for the IM connector. The plugin registers the
+ * `@x1a0f3n9/dsh-im-connector-lark` — Feishu / Lark bots for the IM connector. The plugin registers the
  * `lark` platform with `ctx.imConnector`: each bot runs one `@deepseek-ai/cordis-plugin-im-adapter-lark` instance
  * (`lark:<appId>`), a new application is created when the human scans a QR code, and a readiness check reports what
  * the application still lacks.

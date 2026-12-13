@@ -1,16 +1,16 @@
 /** The WeCom authorization section the Plugins page shows for each Host view. */
-import type { CliAccountText } from '@deepseek-ai/dsh-cli-account/types'
+import type { CliAccountText } from '@x1a0f3n9/dsh-cli-account/types'
 import type {
   ConnectorAccountButton, ConnectorAccountCopy, ConnectorAccountDisplay, ConnectorAccountFailure, ConnectorAccountOperation,
-} from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-client-ui-connector-account/types'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type { WecomTextKey } from './locales.ts'
 import type { WecomOperationKind, WecomState } from './types.ts'
 
 type Text = CliAccountText<WecomTextKey>
 
 /** The npm package whose bundle page carries the authorization section. */
-export const WECOM_PACKAGE = '@deepseek-ai/dsh-wecom'
+export const WECOM_PACKAGE = '@x1a0f3n9/dsh-wecom'
 
 /* jscpd:ignore-start -- CLI app plugins declare page operations, copy, and commands alike, each with its own text. */
 /**

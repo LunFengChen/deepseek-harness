@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-host-webserver",
+  "name": "@x1a0f3n9/dsh-host-webserver",
   "description": "Web route-registration plugin: HTTP and upgrade routes, per-Peer index transform taps, and static dist fallback",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*",
     "@types/compression": "^1.8.1",
     "@types/negotiator": "^0.6.5",
     "selfsigned": "^4.0.1"

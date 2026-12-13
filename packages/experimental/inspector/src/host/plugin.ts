@@ -5,12 +5,12 @@ import { request as httpRequest, type IncomingMessage, type ServerResponse } fro
 import { fileURLToPath } from 'node:url'
 import { connect } from 'node:net'
 import type { Duplex } from 'node:stream'
-import type { IndexInjection, WebRoute } from '@deepseek-ai/dsh-host-webserver'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-cmdline'
+import type { IndexInjection, WebRoute } from '@x1a0f3n9/dsh-host-webserver'
+import type {} from '@x1a0f3n9/dsh-client-connection'
+import type {} from '@x1a0f3n9/dsh-cmdline'
 // Type-only: the Loader's `loader/volatile-update` event and the optional `settings` service.
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@x1a0f3n9/dsh-settings'
 import {
   resolveInspectorOptions,
   startInspector,
@@ -200,7 +200,7 @@ export async function apply(ctx: Context, config: HostPluginConfig): Promise<voi
         table.push({ kind: 'global', name: '__DSH_INSPECTOR__', value: handle.endpoint.client })
       }))
       const assets = serveStatic(fileURLToPath(new URL('./lib/devtools/',
-        import.meta.resolve('@deepseek-ai/dsh-experimental-inspector/package.json'))), {
+        import.meta.resolve('@x1a0f3n9/dsh-experimental-inspector/package.json'))), {
         index: false, redirect: false, fallthrough: true,
         setHeaders: (res) => { res.setHeader('X-Content-Type-Options', 'nosniff') },
       })

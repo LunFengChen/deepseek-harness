@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-util-file-operations",
+  "name": "@x1a0f3n9/dsh-util-file-operations",
   "description": "The FileSystem file-operation rules as one self-contained function over a machine's node:fs, plus the FileSystem methods built on it",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -30,14 +30,14 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-fs-patch": "workspace:*"
+    "@x1a0f3n9/dsh-fs-patch": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-fs": "workspace:*"
+    "@x1a0f3n9/dsh-fs": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-fs": "workspace:*"
+    "@x1a0f3n9/dsh-fs": "workspace:*"
   }
 }

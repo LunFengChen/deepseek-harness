@@ -4,12 +4,12 @@ import {
   SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import Sessions, { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import Projections from '@deepseek-ai/dsh-session-projection'
+} from '@x1a0f3n9/dsh-session'
+import Sessions, { appendPluginRecord, pluginRecordOf } from '@x1a0f3n9/dsh-session-store'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import Projections from '@x1a0f3n9/dsh-session-projection'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { createProjection, foldRecord, registerProjection } from '../src/projection.ts'
 import { annotationSchema, failureRecordSchema, reportSchema, treeSchema } from '../src/records.ts'

@@ -2,9 +2,9 @@
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-api-remote-access'
+import { changeRequestKey } from '@x1a0f3n9/dsh-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateMethod, ChangeRequestActivity, ChangeRequestDescription, ChangeRequestKey, ChangeRequestRef,
   ChangeRequestReviewer,
@@ -12,16 +12,16 @@ import type {
   ForgeFailure,
   ForgeLineComment, ForgeReadiness, ForgeRerunRequest, ForgeReviewChange, ForgeReviewData, ForgeReviewerCandidate, ForgeReviewRequest,
   ForgeReviewResult, ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewedFiles, ForgeViewedRequest, MergeMethod,
-} from '@deepseek-ai/dsh-experimental-forge'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session'
-import type { WorktreeCleanup } from '@deepseek-ai/dsh-experimental-worktree/types'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-query'
-import { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-experimental-forge'
+import type { SessionChangeRequest } from '@x1a0f3n9/dsh-experimental-forge-session'
+import type { WorktreeCleanup } from '@x1a0f3n9/dsh-experimental-worktree/types'
+import { appendPluginRecord } from '@x1a0f3n9/dsh-session-store'
+import type { Session, SessionEvent, SessionId, UserMessage } from '@x1a0f3n9/dsh-session'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import type {} from '@x1a0f3n9/dsh-session-query'
+import { deadline, MAX_TIMER_DELAY_MS } from '@x1a0f3n9/dsh-timeout'
+import { Remote, RemoteError, TypertRemoteService } from '@x1a0f3n9/dsh-typert-protocol'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { gitIn, hasBranch, inspectCheckout } from './git.ts'
 import type { Inspection } from './git.ts'
 import { branchNameProblem, LOCAL_REF_PREFIX } from './branch-name.ts'

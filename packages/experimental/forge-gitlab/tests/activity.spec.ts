@@ -1,4 +1,4 @@
-import type { ChangeRequestActivityItem, ForgeCommentAuthor, ForgeCommit } from '@deepseek-ai/dsh-experimental-forge'
+import type { ChangeRequestActivityItem, ForgeCommentAuthor, ForgeCommit } from '@x1a0f3n9/dsh-experimental-forge'
 import { describe, expect, it } from 'vitest'
 import { ACTIVITY_QUERY, noteEntries, readActivity, withListedCommitNames } from '../src/activity.ts'
 import type { ActivityNote } from '../src/activity.ts'

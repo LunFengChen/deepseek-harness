@@ -1,7 +1,7 @@
 /** Decorative occupant of the IM bots sidebar entry. */
-import { IconPaperPlaneOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import { IconPaperPlaneOutlineRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar/client'
 
 /**
  * Render the paper-plane glyph at the size the sidebar asks for; the sidebar owns the row's accessible label. The

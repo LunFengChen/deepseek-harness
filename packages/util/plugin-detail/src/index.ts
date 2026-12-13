@@ -1,7 +1,7 @@
 /**
  * Plugin detail documents without state: language chains, the `meta.detail` or README selection of a package, image
  * destinations beside a document, and read-only file sources for local packages and published npm versions.
- * @module @deepseek-ai/dsh-plugin-detail
+ * @module @x1a0f3n9/dsh-plugin-detail
  */
 
 export {

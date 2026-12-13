@@ -3,14 +3,14 @@ import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type {
   UserTextFacts, UserTextRule, UserTextNode, UserTextTransformContext,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import { UserTextRegistry } from '../src/client/conversation/user-text-registry.ts'
 
 interface Range { readonly start: number; readonly end: number; readonly label: string }
 type Id = 'schedule.a' | 'schedule.b' | 'schedule.c'
 type Field = 'scheduleA' | 'scheduleB' | 'scheduleC'
 
-declare module '@deepseek-ai/dsh-client-ui-conversation/client' {
+declare module '@x1a0f3n9/dsh-client-ui-conversation/client' {
   interface UserTextDataMap {
     'schedule.a': { readonly label: string }
     'schedule.b': { readonly label: string }

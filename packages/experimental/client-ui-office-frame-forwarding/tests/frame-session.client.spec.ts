@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** Office mount ownership and stream deadlines are independent of the frame transport. */
 import { afterEach, expect, test, vi } from 'vitest'
-import type { FrameRx, FrameRxEvent } from '@deepseek-ai/dsh-frame-forwarding/client'
-import { FrameDiscardedError } from '@deepseek-ai/dsh-frame-forwarding/src/client/errors.ts'
-import type { FrameConnectionId, FrameForwardingViewport } from '@deepseek-ai/dsh-frame-forwarding/types'
+import type { FrameRx, FrameRxEvent } from '@x1a0f3n9/dsh-frame-forwarding/client'
+import { FrameDiscardedError } from '@x1a0f3n9/dsh-frame-forwarding/src/client/errors.ts'
+import type { FrameConnectionId, FrameForwardingViewport } from '@x1a0f3n9/dsh-frame-forwarding/types'
 import type { OfficeDocumentId } from '../src/types.ts'
-import { brandString, brandNumber } from '@deepseek-ai/dsh-brand'
+import { brandString, brandNumber } from '@x1a0f3n9/dsh-brand'
 import { FrameForwardingOfficeSession } from '../src/client/frame-forwarding.ts'
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks() })

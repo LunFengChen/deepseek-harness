@@ -1,6 +1,6 @@
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import type { PtcRunRequest } from '@deepseek-ai/dsh-ptc-runtime'
+import type { PtcRunRequest } from '@x1a0f3n9/dsh-ptc-runtime'
 import { fakeChild, NO_INITIAL_FRAME } from './fake-child.ts'
 import { mountRuntime } from './setup.ts'
 import type { Config } from '../src/config.ts'

@@ -3,7 +3,7 @@
  * The registration supplies a fresh store, binds its actions to ctx.layout,
  * and saves its width preferences.
  */
-import { defineStore, type EngineStoreHandle, type ObservableSnapshot, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { defineStore, type EngineStoreHandle, type ObservableSnapshot, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import type { MainPanelId } from './service.ts'
 import {
   clampWidth, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN,

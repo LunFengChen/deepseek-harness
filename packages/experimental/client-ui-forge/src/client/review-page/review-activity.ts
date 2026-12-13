@@ -3,7 +3,7 @@
  * short.
  */
 
-import type { ChangeRequestActivityItem } from '@deepseek-ai/dsh-experimental-forge/types'
+import type { ChangeRequestActivityItem } from '@x1a0f3n9/dsh-experimental-forge/types'
 
 /** A commit of the activity. */
 export type ActivityCommit = Extract<ChangeRequestActivityItem, { readonly kind: 'commit' }>

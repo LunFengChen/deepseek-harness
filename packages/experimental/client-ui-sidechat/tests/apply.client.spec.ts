@@ -1,28 +1,28 @@
 /** Plugin removal releases every contribution and the `sidechat` Remote, and the `/side` command and row menu run the control. */
 import { Context } from '@deepseek-ai/cordis'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import * as primitives from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { ShortcutCatalogEntry, ShortcutCommand } from '@deepseek-ai/dsh-client-shortcuts/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { RemoteError, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import type { CommandContribution } from '@deepseek-ai/dsh-client-ui-commands/client'
-import type { MenuContribution } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import { IconQueueOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SessionPanelActivities } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
+import * as primitives from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ResourceProvider } from '@x1a0f3n9/dsh-client-resources/client'
+import type { ShortcutCatalogEntry, ShortcutCommand } from '@x1a0f3n9/dsh-client-shortcuts/client'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import { RemoteError, TestRemote } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { CommandContribution } from '@x1a0f3n9/dsh-client-ui-commands/client'
+import type { MenuContribution } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
+import { IconQueueOutlineRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { SessionPanelActivities } from '@x1a0f3n9/dsh-client-ui-session-panel/client'
+import type { SessionStatusSnapshot } from '@x1a0f3n9/dsh-client-ui-session-status/client'
 import type {
   SidebarRightCloseHandler, SidebarRightGuideEntry, SidebarRightTarget, TabId,
-} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+} from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import { SIDECHAT_SHORTCUT_ID, SidechatGuideArtwork, type SidechatGuideInjected } from '../src/client/guide.tsx'
 import { inject, mountSidechat } from '../src/client/mount.ts'
 import { sidechatAddress } from '../src/client/resource.ts'
 import type { SidechatInsertInjected, SidechatNoticeInjected } from '../src/client/views.tsx'
 import type { SidechatMenuTarget } from '../src/client/section.tsx'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-client-ui-sidechat', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@x1a0f3n9/dsh-client-ui-sidechat', descriptors: [] }
 
 /** The Remote double, accepting the generated `sidechat` contribution as the Client Remote service would. */
 class MountingRemote extends TestRemote {
@@ -333,7 +333,7 @@ it('mounts the Remote, registers contributions through effects, and removes all 
   expect(refreshed[0]!.action).toEqual(first[0]!.action)
   expect(records.get('sidebar.right.pane.tab.title')).toMatchObject({
     name: 'sidebar.right.pane.tab.title',
-    key: '@deepseek-ai/dsh-client-ui-sidechat',
+    key: '@x1a0f3n9/dsh-client-ui-sidechat',
   })
   off()
   statusStore.set(new Map())
@@ -368,8 +368,8 @@ it('mounts the Remote, registers contributions through effects, and removes all 
 })
 
 it('loads the browser entry through its generated Remote contribution', async () => {
-  vi.doMock('@deepseek-ai/dsh-client-ui-sidechat/remote', () => ({ default: contribution }))
-  onTestFinished(() => { vi.doUnmock('@deepseek-ai/dsh-client-ui-sidechat/remote') })
+  vi.doMock('@x1a0f3n9/dsh-client-ui-sidechat/remote', () => ({ default: contribution }))
+  onTestFinished(() => { vi.doUnmock('@x1a0f3n9/dsh-client-ui-sidechat/remote') })
   const browser = await import('../src/client/index.ts')
   expect(browser.inject).toEqual(inject)
   const ctx = new Context()

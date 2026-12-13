@@ -5,7 +5,7 @@
  */
 import { afterEach, expect, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
-import { createClientTest, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import { createClientTest, webApp } from '@x1a0f3n9/dsh-client-test-runtime/src/assembly/index.ts'
 
 const test = createClientTest({ roster: webApp })
 

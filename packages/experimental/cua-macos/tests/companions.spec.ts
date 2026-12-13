@@ -1,6 +1,6 @@
 /** Companion launches over scripted control connections. */
 import { PassThrough, Writable } from 'node:stream'
-import type { NativeChannel, NativeChannelFactory } from '@deepseek-ai/dsh-cua/native-client'
+import type { NativeChannel, NativeChannelFactory } from '@x1a0f3n9/dsh-cua/native-client'
 import { expect, it, vi } from 'vitest'
 import { createCompanionLauncher } from '../src/companions.ts'
 

@@ -1,6 +1,6 @@
 /** Native system-message fields checked before physical recovery can discard a row. */
 
-import { SessionFormatError, isSessionFormatJsonObject, sessionFormatCount } from '@deepseek-ai/dsh-session-format'
+import { SessionFormatError, isSessionFormatJsonObject, sessionFormatCount } from '@x1a0f3n9/dsh-session-format'
 
 function record(value: unknown, subject: string): Readonly<Record<string, unknown>> {
   if (!isSessionFormatJsonObject(value)) throw new SessionFormatError(`format v4 ${subject} requires an object`)

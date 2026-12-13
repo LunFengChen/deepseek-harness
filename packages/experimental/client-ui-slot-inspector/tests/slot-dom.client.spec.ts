@@ -30,7 +30,7 @@ afterEach(() => {
 function appSlot(name = 't.slot'): { anchor: HTMLElement; content: HTMLElement } {
   const anchor = document.createElement('div')
   anchor.setAttribute('data-slot', name)
-  anchor.setAttribute('data-plugin', '@deepseek-ai/dsh-t.slot')
+  anchor.setAttribute('data-plugin', '@x1a0f3n9/dsh-t.slot')
   const content = document.createElement('div')
   anchor.append(content)
   document.body.append(anchor)
@@ -73,7 +73,7 @@ describe('slot DOM lookup', () => {
     const description = describeTarget({ type: 'slot', name: 't.slot' })
     expect(description).toHaveLength(1)
     expect(description[0]?.element).toBe(anchor)
-    expect(description[0]?.plugin).toBe('@deepseek-ai/dsh-t.slot')
+    expect(description[0]?.plugin).toBe('@x1a0f3n9/dsh-t.slot')
     anchor.removeAttribute('data-plugin')
     expect(describeTarget({ type: 'slot', name: 't.slot' })[0]?.plugin).toBeUndefined()
   })

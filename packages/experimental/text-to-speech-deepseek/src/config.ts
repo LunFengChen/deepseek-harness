@@ -1,7 +1,7 @@
 /** Deployment configuration for DeepSeek speech synthesis and its one explicit resolve step. */
 import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import type { SynthesisProviderId } from '@deepseek-ai/dsh-text-to-speech/types'
+import { MAX_TIMER_DELAY_MS } from '@x1a0f3n9/dsh-timeout'
+import type { SynthesisProviderId } from '@x1a0f3n9/dsh-text-to-speech/types'
 
 
 /** Registration id and the wait bound of one synthesis request; `ctx.deepseekAuth` supplies the endpoint and credential. */

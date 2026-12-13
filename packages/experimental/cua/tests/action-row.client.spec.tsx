@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 /** The `cua` row names the action in every state, states a failed or stopped outcome, and opens to the logged call or the screenshot. */
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import { PartialArguments } from '@x1a0f3n9/dsh-util-values'
 import { useState } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { CuaActionRow, type CuaActionRowProps, type CuaHostView } from '../src/client/actions/ActionRow.tsx'
 import { en } from '../src/client/actions/locales.ts'
-import type { MessageImagesContentInput } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { MessageImagesContentInput } from '@x1a0f3n9/dsh-client-ui-conversation/client'
 
 afterEach(cleanup)
 

@@ -1,16 +1,16 @@
 /**
  * Non-durable SessionData service for AgentLoop tests.
- * @module @deepseek-ai/dsh-agent-loop-testkit/session-data
+ * @module @x1a0f3n9/dsh-agent-loop-testkit/session-data
  */
 
-import { checkSessionLog } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset, SessionSeedEventState } from '@deepseek-ai/dsh-session'
-import { appendInheritedSeedMarker, ArraySessionData, SessionDataService } from '@deepseek-ai/dsh-session-data'
+import { checkSessionLog } from '@x1a0f3n9/dsh-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset, SessionSeedEventState } from '@x1a0f3n9/dsh-session'
+import { appendInheritedSeedMarker, ArraySessionData, SessionDataService } from '@x1a0f3n9/dsh-session-data'
 import type {
   ReadonlySessionData, SessionData, SessionDataCreateOptions, SessionDataReadOptions, SessionDataWriteOptions,
   SessionStoredStateRows,
-} from '@deepseek-ai/dsh-session-data'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
+} from '@x1a0f3n9/dsh-session-data'
+import { SessionPersistenceNotFoundError } from '@x1a0f3n9/dsh-session-persistence'
 
 /** Already-decoded stored log handed to {@link MemorySessionDataService.replayDecodedLog}. */
 export interface DecodedSessionLog {

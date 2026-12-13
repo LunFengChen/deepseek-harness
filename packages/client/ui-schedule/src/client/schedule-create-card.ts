@@ -7,8 +7,8 @@
  * replay of arbitrary logged arguments, so every step narrows wire JSON and
  * returns empty rather than throwing.
  */
-import type { ScheduleId, ScheduleRecord } from '@deepseek-ai/dsh-schedule/client'
-import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
+import type { ScheduleId, ScheduleRecord } from '@x1a0f3n9/dsh-schedule/client'
+import type { ToolCallViewProps } from '@x1a0f3n9/dsh-client-ui-tool/client'
 import { taskName } from './schedule-format.ts'
 
 /** One Tool call block as the card receives it: a running call or a settled result. */

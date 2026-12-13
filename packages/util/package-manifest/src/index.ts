@@ -1,6 +1,6 @@
 /**
  * Public package manifest and plugin display types, with no runtime exports.
- * @module @deepseek-ai/dsh-package-manifest
+ * @module @x1a0f3n9/dsh-package-manifest
  */
 
 export type {

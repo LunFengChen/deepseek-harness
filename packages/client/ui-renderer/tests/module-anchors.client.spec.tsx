@@ -2,15 +2,15 @@
 /** DOM ownership across real SlotRegistry elections, including retained and forwarded caller content. */
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { createClientModuleSystem, type ClientModuleLoaderTarget } from '@deepseek-ai/dsh-client-modules/client'
+import { createClientModuleSystem, type ClientModuleLoaderTarget } from '@x1a0f3n9/dsh-client-modules/client'
 import { act, fireEvent, render, type RenderResult } from '@testing-library/react'
 import { useState, type ReactNode } from 'react'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { FactoryLocalComponentPropsOf, StandardSourceBinding } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { FactoryLocalComponentPropsOf, StandardSourceBinding } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { SlotRegistry } from '../src/client/registry.ts'
 import { createSlotRenderer } from '../src/client/scoped-slots.tsx'
 
-const A = '@deepseek-ai/dsh-client-ui-layout'
+const A = '@x1a0f3n9/dsh-client-ui-layout'
 const B = '@example/tree'
 const C = '@example/client'
 const single = { kind: 'single', scope: 'root' } as const
@@ -24,7 +24,7 @@ const panelChildren = { 'module-test.keyed': keyed }
 interface Route { enabled: boolean }
 type LayerMode = 'forward' | 'drop' | 'crash'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     'module-test.single': typeof single
     'module-test.keyed': typeof keyed

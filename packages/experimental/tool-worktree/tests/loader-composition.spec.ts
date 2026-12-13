@@ -1,5 +1,5 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
 import { execFile } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -10,22 +10,22 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { type ToolCallId } from '@deepseek-ai/dsh-llm'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import WorktreeService from '@deepseek-ai/dsh-experimental-worktree'
+import AgentRegistry from '@x1a0f3n9/dsh-agent'
+import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
+import LocalFileSystem from '@x1a0f3n9/dsh-fs-local'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import LlmRuntime, { type ToolCallId } from '@x1a0f3n9/dsh-llm'
+import LocalSandbox from '@x1a0f3n9/dsh-sandbox-local'
+import SandboxPolicyService from '@x1a0f3n9/dsh-sandbox-policy'
+import { type SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import LocalSubprocessRuntime from '@x1a0f3n9/dsh-subprocess-local'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import ToolRuntime from '@x1a0f3n9/dsh-tools'
+import WorkingDirectoryService from '@x1a0f3n9/dsh-working-directory'
+import WorktreeService from '@x1a0f3n9/dsh-experimental-worktree'
 import * as ToolWorktree from '../src/index.ts'
 
 const exec = promisify(execFile)
@@ -56,27 +56,27 @@ describe('worktree tool through real Loader composition', () => {
     const baseCommit = (await git('rev-parse', 'HEAD')).stdout.trim()
 
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session-store', SessionStore],
-      ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
+      ['@x1a0f3n9/dsh-agent', AgentRegistry],
+      ['@x1a0f3n9/dsh-session-store', SessionStore],
+      ['@x1a0f3n9/dsh-session-data-persisted', PersistedSessionDataService],
+      ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
 
-      ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-      ['@deepseek-ai/dsh-llm', LlmRuntime],
-      ['@deepseek-ai/dsh-tools', ToolRuntime],
-      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-      ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-      ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-      ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-      ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-      ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-      ['@deepseek-ai/dsh-experimental-worktree', WorktreeService],
-      ['@deepseek-ai/dsh-experimental-tool-worktree', ToolWorktree],
-      ['@deepseek-ai/dsh-agent-loop', AgentLoop],
+      ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
+      ['@x1a0f3n9/dsh-llm', LlmRuntime],
+      ['@x1a0f3n9/dsh-tools', ToolRuntime],
+      ['@x1a0f3n9/dsh-tool-registry-native', NativeToolRegistry],
+      ['@x1a0f3n9/dsh-fs-local', LocalFileSystem],
+      ['@x1a0f3n9/dsh-subprocess-local', LocalSubprocessRuntime],
+      ['@x1a0f3n9/dsh-sandbox-local', LocalSandbox],
+      ['@x1a0f3n9/dsh-sandbox-policy', SandboxPolicyService],
+      ['@x1a0f3n9/dsh-working-directory', WorkingDirectoryService],
+      ['@x1a0f3n9/dsh-experimental-worktree', WorktreeService],
+      ['@x1a0f3n9/dsh-experimental-tool-worktree', ToolWorktree],
+      ['@x1a0f3n9/dsh-agent-loop', AgentLoop],
     ])
     const config = [...modules.keys()].flatMap(name => [
       `- name: 'cordis:${name}'`,
-      ...name === '@deepseek-ai/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+      ...name === '@x1a0f3n9/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
     ]).join('\n') + '\n'
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, config)
@@ -171,7 +171,7 @@ describe('worktree tool through real Loader composition', () => {
     expect(generated.value).toMatchObject({ baseCommit, repositoryRoot: repository, created: true })
     expect(create).toHaveBeenCalledOnce()
 
-    const entry = [...context.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-tool-worktree')
+    const entry = [...context.loader.entries()].find(candidate => candidate.options.name === 'cordis:@x1a0f3n9/dsh-experimental-tool-worktree')
     await entry!.fiber!.dispose()
     expect(context.tools.getAll().some(tool => tool.name.endsWith('_worktree'))).toBe(false)
   })

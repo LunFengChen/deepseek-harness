@@ -2,7 +2,7 @@
 import type { Browser, CDPSession, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type {} from '@deepseek-ai/dsh-schedule'
+import type {} from '@x1a0f3n9/dsh-schedule'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { revealNavigationDrawer, saveFailureShot } from './support.ts'
 

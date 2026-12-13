@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { HttpFetchProvider } from '@deepseek-ai/dsh-web-fetch-http'
+import { HttpFetchProvider } from '@x1a0f3n9/dsh-web-fetch-http'
 
 const failure = vi.hoisted((): { value: unknown } => ({ value: undefined }))
 

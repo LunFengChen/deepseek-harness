@@ -1,10 +1,10 @@
 /** The temporary file and byte count a PDF conversion reports, which the real Office export lane asserts. */
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createToolResultMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createToolResultMessage, type ToolCallId } from '@x1a0f3n9/dsh-llm'
+import { type SessionId, type SessionEvent } from '@x1a0f3n9/dsh-session'
 import { Context } from '@deepseek-ai/cordis'
 import { expect, it, onTestFinished } from 'vitest'
-import { MemorySessionDataService, createUnpublishedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { convertedPdfFiles } from './fixtures/real-office.ts'
 
 const temporary = '/h/.dsh/office-kit/outputs/session-0123456789abcdef01234567/2f0f8c3e-7d1b-4c1e-9b0a-0d5e6f7a8b9c/input.pdf'

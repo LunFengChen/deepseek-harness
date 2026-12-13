@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { GOAL_COMMAND, type GoalCommandInputData } from './goal-command-input.ts'
 import css from './GoalCommandInputView.module.css'
 

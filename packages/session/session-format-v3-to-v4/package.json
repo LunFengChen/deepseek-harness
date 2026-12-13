@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-format-v3-to-v4",
+  "name": "@x1a0f3n9/dsh-session-format-v3-to-v4",
   "description": "Streaming tool-role migration and delivery validation from Session V3 to V4",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -42,17 +42,17 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-session-format": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v2-to-v3": "workspace:*"
+    "@x1a0f3n9/dsh-session-format": "workspace:*",
+    "@x1a0f3n9/dsh-session-format-v2-to-v3": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@x1a0f3n9/dsh-session-store": "workspace:*",
+    "@x1a0f3n9/dsh-session-data-persisted": "workspace:*",
+    "@x1a0f3n9/dsh-agent-loop-testkit": "workspace:*"
   }
 }

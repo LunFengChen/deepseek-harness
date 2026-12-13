@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
-import { IconPlusOutlineRegular, IconTrashOutlineRegular, Switch, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconPlusOutlineRegular, IconTrashOutlineRegular, Switch, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'
 import { modelDrafts } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'

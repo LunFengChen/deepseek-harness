@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-official-bundles",
+  "name": "@x1a0f3n9/dsh-official-bundles",
   "description": "Installation-owned lists of official dsh bundles (shipped profile templates, optional, on-demand, connector, and retired bundles) and the plugin manager's protected and presented packages",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -30,7 +30,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-package-manifest": "workspace:*"
+    "@x1a0f3n9/dsh-package-manifest": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

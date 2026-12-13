@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-host-environment",
+  "name": "@x1a0f3n9/dsh-host-environment",
   "description": "Static host facts (OS version/build, architecture, CPU, memory) shared by telemetry reporting channels",
   "version": "0.3.0-rc.1",
   "publishConfig": {

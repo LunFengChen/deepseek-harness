@@ -1,12 +1,12 @@
 /** Git queries in a Session's current directory, using its permissions and execution world. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-fs'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { SubprocessCollectedOutputs } from '@deepseek-ai/dsh-subprocess'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+import type {} from '@x1a0f3n9/dsh-fs'
+import type { SandboxExecutionPolicy } from '@x1a0f3n9/dsh-sandbox'
+import type {} from '@x1a0f3n9/dsh-sandbox-policy'
+import type { Session } from '@x1a0f3n9/dsh-session'
+import type { SubprocessCollectedOutputs } from '@x1a0f3n9/dsh-subprocess'
+import { deadline } from '@x1a0f3n9/dsh-timeout'
 import { LOCAL_REF_PREFIX } from './branch-name.ts'
 import { parseName, parseRemotes, parseTopLevel } from './parse.ts'
 import type { GitRemote } from './parse.ts'

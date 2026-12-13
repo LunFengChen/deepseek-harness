@@ -7,7 +7,7 @@ import { LanguageDescription, syntaxHighlighting } from '@codemirror/language'
 import { languages } from '@codemirror/language-data'
 import { closeSearchPanel, openSearchPanel, search, searchKeymap, searchPanelOpen, getSearchQuery, setSearchQuery } from '@codemirror/search'
 import { classHighlighter, tagHighlighter, tags } from '@lezer/highlight'
-import { languageForPath } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { languageForPath } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 /** Selected matches beyond this count would make selection drawing and later transactions unresponsive. */
 export const SELECTED_MATCH_LIMIT = 100_000

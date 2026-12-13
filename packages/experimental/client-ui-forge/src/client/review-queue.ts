@@ -4,7 +4,7 @@
  */
 
 import { z } from 'zod'
-import type { ForgeReviewRequest } from '@deepseek-ai/dsh-experimental-forge/types'
+import type { ForgeReviewRequest } from '@x1a0f3n9/dsh-experimental-forge/types'
 import type { ReviewSelection, ReviewSource } from './review.ts'
 
 const line = z.object({ path: z.string(), side: z.enum(['L', 'R']), startLine: z.number().int().positive(), endLine: z.number().int().positive(), body: z.string() })

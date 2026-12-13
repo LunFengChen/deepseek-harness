@@ -1,13 +1,13 @@
 /** Shared tasks activity projection and keyed Session panel slot views. */
 import type { ReactNode } from 'react'
-import type { TeamProjection, TeamTaskView } from '@deepseek-ai/dsh-agent-team/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { TeamProjection, TeamTaskView } from '@x1a0f3n9/dsh-agent-team/client'
+import type {} from '@x1a0f3n9/dsh-api-session-controller/client'
+import { Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type {
   SessionPanelActivityItem, SessionPanelActivityItemStatus,
-} from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@x1a0f3n9/dsh-client-ui-session-panel/client'
+import type { PropsLocale, PropsRuntime, TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import type { NS, TeamKey } from './locales.ts'
 import css from './TeamBoard.module.css'
 

@@ -1,25 +1,25 @@
 /**
- * @deepseek-ai/dsh-harness-dev-context — model context for an agent that can
+ * @x1a0f3n9/dsh-harness-dev-context — model context for an agent that can
  * inspect and extend the DeepSeek Harness serving its Web GUI. It registers
  * path- and URL-free prompt sections and states the current implementation
  * checkout and Web GUI URL as runtime context, so a process started from
  * another checkout, port, or installation leaves the system prompt unchanged.
  * A Session whose admitted prompt holds the paragraphs that embedded those
  * values keeps them verbatim, so resuming it never rewrites its logged prompt.
- * @module @deepseek-ai/dsh-harness-dev-context
+ * @module @x1a0f3n9/dsh-harness-dev-context
  */
 
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
 import { z as zod } from 'zod'
-import type {} from '@deepseek-ai/dsh-agent'
-import type { TextBlock } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-web-app'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { AssembleContext } from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@x1a0f3n9/dsh-agent'
+import type { TextBlock } from '@x1a0f3n9/dsh-llm'
+import type {} from '@x1a0f3n9/dsh-web-app'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session'
+import type {} from '@x1a0f3n9/dsh-session-projection'
+import type { AssembleContext } from '@x1a0f3n9/dsh-system-prompt'
+import type {} from '@x1a0f3n9/dsh-tool-exec-host'
+import type {} from '@x1a0f3n9/dsh-working-directory'
 
 /** Stable Cordis plugin name. */
 export const name = 'harness-dev-context'

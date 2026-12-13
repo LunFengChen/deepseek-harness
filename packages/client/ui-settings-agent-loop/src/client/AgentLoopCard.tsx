@@ -1,9 +1,9 @@
 /** The agent loop's settings page: how many tool calls one step may run at once. */
 
 import { useCallback } from 'react'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { SettingsForm, SettingsValueField } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-plugin-manager/client'
+import { SettingsForm, SettingsValueField } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { formLabels } from './locales.ts'
 import type { AgentLoopCardFace } from './agent-loop-card-controller.ts'
 

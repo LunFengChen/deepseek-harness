@@ -1,6 +1,6 @@
 /** Ephemeral result inspection shared by Trajectory's Host and Client. */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 
 /** Live-only tool result inspection; never part of Session history or projections. */
 export interface SessionToolResultRequest {

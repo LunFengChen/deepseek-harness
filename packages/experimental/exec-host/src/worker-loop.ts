@@ -12,11 +12,11 @@ import { types } from 'node:util'
 import * as vm from 'node:vm'
 import type { Script } from 'node:vm'
 import type { MessagePort } from 'node:worker_threads'
-import { FsError } from '@deepseek-ai/dsh-fs'
+import { FsError } from '@x1a0f3n9/dsh-fs'
 import {
   fileOperation, fileOperationError, fileOperations,
   type FileOperationRequest, type FileOperationResults,
-} from '@deepseek-ai/dsh-util-file-operations'
+} from '@x1a0f3n9/dsh-util-file-operations'
 import type { ThrownFields } from './protocol.ts'
 import type { RunSandbox } from './sandbox.ts'
 import type {

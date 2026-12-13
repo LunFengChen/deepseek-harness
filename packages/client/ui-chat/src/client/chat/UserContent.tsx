@@ -1,7 +1,7 @@
 /** Reusable user contents inside a caller-owned message row. */
 import { Fragment, useCallback } from 'react'
-import type { FactoryComponentPropsOf } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { fileExtension, FileTypeIcon, fileSizeText, JsonBlock, UserMessageBubble } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { FactoryComponentPropsOf } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { fileExtension, FileTypeIcon, fileSizeText, JsonBlock, UserMessageBubble } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import css from './MessageItem.module.css'
 
 const EMPTY_LABELS: readonly string[] = []

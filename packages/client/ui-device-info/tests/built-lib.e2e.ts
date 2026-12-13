@@ -10,7 +10,7 @@ const clientEntry = new URL('../lib/client.js', import.meta.url)
 
 it.skipIf(!existsSync(clientEntry))('reads through the published Client plugin before authentication', async () => {
   const { resolve } = createRequire(import.meta.url)
-  const source = await readFile(resolve('@deepseek-ai/dsh-client-ui-device-info/client'), 'utf8')
+  const source = await readFile(resolve('@x1a0f3n9/dsh-client-ui-device-info/client'), 'utf8')
   const browser = await chromium.launch()
   onTestFinished(() => browser.close())
   const page = await browser.newPage()

@@ -2,7 +2,7 @@
  * Wire protocol of the `pluginEvents/follow` Remote stream, shared by both faces. Each stream generation opens with
  * one `baseline` frame holding the complete graph, including each row's synced configuration, followed by increments.
  */
-import type { WebBootGraph } from '@deepseek-ai/dsh-client-modules/types'
+import type { WebBootGraph } from '@x1a0f3n9/dsh-client-modules/types'
 
 /** Complete state opening every stream generation. */
 export interface PluginsEventBaseline {

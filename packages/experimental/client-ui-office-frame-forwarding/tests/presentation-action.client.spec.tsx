@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /** The toolbar action follows the presentation registered for its own tab. */
 import { fireEvent, render, screen } from '@testing-library/react'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { expect, test, vi } from 'vitest'
 import { PresentationAction, type PresentationActionProps } from '../src/client/PresentationAction.tsx'
 import { createPresentationStore } from '../src/client/presentation-store.ts'

@@ -1,8 +1,8 @@
 /** Shared rule controls taken from the existing task detail. */
 import { useCallback, type CSSProperties, type ReactNode } from 'react'
 import clsx from 'clsx'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, Pill } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, Pill } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import css from './TaskManagerPage.module.css'
 
 type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7

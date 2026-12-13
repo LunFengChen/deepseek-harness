@@ -16,6 +16,6 @@
     - id: host-reader-llm
       name: './host-reader-llm.ts'
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@x1a0f3n9/dsh-exec-host'
     - id: exec-host-local
       name: './dev-exec-host.ts'

@@ -39,11 +39,11 @@ function fixture() {
     writeFileSync(join(root, path), content)
   }
   write('package.json', '{"name":"isolation-fixture","type":"module"}')
-  write('apps/web/package.json', '{"name":"@deepseek-ai/dsh-web-frontend","type":"module"}')
+  write('apps/web/package.json', '{"name":"@x1a0f3n9/dsh-web-frontend","type":"module"}')
   write('apps/web/index.html', '<script type="module" src="/src/main.js"></script>')
   write('apps/web/src/main.js', 'globalThis.product = true')
   write('apps/web/src/preview.js', 'import "../../../packages/experimental/prototype/index.js"')
-  write('packages/experimental/prototype/package.json', '{"name":"@deepseek-ai/dsh-experimental-prototype","type":"module"}')
+  write('packages/experimental/prototype/package.json', '{"name":"@x1a0f3n9/dsh-experimental-prototype","type":"module"}')
   write('packages/experimental/prototype/index.js', 'globalThis.experimental = true')
   write('packages/experimental/prototype/style.css', '.experimental { color: red }')
   write('packages/experimental/prototype/tiny.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>')
@@ -121,7 +121,7 @@ describe('default Web bundle input isolation', () => {
       .rejects.toThrow(/Web product isolation: experimental input/)
   })
 
-  it.each(['@deepseek-ai/dsh-experimental-aliased', ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS)])('checks npm alias package identity %s independently of its directory name', async (name) => {
+  it.each(['@x1a0f3n9/dsh-experimental-aliased', ...Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS)])('checks npm alias package identity %s independently of its directory name', async (name) => {
     const test = fixture()
     test.write('apps/web/src/main.js', 'import "ordinary-name"')
     test.write('apps/web/node_modules/ordinary-name/package.json',
@@ -264,7 +264,7 @@ describe('bundler input ownership', () => {
     test.write('apps/web/node_modules/upstream/package.json', '{"name":"upstream"}')
     expect(() => { ownership.assertInput(file) }).toThrow(/is missing/)
     expect(() => { ownership.assertSourceMapInput(file) }).not.toThrow()
-    test.write('apps/web/node_modules/upstream/package.json', '{"name":"@deepseek-ai/dsh-experimental-upstream"}')
+    test.write('apps/web/node_modules/upstream/package.json', '{"name":"@x1a0f3n9/dsh-experimental-upstream"}')
     ownership.reset()
     expect(() => { ownership.assertSourceMapInput(file) }).toThrow(/belongs to experimental package/)
   })

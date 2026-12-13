@@ -79,7 +79,7 @@ async function checkPty() {
 
 /** Exercise grep and glob operations with the search tool's resolved native executable. */
 async function checkSearch() {
-  const { resolveRgPath } = await import(pathToFileURL(requireRuntime.resolve('@deepseek-ai/dsh-tool-fs-search')).href)
+  const { resolveRgPath } = await import(pathToFileURL(requireRuntime.resolve('@x1a0f3n9/dsh-tool-fs-search')).href)
   const executable = await resolveRgPath()
   const name = 'ripgrep-smoke.txt'
   const marker = 'desktop-ripgrep-smoke'
@@ -116,7 +116,7 @@ async function checkSharp() {
   assert.equal(decoded.info.height, 1)
   assert.equal(decoded.info.channels, 3)
   assert.deepEqual(decoded.data, pixel)
-  const { saveImageFile, readImageFile } = await import(pathToFileURL(requireRuntime.resolve('@deepseek-ai/dsh-attachment-local')).href)
+  const { saveImageFile, readImageFile } = await import(pathToFileURL(requireRuntime.resolve('@x1a0f3n9/dsh-attachment-local')).href)
   const attachments = join(scratch, 'attachments', 'v1')
   const ref = await saveImageFile(attachments, { data: png, mediaType: 'image/png', name: 'pixel.png' }, {
     maxImageBytes: 4096, maxImagesPerMessage: 1, maxMessageImageBytes: 4096, maxImagePixels: 1, maxImageDimension: 1, mediaTypes: ['image/png'],

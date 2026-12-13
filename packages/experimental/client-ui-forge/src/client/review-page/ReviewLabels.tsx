@@ -4,9 +4,9 @@
  */
 
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ChangeRequestLabel } from '@deepseek-ai/dsh-experimental-forge/types'
+import { Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ChangeRequestLabel } from '@x1a0f3n9/dsh-experimental-forge/types'
 import type { NS } from '../locales.ts'
 import css from './ReviewPage.module.css'
 

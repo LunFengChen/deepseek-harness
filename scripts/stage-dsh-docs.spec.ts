@@ -116,12 +116,12 @@ describe('documentation staging', () => {
     expect(existsSync(join(destination, 'removed.md'))).toBe(false)
   })
 
-  it('stages the published subset a complete build installs into the @deepseek-ai/dsh package tree', async () => {
+  it('stages the published subset a complete build installs into the @x1a0f3n9/dsh package tree', async () => {
     const destination = join(temporaryRoot(), 'cli', 'docs')
     await stagePublishedDshDocs(destination)
 
     expect(STAGED_DOCS_DIRECTORY.endsWith(join('apps', 'cli', 'docs'))).toBe(true)
-    expect(readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')).toContain('Generated when `@deepseek-ai/dsh` is packed')
+    expect(readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')).toContain('Generated when `@x1a0f3n9/dsh` is packed')
     for (const file of ['architecture.md', 'user/index.md']) expect(existsSync(join(destination, file)), file).toBe(true)
     for (const excluded of ['AGENTS.md', 'postmortem', 'persistence-changes', 'i18n', 'testing.md']) expect(existsSync(join(destination, excluded)), excluded).toBe(false)
   })

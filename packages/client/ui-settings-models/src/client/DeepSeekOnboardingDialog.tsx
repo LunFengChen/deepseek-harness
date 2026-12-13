@@ -5,11 +5,11 @@
  * official DeepSeek route. The step reuses that page's credential editor in
  * the onboarding plugin's shared modal, so the key is entered once.
  */
-import type { TrackProductEvent } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { TrackProductEvent } from '@x1a0f3n9/dsh-client-product-analytics/client'
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { ObservableSnapshot, SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsRuntime, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ObservableSnapshot, SnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { InjectFace, PropsRuntime, PropsRenderSlots } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { ModelsSettingsState, ModelsSettingsStore } from './store.ts'
 import { onboardingReadiness } from './store.ts'
 import type { ModelsOperations } from './operations.ts'

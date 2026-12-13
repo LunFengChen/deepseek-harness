@@ -3,7 +3,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import { DeepSeekHarness } from '@deepseek-ai/dsh-sdk-client'
+import { DeepSeekHarness } from '@x1a0f3n9/dsh-sdk-client'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { CONVERSATIONS, WORKER_DEADLINE_MS } from './first-request.constants.ts'
 
@@ -65,7 +65,7 @@ async function run(root: string): Promise<FirstRequestReport> {
   }
 }
 
-assertBuiltBenchmarkRuntime(import.meta.url, { '@deepseek-ai/dsh-sdk-client': import.meta.resolve('@deepseek-ai/dsh-sdk-client') })
+assertBuiltBenchmarkRuntime(import.meta.url, { '@x1a0f3n9/dsh-sdk-client': import.meta.resolve('@x1a0f3n9/dsh-sdk-client') })
 const [root] = process.argv.slice(2)
 if (root === undefined) throw new Error('usage: first-request.worker.js <root>')
 process.stdout.write(JSON.stringify(await run(root)) + '\n')

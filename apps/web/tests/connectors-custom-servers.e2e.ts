@@ -12,7 +12,7 @@ import { startHttpMcpFixture, type HttpMcpFixture } from '../../../packages/mcp/
 import { launchWebScaffold, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
 
-const BUNDLE = '@deepseek-ai/dsh-client-ui-connectors'
+const BUNDLE = '@x1a0f3n9/dsh-client-ui-connectors'
 const ROW = 'mcp-server-fixture'
 
 /** One item of a profile patch: an override that names a row, or the rows the patch adds. */
@@ -77,7 +77,7 @@ it('opens a server\'s page under the Plugins page\'s crumb, adds a remote server
   // The row names the token by its credential reference; the token itself is in credentials only.
   const added = {
     id: ROW,
-    name: '@deepseek-ai/dsh-mcp-manager/server',
+    name: '@x1a0f3n9/dsh-mcp-manager/server',
     config: { serverName: 'fixture', transport: 'streamable-http', url: fixture.url, headers: { Authorization: 'Bearer ${credential:MCP_FIXTURE_TOKEN}' } },
   }
   expect(await patched()).toEqual([added])

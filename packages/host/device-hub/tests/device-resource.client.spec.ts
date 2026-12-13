@@ -1,6 +1,6 @@
 /** Polling, recovery, and cancellation of a held device directory. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError, type RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { DeviceId, DeviceList } from '../src/types.ts'
 import { deviceResource } from '../src/client/device-resource.ts'
 

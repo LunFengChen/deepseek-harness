@@ -1,6 +1,6 @@
 /** Merge request descriptions through GraphQL, with the uploads they name at the addresses GitLab serves them from. */
 
-import type { ChangeRequestDescription, ChangeRequestRef, ForgeFailure } from '@deepseek-ai/dsh-experimental-forge'
+import type { ChangeRequestDescription, ChangeRequestRef, ForgeFailure } from '@x1a0f3n9/dsh-experimental-forge'
 import { z } from 'zod'
 import type { GitLabApi } from './api.ts'
 import { checkedProject } from './urls.ts'

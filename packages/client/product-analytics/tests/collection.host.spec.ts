@@ -1,18 +1,18 @@
-import OTel from '@deepseek-ai/dsh-otel'
+import OTel from '@x1a0f3n9/dsh-otel'
 import { Context } from '@deepseek-ai/cordis'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import ProductTelemetry, { Config as TelemetryConfig, type ProductTelemetryRecord } from '@deepseek-ai/dsh-host-product-telemetry-otel'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { collectEnvironment, type EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
+import ProductTelemetry, { Config as TelemetryConfig, type ProductTelemetryRecord } from '@x1a0f3n9/dsh-host-product-telemetry-otel'
+import { type SessionId, SessionSeq } from '@x1a0f3n9/dsh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { CompactionId } from '@x1a0f3n9/dsh-compaction/types'
+import { collectEnvironment, type EnvironmentAttributes } from '@x1a0f3n9/dsh-host-environment'
 import Analytics from '../src/index.ts'
 
-vi.mock('@deepseek-ai/dsh-host-environment', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-host-environment')>(),
+vi.mock('@x1a0f3n9/dsh-host-environment', async importOriginal => ({
+  ...await importOriginal<typeof import('@x1a0f3n9/dsh-host-environment')>(),
   collectEnvironment: vi.fn(),
 }))
 const environment: EnvironmentAttributes = {

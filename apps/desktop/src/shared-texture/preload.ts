@@ -1,7 +1,7 @@
 /** Product-document half of `dshDesktop.textures`: imports Main's texture transfers and reports their lifetime to Main. */
 import { sharedTexture } from 'electron'
 import { DESKTOP_IPC } from '../ipc.ts'
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/types'
+import type { SharedTextureClientExport, SharedTextureLease } from '@x1a0f3n9/dsh-shared-texture/types'
 import type { SharedTextureRendererImport, SharedTextureTransferMessage } from './transfer.ts'
 
 function isRecord(value: unknown): value is Record<string, unknown> {

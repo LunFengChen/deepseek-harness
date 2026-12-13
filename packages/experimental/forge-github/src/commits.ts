@@ -1,6 +1,6 @@
 /** GitHub pull request commit listing through GraphQL, pinned to one head commit across pages. */
 
-import type { ChangeRequestRef, ForgeCommit, ForgeCommitList, ForgeFailure } from '@deepseek-ai/dsh-experimental-forge'
+import type { ChangeRequestRef, ForgeCommit, ForgeCommitList, ForgeFailure } from '@x1a0f3n9/dsh-experimental-forge'
 import { z } from 'zod'
 import { checkedRepository } from './urls.ts'
 

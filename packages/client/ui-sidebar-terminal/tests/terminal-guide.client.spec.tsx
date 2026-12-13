@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@x1a0f3n9/dsh-client-test-runtime'
 /** Guide shell discovery, direct launch and cancellation stay within the entry lifetime. */
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { allowAllAccess, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { TerminalLaunchShells } from '@deepseek-ai/dsh-api-terminal-controller/client'
-import type { GlobalStandardProps, SessionStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { ShortcutCommandId, ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
+import { allowAllAccess, makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { TerminalLaunchShells } from '@x1a0f3n9/dsh-api-terminal-controller/client'
+import type { GlobalStandardProps, SessionStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { PaneId, TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
+import type { ShortcutCommandId, ShortcutCatalogEntry } from '@x1a0f3n9/dsh-client-shortcuts/client'
 import { TerminalGuide, type TerminalGuideProps } from '../src/client/TerminalGuide.tsx'
 import { en } from '../src/client/locales.ts'
 

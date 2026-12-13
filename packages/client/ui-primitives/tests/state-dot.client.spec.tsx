@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { StateDot } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { StateDotState } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 afterEach(cleanup)
 afterEach(() => { Reflect.deleteProperty(document, 'timeline') })

@@ -6,11 +6,11 @@
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ConversationViewsProps, WorkspaceSelectedHandler, WorkspaceSessionAdopter } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { Button } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ConversationViewsProps, WorkspaceSelectedHandler, WorkspaceSessionAdopter } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type { PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { SessionReference } from '@x1a0f3n9/dsh-api-session-controller/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { ForgeReviewChangeRequest } from '../../types.ts'
 import type { ForgePanelKey, NS } from '../locales.ts'
 import type {} from '../slots.ts'

@@ -1,6 +1,6 @@
 /** IPC frames between the owner host plugin and its one tunnel worker, plus the Relay wire frames. */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@x1a0f3n9/dsh-brand'
 
 export * from './viewer-states.ts'
 

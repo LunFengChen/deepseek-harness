@@ -5,14 +5,14 @@ import { createServer as createHttpServer, request as httpRequest, type Incoming
 import { connect, createConnection, createServer, type AddressInfo, type Socket } from 'node:net'
 import { Context } from '@deepseek-ai/cordis'
 import type { Message } from '@deepseek-ai/cordis'
-import type { WebRoute, WebServer, WebUpgradeRoute } from '@deepseek-ai/dsh-host-webserver'
-import * as Connection from '@deepseek-ai/dsh-client-connection'
+import type { WebRoute, WebServer, WebUpgradeRoute } from '@x1a0f3n9/dsh-host-webserver'
+import * as Connection from '@x1a0f3n9/dsh-client-connection'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { apply, Config, inject, name } from '../src/index.ts'
 import { startInspector, type InspectorHandle } from '../src/host/bridge/controller.ts'
 import { dispatchHttp, dispatchUpgrade } from './fixtures/web-carrier.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface PrincipalMap {
     inspectorAuthorizationTest: { readonly kind: 'inspector-authorization-test' }
   }

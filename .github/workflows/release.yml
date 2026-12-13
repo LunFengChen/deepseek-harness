@@ -157,7 +157,7 @@ jobs:
       - name: Verify release version
         run: pnpm run release:verify --family dsh
 
-      # Both lanes stage the @deepseek-ai/dsh documentation tree the tarball publishes;
+      # Both lanes stage the @x1a0f3n9/dsh documentation tree the tarball publishes;
       # release:pack refuses to run without it.
       - name: Build
         run: ${{ github.event_name == 'pull_request' && 'pnpm run build:artifacts --profile official --stage-dsh-docs' || 'pnpm run build:official' }}

@@ -1,5 +1,5 @@
 /** Validation of native helper control messages; pixels never enter this protocol. */
-import { RemoteError, type RemoteErrorDetailsMap } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError, type RemoteErrorDetailsMap } from '@x1a0f3n9/dsh-typert-protocol'
 import { z } from 'zod'
 
 /** Complete helper output; malformed messages terminate the helper. */

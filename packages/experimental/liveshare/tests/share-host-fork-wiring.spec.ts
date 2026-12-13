@@ -9,12 +9,12 @@
  */
 
 import { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { Peer } from '@x1a0f3n9/dsh-client-connection'
+import RemoteAccessService from '@x1a0f3n9/dsh-api-remote-access'
 import { randomUUID } from 'node:crypto'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { type Session, type SessionId, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { createScope } from '@x1a0f3n9/dsh-scope'
+import { type Session, type SessionId, SESSION_FORMAT_VERSION } from '@x1a0f3n9/dsh-session'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -23,12 +23,12 @@ import type {
   TunnelRegistrationToken,
   TunnelRequestToken,
   TunnelWorkerEvent,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 import type {} from '../src/index.ts'
 import { apply } from '../src/host/share-host.ts'
 import { SHARED_TOOL_PROFILES } from '../src/host/shared-tools.ts'
 import type { TunnelWorkerInput } from '../src/host/tunnel-worker.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const worker = vi.hoisted(() => ({
   event: undefined as ((event: TunnelWorkerEvent) => void) | undefined,

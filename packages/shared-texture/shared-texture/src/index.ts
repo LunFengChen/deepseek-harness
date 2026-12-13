@@ -1,7 +1,7 @@
 /**
  * Service Definition for the Host `ctx.sharedTexture` capability seam: an exclusive claim that submits GPU-backed
  * frames from a Host process to its presentation host.
- * @module @deepseek-ai/dsh-shared-texture
+ * @module @x1a0f3n9/dsh-shared-texture
  */
 import { Context, Service } from '@deepseek-ai/cordis'
 

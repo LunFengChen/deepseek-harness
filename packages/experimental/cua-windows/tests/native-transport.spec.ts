@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { expect, it, onTestFinished } from 'vitest'
-import type { NativeClientConfig } from '@deepseek-ai/dsh-cua/native-client'
-import type { SubprocessHandle, SubprocessOutcome } from '@deepseek-ai/dsh-subprocess'
+import type { NativeClientConfig } from '@x1a0f3n9/dsh-cua/native-client'
+import type { SubprocessHandle, SubprocessOutcome } from '@x1a0f3n9/dsh-subprocess'
 import { connectWindowsPipe } from '../src/native-transport.ts'
 
 const config: NativeClientConfig = { helperPath: '/fixture.exe', cwd: '/', timeoutMs: 30_000, connectTimeoutMs: 5000,

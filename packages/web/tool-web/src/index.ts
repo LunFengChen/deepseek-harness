@@ -6,13 +6,13 @@
  * only while `ctx.web.searchReady()` or `ctx.web.fetchReady()` reports that the selected provider
  * can authenticate for the Agent's chat route; the plugin checks again when the route, a
  * credential, or the registered Web providers change.
- * @module @deepseek-ai/dsh-tool-web
+ * @module @x1a0f3n9/dsh-tool-web
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import type { AgentToolRegistry } from '@x1a0f3n9/dsh-tools/pipeline'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-web'
+import type {} from '@x1a0f3n9/dsh-web'
 import { applyWebSearchTool, WEB_SEARCH_MAX_QUERIES, WEB_SEARCH_MAX_RESULTS, WEB_SEARCH_SUMMARY_MAX_CHARS } from './search.ts'
 import { applyWebFetchTool } from './fetch.ts'
 
@@ -83,7 +83,7 @@ function assertPositiveInteger(name: string, value: number): void {
  * that wants only one disables the other in config. Each tool's cooperative
  * timeout budget (`fetchTimeoutMs`/`searchTimeoutMs`, default 30000) is resolved
  * here and attached to the tool as `ToolDefinition.timeoutMs` for
- * `@deepseek-ai/dsh-tool-call-timeout-policy` to enforce. The tools' disposers are
+ * `@x1a0f3n9/dsh-tool-call-timeout-policy` to enforce. The tools' disposers are
  * fiber-scoped (the effect-based registries clean up on dispose), so no manual
  * teardown is needed.
  */

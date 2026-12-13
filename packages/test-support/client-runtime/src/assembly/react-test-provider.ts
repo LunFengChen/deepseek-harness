@@ -2,7 +2,7 @@
  * Test-owned React provider row: an in-process page gives the module table the React of the test process, so
  * `@testing-library/react` and the application it drives share one development React whose `act` flushes the
  * application's updates. Product compositions supply the same module ids from the `ui-react` row instead.
- * @module @deepseek-ai/dsh-client-test-runtime/src/assembly/react-test-provider
+ * @module @x1a0f3n9/dsh-client-test-runtime/src/assembly/react-test-provider
  */
 import * as React from 'react'
 import * as ReactJsxRuntime from 'react/jsx-runtime'
@@ -11,13 +11,13 @@ import * as ReactDomClient from 'react-dom/client'
 import * as ReactVirtual from '@tanstack/react-virtual'
 import type {
   ClientBundleRegistration, ClientModuleLoaderTarget, WebBootEntry, WebBootGraph,
-} from '@deepseek-ai/dsh-client-modules/client'
+} from '@x1a0f3n9/dsh-client-modules/client'
 
 /** Row id of the test provider; it names no published package. */
-export const REACT_TEST_PROVIDER_ID = '@deepseek-ai/dsh-client-ui-react-test'
+export const REACT_TEST_PROVIDER_ID = '@x1a0f3n9/dsh-client-ui-react-test'
 
 /** The product row this provider stands in for; only this module names it. */
-const PRODUCT_REACT_ROW_ID = '@deepseek-ai/dsh-client-ui-react'
+const PRODUCT_REACT_ROW_ID = '@x1a0f3n9/dsh-client-ui-react'
 
 /** Boot row of the test provider; the row is stage-one, as the module system requires of a providing row. */
 export const REACT_TEST_PROVIDER_ENTRY: WebBootEntry = {

@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it, type TestContext } from 'vitest'
-import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
+import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@x1a0f3n9/dsh-official-bundles'
 import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import { HOME_PATCH_PATH, MANIFEST_PATH, packVfsImage, profilePatchPath } from '../src/pack.ts'
 import { installationManifest, platformHomePatch, previewProfilePatch, profileRoster } from '../src/repository.ts'
@@ -23,12 +23,12 @@ describe('profile roster', () => {
     expect(roster).toEqual(expect.arrayContaining([
       ...bundles,
       // Rows inserted by the base and Web bundles.
-      '@deepseek-ai/dsh-plugin-manager', '@deepseek-ai/dsh-host-webserver',
+      '@x1a0f3n9/dsh-plugin-manager', '@x1a0f3n9/dsh-host-webserver',
       // Rows inserted by optional bundles, including grouped ones.
-      '@deepseek-ai/dsh-session-title-all-prompts-llm', '@deepseek-ai/dsh-experimental-inspector',
-      '@deepseek-ai/dsh-tool-session-query',
+      '@x1a0f3n9/dsh-session-title-all-prompts-llm', '@x1a0f3n9/dsh-experimental-inspector',
+      '@x1a0f3n9/dsh-tool-session-query',
       // The preview profile patch's keyless model row.
-      '@deepseek-ai/dsh-llm-mock',
+      '@x1a0f3n9/dsh-llm-mock',
     ]))
     expect(new Set(roster).size).toBe(roster.length)
     expect(roster.every(name => name.startsWith('@') || !name.includes('/'))).toBe(true)
@@ -40,7 +40,7 @@ describe('profile roster', () => {
 
   it('names the CLI manifest as the installation', () => {
     expect(installationManifest(repoRoot)).toEqual({
-      name: '@deepseek-ai/dsh',
+      name: '@x1a0f3n9/dsh',
       manifest: join(repoRoot, 'apps/cli/package.json'),
     })
   })
@@ -58,7 +58,7 @@ describe('platform home patch', () => {
 describe('preview profile patch', () => {
   it('inserts the mock model row, starts new Agents on it, and keeps the credential prompt closed', () => {
     const [insert, defaultModel, models] = previewProfilePatch(repoRoot, 'web')
-    expect(insert).toEqual({ insert: [expect.objectContaining({ id: 'llm-mock', name: '@deepseek-ai/dsh-llm-mock' })] })
+    expect(insert).toEqual({ insert: [expect.objectContaining({ id: 'llm-mock', name: '@x1a0f3n9/dsh-llm-mock' })] })
     expect(defaultModel).toEqual({ id: 'agent-default-model', config: { provider: 'mock', model: 'mock' } })
     expect(models).toEqual({ id: 'ui-settings-models', config: { credentialOnboarding: false } })
   })

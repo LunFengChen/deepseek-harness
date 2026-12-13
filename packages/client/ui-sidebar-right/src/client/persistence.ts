@@ -1,6 +1,6 @@
 /** Validated current-layout snapshots; undo history belongs to the live window. */
 import { z } from 'zod'
-import { applyOp, createIdMinter, EMPTY_HISTORY, planSettle, replay, type LayoutState } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import { applyOp, createIdMinter, EMPTY_HISTORY, planSettle, replay, type LayoutState } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { isContentTab } from './contract/seed.ts'
 import type { SurfaceState } from './stores.ts'
 

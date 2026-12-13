@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-host-authentication-desktop",
+  "name": "@x1a0f3n9/dsh-host-authentication-desktop",
   "description": "Desktop private-channel authentication provider",
   "version": "0.3.0-rc.1",
   "publishConfig": { "access": "public" },
@@ -28,11 +28,11 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*"
+    "@x1a0f3n9/dsh-client-connection": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@x1a0f3n9/dsh-client-connection": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*"
   }
 }

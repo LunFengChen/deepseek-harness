@@ -5,12 +5,12 @@
  * pure functions that read or check a session log. This package provides no
  * service: the Session Store plugin provides `ctx.sessions`.
  *
- * @module @deepseek-ai/dsh-session
+ * @module @x1a0f3n9/dsh-session
  */
 
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import type { TypertLookup } from '@deepseek-ai/dsh-typert-protocol'
+import { deepFreeze } from '@x1a0f3n9/dsh-util-values'
+import type { Scoped } from '@x1a0f3n9/dsh-scope'
+import type { TypertLookup } from '@x1a0f3n9/dsh-typert-protocol'
 import type { SessionEvent, SessionId } from './types.ts'
 import type { Session } from './session.ts'
 import type { SessionStore } from './store.ts'
@@ -23,7 +23,7 @@ export type { SessionForkErrorCode } from './fork-error.ts'
 export * from './types.ts'
 export type { Session } from './session.ts'
 export type { SessionStore } from './store.ts'
-export type { AssistantMessage, DeveloperMessage, SystemMessage, ToolResultMessage, UserMessage } from '@deepseek-ai/dsh-llm'
+export type { AssistantMessage, DeveloperMessage, SystemMessage, ToolResultMessage, UserMessage } from '@x1a0f3n9/dsh-llm'
 export { interruptedTurnClosers, ToolCallRecovery, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from './repair.ts'
 export type { SystemSurfaceNode, SessionSurface, SurfaceFoldReplacement, SurfaceFoldResult, SessionMessageProjection, SessionMessageProjectionContext } from './surface.ts'
 export { deriveEventMessage, isAppendSurfaceEvent, isReplacementSurfaceEvent, isSurfaceEvent, isSurfaceEligibleType } from './surface.ts'
@@ -44,7 +44,7 @@ declare module '@deepseek-ai/cordis' {
      * detach requested during dispatch is deferred.
      * A returned-promise rejection is logged but cannot retroactively veto this
      * synchronous boundary.
-     * Scope-filtered dispatch (`@deepseek-ai/dsh-scope`): agent-scoped listeners
+     * Scope-filtered dispatch (`@x1a0f3n9/dsh-scope`): agent-scoped listeners
      * receive only sessions entered through that agent's context.
      * @param session - the session just entered and announced.
      * @mode emit
@@ -54,7 +54,7 @@ declare module '@deepseek-ai/cordis' {
      * Emitted once when an announced session leaves the store, including
      * publication rollback, but never for an entry whose creation announcement
      * did not begin. Listener failures are logged and contained.
-     * Scope-filtered dispatch (`@deepseek-ai/dsh-scope`) reuses the owner scope.
+     * Scope-filtered dispatch (`@x1a0f3n9/dsh-scope`) reuses the owner scope.
      * @param session - the session that is no longer live in the store.
      * @mode emit
      */
@@ -66,7 +66,7 @@ declare module '@deepseek-ai/cordis' {
      * Array append commits every member before publishing them in order;
      * `session.seq` and `session.surface` already include the complete batch.
      * `session.currentBatchPublication` identifies the member being delivered.
-     * Scope-filtered dispatch (`@deepseek-ai/dsh-scope`): agent-scoped listeners
+     * Scope-filtered dispatch (`@x1a0f3n9/dsh-scope`): agent-scoped listeners
      * receive only events from sessions entered through that agent's context.
      * @param session - the session whose log grew.
      * @param event - the appended event, exactly as recorded.
@@ -76,7 +76,7 @@ declare module '@deepseek-ai/cordis' {
     /**
      * Awaited parallel durability checkpoint: every listener runs and the
      * caller awaits all of them, with no waterfall veto. Scope-filtered dispatch
-     * (`@deepseek-ai/dsh-scope`) reuses the session's owner scope.
+     * (`@x1a0f3n9/dsh-scope`) reuses the session's owner scope.
      * @param session - the session whose buffered events must reach durable storage.
      * @mode parallel
      */
@@ -84,7 +84,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface TypertLookupMap {
     session: TypertLookup<Session, SessionId>
   }

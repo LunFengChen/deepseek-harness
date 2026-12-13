@@ -10,9 +10,9 @@ import { existsSync, type Dirent } from 'node:fs'
 import { mkdir, mkdtemp, readdir, rename, rm, stat, utimes } from 'node:fs/promises'
 import { join } from 'node:path'
 import { execa } from 'execa'
-import { withFileLock } from '@deepseek-ai/dsh-atomic-write'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
-import { DetailFailure, readmeName, type FoundFile } from '@deepseek-ai/dsh-plugin-detail'
+import { withFileLock } from '@x1a0f3n9/dsh-atomic-write'
+import { scrubbedParentEnv } from '@x1a0f3n9/dsh-subprocess'
+import { DetailFailure, readmeName, type FoundFile } from '@x1a0f3n9/dsh-plugin-detail'
 
 /**
  * Git deadlines one operation's lock waits for: an operation runs at most a fetch, its SSH retry, and a file read that
@@ -83,7 +83,7 @@ function remoteFailureOf(result: GitResult, label: string): DetailFailure {
 
 /**
  * The SSH form of an http(s) repository URL: `ssh://git@<host>/<path>` on SSH's default port, the form that
- * `sshGitSpec` in `@deepseek-ai/dsh-plugin-manager` gives installation.
+ * `sshGitSpec` in `@x1a0f3n9/dsh-plugin-manager` gives installation.
  * @returns undefined for another scheme, or a URL with credentials or a query.
  */
 function sshUrlOf(url: string): string | undefined {

@@ -16,7 +16,7 @@ import {
   type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget,
 } from '../packages/client/modules/src/client/index.ts'
 
-const PACKAGE = '@deepseek-ai/dsh-client-chunk-fixture'
+const PACKAGE = '@x1a0f3n9/dsh-client-chunk-fixture'
 const BATCH_URL = `plugins/??${PACKAGE}/client.js&rev=app`
 const entryUrl = (rev = '0'): string => `plugins/??${PACKAGE}/client.js&rev=${rev}`
 const chunkUrl = (fileName: string, rev = '0'): string => `plugins/${PACKAGE}/${fileName}?rev=${rev}`
@@ -143,7 +143,7 @@ function boot(options: {
   }
   const run = (code: string): void => { runInNewContext(code, { window: { __ModuleLoader__: target } }) }
   for (const code of options.pending ?? []) run(code)
-  const system = createClientModuleSystem(target, { id: '@deepseek-ai/dsh-client-modules', exports: {} }, {
+  const system = createClientModuleSystem(target, { id: '@x1a0f3n9/dsh-client-modules', exports: {} }, {
     boot: {
       rev: 'graph',
       entries: [{ id: PACKAGE, url: entryUrl(), rev: '0' }],
@@ -315,8 +315,8 @@ describe('package-local chunk dependency runtime', () => {
   })
 })
 
-const PROVIDER = '@deepseek-ai/dsh-client-provider-fixture'
-const CONSUMER = '@deepseek-ai/dsh-client-consumer-fixture'
+const PROVIDER = '@x1a0f3n9/dsh-client-provider-fixture'
+const CONSUMER = '@x1a0f3n9/dsh-client-consumer-fixture'
 /** Provided module ids of the provider fixture with the source file that re-exports each, as the option maps them. */
 const PROVIDED = {
   'cjs-lib': 'src/client/cjs-lib.ts',
@@ -432,7 +432,7 @@ describe('provided module build', () => {
       create() { throw new Error('the harness creates its module system directly') },
     }
     const context = { window: { __ModuleLoader__: target } }
-    const system = createClientModuleSystem(target, { id: '@deepseek-ai/dsh-client-modules', exports: {} }, {
+    const system = createClientModuleSystem(target, { id: '@x1a0f3n9/dsh-client-modules', exports: {} }, {
       boot: {
         rev: 'graph',
         entries: [PROVIDER, CONSUMER].map(id => ({ id, url: packageUrl(id), rev: '0', immediately: id === PROVIDER })),
@@ -496,7 +496,7 @@ describe('provided module build', () => {
   it('answers a consumer bundle with each module\'s exports, from one library instance', async () => {
     const { system, fetched } = page()
     await system.prefetch(PROVIDER)
-    expect([...system.loadCache.keys()]).toEqual(['@deepseek-ai/dsh-client-modules'])
+    expect([...system.loadCache.keys()]).toEqual(['@x1a0f3n9/dsh-client-modules'])
     const { seen } = await system.import(CONSUMER, '', {}) as { seen: Record<string, unknown> }
     // A provided id answers with the namespace the providing file exports; every importer sees that one instance.
     const lib = await system.import('cjs-lib', '', {}) as { marker: string; state: { evaluations: number } }

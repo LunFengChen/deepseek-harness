@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 /** Office operations map onto typed Remote calls while frames pair with the documents' frame-forwarding channels. */
 import { officeLease } from './helpers/office-lease.client.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { OfficeOpenRequest } from '../src/types.ts'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
+import type { FrameRxId } from '@x1a0f3n9/dsh-frame-forwarding/types'
 import { fakeFrameForwarding } from './helpers/frame-forwarding.client.ts'
 import { afterEach, expect, test, vi } from 'vitest'
-import { FrameDiscardedError, FrameFailureError } from '@deepseek-ai/dsh-frame-forwarding/src/client/errors.ts'
+import { FrameDiscardedError, FrameFailureError } from '@x1a0f3n9/dsh-frame-forwarding/src/client/errors.ts'
 import { OfficeChannelError, OfficeConnection, type OfficePreviewRemote } from '../src/client/connection.ts'
 import { OfficeInput } from '../src/client/input.ts'
 import { OfficeFrameTimeoutError } from '../src/client/frame-forwarding.ts'
 import type { OfficeOpenProgress, OfficeDocumentId } from '../src/types.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
 
 interface Call {
   method: string
@@ -25,7 +25,7 @@ afterEach(() => {
 })
 
 const id = brandString<OfficeDocumentId>('doc')
-const fields = { sessionId: brandString<import('@deepseek-ai/dsh-session/types').SessionId>('session'), address: 'address', owner: brandString<OfficeOpenRequest['owner']>('tab'), revision: 1, path: 'file.docx' }
+const fields = { sessionId: brandString<import('@x1a0f3n9/dsh-session/types').SessionId>('session'), address: 'address', owner: brandString<OfficeOpenRequest['owner']>('tab'), revision: 1, path: 'file.docx' }
 const area = { x: 0, y: 0, width: 1, height: 1, pixelWidth: 1, pixelHeight: 1 }
 const info = { documentType: 'text', renderBackend: 'ganesh', width: 100, height: 200, part: 0, rectangles: '', parts: [] } as const
 const native = (rx = 'rx') => ({ documentId: 'doc', info, rendering: { operationTimeoutMs: 30000 }, nativeView: { rx: brandString<FrameRxId>(rx), frameTimeoutMs: 1000 } })

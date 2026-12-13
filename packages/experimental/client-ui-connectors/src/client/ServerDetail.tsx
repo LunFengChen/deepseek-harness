@@ -5,9 +5,9 @@
 import { useCallback, useState, type ChangeEvent, type ReactNode } from 'react'
 import {
   Button, Checkbox, IconPlusOutlineRegular, IconTrashOutlineRegular, Input, Modal, RiskConfirmation, SegmentedControl, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { Translate } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { Translate } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import type { ProbeState } from './custom-servers-store.ts'
 import type { ConnectorsLocaleKey } from './locales.ts'
 import { validateDraft, type AuthKind, type DraftRow, type ServerDraft, type Transport } from '../server-form.ts'

@@ -1,5 +1,5 @@
 /** Office bodies retained until their owning tab occurrence closes. */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
 import type { PreviewProps } from './Preview.tsx'
 
 /** One stable portal target; attachment changes do not replace its React tree. */

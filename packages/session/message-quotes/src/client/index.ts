@@ -1,10 +1,10 @@
 /** Quote selection actions and literal UserText excerpts registered by the browser plugin. */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@x1a0f3n9/dsh-api-session-controller/client'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-renderer/client'
 import { QuoteSelectionAction, type SelectionActionOwnerProps } from './QuoteSelection.tsx'
 import { QuotedUserText } from './QuotedUserText.tsx'
 import { quoteRule } from './quote-rule.ts'
@@ -13,7 +13,7 @@ import { en, ja, es, fr, de, ru, pt, NS, zh, type MessageQuotesKey } from './loc
 export type { SelectionActionOwnerProps }
 export type {} from './quote-rule.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Quote selection action copy. */
     messageQuotes: MessageQuotesKey

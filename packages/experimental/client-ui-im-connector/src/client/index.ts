@@ -1,6 +1,6 @@
 /** Browser entry of the IM bots page, its sidebar entry and its summary on the IM bundle's Plugins page. */
 import type { Context } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-client-ui-im-connector/remote'
+import remote from '@x1a0f3n9/dsh-client-ui-im-connector/remote'
 import { mountImConnector } from './mount.ts'
 
 export { inject } from './mount.ts'
@@ -11,7 +11,7 @@ export type { BotToast, BotsToastInjected, BotsToastProps } from './BotsToast.ts
 export type { BundleSummaryInjected, BundleSummaryProps } from './BundleSummary.tsx'
 export type { DispatchChoices, ImBotsState, ProvisionRun } from './model.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap { imConnector: import('./locales.ts').ImConnectorKey }
 }
 

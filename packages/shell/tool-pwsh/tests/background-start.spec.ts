@@ -1,5 +1,5 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { ShellProcess } from '@deepseek-ai/dsh-shell'
+import type { ShellProcess } from '@x1a0f3n9/dsh-shell'
 import { processJob, processOutcome, processSources } from '../src/background.ts'
 
 function processHandle() {

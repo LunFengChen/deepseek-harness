@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import type { Context } from '@deepseek-ai/cordis'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { createClientTest, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
-import { usePinnedBrowserLanguages } from '@deepseek-ai/dsh-client-test-runtime'
+import type { PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { createClientTest, webApp } from '@x1a0f3n9/dsh-client-test-runtime/src/assembly/index.ts'
+import { usePinnedBrowserLanguages } from '@x1a0f3n9/dsh-client-test-runtime'
 import { act, fireEvent, screen } from '@testing-library/react'
 import { expect, onTestFinished } from 'vitest'
 
 usePinnedBrowserLanguages('en-US')
 
 const it = createClientTest({
-  roster: webApp.without(['@deepseek-ai/dsh-client-ui-settings-models']),
+  roster: webApp.without(['@x1a0f3n9/dsh-client-ui-settings-models']),
 }, { mount: true })
 
 function Section() { return null }

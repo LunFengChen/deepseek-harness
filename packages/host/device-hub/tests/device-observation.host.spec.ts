@@ -1,11 +1,11 @@
 /** Scoped subscriptions to individual device rows in the Host directory. */
 import { once } from 'node:events'
-import type { DeviceInfo, DeviceObservation, DevicePresenceState } from '@deepseek-ai/dsh-device-hub/types'
+import type { DeviceInfo, DeviceObservation, DevicePresenceState } from '@x1a0f3n9/dsh-device-hub/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { browserProfileId, newDeviceId } from '../src/identity.ts'
 import { fixture, gateway, reportProfile } from './host-fixture.ts'
 
-declare module '@deepseek-ai/dsh-device-hub/types' {
+declare module '@x1a0f3n9/dsh-device-hub/types' {
   interface DeviceAttributeMap {
     'observation/labels': string[]
   }

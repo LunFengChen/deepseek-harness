@@ -6,11 +6,11 @@
  * through `ctx.execHosts.define()`, collapsing `.git` root discovery, scanning
  * `.dsh/skills` and `.agents/skills`, and bounded skill file reading into one RPC.
  *
- * @module @deepseek-ai/dsh-skill-filesystem/discover
+ * @module @x1a0f3n9/dsh-skill-filesystem/discover
  */
 
 import type * as nodePath from 'node:path'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
+import type { FileSystem } from '@x1a0f3n9/dsh-fs'
 import { z } from 'zod'
 
 /** Skill sources produced by filesystem root discovery. */

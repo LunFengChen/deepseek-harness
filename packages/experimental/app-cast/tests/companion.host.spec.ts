@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import { connect, createServer, type Server, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { CuaCompanionLauncher } from '@deepseek-ai/dsh-cua'
+import type { CuaCompanionLauncher } from '@x1a0f3n9/dsh-cua'
 import { afterEach, expect, test, vi } from 'vitest'
 import { companionSocketPath, startCompanion } from '../src/host/companion.ts'
 

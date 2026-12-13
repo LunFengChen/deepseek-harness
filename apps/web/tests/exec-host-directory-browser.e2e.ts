@@ -37,10 +37,10 @@ const FAKE_OPENSSH = fileURLToPath(new URL('../../../packages/experimental/exec-
 async function execHostRows(cwd: string): Promise<PatchOptions[]> {
   const rows: PatchOptions[] = [{
     insert: [
-      { id: 'exec-host', name: '@deepseek-ai/dsh-exec-host' },
-      { id: 'exec-host-local', name: '@deepseek-ai/dsh-exec-host-local', config: { handle: 'build', displayName: EXEC_HOST, cwd } },
-      { id: 'tool-exec-host', name: '@deepseek-ai/dsh-tool-exec-host' },
-      { id: 'client-ui-exec-host', name: '@deepseek-ai/dsh-client-ui-exec-host' },
+      { id: 'exec-host', name: '@x1a0f3n9/dsh-exec-host' },
+      { id: 'exec-host-local', name: '@x1a0f3n9/dsh-exec-host-local', config: { handle: 'build', displayName: EXEC_HOST, cwd } },
+      { id: 'tool-exec-host', name: '@x1a0f3n9/dsh-tool-exec-host' },
+      { id: 'client-ui-exec-host', name: '@x1a0f3n9/dsh-client-ui-exec-host' },
     ],
   }]
   if (process.platform === 'win32') return rows
@@ -55,10 +55,10 @@ async function execHostRows(cwd: string): Promise<PatchOptions[]> {
   }
   rows.push({
     insert: [
-      { id: 'exec-host-ssh', name: '@deepseek-ai/dsh-exec-host-ssh', config: {
+      { id: 'exec-host-ssh', name: '@x1a0f3n9/dsh-exec-host-ssh', config: {
         ...ssh, displayName: SSH_EXEC_HOST, node: join(cwd, 'missing-node'),
       } },
-      { id: 'exec-host-ssh-managed', name: '@deepseek-ai/dsh-exec-host-ssh', config: {
+      { id: 'exec-host-ssh-managed', name: '@x1a0f3n9/dsh-exec-host-ssh', config: {
         ...ssh, handle: 'ssh-managed', displayName: MANAGED_SSH_EXEC_HOST, bootstrap: { node: { version: '1.0.0' } },
       } },
     ],
@@ -99,13 +99,13 @@ describe('web e2e: exec-host option alongside the adaptive directory picker', ()
     onTestFailed(() => saveFailureShot(page, 'web-e2e-exec-host-directory-browser'))
     const mounted = [...scaffold.ctx.loader.entries()].filter(entry => entry.fiber !== undefined).map(entry => entry.options.name)
     expect(mounted).toEqual(expect.arrayContaining([
-      '@deepseek-ai/dsh-host-directory-picker-auto',
-      '@deepseek-ai/dsh-host-directory-picker-browse',
-      '@deepseek-ai/dsh-client-ui-directory-picker-browse',
-      '@deepseek-ai/dsh-client-ui-directory-picker-native',
-      '@deepseek-ai/dsh-client-ui-exec-host',
+      '@x1a0f3n9/dsh-host-directory-picker-auto',
+      '@x1a0f3n9/dsh-host-directory-picker-browse',
+      '@x1a0f3n9/dsh-client-ui-directory-picker-browse',
+      '@x1a0f3n9/dsh-client-ui-directory-picker-native',
+      '@x1a0f3n9/dsh-client-ui-exec-host',
     ]))
-    expect(mounted).not.toContain('@deepseek-ai/dsh-host-directory-picker-native')
+    expect(mounted).not.toContain('@x1a0f3n9/dsh-host-directory-picker-native')
 
     const tripwire = watchConsole(page)
     // The browser's boot audit reports an entry that did not activate, such as a bundle whose import missed the module

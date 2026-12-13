@@ -9,9 +9,9 @@ import {
   type Fragment, type MessageHandle, type MessageStream, type SendOptions, type SendResult, type Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import { createTextMode, mountFakeAdapter, type FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import { SessionId } from '@x1a0f3n9/dsh-session'
+import Storage from '@x1a0f3n9/dsh-storage'
+import { DomainFacility } from '@x1a0f3n9/dsh-storage-domain'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import {
   ImChatKey, ImMessageKey, ImSourceId, splitKey, type ImBinding, type ImConfig, type ImMessage, type ImSessionRecord,

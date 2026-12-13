@@ -1,7 +1,7 @@
 /** Coordinates onboarding navigation, transitions and the shared native recharge page. */
-import type { ProductEventMap } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { ProductEventMap } from '@x1a0f3n9/dsh-client-product-analytics/client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { OnboardingProcess, OnboardingPurpose } from '../onboarding-settings.ts'
 import { hasOnboardingCredit } from './onboarding-balance.ts'
 import { OnboardingSurface } from './OnboardingSurface.tsx'

@@ -1,7 +1,7 @@
 /** Reasoning rows of one Assistant message keep the 4px process-row gap, and display-empty reasoning adds none. */
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION } from '@x1a0f3n9/dsh-session'
 import { launchWebScaffold, seedSession, watchConsole } from './scaffold.ts'
 import { newEnglishPage } from './support.ts'
 

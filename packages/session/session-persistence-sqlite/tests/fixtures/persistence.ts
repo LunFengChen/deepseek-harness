@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { onTestFinished } from 'vitest'
 import * as SqlitePersistence from '../../src/index.ts'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import type { JsonlCompression } from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionStore from '@deepseek-ai/dsh-session-store'
+import * as JsonlPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import type { JsonlCompression } from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
 
 /**
  * Allocate private storage and close every mounted provider before removing it.

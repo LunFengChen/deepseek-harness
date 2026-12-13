@@ -1,5 +1,5 @@
 /** Browser requests to the Host import routes: one export archive to upload, or an import from the signed-in account. */
-import type { AccountClientMetadata } from '@deepseek-ai/dsh-deepseek-account/types'
+import type { AccountClientMetadata } from '@x1a0f3n9/dsh-deepseek-account/types'
 import { ACCOUNT_ROUTE, UPLOAD_ROUTE } from '../protocol.ts'
 import type {
   DeepseekChatImportFailureReason, DeepseekChatImportLine, DeepseekChatImportResponse, DeepseekChatImportResult, DeepseekChatImportSkip,

@@ -1,8 +1,8 @@
 /** One-tool dispatch through the batch executor, for tests that drive a single call. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import type { ToolExecutionResult } from '@x1a0f3n9/dsh-tools'
 
 /**
  * Dispatch one standalone tool call and return that call's own settled result.

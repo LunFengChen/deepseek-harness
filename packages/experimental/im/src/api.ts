@@ -1,17 +1,17 @@
 /**
- * Public contract of `@deepseek-ai/dsh-im`: the platform-neutral IM host. Platform output is never produced by the
+ * Public contract of `@x1a0f3n9/dsh-im`: the platform-neutral IM host. Platform output is never produced by the
  * core — sessions publish through output renderers (`ctx.im.outputs`) or tools; inbound messages are routed by
  * plugins listening to the `im/message` waterfall.
  */
-import { brandString, type Branded } from '@deepseek-ai/dsh-brand'
+import { brandString, type Branded } from '@x1a0f3n9/dsh-brand'
 import type {
   Bot, ButtonEvent, ChatRef, CheckEvent, Element, Fragment, InboundMessage, MembersPage, MessageHandle,
   MessageStream, RenderReport, SelectEvent, SendOptions, StreamOptions, UserRef,
 } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ToolRestriction } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type { UserMessage } from '@x1a0f3n9/dsh-llm'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import type { ToolRestriction } from '@x1a0f3n9/dsh-tools'
 
 // ---------------------------------------------------------------------------------------------------------------
 // Identities

@@ -4,7 +4,7 @@
  * controller writes values, and it stops writing to an activation once that activation's teardown begins.
  */
 import type { VolatileSnapshot } from '@deepseek-ai/cordis'
-import type { SyncedConfigRef, SyncedConfigValues } from '@deepseek-ai/dsh-client-config/types'
+import type { SyncedConfigRef, SyncedConfigValues } from '@x1a0f3n9/dsh-client-config/types'
 import { notifySubscribers } from './notify.ts'
 
 /** Controller-side access to one reference: set without notifying, then notify once every field is set. */

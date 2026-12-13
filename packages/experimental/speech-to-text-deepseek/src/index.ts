@@ -1,17 +1,17 @@
 /**
  * Optional DeepSeek cloud recognizer. Each recording goes to `/v1/tools/asr`, authenticated through `ctx.deepseekAuth`
  * with the DeepSeek account sign-in first and the API key second. Activation sends no audio and contacts no service.
- * @module @deepseek-ai/dsh-speech-to-text-deepseek
+ * @module @x1a0f3n9/dsh-speech-to-text-deepseek
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { DeepSeekAuthError } from '@deepseek-ai/dsh-deepseek-auth'
+import type {} from '@x1a0f3n9/dsh-credentials'
+import { DeepSeekAuthError } from '@x1a0f3n9/dsh-deepseek-auth'
 import type {
   DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved, DeepSeekAuthorization,
-} from '@deepseek-ai/dsh-deepseek-auth'
-import { SpeechTranscriptionError } from '@deepseek-ai/dsh-experimental-speech-to-text'
-import type { SpeechInput, SpeechPreparationState, Transcript } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-deepseek-auth'
+import { SpeechTranscriptionError } from '@x1a0f3n9/dsh-experimental-speech-to-text'
+import type { SpeechInput, SpeechPreparationState, Transcript } from '@x1a0f3n9/dsh-experimental-speech-to-text/types'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { multipartBody, recordingSeconds } from './audio.ts'
 import { CloudReadiness } from './availability.ts'
 import { Config, resolveOptions, type ResolvedOptions } from './config.ts'

@@ -2,12 +2,12 @@
  * The share dialog's create form: the session permission, fork switch, and lifetime, plus the one
  * create action that publishes the Session through the host.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/ShareCreateForm
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/client/ShareCreateForm
  */
 
 import { useCallback, useId, useRef, useState, type ReactNode } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { CreatedShare } from '../share-api-types.ts'
 import type { NS } from './locales.ts'
 import type { OwnerShares } from './owner-shares.ts'

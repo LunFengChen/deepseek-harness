@@ -1,6 +1,6 @@
 /**
  * Liveshare wire protocol and identity contract shared by the owner bundle and the Relay.
- * @module @deepseek-ai/dsh-experimental-liveshare-protocol
+ * @module @x1a0f3n9/dsh-experimental-liveshare-protocol
  */
 
 export * from './tunnel-protocol.ts'

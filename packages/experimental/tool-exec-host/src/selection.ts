@@ -5,14 +5,14 @@
  * @module
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ToolHostId, ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { Session } from '@x1a0f3n9/dsh-session'
+import { pluginRecordOf } from '@x1a0f3n9/dsh-session-store'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { HarnessError } from '@x1a0f3n9/dsh-llm'
+import type { ToolHostId, ToolHostTarget } from '@x1a0f3n9/dsh-tools'
 import { z } from 'zod'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import type { WorkingDirectoryService } from '@x1a0f3n9/dsh-working-directory'
 
 /** A Session whose log records worktree use may not select a host. */
 export class WorktreeSessionError extends HarnessError {

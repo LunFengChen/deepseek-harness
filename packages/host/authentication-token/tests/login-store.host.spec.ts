@@ -1,7 +1,7 @@
 /** Token credential revocations survive writer restarts. */
 import { randomBytes, randomUUID } from 'node:crypto'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { DeviceId } from '@x1a0f3n9/dsh-device-hub/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { openLoginStore } from '../src/login-store.ts'
 import { RecordCredentials } from './browser-credentials.ts'

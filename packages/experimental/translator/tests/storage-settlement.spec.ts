@@ -1,6 +1,6 @@
 /** Accepted writes retain translation admission after a consumer's cancellation race settles. */
 import type { Context } from '@deepseek-ai/cordis'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
+import { pluginRecordOf } from '@x1a0f3n9/dsh-session-store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TranslationError } from '../src/error.ts'
 import { TranslationStorage } from '../src/storage.ts'

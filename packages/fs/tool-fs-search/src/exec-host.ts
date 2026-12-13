@@ -2,18 +2,18 @@
  * `glob` and `grep` on a non-local execution host: one self-contained function, run through `ctx.execHosts`,
  * starts the ripgrep executable the exec host's provider installed (`host.ripgrep`) through `host.exec`, with the
  * argv the local search builds. This host then interprets the outcome with {@link interpretRipgrep}, as the local
- * search does. The `@deepseek-ai/dsh-exec-host` package is a development dependency imported only for types; the
+ * search does. The `@x1a0f3n9/dsh-exec-host` package is a development dependency imported only for types; the
  * service is read with `ctx.get('execHosts')`.
  *
  * A search carries no sandbox policy: ripgrep started with `--no-config` only reads, so a policy would confine nothing
  * a search does.
- * @module @deepseek-ai/dsh-tool-fs-search/exec-host
+ * @module @x1a0f3n9/dsh-tool-fs-search/exec-host
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostContext, ExecHostExecResult, ExecHostRegistry, ExecHostRemoteFailure, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import { HostUnavailableError, type ToolHostTarget, type ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { ExecHostContext, ExecHostExecResult, ExecHostRegistry, ExecHostRemoteFailure, ExecHostRunner } from '@x1a0f3n9/dsh-exec-host'
+import { HarnessError } from '@x1a0f3n9/dsh-llm'
+import { HostUnavailableError, type ToolHostTarget, type ToolExecution } from '@x1a0f3n9/dsh-tools'
 import { z } from 'zod'
 import { SearchError, interpretRipgrep, type RipgrepRun } from './search-core.ts'
 

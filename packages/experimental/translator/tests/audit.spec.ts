@@ -1,14 +1,14 @@
 /** Common paid requests and results survive Host restart without altering main conversation input. */
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionSeq, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
+import { createAssistantMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import { type SessionId, SessionSeq, type SessionEvent } from '@x1a0f3n9/dsh-session'
+import { pluginRecordOf } from '@x1a0f3n9/dsh-session-store'
+import type { SessionPersistence } from '@x1a0f3n9/dsh-session-persistence'
 import type { JsonlHandleStorage } from '../../../session/session-persistence-jsonl/src/storage.ts'
 import { readFile } from 'node:fs/promises'
 import { setImmediate } from 'node:timers/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { paidFixture } from './paid-fixture.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const cleanups: Array<() => Promise<void>> = []
 afterEach(async () => {

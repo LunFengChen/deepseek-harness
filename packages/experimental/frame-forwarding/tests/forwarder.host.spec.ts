@@ -7,7 +7,7 @@ import type {
   FrameForwardingAdapterId, FrameForwardingBindings, FrameForwardingDeliveryId, FrameForwardingReceiver,
   FrameForwardingReceiverEvent,
 } from '../src/host/native.ts'
-import type { SharedTextureCapabilities, SharedTextureNativeSink, SharedTextureService } from '@deepseek-ai/dsh-shared-texture'
+import type { SharedTextureCapabilities, SharedTextureNativeSink, SharedTextureService } from '@x1a0f3n9/dsh-shared-texture'
 import { FrameForwarder } from '../src/host/forwarder.ts'
 import type { FrameChannelState, FrameConnectionId, FrameForwardingEvent, FrameRxId } from '../src/types.ts'
 

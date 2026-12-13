@@ -6,9 +6,9 @@
  * percent-encoded; the source names the tab.
  */
 
-import type { SidebarRightTabDefinition } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SidebarRightTabDefinition } from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
+import type { TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { NS } from './locales.ts'
 import { numberOf } from './status.ts'
 
@@ -16,7 +16,7 @@ import { numberOf } from './status.ts'
 export const CHANGES_KIND = 'forge-changes'
 
 /** Registry id of the changes tab type, also the key its body and title register under. */
-export const CHANGES_ID = '@deepseek-ai/dsh-experimental-client-ui-forge/changes'
+export const CHANGES_ID = '@x1a0f3n9/dsh-experimental-client-ui-forge/changes'
 
 const PREFIX = 'dsh-resource://forge-changes/'
 
@@ -43,7 +43,7 @@ export interface ChangesParams {
   readonly lens?: string
 }
 
-declare module '@deepseek-ai/dsh-client-ui-sidebar-right/client' {
+declare module '@x1a0f3n9/dsh-client-ui-sidebar-right/client' {
   interface SidebarRightResourceParamsMap {
     /** The file a changes tab scrolls to and the lens it chooses. */
     'forge-changes': ChangesParams

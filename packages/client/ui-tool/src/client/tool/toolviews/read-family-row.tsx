@@ -7,10 +7,10 @@
 // row assembly lives here once instead of being copied per tool.
 
 import type { ReactNode } from 'react'
-import { IconBrowseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ContextMenuBindings } from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import { IconBrowseOutlineRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ContextMenuBindings } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
 import type { ToolFileInjected } from '../file-menu.ts'
-import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsRenderSlots } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { toolRowModel } from '../models/tool-call-model.ts'
 import { ToolRow, type ToolRowProps } from '../components/ToolRow.tsx'

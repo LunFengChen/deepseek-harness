@@ -4,11 +4,11 @@
  * Endpoint classification, the source and child write paths, streams, page assets, and the request
  * entry all live here. Each handler re-reads the share's lifecycle and the policy's write refusal at
  * the points the original order required, and every resource it opens is tracked by viewer-lifecycle.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/viewer-dispatch
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/host/viewer-dispatch
  */
 
-import type { ShareRpcActor } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { ShareRpcActor } from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
+import { identityKeyOf } from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 import {
   VIEWER_IMAGE_ENDPOINT,
   viewerReadOnlyAnswer,

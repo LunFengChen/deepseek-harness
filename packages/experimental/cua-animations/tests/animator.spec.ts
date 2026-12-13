@@ -1,6 +1,6 @@
 /** The animator process class over scripted managed processes. */
 import { dirname, join } from 'node:path'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import { afterEach, expect, test, vi } from 'vitest'
 import { Animator, animatorExecutable, type AnimatorMessage } from '../src/animator.ts'
 import { processes } from './process.ts'

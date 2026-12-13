@@ -1,6 +1,6 @@
 /** One managed helper process, with a readiness handshake and correlated JSON requests. */
 import { randomUUID } from 'node:crypto'
-import type { SubprocessHandle } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessHandle } from '@x1a0f3n9/dsh-subprocess'
 import type { z } from 'zod'
 import { HelperError, messageSchema } from './protocol.ts'
 

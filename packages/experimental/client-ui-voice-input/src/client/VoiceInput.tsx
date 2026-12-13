@@ -1,13 +1,13 @@
 /** Click-to-record toolbar activity; transcripts remain in the original Session draft. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { TokenSpan } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { TranscriptionRequest } from '@deepseek-ai/dsh-experimental-api-speech-to-text/types'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { TokenSpan } from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type { TranscriptionRequest } from '@x1a0f3n9/dsh-experimental-api-speech-to-text/types'
 import type {
   SpeechPreparationOptions, SpeechProviderId, SpeechProviderView, SpeechSelection, SpeechSelectionPatch, Transcript,
-} from '@deepseek-ai/dsh-experimental-speech-to-text/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+} from '@x1a0f3n9/dsh-experimental-speech-to-text/types'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import { audioBase64, type Recording } from './audio.ts'
 import { failureText } from './failure-text.ts'
 import { canRecord, localProvider, selectedProvider, voiceGuidance } from './guidance.ts'
@@ -16,7 +16,7 @@ import type { SpeechReadiness } from './readiness.ts'
 import { Waveform } from './Waveform.tsx'
 import { VoiceSetupDialog } from './VoiceSetupDialog.tsx'
 import { NS } from './locales.ts'
-import { Button, IconCloseOutlineRegular, IconStopFillRegular, IconMicrophoneOutlineRegular, StateDot, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button, IconCloseOutlineRegular, IconStopFillRegular, IconMicrophoneOutlineRegular, StateDot, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import css from './VoiceInput.module.css'
 
 /** Host calls injected without exposing a Cordis Context to React. */

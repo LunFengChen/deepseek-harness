@@ -4,11 +4,11 @@
  * methods filter items through `allows()`; every Peer reads its own access
  * snapshot, first from the index and then from `follow()`. Business packages
  * register one policy per non-owner principal kind.
- * @module @deepseek-ai/dsh-api-remote-access
+ * @module @x1a0f3n9/dsh-api-remote-access
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type {} from '@x1a0f3n9/dsh-host-webserver'
 import {
   Remote,
   TypertRemoteService,
@@ -16,7 +16,7 @@ import {
   type Principal,
   type PrincipalMap,
   type RemoteAccessResource,
-} from '@deepseek-ai/dsh-typert-protocol'
+} from '@x1a0f3n9/dsh-typert-protocol'
 import { REMOTE_ACCESS_SNAPSHOT_KEY } from './snapshot.ts'
 import type {
   RemoteAccessAction,

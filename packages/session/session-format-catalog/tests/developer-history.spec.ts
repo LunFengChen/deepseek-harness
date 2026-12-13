@@ -1,18 +1,18 @@
 /** Initial and incremental tool definitions survive current-format restoration and forks. */
 import { describe, expect, expectTypeOf, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createDeveloperMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolAdditionBlock, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { type Session, type SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session'
-import { createSessionFormatCatalog } from '@deepseek-ai/dsh-session-format'
-import { restoreReleasedV4Artifact } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { createDeveloperMessage } from '@x1a0f3n9/dsh-llm'
+import type { ToolAdditionBlock, ToolSchema } from '@x1a0f3n9/dsh-llm'
+import { type Session, type SessionId, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import type { SessionEvent, SessionHeader } from '@x1a0f3n9/dsh-session'
+import { buildForkSeed } from '@x1a0f3n9/dsh-session'
+import { createSessionFormatCatalog } from '@x1a0f3n9/dsh-session-format'
+import { restoreReleasedV4Artifact } from '@x1a0f3n9/dsh-session-format-v3-to-v4'
 import { sessionFormatCatalogOptions } from '../src/generated.ts'
-import type { SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
+import type { SessionFormatEvent } from '@x1a0f3n9/dsh-session-format'
 import { sessionFormatCatalog } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@x1a0f3n9/dsh-agent-loop-testkit'
 
 /** A fresh Memory-backed provider owned by the calling test. */
 async function memoryFixtureContext(): Promise<Context> {

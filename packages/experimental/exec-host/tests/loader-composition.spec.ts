@@ -8,20 +8,20 @@ import { z } from 'zod'
 import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { HarnessError, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
+import { HarnessError, ToolCallId } from '@x1a0f3n9/dsh-llm'
+import type { SandboxExecutionPolicy } from '@x1a0f3n9/dsh-sandbox'
+import LocalSandbox from '@x1a0f3n9/dsh-sandbox-local'
+import SandboxPolicyService from '@x1a0f3n9/dsh-sandbox-policy'
+import LocalSubprocessRuntime from '@x1a0f3n9/dsh-subprocess-local'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import ToolRuntime, { defineTool } from '@x1a0f3n9/dsh-tools'
 import { daemonHome } from '../src/daemon.ts'
 import { ExecHostHandle } from '../src/handle.ts'
-import { daemonLaunchArgv } from '@deepseek-ai/dsh-exec-host-local/src/launch.ts'
+import { daemonLaunchArgv } from '@x1a0f3n9/dsh-exec-host-local/src/launch.ts'
 import ExecHostRegistry, {
   type Config, type ExecHostConfirmation, type ExecHostDefineOptions, type ExecHostErrorCode, type ExecHostFunction,
   type ExecHostHandlers, type ExecHostOpenContext, type ExecHostRunner, type ExecHostValue,
@@ -110,22 +110,22 @@ async function boot(command: readonly string[], config: Partial<Config> & { exec
   root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-')))
   const { execHost = 'local', ...limits } = config
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-exec-host', ExecHostRegistry],
+    ['@x1a0f3n9/dsh-session-data-persisted', PersistedSessionDataService],
+    ['@x1a0f3n9/dsh-session-projection', SessionProjectionRegistry],
+    ['@x1a0f3n9/dsh-system-prompt', SystemPrompt],
+    ['@x1a0f3n9/dsh-tools', ToolRuntime],
+    ['@x1a0f3n9/dsh-tool-registry-native', NativeToolRegistry],
+    ['@x1a0f3n9/dsh-subprocess-local', LocalSubprocessRuntime],
+    ['@x1a0f3n9/dsh-sandbox-local', LocalSandbox],
+    ['@x1a0f3n9/dsh-sandbox-policy', SandboxPolicyService],
+    ['@x1a0f3n9/dsh-exec-host', ExecHostRegistry],
     ['test-read-tracked', readTracked],
     ['test-stdio-transport', StdioTransport],
   ])
   const lines = [...modules.keys()].flatMap(name => [
     `- name: 'cordis:${name}'`,
-    ...name === '@deepseek-ai/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-    ...name === '@deepseek-ai/dsh-exec-host' ? ['  config:', `    ${JSON.stringify(limits)}`] : [],
+    ...name === '@x1a0f3n9/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+    ...name === '@x1a0f3n9/dsh-exec-host' ? ['  config:', `    ${JSON.stringify(limits)}`] : [],
     ...name === 'test-stdio-transport' ? ['  config:', `    ${JSON.stringify({ execHost: 'local', command, cwd: cwd ?? root })}`] : [],
   ])
   const configPath = join(root, 'cordis.yml')

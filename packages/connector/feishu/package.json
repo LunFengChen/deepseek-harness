@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-feishu",
+  "name": "@x1a0f3n9/dsh-feishu",
   "description": "Feishu plugin: the official lark-cli with its embedded skills, and account connection from the Plugins page",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -43,8 +43,8 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@larksuite/cli": "1.0.100",
     "yaml": "^2.4.2",
@@ -52,18 +52,18 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-cli-account": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@x1a0f3n9/dsh-cli-account": "workspace:*",
+    "@x1a0f3n9/dsh-skill": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-cli-account": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@x1a0f3n9/dsh-cli-account": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-connector-account": "workspace:*",
+    "@x1a0f3n9/dsh-skill": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*",
+    "@x1a0f3n9/dsh-session-projection": "workspace:*",
+    "@x1a0f3n9/dsh-system-prompt": "workspace:*",
+    "@x1a0f3n9/dsh-session-data-persisted": "workspace:*"
   }
 }

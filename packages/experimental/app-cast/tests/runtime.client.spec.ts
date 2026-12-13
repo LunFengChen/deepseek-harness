@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** Client capture subscription and dismissal without native pixels. */
-import type {} from '@deepseek-ai/dsh-app-cast/remote'
+import type {} from '@x1a0f3n9/dsh-app-cast/remote'
 import { afterEach, expect, test, vi } from 'vitest'
-import { RemoteMock, ok, openStream } from '@deepseek-ai/dsh-remote-mock'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { RemoteMock, ok, openStream } from '@x1a0f3n9/dsh-remote-mock'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { AppCastClient } from '../src/client/runtime.ts'
 import type { AppCastId, AppCastState } from '../src/types.ts'
 

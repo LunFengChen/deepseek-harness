@@ -1,7 +1,7 @@
 /** The Composer model's private Lexical editor, projections, and node operations. */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
 import type { LexicalEditor, NodeKey } from 'lexical'
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { QuoteSummary } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import {
   $addUpdateTag, $createParagraphNode, $createTextNode, $getAdjacentNode, $isTextNode,
   $getRoot, $getSelection, $getNodeByKey, $isRangeSelection, $setSelection,

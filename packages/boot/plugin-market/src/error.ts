@@ -1,7 +1,7 @@
 /** Typed `plugin_market` tool failures converted from the market service's Remote failures. */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { RemoteErrorCode } from '@deepseek-ai/dsh-typert-protocol'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import type { RemoteErrorCode } from '@x1a0f3n9/dsh-typert-protocol'
 
 /**
  * Every {@link PluginMarketError} code:

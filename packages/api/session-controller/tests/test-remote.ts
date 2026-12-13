@@ -3,19 +3,19 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { MemorySessionDataService, prepareStoredSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { buildSessionHeader, SessionLogOffset, checkSessionLog } from '@deepseek-ai/dsh-session'
-import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import { MemorySessionDataService, prepareStoredSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { buildSessionHeader, SessionLogOffset, checkSessionLog } from '@x1a0f3n9/dsh-session'
+import { ArraySessionData } from '@x1a0f3n9/dsh-session-data'
 import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ModelSelection as AgentModelSelection } from '@deepseek-ai/dsh-agent'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ModelSelection as AgentModelSelection } from '@x1a0f3n9/dsh-agent'
 import type {
   AdmittedPromptContentPart,
   AttachmentAdmissionPart,
   ImageAttachmentLimits,
-} from '@deepseek-ai/dsh-attachment'
-import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
+} from '@x1a0f3n9/dsh-attachment'
+import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionObservation } from '@x1a0f3n9/dsh-session-query'
 import type { SessionProjectionsValue } from '../src/types.ts'
 import {
   SessionPersistenceNotFoundError,
@@ -28,18 +28,18 @@ import {
   type SessionPersistenceOpenOptions,
   type SessionPersistenceSnapshot,
   type SessionPersistenceStatOptions,
-} from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
+} from '@x1a0f3n9/dsh-session-persistence'
+import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import SessionQueryEngine from '@x1a0f3n9/dsh-session-query'
 import { vi } from 'vitest'
 import {
   RemoteError,
   remoteErrorOf,
   type RemoteResult,
-} from '@deepseek-ai/dsh-typert-protocol'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
+} from '@x1a0f3n9/dsh-typert-protocol'
+import RemoteAccessService from '@x1a0f3n9/dsh-api-remote-access'
 import SessionController from '../src/index.ts'
 import type {
   SessionAttachmentRequest,

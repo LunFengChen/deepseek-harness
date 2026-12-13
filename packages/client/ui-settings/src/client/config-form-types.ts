@@ -2,7 +2,7 @@
  * Client configuration values and atomic write operations.
  */
 
-import type { SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
+import type { SettingsPathOpView } from '@x1a0f3n9/dsh-api-remotes/client'
 
 /** Client-side sync state of one settings namespace. */
 export interface ConfigFormSnapshot<T> {

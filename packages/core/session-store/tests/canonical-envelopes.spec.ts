@@ -1,8 +1,8 @@
 import { fixtureLive, fixturePrepared, fixtureRestored, fixtureSession } from './fixtures.ts'
 import { memoryContext } from './context.ts'
 import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
+import { MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@x1a0f3n9/dsh-llm'
 import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
 import {
   adoptSessionEvent,
@@ -16,10 +16,10 @@ import {
   type SurfaceEventType,
   type SurfaceIntent,
   type SurfaceOp,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@x1a0f3n9/dsh-session'
+import type { Session as SessionInterface } from '@x1a0f3n9/dsh-session'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const id = brandString<SessionId>('canonical-envelopes')
 const header = { version: SESSION_FORMAT_VERSION, id, createdAt: 1, isSeeded: false } as const
@@ -98,7 +98,7 @@ describe('canonical event payload acceptance', () => {
     }
     for (const accept of [entryPaths.seed!, entryPaths.restore!, entryPaths.adopt!, entryPaths.snapshot!]) {
       await expect(accept(ctx, structuredClone(event))).resolves.toBeDefined()
-      for (const source of [{ kind: 'runtime-context' }, { kind: 'plugin', plugin: '@deepseek-ai/dsh-system-prompt' }, { kind: 'user' }]) {
+      for (const source of [{ kind: 'runtime-context' }, { kind: 'plugin', plugin: '@x1a0f3n9/dsh-system-prompt' }, { kind: 'user' }]) {
         const invalid = { ...event, data: { ...event.data, message: { ...message, source } } }
         await expect(accept(ctx, invalid as unknown as SessionEvent)).rejects.toThrow(/system-prompt source/)
       }

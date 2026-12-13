@@ -3,7 +3,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import ScheduleService from '@deepseek-ai/dsh-schedule'
+import ScheduleService from '@x1a0f3n9/dsh-schedule'
 import {
   assertManifestComplete,
   assertToolsHarvested,
@@ -49,7 +49,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
         expect((schema.parameters as unknown as JsonSchema).type).toBe('object')
       }
     }
-    const worktree = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-experimental-tool-worktree')
+    const worktree = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-experimental-tool-worktree')
     expect(worktree?.sources.enter_worktree).toBe('packages/experimental/tool-worktree/src/index.ts')
     const parameters = worktree?.schemas.find(schema => schema.name === 'enter_worktree')?.parameters
     expect(parameters).toHaveProperty('properties.name.type', 'string')
@@ -69,11 +69,11 @@ describe('gen-tool-catalog collectToolCatalog', () => {
 
   it('attributes each harvested tool with its registering plugin source', async () => {
     const catalog = await collectToolCatalog()
-    const ptc = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-registry-ptc')
+    const ptc = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-tool-registry-ptc')
     expect(ptc?.sources.run_code).toBe('packages/core/tool-registry-ptc/src/ptc.ts')
-    const bash = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-bash')
+    const bash = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-tool-bash')
     expect(bash?.sources.bash).toBe('packages/shell/tool-bash/src/index.ts')
-    const control = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-subagent-control')
+    const control = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-tool-subagent-control')
     expect(control?.sources).toEqual({
       interrupt_agent: 'packages/subagent/tool-subagent-control/src/index.ts',
       list_agents: 'packages/subagent/tool-subagent-control/src/list-agents.ts',
@@ -86,7 +86,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
     const config = vi.spyOn(ScheduleService, 'Config').mockReturnValue({ newSessionIntervalSeconds: 900 })
     try {
       const catalog = await collectToolCatalog()
-      const schedule = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-schedule')
+      const schedule = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-tool-schedule')
       expect(schedule?.requires).toEqual(['ctx.tools', 'ctx.schedule', 'ctx.systemPrompt'])
       expect(config).toHaveBeenCalledWith({})
       expect(schedule?.schemas.find(schema => schema.name === 'schedule_create')?.parameters).toMatchObject({
@@ -102,7 +102,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
     try {
       process.env.PATH = ''
       const catalog = await collectToolCatalog()
-      const search = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-fs-search')
+      const search = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-tool-fs-search')
       expect(search?.schemas.map(s => s.name).sort()).toEqual(['glob', 'grep'])
     } finally {
       if (oldPath === undefined) delete process.env.PATH
@@ -114,7 +114,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
     // `tool-subagent`'s registered name is the load-time `toolName` config, so the shipped
     // agents surface this one package as both `subagent` and `subagent_fork`.
     const catalog = await collectToolCatalog()
-    const subagent = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-subagent')
+    const subagent = catalog.find(entry => entry.pkg === '@x1a0f3n9/dsh-tool-subagent')
     expect(subagent?.schemas.map(s => s.name)).toEqual(['list_subagent_models', 'subagent'])
     expect(subagent?.note).toMatch(/subagent_fork/)
   })
@@ -135,7 +135,7 @@ describe('gen-tool-catalog assertManifestComplete', () => {
 
 describe('gen-tool-catalog assertToolsHarvested', () => {
   const entry: ToolPackage = {
-    pkg: '@deepseek-ai/dsh-tool-demo',
+    pkg: '@x1a0f3n9/dsh-tool-demo',
     dir: 'tool-demo',
     source: 'packages/demo/tool-demo/src/index.ts',
     requires: ['ctx.tools', 'ctx.somethingUnmounted'],
@@ -160,7 +160,7 @@ describe('gen-tool-catalog render', () => {
   it('emits a package heading, a tool heading, and a json schema fence', () => {
     const catalog: ToolCatalog = [
       {
-        pkg: '@deepseek-ai/dsh-tool-demo',
+        pkg: '@x1a0f3n9/dsh-tool-demo',
         sources: { demo: 'packages/demo/tool-demo/src/index.ts' },
         requires: ['ctx.tools'],
         writes: ['tool/result'],
@@ -168,8 +168,8 @@ describe('gen-tool-catalog render', () => {
       },
     ]
     const md = render(catalog)
-    expect(md).toContain('| `@deepseek-ai/dsh-tool-demo` | `demo` | `ctx.tools` | `tool/result` |')
-    expect(md).toContain('## `@deepseek-ai/dsh-tool-demo`')
+    expect(md).toContain('| `@x1a0f3n9/dsh-tool-demo` | `demo` | `ctx.tools` | `tool/result` |')
+    expect(md).toContain('## `@x1a0f3n9/dsh-tool-demo`')
     expect(md).toContain('### `demo`')
     expect(md).toContain('A demo tool.')
     expect(md).toContain('```json')

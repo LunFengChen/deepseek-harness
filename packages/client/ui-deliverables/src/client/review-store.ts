@@ -4,8 +4,8 @@
  * reviews in one session keep their own choices; the bucket ends with the
  * tab record's signal.
  */
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import { defineStore, type EngineStoreHandle } from '@x1a0f3n9/dsh-client-store'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 
 /** One review tab's choices. */
 export interface ReviewTabState {

@@ -1,5 +1,5 @@
 /** Browser-local microphone preference shared by settings previews and dictation. */
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
 
 /** An empty id follows the system input; labels store browser names without localized placeholders. */
 export interface MicrophoneDevice {

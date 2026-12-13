@@ -3,11 +3,11 @@
  * drawer (`conversation.session.panel.activity.item.content`).
  */
 import { useEffect, useMemo, type ReactNode } from 'react'
-import type { JobsSnapshot, JobView } from '@deepseek-ai/dsh-api-job-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { TerminalBlock, type TerminalBlockLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SessionPanelActivityItem, SessionPanelActivityItemStatus } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { JobsSnapshot, JobView } from '@x1a0f3n9/dsh-api-job-controller/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import { TerminalBlock, type TerminalBlockLabels } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { SessionPanelActivityItem, SessionPanelActivityItemStatus } from '@x1a0f3n9/dsh-client-ui-session-panel/client'
+import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import css from './JobActivityViews.module.css'
 

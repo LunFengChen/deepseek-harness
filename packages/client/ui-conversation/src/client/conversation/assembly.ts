@@ -1,14 +1,14 @@
 /** Per-Session target-neutral Conversation assembly. */
 import { Service, type Context } from '@deepseek-ai/cordis'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
 import type {
   ISessions, SessionBinding, SessionEventSource, SessionEventWindow,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session/types'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-api-session-controller/client'
+import type { SessionEvent, SessionId } from '@x1a0f3n9/dsh-session/types'
+import { WeakMapWithValues } from '@x1a0f3n9/dsh-util-values'
 import {
   createSnapshotStore, type ObservableSnapshot, type SnapshotStore,
-} from '@deepseek-ai/dsh-client-store'
+} from '@x1a0f3n9/dsh-client-store'
 import type {
   ConversationPublication, ConversationViewSnapshotMap,
   ConversationViewSnapshotStore,
@@ -27,7 +27,7 @@ import { ConversationGroupRegistry } from './group-registry.ts'
 import { ConversationInteractionRegistry } from './interaction-registry.ts'
 import { UserTextRegistry } from './user-text-registry.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@x1a0f3n9/dsh-api-session-controller/client' {
   interface SessionRetainFacetMap {
     /**
      * Conversation assembly of the Session's event window. While a reference retains it, the binding folds the

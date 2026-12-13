@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+  "name": "@x1a0f3n9/dsh-experimental-cot-translation-bundle",
   "description": "Experimental machine translation of expanded reasoning",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -37,8 +37,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-translator": "workspace:*",
-    "@deepseek-ai/dsh-experimental-client-ui-cot-translation": "workspace:*"
+    "@x1a0f3n9/dsh-experimental-translator": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-client-ui-cot-translation": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

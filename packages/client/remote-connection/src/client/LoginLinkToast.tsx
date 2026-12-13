@@ -1,7 +1,7 @@
 /** Clipboard feedback that survives closing the settings panel. */
 import { useCallback } from 'react'
-import { IconWarningOutlineMedium, Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { IconWarningOutlineMedium, Toast } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { LoginLinkFace } from './login-link-controller.ts'
 
 /**

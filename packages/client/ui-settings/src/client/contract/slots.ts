@@ -9,9 +9,9 @@
  * ui-settings-general too.
  */
 
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-slots/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotFactoryMap {
     /**
      * One `settings.section` entry, rendered wherever a surface shows that

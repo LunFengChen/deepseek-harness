@@ -1,6 +1,6 @@
 /** Localized two-column selector shared by Chat preference rows. */
 import { useCallback, useRef, useState } from 'react'
-import { IconChevronDownOutlineRegular, Menu } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, Menu } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import css from './PreferenceRow.module.css'
 
 /**

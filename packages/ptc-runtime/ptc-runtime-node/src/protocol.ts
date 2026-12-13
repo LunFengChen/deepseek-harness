@@ -1,5 +1,5 @@
 /** Typed methods shared by the host and its co-shipped Node execution process, and validation of untrusted program results. */
-import type { PtcProgramFormat, PtcJsonValue, PtcRunFailure } from '@deepseek-ai/dsh-ptc-runtime'
+import type { PtcProgramFormat, PtcJsonValue, PtcRunFailure } from '@x1a0f3n9/dsh-ptc-runtime'
 import { decodePtcJsonWire, type PtcJsonWire } from './json-wire.ts'
 
 /** Wire revision required before the host dispatches program code. */

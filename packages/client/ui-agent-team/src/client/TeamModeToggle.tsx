@@ -1,11 +1,11 @@
 /** Session-owned Agent Teams summary and settings inside the model menu. */
 
 import { useCallback, useId, useState } from 'react'
-import { IconChevronRightOutlineRegular, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-model-selection/client'
-import type {} from '@deepseek-ai/dsh-agent-team/client'
-import type {} from '@deepseek-ai/dsh-agent'
+import { IconChevronRightOutlineRegular, Switch } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-model-selection/client'
+import type {} from '@x1a0f3n9/dsh-agent-team/client'
+import type {} from '@x1a0f3n9/dsh-agent'
 import type { NS } from './locales.ts'
 import css from './TeamModeToggle.module.css'
 

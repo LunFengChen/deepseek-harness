@@ -1,5 +1,5 @@
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import OTel from '@deepseek-ai/dsh-otel'
+import { createLiveSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import OTel from '@x1a0f3n9/dsh-otel'
 import { Context } from '@deepseek-ai/cordis'
 import { createServer, type Server } from 'node:http'
 import { once } from 'node:events'
@@ -7,11 +7,11 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import { collectEnvironment, type EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { recordFeedback } from '@x1a0f3n9/dsh-command-feedback'
+import { collectEnvironment, type EnvironmentAttributes } from '@x1a0f3n9/dsh-host-environment'
 import OpenTelemetrySessionBackend, { SessionTelemetryMode } from '../src/index.ts'
 import { shellEnvironmentAttributes } from '../src/environment.ts'
 
@@ -20,8 +20,8 @@ import { shellEnvironmentAttributes } from '../src/environment.ts'
  * environment collection, and disposal releases the records it holds.
  */
 
-vi.mock('@deepseek-ai/dsh-host-environment', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-host-environment')>(),
+vi.mock('@x1a0f3n9/dsh-host-environment', async importOriginal => ({
+  ...await importOriginal<typeof import('@x1a0f3n9/dsh-host-environment')>(),
   collectEnvironment: vi.fn(),
 }))
 

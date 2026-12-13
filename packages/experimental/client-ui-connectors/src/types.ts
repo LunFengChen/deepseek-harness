@@ -1,5 +1,5 @@
 /** The custom MCP server form, list, and import that cross the `connectors` Remote, and its Remote failures. */
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 
 /** How the manager reaches the server. */
 export type Transport = 'streamable-http' | 'stdio'
@@ -133,7 +133,7 @@ export type ImportOutcome =
 /** The outcome of the picked item `id`. */
 export type ImportResult = ImportOutcome & { readonly id: string }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /**
      * The server rows changed after the caller read them; the caller waits for the next list before the next change.

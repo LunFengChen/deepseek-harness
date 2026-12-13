@@ -9,7 +9,7 @@ it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s a
   const patch = parseEntryYaml(await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')) as { insert: EntryOptions[] }[]
   for (const id of ['cua-macos', 'cua-windows']) {
     const row = patch[0]!.insert.find(entry => entry.id === id)
-    expect(row?.name).toBe(`@deepseek-ai/dsh-${id}`)
+    expect(row?.name).toBe(`@x1a0f3n9/dsh-${id}`)
     // The bundle sets no `offerSkill`, so the `computer-use` skill keeps its default, off, until a later patch layer sets it.
     expect(row?.config).toEqual({ agentPreset: 'ptc' })
   }
@@ -17,7 +17,7 @@ it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s a
   await ctx.plugin(Loader)
   if (!ctx.loader.internal) throw new Error('Loader module importer is unavailable')
   const imported = vi.spyOn(ctx.loader.internal, 'import').mockImplementation(async (name: string) => {
-    if (platform !== 'darwin' && name === '@deepseek-ai/dsh-cua-macos') {
+    if (platform !== 'darwin' && name === '@x1a0f3n9/dsh-cua-macos') {
       throw new Error('native provider is absent from this installation')
     }
     return { name, apply: () => {} }
@@ -28,10 +28,10 @@ it.each(['darwin', 'win32', 'linux'])('loads the exported patch directly on %s a
     }
     await ctx.loader.await()
     const imports = imported.mock.calls.map(call => call[0])
-    expect(imports).toContain('@deepseek-ai/dsh-cua')
-    expect(imports).toContain('@deepseek-ai/dsh-computer-use')
-    expect(imports.includes('@deepseek-ai/dsh-cua-macos')).toBe(platform === 'darwin')
-    expect(imports.includes('@deepseek-ai/dsh-cua-windows')).toBe(platform === 'win32')
+    expect(imports).toContain('@x1a0f3n9/dsh-cua')
+    expect(imports).toContain('@x1a0f3n9/dsh-computer-use')
+    expect(imports.includes('@x1a0f3n9/dsh-cua-macos')).toBe(platform === 'darwin')
+    expect(imports.includes('@x1a0f3n9/dsh-cua-windows')).toBe(platform === 'win32')
   } finally {
     await ctx.fiber.dispose()
     imported.mockRestore()

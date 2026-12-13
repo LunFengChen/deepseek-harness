@@ -12,7 +12,7 @@
  * pnpm selects exactly the family's member directories, so no other workspace package
  * is packed or runs a lifecycle script. Inside a member, pnpm runs the member's own
  * `prepack`/`prepare`/`postpack` scripts when the manifest declares them; the dsh
- * family declares none. `@deepseek-ai/dsh` once staged its documentation tree there;
+ * family declares none. `@x1a0f3n9/dsh` once staged its documentation tree there;
  * that tree is now a build product, and this command refuses to pack the package while
  * its own `docs/` lacks what a complete build staged.
  *
@@ -68,7 +68,7 @@ function stagedDocsMember(family: ReleaseFamily, members: readonly ReleaseMember
  */
 function requireBuildProducts(family: ReleaseFamily, root: string, member: ReleaseMember | undefined): void {
   if (member === undefined || existsSync(join(root, member.directory, 'docs', 'upgrade-guide', 'README.md'))) return
-  throw new Error(`release pack: ${family.id} publishes the @deepseek-ai/dsh documentation, and no build staged it into ${resolve(root, member.directory, 'docs')}; run pnpm run build:official (or pnpm run build), then pack again`)
+  throw new Error(`release pack: ${family.id} publishes the @x1a0f3n9/dsh documentation, and no build staged it into ${resolve(root, member.directory, 'docs')}; run pnpm run build:official (or pnpm run build), then pack again`)
 }
 
 /**

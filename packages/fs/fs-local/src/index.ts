@@ -1,10 +1,10 @@
 /**
  * Host-filesystem implementation of `ctx.fs`. Realpath-derived target identity makes aliases
  * share stale guards, and writes through a symlink update its target without replacing the link.
- * @module @deepseek-ai/dsh-fs-local
+ * @module @x1a0f3n9/dsh-fs-local
  */
 
-import type { PatchHunk } from '@deepseek-ai/dsh-fs-patch'
+import type { PatchHunk } from '@x1a0f3n9/dsh-fs-patch'
 import { Context } from '@deepseek-ai/cordis'
 import { constants as bufferConstants } from 'node:buffer'
 import { once } from 'node:events'
@@ -12,7 +12,7 @@ import { watch } from 'chokidar'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import z from '@deepseek-ai/schemastery'
-import { FileSystem, FsError, type FsVersion } from '@deepseek-ai/dsh-fs'
+import { FileSystem, FsError, type FsVersion } from '@x1a0f3n9/dsh-fs'
 import type {
   FsDeleteOutcome,
   FsMoveOutcome,
@@ -25,11 +25,11 @@ import type {
   FsWriteIntent,
   FsWriteBytesOutcome,
   FsWriteOutcome,
-} from '@deepseek-ai/dsh-fs'
+} from '@x1a0f3n9/dsh-fs'
 import { expandHomePrefix, localFileOperation, readByteWindow, streamWholeText } from './fsio.ts'
-import { fileOperations, type FileOperationHooks, type SharedFileOperations } from '@deepseek-ai/dsh-util-file-operations'
+import { fileOperations, type FileOperationHooks, type SharedFileOperations } from '@x1a0f3n9/dsh-util-file-operations'
 
-export type { FileOperationHooks } from '@deepseek-ai/dsh-util-file-operations'
+export type { FileOperationHooks } from '@x1a0f3n9/dsh-util-file-operations'
 
 /** Configuration for the local filesystem backend. */
 export interface Config {

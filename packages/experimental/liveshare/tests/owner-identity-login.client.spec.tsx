@@ -2,7 +2,7 @@
 /** Relay-scoped login through the share dialog's address field and sign-in controls. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { LiveshareShareDialog } from '../src/client/ShareDialog.tsx'
 import { en } from '../src/client/locales.ts'
 import * as login from '../src/client/owner-login.ts'

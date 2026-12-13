@@ -1,5 +1,5 @@
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
-import type { ChangeRequestSnapshot, ForgeFailure, ForgeReviewData } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@x1a0f3n9/dsh-experimental-forge'
+import type { ChangeRequestSnapshot, ForgeFailure, ForgeReviewData } from '@x1a0f3n9/dsh-experimental-forge'
 import { describe, expect, it } from 'vitest'
 import { GlabMissingError } from '../src/glab.ts'
 import type { GlabOutput } from '../src/glab.ts'

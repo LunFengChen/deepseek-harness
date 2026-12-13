@@ -4,8 +4,8 @@ import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { officeViewFixture } from './helpers/office-view.client.tsx'
 import { en } from '../src/client/locales.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { FrameRxId } from '@x1a0f3n9/dsh-frame-forwarding/types'
 import type { OfficeDocumentId, OfficePresentationControl, OfficeSelectionInput } from '../src/types.ts'
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })

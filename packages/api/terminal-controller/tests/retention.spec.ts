@@ -1,6 +1,6 @@
 /** Monotonic idle grace, independent window holds, and retryable terminal ownership. */
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type { SubprocessTerminalActivity } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessTerminalActivity } from '@x1a0f3n9/dsh-subprocess'
 import { TerminalRetention, type TerminalRetentionPolicy } from '../src/retention.ts'
 
 const owners: TerminalRetention[] = []

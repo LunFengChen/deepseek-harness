@@ -1,7 +1,7 @@
 /** Weak identity index for materialized Nodes, Groups, Turn/Step locations, and their Data readers. */
 
-import type { ChatSnapshot } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ConversationBinding, GroupKey, StepLocation, TurnLocation } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { ChatSnapshot } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type { ConversationBinding, GroupKey, StepLocation, TurnLocation } from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import type { InspectorChatTarget, InspectorObjectReference } from '../objects.ts'
 
 type Reference = Omit<InspectorObjectReference, 'rowKey'>

@@ -7,7 +7,7 @@
  * check accepts such a request when the entry file registers the chunk, and the
  * packer moves only matching requested chunks out of its base image, so all of
  * them read it from this one module.
- * @module @deepseek-ai/dsh-client-modules/src/chunks
+ * @module @x1a0f3n9/dsh-client-modules/src/chunks
  */
 
 /** File name of one package-local chunk emitted beside a package's Client entry: `client.<name>.js`. */

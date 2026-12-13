@@ -1,6 +1,6 @@
 /** The Feishu section offers each state's next step, the linked app, confirmations, and failure guidance, in every shipped language. */
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
-import type { ConnectorAccountDisplay, ConnectorOperationId } from '@deepseek-ai/dsh-client-ui-connector-account/types'
+import type { LocalizedText } from '@x1a0f3n9/dsh-package-manifest'
+import type { ConnectorAccountDisplay, ConnectorOperationId } from '@x1a0f3n9/dsh-client-ui-connector-account/types'
 import { rm } from 'node:fs/promises'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import * as Feishu from '../src/index.ts'

@@ -1,5 +1,5 @@
 /** Fixed analytics categories for the picker; custom preset ids never leave this package. */
-import type { AnalyticsPreset } from '@deepseek-ai/dsh-client-product-analytics/client'
+import type { AnalyticsPreset } from '@x1a0f3n9/dsh-client-product-analytics/client'
 
 /** Resolve a known selection by preset id without treating an unloaded state as a default.
  * @param id - selected preset id; an empty id means unknown.

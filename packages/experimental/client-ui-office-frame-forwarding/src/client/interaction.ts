@@ -2,7 +2,7 @@
 import type { ReactNode, KeyboardEvent, MouseEvent, RefObject } from 'react'
 import type { Props } from './View.tsx'
 import type { OfficeDocumentActions } from './connection.ts'
-import type { FrameContentView } from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { FrameContentView } from '@x1a0f3n9/dsh-frame-forwarding/client'
 import type { OfficeDocumentInfo } from '../types.ts'
 import type { OfficeInput } from './input.ts'
 

@@ -1,6 +1,6 @@
 /** A retired Office view cannot remove the replacement header command or another tab's action. */
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { expect, test } from 'vitest'
 import { createPresentationStore } from '../src/client/presentation-store.ts'
 

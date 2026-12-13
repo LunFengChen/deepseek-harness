@@ -1,7 +1,7 @@
 /** Test execution host whose daemon serves the protocol in this process; its `env.cwd` is this process's directory. */
 import { PassThrough } from 'node:stream'
 import type { Context } from '@deepseek-ai/cordis'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
+import { serveConnection } from '@x1a0f3n9/dsh-exec-host/src/daemon.ts'
 
 /**
  * Register an execution host served in this process.

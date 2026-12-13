@@ -1,4 +1,4 @@
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@x1a0f3n9/dsh-experimental-forge'
 import { describe, expect, it, vi } from 'vitest'
 import { GhMissingError, GhOutputLimitError, GhTimeoutError, GhUnavailableError } from '../src/gh.ts'
 import type { GhOutput, GhRunner } from '../src/gh.ts'

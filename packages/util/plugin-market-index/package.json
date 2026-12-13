@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-market-index",
+  "name": "@x1a0f3n9/dsh-plugin-market-index",
   "description": "Plugin market index format 1: JSON validation, relative icon resolution, and pinned install arguments",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -35,7 +35,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
+    "@x1a0f3n9/dsh-package-manifest": "workspace:*",
     "semver": "^7.8.5"
   },
   "peerDependencies": {

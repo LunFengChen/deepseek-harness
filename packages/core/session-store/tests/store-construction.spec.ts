@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { buildSessionHeader, type Session as SessionInterface, type SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore from '@deepseek-ai/dsh-session-store'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { buildSessionHeader, type Session as SessionInterface, type SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionData } from '@x1a0f3n9/dsh-session-data'
+import { MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
 import { memoryDataProvider } from './fixtures.ts'
 
 const contexts: Context[] = []

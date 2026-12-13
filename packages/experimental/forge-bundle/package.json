@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-forge-bundle",
+  "name": "@x1a0f3n9/dsh-experimental-forge-bundle",
   "description": "Experimental change request panel and worktree option for Sessions in Git repositories",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -37,13 +37,13 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-client-ui-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-github": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-experimental-tool-worktree": "workspace:*",
-    "@deepseek-ai/dsh-experimental-worktree": "workspace:*",
-    "@deepseek-ai/dsh-forge-gitlab": "workspace:*"
+    "@x1a0f3n9/dsh-experimental-client-ui-forge": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-forge": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-forge-github": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-forge-session": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-tool-worktree": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-worktree": "workspace:*",
+    "@x1a0f3n9/dsh-forge-gitlab": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

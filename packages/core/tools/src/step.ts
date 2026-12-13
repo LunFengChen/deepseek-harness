@@ -1,5 +1,5 @@
 /** Entries one model step declared, shared by its direct calls and program calls. @module */
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
 import type { ToolDefinition } from './contracts.ts'
 import type { ToolRegistry } from './registry.ts'
 import { resolveToolList } from './entries.ts'

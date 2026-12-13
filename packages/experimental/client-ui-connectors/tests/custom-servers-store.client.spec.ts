@@ -3,7 +3,7 @@
  * to the Host as one call, reporting a refused change and opening the stream again after a conflicting one.
  */
 import { Context } from '@deepseek-ai/cordis'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
+import { TestRemote } from '@x1a0f3n9/dsh-client-test-runtime'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { CustomServersController } from '../src/client/custom-servers-store.ts'
 import { emptyDraft } from '../src/server-form.ts'

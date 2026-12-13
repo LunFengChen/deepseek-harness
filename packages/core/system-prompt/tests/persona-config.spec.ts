@@ -2,10 +2,10 @@
 
 import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import SystemPrompt, { renderPrompt } from '@x1a0f3n9/dsh-system-prompt'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { SessionId } from '@x1a0f3n9/dsh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 
 async function boot(config: { personaPrefix?: string; personaSuffix?: string }) {

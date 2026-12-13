@@ -1,10 +1,10 @@
 /**
  * The `Session` interface: the type of every Session-typed parameter, event
  * payload, and `ctx.sessions` result.
- * @module @deepseek-ai/dsh-session/session
+ * @module @x1a0f3n9/dsh-session/session
  */
 
-import type { Message, ToolHistory } from '@deepseek-ai/dsh-llm'
+import type { Message, ToolHistory } from '@x1a0f3n9/dsh-llm'
 import type { SessionSurface } from './surface.ts'
 import type {
   EpochHeader,

@@ -1,15 +1,15 @@
 /**
  * Visible persistent terminals: a terminal registry backend whose sessions are Agent terminals in the
  * Session's sidebar, read-only tools for terminals the user controls, and guidance for both.
- * @module @deepseek-ai/dsh-terminal-panel
+ * @module @x1a0f3n9/dsh-terminal-panel
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-terminal-controller'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-terminal'
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@x1a0f3n9/dsh-api-terminal-controller'
+import type {} from '@x1a0f3n9/dsh-sandbox-policy'
+import type {} from '@x1a0f3n9/dsh-system-prompt'
+import type {} from '@x1a0f3n9/dsh-terminal'
+import type {} from '@x1a0f3n9/dsh-tools'
 import { PanelTerminalBackend } from './backend.ts'
 import { type Config, validateConfig } from './config.ts'
 import { registerUserTerminalTools } from './tools.ts'

@@ -1,5 +1,5 @@
 /** Product telemetry disposal must leave the Host free to exit naturally. */
-import type {} from '@deepseek-ai/dsh-host-product-telemetry-otel'
+import type {} from '@x1a0f3n9/dsh-host-product-telemetry-otel'
 import { bootProductionProfile } from '../../../../test-support/loader-smoke/tests/fixtures/production-profile.ts'
 import { createProcessShutdown } from '../../../../../apps/cli/src/process-shutdown.ts'
 

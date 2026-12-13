@@ -5,13 +5,13 @@
  */
 import { act, cleanup } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import * as uiPrimitives from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
+import * as uiPrimitives from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { SlotTestRuntime } from '@x1a0f3n9/dsh-client-test-runtime'
 import UiResponsiveService from '../src/client/index.ts'
 import { apply as applyHost } from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     'ui-responsive.test.probe': { kind: 'list'; scope: 'root'; owner: { query: string } }
   }

@@ -1,8 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import * as mock from '@deepseek-ai/dsh-llm-mock'
+import LlmRuntime from '@x1a0f3n9/dsh-llm'
+import type { StreamChunk } from '@x1a0f3n9/dsh-llm'
+import * as mock from '@x1a0f3n9/dsh-llm-mock'
 
 describe('llm-mock', () => {
   it('registers one mock model that streams the configured reply until disposed', async () => {

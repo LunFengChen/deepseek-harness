@@ -1,8 +1,8 @@
 /** Companions the shared helper application starts for a Host, lending them its Accessibility and Screen Recording grants. */
 import { z } from 'zod'
-import type { CuaCompanionLauncher } from '@deepseek-ai/dsh-cua'
-import { NativeClient, NativeError, type NativeChannelFactory, type NativeClientConfig } from '@deepseek-ai/dsh-cua/native-client'
-import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { CuaCompanionLauncher } from '@x1a0f3n9/dsh-cua'
+import { NativeClient, NativeError, type NativeChannelFactory, type NativeClientConfig } from '@x1a0f3n9/dsh-cua/native-client'
+import type { SubprocessRuntime } from '@x1a0f3n9/dsh-subprocess'
 
 const Ready = z.object({ ready: z.literal(true) }).strict()
 

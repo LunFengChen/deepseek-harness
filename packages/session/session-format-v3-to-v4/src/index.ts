@@ -1,6 +1,6 @@
 /** Tool-role V3-to-V4 migration with native V4 framing and delivery validation. */
 
-export { releasedV3SessionFormatCodec } from '@deepseek-ai/dsh-session-format-v2-to-v3'
+export { releasedV3SessionFormatCodec } from '@x1a0f3n9/dsh-session-format-v2-to-v3'
 export * from './codec.ts'
 export * from './migration.ts'
 export { assertReleasedV4Header, assertReleasedV4Relationships, restoreReleasedV4Artifact } from './validation.ts'

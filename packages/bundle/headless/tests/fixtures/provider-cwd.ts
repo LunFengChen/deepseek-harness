@@ -1,8 +1,8 @@
 /** Empty POSIX filesystem fixture whose execution coordinates differ from the Harness host. */
 import { posix } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { FileSystem, FsError, type FsTargetKey, type FsVersion, type FsTarget, type FsInfo } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { FileSystem, FsError, type FsTargetKey, type FsVersion, type FsTarget, type FsInfo } from '@x1a0f3n9/dsh-fs'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import schema from '@deepseek-ai/schemastery'
 
 /** Deployment coordinates for the deterministic provider. */

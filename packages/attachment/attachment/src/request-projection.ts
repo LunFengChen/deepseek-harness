@@ -1,6 +1,6 @@
 /**
  * Pure request-projection geometry shared by model routes and provider-side
- * request pricing. @module @deepseek-ai/dsh-attachment/request-projection
+ * request pricing. @module @x1a0f3n9/dsh-attachment/request-projection
  */
 
 /** Integer width and height of one projected image. */

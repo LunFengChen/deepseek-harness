@@ -1,4 +1,4 @@
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { GlobalStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import css from './DropOverlay.module.css'
 
 /** Drop-overlay strings the owner resolves from its own locale namespace. */

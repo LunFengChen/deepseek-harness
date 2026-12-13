@@ -1,7 +1,7 @@
 /** Coding Tools persist while Standard, Creator, and custom presets remain selectable when disabled. */
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
+import type {} from '@x1a0f3n9/dsh-api-session-controller'
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { launchWebScaffold, watchConsole } from './scaffold.ts'

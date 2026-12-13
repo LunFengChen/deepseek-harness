@@ -1,4 +1,4 @@
-import type { DesktopAutoUpdateTarget } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
+import type { DesktopAutoUpdateTarget } from '@x1a0f3n9/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 
 /** Targets supported by the local packaging pipeline. */
 export type DesktopBuildTarget = DesktopAutoUpdateTarget | 'linux-x64'

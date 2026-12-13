@@ -4,10 +4,10 @@
  * profile does not hold.
  */
 import { useCallback, useEffect, type ReactNode } from 'react'
-import { Button, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, Translate } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { PluginTabProps } from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { Button, Switch } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, Translate } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { PluginTabProps } from '@x1a0f3n9/dsh-client-ui-plugin-manager/client'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import dingtalk from './assets/dingtalk.svg'
 import feishu from './assets/feishu.svg'
 import linear from './assets/linear.svg'

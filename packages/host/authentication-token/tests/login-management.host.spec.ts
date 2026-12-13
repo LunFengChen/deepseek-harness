@@ -1,8 +1,8 @@
 /** Token admits signed credentials and revokes all credentials bound to the selected device. */
 import { createHash } from 'node:crypto'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { newDeviceId } from '@deepseek-ai/dsh-device-hub/identity'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
+import { newDeviceId } from '@x1a0f3n9/dsh-device-hub/identity'
+import type { DeviceId } from '@x1a0f3n9/dsh-device-hub/types'
 import type { BrowserSessionCredential } from '../src/browser-auth.ts'
 import { TokenLogins } from '../src/login-management.ts'
 import { openLoginStore } from '../src/login-store.ts'

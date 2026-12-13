@@ -1,6 +1,6 @@
 /** The one Remote failure class shared by owners, the Gateway, and consumers. */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import type { RemoteErrorCode, RemoteErrorDetailsMap, RemoteFailure } from './types.ts'
 
 /**

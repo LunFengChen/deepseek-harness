@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-api-speech-to-text",
+  "name": "@x1a0f3n9/dsh-experimental-api-speech-to-text",
   "description": "Authenticated experimental speech transcription for browser clients",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -55,12 +55,12 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-speech-to-text": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@x1a0f3n9/dsh-experimental-speech-to-text": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-speech-to-text": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@x1a0f3n9/dsh-experimental-speech-to-text": "workspace:*",
+    "@x1a0f3n9/dsh-typert-protocol": "workspace:*"
   }
 }

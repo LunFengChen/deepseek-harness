@@ -2,7 +2,7 @@
 import { createRef, useState } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { Button, ConnectionIndicator, Input, Menu, MenuItemButton, Modal, Pill } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button, ConnectionIndicator, Input, Menu, MenuItemButton, Modal, Pill } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { POINTER_GRACE_MS } from '../src/client/pointer-grace.ts'
 import { focusWithoutRing } from '../src/client/focus.ts'
 import buttonCss from '../src/client/Button.module.css'
@@ -45,7 +45,7 @@ describe('isMobileDevice', () => {
     expect(first.isMobileDevice()).toBe(mobile)
 
     ua.mockReturnValue(mobile ? desktopUA : mobileUA)
-    const other = await import('@deepseek-ai/dsh-client-ui-primitives/src/client/focus.ts')
+    const other = await import('@x1a0f3n9/dsh-client-ui-primitives/src/client/focus.ts')
     expect(other.isMobileDevice()).toBe(mobile)
     expect(ua).toHaveBeenCalledTimes(1)
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-exec-host-ssh",
+  "name": "@x1a0f3n9/dsh-exec-host-ssh",
   "description": "OpenSSH transport for the execution host, with strict host-key checking",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -33,12 +33,12 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*"
+    "@x1a0f3n9/dsh-exec-host": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*",
+    "@x1a0f3n9/dsh-llm": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
+    "@x1a0f3n9/dsh-home-paths": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "semver": "^7.8.5",
     "zod": "4.6.6"
@@ -47,14 +47,14 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-exec-host-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
+    "@x1a0f3n9/dsh-exec-host": "workspace:*",
+    "@x1a0f3n9/dsh-exec-host-local": "workspace:*",
+    "@x1a0f3n9/dsh-llm": "workspace:*",
+    "@x1a0f3n9/dsh-sandbox": "workspace:*",
+    "@x1a0f3n9/dsh-sandbox-local": "workspace:*",
+    "@x1a0f3n9/dsh-sandbox-policy": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess": "workspace:*",
+    "@x1a0f3n9/dsh-subprocess-local": "workspace:*",
     "@types/semver": "^7.8.0"
   }
 }

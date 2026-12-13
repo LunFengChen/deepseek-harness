@@ -1,9 +1,9 @@
 /** Indexed recorded todo predecessors for root and nested Tool calls. */
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/client'
+import type {} from '@x1a0f3n9/dsh-tool-registry-ptc/client'
 import type { Context } from '@deepseek-ai/cordis'
 import type {
   ConversationNodeDefinition, ConversationViewDefinition, ConversationViewNode, TodoItem,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@x1a0f3n9/dsh-client-ui-conversation/client'
 
 /** The durable list preceding one Tool invocation; absent before the first loaded write. */
 export interface TodoBaseline {
@@ -16,7 +16,7 @@ export interface TodoHistory {
   get(callId: string): TodoBaseline | undefined
 }
 
-declare module '@deepseek-ai/dsh-client-ui-conversation/client' {
+declare module '@x1a0f3n9/dsh-client-ui-conversation/client' {
   interface ConversationViewSnapshotMap {
     /** Recorded todo lists preceding each loaded todo call. */
     'tool-todo-history': TodoHistory

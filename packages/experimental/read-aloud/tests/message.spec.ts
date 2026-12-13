@@ -1,5 +1,5 @@
 /** Windowed lookup of one assistant message in a stored Session log. */
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+import type { MessageId } from '@x1a0f3n9/dsh-llm/types'
 import { expect, it } from 'vitest'
 import { findReply, replyAt } from '../src/message.ts'
 import { logHandle, prompt, reply } from './log-double.ts'

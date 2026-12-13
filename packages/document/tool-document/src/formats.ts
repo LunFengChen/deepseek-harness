@@ -1,10 +1,10 @@
 /**
  * Office document families, accepted formats, and input-dependent argument rules.
- * @module @deepseek-ai/dsh-tool-document/formats
+ * @module @x1a0f3n9/dsh-tool-document/formats
  */
 
-import type { OfficeConversionFormat, OfficeRecalculationFormat, DocumentRenderer } from '@deepseek-ai/dsh-office-kit'
-import { ToolArgsError } from '@deepseek-ai/dsh-tools'
+import type { OfficeConversionFormat, OfficeRecalculationFormat, DocumentRenderer } from '@x1a0f3n9/dsh-office-kit'
+import { ToolArgsError } from '@x1a0f3n9/dsh-tools'
 
 /** Operation requested by one Office tool call. */
 export type OfficeOperationName = 'render' | 'convert' | 'recalculate'

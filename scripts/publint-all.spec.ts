@@ -33,7 +33,7 @@ function fixture(options: {
   const packageDir = join(root, 'packages/core/probe')
   mkdirSync(join(packageDir, 'lib'), { recursive: true })
   writeFileSync(join(packageDir, 'package.json'), `${JSON.stringify({
-    name: '@deepseek-ai/dsh-probe',
+    name: '@x1a0f3n9/dsh-probe',
     version: '0.0.1',
     type: 'module',
     license: 'MIT',
@@ -247,5 +247,5 @@ describe('publint package runner', () => {
 
 /** One Client module registration in the minified form the dynamic build emits; `trailing` follows the factory. */
 function clientRegistration(fields: string, body: string, trailing?: string): string {
-  return `window.__ModuleLoader__.load({id:\`@deepseek-ai/dsh-probe\`,${fields}factory:require=>{${body}}${trailing === undefined ? '' : `,${trailing}`}});`
+  return `window.__ModuleLoader__.load({id:\`@x1a0f3n9/dsh-probe\`,${fields}factory:require=>{${body}}${trailing === undefined ? '' : `,${trailing}`}});`
 }

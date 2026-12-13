@@ -7,13 +7,13 @@
  * copies of the tools. Tools declaring `host: 'bound'` run on the chosen host, and other tools fail there,
  * except `'explicit'` and `'independent'` tools. The registry offers whichever root the scope selects,
  * including one that loads or reloads later.
- * @module @deepseek-ai/dsh-tool-exec-host
+ * @module @x1a0f3n9/dsh-tool-exec-host
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-exec-host'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import type {} from '@x1a0f3n9/dsh-exec-host'
+import type {} from '@x1a0f3n9/dsh-session-projection'
+import type {} from '@x1a0f3n9/dsh-system-prompt'
 import z from '@deepseek-ai/schemastery'
 import { ExecHostAliases } from './aliases.ts'
 import { changeHostTool, directorySchema, resolveDirectory } from './change-host.ts'

@@ -1,13 +1,13 @@
 import { resolve } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, type SessionId, type SessionHeader, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { SESSION_FORMAT_VERSION, type SessionId, type SessionHeader, SessionSeq } from '@x1a0f3n9/dsh-session'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import TypertRegistry from '@x1a0f3n9/dsh-typert-registry'
 import { describe, expect, it, vi } from 'vitest'
 import WorkspaceFiles from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createLiveSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
 
 const CAPS = {
   maxBytes: 1024,
@@ -108,8 +108,8 @@ describe('Workspace Files Session scope lookup', () => {
         wire: 'workspaceFileScopeId',
         // A method taking a scope reads the scope's Session as its access-control resource.
         resource: 'session',
-        hostTypeSymbol: '@deepseek-ai/dsh-api-workspace-files#WorkspaceFileScope',
-        wireTypeSymbol: '@deepseek-ai/dsh-session/types#SessionId',
+        hostTypeSymbol: '@x1a0f3n9/dsh-api-workspace-files#WorkspaceFileScope',
+        wireTypeSymbol: '@x1a0f3n9/dsh-session/types#SessionId',
       })
       if (lookup === undefined) throw new Error('workspaceFileScope lookup did not register')
 

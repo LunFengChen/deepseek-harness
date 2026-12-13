@@ -1,5 +1,5 @@
 /** Retry timing for calls made while the Host replaces Device Hub. */
-import type { RemoteFailure } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteFailure } from '@x1a0f3n9/dsh-typert-protocol'
 import { pollInterval } from '../timing.ts'
 
 /**

@@ -1,12 +1,12 @@
 /**
  * Session header, seed-event, and inherited-cut validation shared by Session
  * construction and log validation.
- * @module @deepseek-ai/dsh-session/validation
+ * @module @x1a0f3n9/dsh-session/validation
  */
 
 import { isAbsolute } from 'node:path'
-import { deepFreeze, snapshotJsonValue } from '@deepseek-ai/dsh-util-values'
-import type { Message } from '@deepseek-ai/dsh-llm'
+import { deepFreeze, snapshotJsonValue } from '@x1a0f3n9/dsh-util-values'
+import type { Message } from '@x1a0f3n9/dsh-llm'
 import { SESSION_FORMAT_VERSION, SessionLogOffset } from './types.ts'
 import type { SessionEvent, SessionHeader, SessionHeaderMeta, SessionId, SessionSeedEventState, SurfaceEventType } from './types.ts'
 import { validateSessionEventData } from './surface.ts'

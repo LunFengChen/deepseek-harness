@@ -1,9 +1,9 @@
 /** Home frame layer: a decorative canvas below the Conversation content, played by clicks on blank home space. */
 import { useCallback, useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
-import type { GlobalStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { HeroFrameOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { GlobalStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { HeroFrameOwnerProps } from '@x1a0f3n9/dsh-client-ui-conversation/client'
 // Type-only: the `useTheme` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-theme/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-theme/client'
 import atlasUrl from '../assets/breach-atlas.webp'
 import { WHALE_ARTWORK } from './artwork.ts'
 import { attachPixelWhale, type PixelWhaleHandle } from './renderer.ts'

@@ -7,11 +7,11 @@
 import { z } from 'zod'
 import type { Context } from '@deepseek-ai/cordis'
 import type { Fragment } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-commands'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
-import type { ImChatKey, ImMessage, ImMessageEvent, ImMessageKey, ImOutcome, ImSessionRecord } from '@deepseek-ai/dsh-im'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-commands'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { defineDomain, domainTable, type Domain } from '@x1a0f3n9/dsh-storage-domain'
+import type { ImChatKey, ImMessage, ImMessageEvent, ImMessageKey, ImOutcome, ImSessionRecord } from '@x1a0f3n9/dsh-im'
 import type { SessionCommandsConfig } from './config.ts'
 import {
   describeAge, fill, stringsOf, type BuiltinCommandName, type SessionCommandStrings,

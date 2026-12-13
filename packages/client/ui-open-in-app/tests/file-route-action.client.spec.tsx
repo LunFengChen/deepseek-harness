@@ -2,7 +2,7 @@
 /** Authorized file routes use the same application menu and outcome reporting as previews. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import { FileRouteAction } from '../src/client/FileRouteAction.tsx'
 import { en } from '../src/client/locales.ts'
 import type { OpenInAppOutcome } from '../src/client/outcome.ts'

@@ -1,7 +1,7 @@
 /**
  * Plugins contribute top-level fields and `x-deepseek-harness-` headers to official
  * DeepSeek requests. The adapter prepares and accepts the body fields together.
- * @module @deepseek-ai/dsh-deepseek-llm-api-extensions
+ * @module @x1a0f3n9/dsh-deepseek-llm-api-extensions
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'

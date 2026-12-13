@@ -1,6 +1,6 @@
 /** Environment removals preserve the shared credential policy across OAR's overlay API. */
 
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
+import { scrubbedParentEnv } from '@x1a0f3n9/dsh-subprocess'
 
 /**
  * Translate the shared scrub into OAR's inherited-environment overlay.

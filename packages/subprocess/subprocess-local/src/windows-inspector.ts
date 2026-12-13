@@ -10,8 +10,8 @@
  */
 
 import { spawnSync } from 'node:child_process'
-import type { SubprocessTerminalSignal } from '@deepseek-ai/dsh-subprocess'
-import { createLazyRequire } from '@deepseek-ai/dsh-lazy-require'
+import type { SubprocessTerminalSignal } from '@x1a0f3n9/dsh-subprocess'
+import { createLazyRequire } from '@x1a0f3n9/dsh-lazy-require'
 import type { ProcessIdentity, ProcessInspector, ProcessSnapshot } from './process-inspector.ts'
 
 type Koffi = typeof import('koffi')['default']

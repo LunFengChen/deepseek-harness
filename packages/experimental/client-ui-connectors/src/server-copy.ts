@@ -1,6 +1,6 @@
 /** The account copy of a custom MCP server, which names the server where a connector names its service. */
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
-import type { McpAccountCopy } from '@deepseek-ai/dsh-mcp-account'
+import type { LocalizedText } from '@x1a0f3n9/dsh-package-manifest'
+import type { McpAccountCopy } from '@x1a0f3n9/dsh-mcp-account'
 
 type Templates = McpAccountCopy<string>
 

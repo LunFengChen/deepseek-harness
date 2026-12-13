@@ -1,5 +1,5 @@
 /**
- * @deepseek-ai/dsh-headless — one-shot direct Agent driver. The bundle patch
+ * @x1a0f3n9/dsh-headless — one-shot direct Agent driver. The bundle patch
  * rides over dsh-base without Host, HTTP, or browser plugins; this runner
  * creates one Agent through the core registry (or adopts the exact Session a
  * `--session-id` names), drives the task to quiescence, streams provider
@@ -7,34 +7,34 @@
  * stdout, and exits. With `--json` it projects the run as newline-delimited
  * events instead of the final text.
  *
- * @module @deepseek-ai/dsh-headless
+ * @module @x1a0f3n9/dsh-headless
  */
 
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, AgentOptions } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { APPROVAL_POLICIES, setApprovalPolicy, type ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { SessionEvent, SessionId, SessionLogOffset, SessionOrigin } from '@deepseek-ai/dsh-session'
-import { SessionQueryError } from '@deepseek-ai/dsh-session-query'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { Agent, AgentOptions } from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-agent-default-model'
+import { installModelSelection } from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-fs'
+import { extractTextContent } from '@x1a0f3n9/dsh-llm/message'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import { APPROVAL_POLICIES, setApprovalPolicy, type ApprovalPolicy } from '@x1a0f3n9/dsh-user-approval'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
+import type { SessionEvent, SessionId, SessionLogOffset, SessionOrigin } from '@x1a0f3n9/dsh-session'
+import { SessionQueryError } from '@x1a0f3n9/dsh-session-query'
 // Empty type imports carry the loader Context merge for the settlement await,
 // the cmdline Context merge for the appExit host value, and the sessionQuery
 // and agentPresets Context merges for exact Session adoption.
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-cmdline'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-subagent'
+import type {} from '@x1a0f3n9/dsh-agent-preset-registry'
+import type {} from '@x1a0f3n9/dsh-cmdline'
+import type {} from '@x1a0f3n9/dsh-session-query'
+import type {} from '@x1a0f3n9/dsh-subagent'
 // Optional service peers stay type-only so profiles can omit their packages.
-import type {} from '@deepseek-ai/dsh-permission-presets'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import type {} from '@x1a0f3n9/dsh-permission-presets'
+import type {} from '@x1a0f3n9/dsh-sandbox-policy'
 import type {} from './startup.ts'
 import { internals } from './runner-internals.ts'
 import { projectJsonRun, boundJsonLine } from './json-stream.ts'
@@ -339,7 +339,7 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
   // This bundle composes no preset roster, so the model-facing rows sit in the
   // host plane and the agent reads them from the global layer. A deployment
   // that DOES configure one has to join it here first
-  // (@deepseek-ai/dsh-agent-preset-registry README, "Composing a child agent").
+  // (@x1a0f3n9/dsh-agent-preset-registry README, "Composing a child agent").
   const setup = (agentCtx: Context, agent: Agent): void => {
     // A resumed Session continues with this run's configured model.
     if (config.sessionId !== undefined) {

@@ -1,7 +1,7 @@
 /** Shared shell settings storage; reads have no side effects and fields fail independently. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { withFileLock, writeFileAtomic } from '@x1a0f3n9/dsh-atomic-write'
 import { z } from 'zod'
 
 /** Current generation written on startup initialization, legacy migration, and explicit UI saves. */

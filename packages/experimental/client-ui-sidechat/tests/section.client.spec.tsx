@@ -2,9 +2,9 @@
 /** Side conversation activity projection and island icon tests. */
 import { describe, expect, it, vi } from 'vitest'
 import { render } from '@testing-library/react'
-import type { SessionListState, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionListState, SessionSummary } from '@x1a0f3n9/dsh-api-session-controller/client'
+import type { SessionStatusSnapshot } from '@x1a0f3n9/dsh-client-ui-session-status/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { sidechatActivities, SidechatActivityIcon, sidechatDotState } from '../src/client/section.tsx'
 
 function side(id: string, updatedAt: number, extra: Partial<SessionSummary> = {}): SessionSummary {

@@ -1,12 +1,12 @@
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { fixtureLive, fixturePrepared } from './fixtures.ts'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createScope, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { Scope, ScopeKey } from '@deepseek-ai/dsh-scope'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createScope, scopeOf } from '@x1a0f3n9/dsh-scope'
+import type { Scope, ScopeKey } from '@x1a0f3n9/dsh-scope'
+import SessionStore from '@x1a0f3n9/dsh-session-store'
+import type { Session, SessionId } from '@x1a0f3n9/dsh-session'
 
 const testId = (value: string): SessionId => brandString<SessionId>(value)
 

@@ -1,15 +1,15 @@
 /** Source-safe lifecycle for the optional read-aloud Remote and browser UI. */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-account/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-read-aloud/remote'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@x1a0f3n9/dsh-api-remotes/client'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-plugin-manager/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-settings-account/client'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type {} from '@x1a0f3n9/dsh-read-aloud/remote'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import { ReadAloudAction, type ReadAloudActionInjected } from './ReadAloudAction.tsx'
 import { ReadAloudNotice, type ReadAloudNoticeInjected } from './ReadAloudNotice.tsx'
 import { ReadAloudSettings, type ReadAloudSettingsInjected } from './ReadAloudSettings.tsx'
@@ -21,7 +21,7 @@ import { observeStatus } from './status.ts'
 export const inject = ['remote', 'slots', 'locale']
 
 /** Package whose bundle details carry the read-aloud section. */
-const BUNDLE = '@deepseek-ai/dsh-read-aloud-bundle'
+const BUNDLE = '@x1a0f3n9/dsh-read-aloud-bundle'
 
 function registerUi(ctx: Context): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }))

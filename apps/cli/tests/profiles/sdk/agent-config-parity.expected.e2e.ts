@@ -26,7 +26,7 @@ function presetRows(rows: readonly Row[]): Map<string, unknown> {
 function sdkRows(rows: readonly Row[]): Map<string, unknown> {
   const all = leaves(rows)
   const prefix = (all.get('system-prompt') as { config?: { personaPrefix?: unknown } } | undefined)?.config?.personaPrefix
-  if (prefix !== undefined) all.set('persona', { name: '@deepseek-ai/dsh-persona', disabled: false, config: { prefix } })
+  if (prefix !== undefined) all.set('persona', { name: '@x1a0f3n9/dsh-persona', disabled: false, config: { prefix } })
   return all
 }
 
@@ -95,7 +95,7 @@ it('detects SDK rows outside the preset: a host row change and an SDK-only row',
   const differences = await fixture(test)
   const changed = await differences([
     { id: 'repeat-tool-reminder', config: { thresholds: [3, 5, 9], exclude: ['todo_write', 'team_task_update', 'update_goal'], restartCountAfter: ['wait_agent', 'job_output', 'ask_user_question'], argumentsPreviewChars: 500 } },
-    { insert: [{ id: 'parity-sdk-only', name: '@deepseek-ai/dsh-tool-present' }] },
+    { insert: [{ id: 'parity-sdk-only', name: '@x1a0f3n9/dsh-tool-present' }] },
   ])
   expect(() => { assertParity(['config'], changed) }).toThrow('config repeat-tool-reminder:/config/thresholds/2 (differs)')
   expect(() => { assertParity(['config'], changed) }).toThrow('config parity-sdk-only (sdk only)')

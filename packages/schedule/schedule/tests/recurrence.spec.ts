@@ -5,7 +5,7 @@ import {
   resolveEveryOccurrence,
 } from '../src/domain.ts'
 import type { ScheduleId } from '../src/types.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const BASE = Date.parse('2000-01-01T00:00:00.000Z')
 

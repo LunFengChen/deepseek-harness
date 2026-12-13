@@ -1,7 +1,7 @@
 /** Keyed Workspace notices and the shared Toast Factory's display data. */
 import type {
   FactoryComponentPropsOf, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime, PropsStore,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { RowToastState, WorkspaceViewStoreHandle } from './slots.ts'
 
 /** Business key of one existing Workspace notice. */
@@ -51,7 +51,7 @@ export interface WorkspaceToastOwnerProps {
   dismissToast: () => void
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotMap {
     /** Workspace notices selected by their existing business discriminator. */
     'workspace.toast': {

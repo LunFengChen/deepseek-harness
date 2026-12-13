@@ -12,7 +12,7 @@
 
 - insert:
     - id: session-persistence-sqlite
-      name: '@deepseek-ai/dsh-session-persistence-sqlite'
+      name: '@x1a0f3n9/dsh-session-persistence-sqlite'
       config:
         root: './.sessions'
 

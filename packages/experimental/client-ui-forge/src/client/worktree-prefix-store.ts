@@ -1,6 +1,6 @@
 /** The browser's choice of whether a new worktree branch name starts with the prefix, kept in browser storage. */
 
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
 import type { WorktreePrefixChoice } from './WorktreeNameDialog.tsx'
 
 /**

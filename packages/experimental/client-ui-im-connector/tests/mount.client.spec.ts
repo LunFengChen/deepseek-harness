@@ -2,16 +2,16 @@
 import assert from 'node:assert/strict'
 import { Context, Service } from '@deepseek-ai/cordis'
 import { expect, it, vi } from 'vitest'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { SlotRegistry } from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import type { BotsPageInjected } from '../src/client/actions.ts'
 import type { BundleSummaryInjected } from '../src/client/BundleSummary.tsx'
 import { IM_BUNDLE, inject, mountImConnector, PANEL_ID } from '../src/client/mount.ts'
 import { fakeRemote } from './fixtures.client.ts'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-client-ui-im-connector', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@x1a0f3n9/dsh-client-ui-im-connector', descriptors: [] }
 
 async function fixture(options: { failChoices?: boolean } = {}) {
   const ctx = new Context(), unmount = vi.fn(async () => {})
@@ -139,7 +139,7 @@ it('rolls back the Remote when the page cannot register', async () => {
 
 it('loads the browser entry through its generated Remote contribution', async () => {
   const b = await fixture()
-  vi.doMock('@deepseek-ai/dsh-client-ui-im-connector/remote', () => ({ default: contribution }))
+  vi.doMock('@x1a0f3n9/dsh-client-ui-im-connector/remote', () => ({ default: contribution }))
   try {
     const browser = await import('../src/client/index.ts')
     expect(browser.inject).toEqual(inject)
@@ -150,6 +150,6 @@ it('loads the browser entry through its generated Remote contribution', async ()
     expect(b.unmount).toHaveBeenCalledOnce()
   } finally {
     await b.ctx.fiber.dispose()
-    vi.doUnmock('@deepseek-ai/dsh-client-ui-im-connector/remote')
+    vi.doUnmock('@x1a0f3n9/dsh-client-ui-im-connector/remote')
   }
 })

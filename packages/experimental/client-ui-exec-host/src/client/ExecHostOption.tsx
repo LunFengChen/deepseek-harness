@@ -6,13 +6,13 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import {
   IconChevronDownOutlineRegular, IconHubOutlineRegular, Menu, Tooltip, type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRenderFactories } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRenderFactories } from '@x1a0f3n9/dsh-client-ui-slots/client'
 // Type-only: the generic dialog Factory's input props and listing contract.
-import type { DirectoryBrowserListing } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { DirectoryBrowserListing } from '@x1a0f3n9/dsh-client-ui-directory-picker-browse/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-conversation/client'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import type { RemoteFailure, RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { ExecHostOptionHost, ExecHostOptionListing, ExecHostOptionRefusedReason, ExecHostOptionState } from '../types.ts'
 import type { ExecHostFace } from './controller.ts'
 import type { ExecHostLocaleKey, NS } from './locales.ts'

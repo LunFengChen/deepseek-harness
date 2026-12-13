@@ -11,7 +11,7 @@ import { statSync } from 'node:fs'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 // Type import carries the clientModules Context merge.
-import type { ClientArtifactBaseline } from '@deepseek-ai/dsh-client-modules'
+import type { ClientArtifactBaseline } from '@x1a0f3n9/dsh-client-modules'
 import { PluginEvents } from './plugin-events.ts'
 
 export type * from './types.ts'

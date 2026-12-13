@@ -1,7 +1,7 @@
 /** The info button of a status row that failed, whose tooltip gives the failure's reason. */
 
 import type { ReactNode } from 'react'
-import { IconInfoOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconInfoOutlineRegular, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import css from './Forge.module.css'
 
 /**

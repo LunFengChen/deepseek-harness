@@ -1,12 +1,12 @@
 /**
  * Direct-child and recursive descendant discovery from parent-owned catalogs.
  * Listing treats the stored catalog, including an empty one, as the parent's complete membership.
- * @module @deepseek-ai/dsh-subagent
+ * @module @x1a0f3n9/dsh-subagent
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { ProjectionSnapshot } from '@x1a0f3n9/dsh-session-projection'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import type { SubagentListEntry } from './control-types.ts'
 import { SubagentError } from './error.ts'
 import { isAgentName, joinAgentPath } from './names.ts'
@@ -46,7 +46,7 @@ export async function listChildren(
   const query = ctx.get('sessionQuery')
   if (query === undefined) {
     throw new SubagentError(
-      'listing subagents requires the sessionQuery service (load @deepseek-ai/dsh-session-query)',
+      'listing subagents requires the sessionQuery service (load @x1a0f3n9/dsh-session-query)',
       'SUBAGENT_CONTROL_QUERY_UNAVAILABLE',
     )
   }
@@ -88,7 +88,7 @@ export async function listDescendants(
   const sessions = ctx.get('sessions')
   if (sessions === undefined) {
     throw new SubagentError(
-      'listing subagents requires the session store (load @deepseek-ai/dsh-session-store)',
+      'listing subagents requires the session store (load @x1a0f3n9/dsh-session-store)',
       'SUBAGENT_CONTROL_SESSION_STORE_UNAVAILABLE',
     )
   }

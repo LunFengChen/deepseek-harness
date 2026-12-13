@@ -7,8 +7,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, beforeEach, expect, it, onTestFinished } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import LocalSubprocessRuntime from '@x1a0f3n9/dsh-subprocess-local'
 import OfficeKit, { type OfficeImagesRequest, type OfficeSourceKey } from '../src/index.ts'
 
 /** Whether the local subprocess provider resolves both Poppler executables on this Host. */

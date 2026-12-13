@@ -8,7 +8,7 @@ import type { DesktopHostChannel, DesktopHostChild } from '../host-process.ts'
 import type { SharedTextureHostLink } from './presenter.ts'
 import type {
   SharedTextureHostMessage, SharedTextureHostRequest, SharedTextureMainReply,
-} from '@deepseek-ai/dsh-desktop-host/types'
+} from '@x1a0f3n9/dsh-desktop-host/types'
 
 const SHARED_TEXTURE_MESSAGE = 'shared-texture' satisfies SharedTextureHostMessage['type']
 

@@ -1,10 +1,10 @@
 /**
  * Service Definition for combined session-history reads, traces, filters, and full-text search.
  *
- * @module @deepseek-ai/dsh-session-query
+ * @module @x1a0f3n9/dsh-session-query
  */
 
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
+import { currentSessionMessageProjections } from '@x1a0f3n9/dsh-session-format-catalog/message-projections'
 import { Context, Service } from '@deepseek-ai/cordis'
 import {
   type Session,
@@ -12,11 +12,11 @@ import {
   snapshotSessionEvent,
   type SessionId,
   type SessionSeq as SessionSeqType,
-} from '@deepseek-ai/dsh-session'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { foldSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { SessionTitleSnapshot } from '@deepseek-ai/dsh-session-title'
+} from '@x1a0f3n9/dsh-session'
+import { validateSessionLog } from '@x1a0f3n9/dsh-session-store'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import { foldSessionTitle } from '@x1a0f3n9/dsh-session-title'
+import type { SessionTitleSnapshot } from '@x1a0f3n9/dsh-session-title'
 import type {
   SessionEventResultFilter,
   SessionEventSearchPage,

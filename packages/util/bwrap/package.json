@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-util-bwrap",
+  "name": "@x1a0f3n9/dsh-util-bwrap",
   "description": "Bubblewrap argument builders and diagnostic constants for confining a command under a file-effect sandbox policy",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -31,10 +31,10 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-sandbox": "workspace:*"
+    "@x1a0f3n9/dsh-sandbox": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-sandbox": "workspace:*"
+    "@x1a0f3n9/dsh-sandbox": "workspace:*"
   }
 }

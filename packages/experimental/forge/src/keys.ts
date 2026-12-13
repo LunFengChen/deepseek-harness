@@ -1,6 +1,6 @@
 /** Canonical identities for change requests. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { ChangeRequestKey, ChangeRequestRef } from './types.ts'
 
 /**

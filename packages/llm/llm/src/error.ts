@@ -1,11 +1,11 @@
 /**
  * LLM failure codes and helpers over the shared Harness error base. The base
- * class lives in `@deepseek-ai/dsh-error` and is re-exported here, so both
+ * class lives in `@x1a0f3n9/dsh-error` and is re-exported here, so both
  * import paths name the same class.
- * @module @deepseek-ai/dsh-llm/error
+ * @module @x1a0f3n9/dsh-llm/error
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 
 export { HarnessError }
 

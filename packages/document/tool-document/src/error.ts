@@ -1,7 +1,7 @@
-/** Typed Office tool failures. @module @deepseek-ai/dsh-tool-document/src/error */
+/** Typed Office tool failures. @module @x1a0f3n9/dsh-tool-document/src/error */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { OfficeKitErrorCode } from '@deepseek-ai/dsh-office-kit'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import type { OfficeKitErrorCode } from '@x1a0f3n9/dsh-office-kit'
 
 /**
  * Every Office tool failure this package classifies itself:

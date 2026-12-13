@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { useShareCreateForm } from '../src/client/ShareCreateForm.tsx'
 import { DOUBLE_RELAY, ownerSharesDouble } from './owner-shares-double.client.ts'
 

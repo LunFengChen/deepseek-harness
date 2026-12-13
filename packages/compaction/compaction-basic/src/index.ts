@@ -1,22 +1,22 @@
 /**
  * Basic replay-aware compaction backend.
  *
- * @module @deepseek-ai/dsh-compaction-basic
+ * @module @x1a0f3n9/dsh-compaction-basic
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { CompactionEngine, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult, CompactionTrigger } from '@deepseek-ai/dsh-compaction'
-import type { EpochHeader, Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@deepseek-ai/dsh-llm'
-import type { LlmCallConfig } from '@deepseek-ai/dsh-llm'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { Agent, ModelSelection, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import { CompactionEngine, ManualCompactionError } from '@x1a0f3n9/dsh-compaction'
+import type { CompactionResult, CompactionTrigger } from '@x1a0f3n9/dsh-compaction'
+import type { EpochHeader, Session, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@x1a0f3n9/dsh-llm'
+import type { LlmCallConfig } from '@x1a0f3n9/dsh-llm'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
+import type { Agent, ModelSelection, PreStepDecision } from '@x1a0f3n9/dsh-agent'
+import type { CommandId } from '@x1a0f3n9/dsh-commands/types'
 // Type-only: makes the optional sibling service available to `ctx.get()`.
-import type {} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+import type {} from '@x1a0f3n9/dsh-compaction-tool-result-pruner'
 import { answeredRouteProjectionDefinition } from './answered-route.ts'
 import type { AnsweredRoute } from './answered-route.ts'
 import {

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-util-text-search",
+  "name": "@x1a0f3n9/dsh-util-text-search",
   "description": "Multilingual fuzzy filtering for in-memory search lists",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -30,7 +30,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
+    "@x1a0f3n9/dsh-package-manifest": "workspace:*",
     "fuzzysort": "4.0.2"
   },
   "peerDependencies": {

@@ -1,7 +1,7 @@
 /** File-local source controls around a read-only, incrementally loaded CodeMirror document. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { IconCheckOutlineRegular, IconCopyOutlineRegular, IconSearchOutlineRegular, Tooltip, languageForPath, writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, IconCopyOutlineRegular, IconSearchOutlineRegular, Tooltip, languageForPath, writeClipboard } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { openSearchPanel } from '@codemirror/search'
 import type { SourceBodyProps } from './SourceBody.tsx'
 import { PreviewEditor, SELECTED_MATCH_LIMIT } from './editor.ts'

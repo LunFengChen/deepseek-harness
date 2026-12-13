@@ -1,7 +1,7 @@
 /** Strict JSON validation for SSH helper requests and remote observations. */
 import { z } from 'zod'
-import { FS_ERROR_CODES } from '@deepseek-ai/dsh-fs'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import { FS_ERROR_CODES } from '@x1a0f3n9/dsh-fs'
+import type { Branded } from '@x1a0f3n9/dsh-brand'
 import { SSH_PROTOCOL_VERSION } from './protocol.ts'
 
 /** Identity of one prepared or running process in its owning SSH helper. */

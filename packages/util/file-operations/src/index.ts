@@ -4,7 +4,7 @@
  * machine where the file lives, because `ctx.execHosts.define()` sends only that text; `FileOperationEnv.limits` and
  * `FileOperationEnv.sandbox` carry such a run's message bound and write sandbox. `fileOperations` builds the
  * `FileSystem` methods on a runner of that function.
- * @module @deepseek-ai/dsh-util-file-operations
+ * @module @x1a0f3n9/dsh-util-file-operations
  */
 
 import type * as nodeFs from 'node:fs/promises'
@@ -13,8 +13,8 @@ import type { BigIntStats } from 'node:fs'
 import {
   FS_ERROR_CODES, FsError, FsTargetKey, FsVersion,
   type FileSystem, type FsDirEntry, type FsEditRequest, type FsErrorCode, type FsInfo, type FsTarget, type FsWriteIntent,
-} from '@deepseek-ai/dsh-fs'
-import { applyHunks, type PatchHunk } from '@deepseek-ai/dsh-fs-patch'
+} from '@x1a0f3n9/dsh-fs'
+import { applyHunks, type PatchHunk } from '@x1a0f3n9/dsh-fs-patch'
 
 /**
  * Native publication steps and test hooks a caller may pass; each omitted hook uses the portable `node:fs/promises`
@@ -235,7 +235,7 @@ export async function fileOperation(
   // denial, not an errno failure, and keeps the guard's message, which names the path, the mode and the roots.
   const sandboxDenied = (error: unknown): Error | undefined =>
     codeOf(error) === 'SANDBOX_DENIED' ? fail('FS_SANDBOX_DENIED', messageOf(error), error) : undefined
-  // The classification of `fsErrorFromErrno` in `@deepseek-ai/dsh-fs` for an errno failure; a defect passes through.
+  // The classification of `fsErrorFromErrno` in `@x1a0f3n9/dsh-fs` for an errno failure; a defect passes through.
   const classify = (verb: string, display: string, error: unknown): unknown => {
     if (coded(error) || typeof codeOf(error) !== 'string') return error
     const failure = `cannot ${verb} "${display}"`

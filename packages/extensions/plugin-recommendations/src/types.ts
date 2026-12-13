@@ -1,6 +1,6 @@
 /** Fields, recorded data and catalog text of `enable_official_plugin` cards. */
-import type { ManagementError } from '@deepseek-ai/dsh-plugin-manager/types'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { ManagementError } from '@x1a0f3n9/dsh-plugin-manager/types'
+import type { LocalizedText } from '@x1a0f3n9/dsh-package-manifest'
 
 /** Card fields the skill asks the model to write in `details`. */
 export interface PluginDetails {
@@ -33,7 +33,7 @@ export interface PluginData {
 /**
  * The card's text, read when it is displayed: catalog text of an eligible plugin or an installed official connector,
  * or `installable` with the text, in every shipped language, that the connector catalog of
- * `@deepseek-ai/dsh-official-bundles` holds for an official connector the profile does not hold, which has no plugin
+ * `@x1a0f3n9/dsh-official-bundles` holds for an official connector the profile does not hold, which has no plugin
  * manager listing or details page yet; any other name gets a refusal.
  */
 export type RecommendationDetails =

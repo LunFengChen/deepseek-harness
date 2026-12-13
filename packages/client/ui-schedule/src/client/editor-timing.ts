@@ -1,6 +1,6 @@
 /** Lossless guided and Custom editor projections for typed Schedule timing. */
-import type { ScheduleCatalogEntry, ScheduleTiming } from '@deepseek-ai/dsh-schedule/client'
-import { Cron, RRule, parseLocalCalendar, resolveLocalInstant } from '@deepseek-ai/dsh-util-time'
+import type { ScheduleCatalogEntry, ScheduleTiming } from '@x1a0f3n9/dsh-schedule/client'
+import { Cron, RRule, parseLocalCalendar, resolveLocalInstant } from '@x1a0f3n9/dsh-util-time'
 import { hostFrequencyKind, ruleFields } from './task-record.ts'
 
 /** Periods represented by guided controls, plus a lossless advanced editor. */

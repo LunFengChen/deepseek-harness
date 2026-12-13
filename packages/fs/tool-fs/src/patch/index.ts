@@ -1,7 +1,7 @@
 /** Internal patch executor; tool registration and persisted result metadata are owned by its caller. */
 import type { Context } from '@deepseek-ai/cordis'
-import { PatchParseError } from '@deepseek-ai/dsh-fs-patch'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import { PatchParseError } from '@x1a0f3n9/dsh-fs-patch'
+import type { ToolExecution } from '@x1a0f3n9/dsh-tools'
 import type { CallFiles } from '../exec-host.ts'
 import type { FsSandboxController } from '../sandbox.ts'
 import { commitPatch } from './execute.ts'

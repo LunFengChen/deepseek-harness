@@ -12,7 +12,7 @@ import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts
 import { connectFreshWorkspace, newEnglishPage, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot, writeComposerDraft } from './support.ts'
 
 const BUNDLE_DIR = fileURLToPath(new URL('../../../packages/experimental/badge-skill-bundle', import.meta.url))
-const BUNDLE = '@deepseek-ai/dsh-experimental-badge-skill-bundle'
+const BUNDLE = '@x1a0f3n9/dsh-experimental-badge-skill-bundle'
 const GLOBAL_SKILL = 'dsh-global-skill'
 
 describe('web e2e: the slash menu follows plugin switches', () => {

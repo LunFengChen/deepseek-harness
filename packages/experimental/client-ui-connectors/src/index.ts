@@ -9,17 +9,17 @@ import { homedir } from 'node:os'
 import { isDeepStrictEqual } from 'node:util'
 import { FiberState, type Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-app-boot'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import { credentialKey, type CredentialKey, type CredentialProvider, type CredentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-launch-environment'
-import type {} from '@deepseek-ai/dsh-mcp-account'
-import type McpServerManager from '@deepseek-ai/dsh-mcp-manager'
-import { Config as ServerRowConfig } from '@deepseek-ai/dsh-mcp-manager/server'
-import type { ChangeResult, PluginEntryId, PluginManager } from '@deepseek-ai/dsh-plugin-manager'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import type {} from '@x1a0f3n9/dsh-app-boot'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type ConfigEditor from '@x1a0f3n9/dsh-config-editor'
+import { credentialKey, type CredentialKey, type CredentialProvider, type CredentialRef } from '@x1a0f3n9/dsh-credentials'
+import type {} from '@x1a0f3n9/dsh-launch-environment'
+import type {} from '@x1a0f3n9/dsh-mcp-account'
+import type McpServerManager from '@x1a0f3n9/dsh-mcp-manager'
+import { Config as ServerRowConfig } from '@x1a0f3n9/dsh-mcp-manager/server'
+import type { ChangeResult, PluginEntryId, PluginManager } from '@x1a0f3n9/dsh-plugin-manager'
+import { Remote, RemoteError, TypertRemoteService } from '@x1a0f3n9/dsh-typert-protocol'
+import { assertNever, type JsonValue } from '@x1a0f3n9/dsh-util-values'
 import { directoriesAmong, readSources, type ImportCandidate } from './import/index.ts'
 import { serverCopy } from './server-copy.ts'
 import { credentialRef, entryFromDraft, entryRefs, holdsExpression, ownedRefs, validateDraft } from './server-form.ts'
@@ -38,7 +38,7 @@ declare module '@deepseek-ai/cordis' {
 }
 
 /** The module name of the MCP manager's server row plugin. */
-const SERVER_ROW = '@deepseek-ai/dsh-mcp-manager/server'
+const SERVER_ROW = '@x1a0f3n9/dsh-mcp-manager/server'
 
 type Row = ReturnType<ConfigEditor['configuration']>[number]
 type RowConfig = Readonly<Record<string, JsonValue>>

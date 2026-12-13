@@ -1,5 +1,5 @@
 /** One twip-to-CSS mapping for the mounted image, pointer input and document overlays. */
-import type { FrameContentView } from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { FrameContentView } from '@x1a0f3n9/dsh-frame-forwarding/client'
 
 /** Measure the document origin, including centering and scroll offsets.
  * @param mount - Stationary image viewport.

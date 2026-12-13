@@ -9,21 +9,21 @@
  * a row); nothing folds otherwise and the open never throws for a row.
  * `getStatesFromCache` decodes the rows the cache accepts for a header without
  * opening the log.
- * @module @deepseek-ai/dsh-session-data-persisted
+ * @module @x1a0f3n9/dsh-session-data-persisted
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { checkSessionLog, interruptedTurnClosers, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import { appendInheritedSeedMarker, SESSION_DATA_CORRUPT, SessionDataService } from '@deepseek-ai/dsh-session-data'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import { checkSessionLog, interruptedTurnClosers, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import type { CheckSessionLogResult, SessionHeader, SessionId } from '@x1a0f3n9/dsh-session'
+import { appendInheritedSeedMarker, SESSION_DATA_CORRUPT, SessionDataService } from '@x1a0f3n9/dsh-session-data'
 import type {
   ReadonlySessionData, SessionData, SessionDataCreateOptions, SessionDataReadOptions, SessionDataWriteOptions,
   SessionStateKeySelection, SessionStateSnapshot,
-} from '@deepseek-ai/dsh-session-data'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionAccess, SessionHandle, SessionHandleReadResult } from '@deepseek-ai/dsh-session-persistence'
-import type { CachedSnapshotOptions } from '@deepseek-ai/dsh-session-projection-cache'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
+} from '@x1a0f3n9/dsh-session-data'
+import { SessionPersistenceNotFoundError } from '@x1a0f3n9/dsh-session-persistence'
+import type { SessionAccess, SessionHandle, SessionHandleReadResult } from '@x1a0f3n9/dsh-session-persistence'
+import type { CachedSnapshotOptions } from '@x1a0f3n9/dsh-session-projection-cache'
+import { validateSessionLog } from '@x1a0f3n9/dsh-session-store'
 import { ReadonlyPersistedSessionData, PersistedSessionData } from './data.ts'
 
 /**

@@ -1,6 +1,6 @@
 /** The shared bot state: one Host stream while watched, its failures and retries, mutations, checks and provisioning. */
 import { expect, it } from 'vitest'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import { RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
 import { ImBotsModel } from '../src/client/model.ts'
 import type { ImBotView, ImProvisionFrame } from '../src/types.ts'
 import { bot, fakeHost, fakeRemote, snapshot, streamOf } from './fixtures.client.ts'

@@ -6,15 +6,15 @@
  * entry, installation-carried bundles, and unaddressable rows stay protected by their own rules.
  */
 export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
-  '@deepseek-ai/cordis-plugin-include', '@deepseek-ai/dsh-api-gateway',
-  '@deepseek-ai/dsh-host-webserver', '@deepseek-ai/dsh-client-modules',
-  '@deepseek-ai/dsh-client-ui-plugin-manager',
-  '@deepseek-ai/dsh-host-plugin-inventory', '@deepseek-ai/dsh-typert-registry',
-  '@deepseek-ai/dsh-api-remotes', '@deepseek-ai/dsh-api-remote-access',
-  '@deepseek-ai/cordis-plugin-timer', '@deepseek-ai/dsh-client-connection',
-  '@deepseek-ai/dsh-host-frontend-static', '@deepseek-ai/dsh-tools',
-  '@deepseek-ai/dsh-hmr',
+  '@x1a0f3n9/dsh-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
+  '@deepseek-ai/cordis-plugin-include', '@x1a0f3n9/dsh-api-gateway',
+  '@x1a0f3n9/dsh-host-webserver', '@x1a0f3n9/dsh-client-modules',
+  '@x1a0f3n9/dsh-client-ui-plugin-manager',
+  '@x1a0f3n9/dsh-host-plugin-inventory', '@x1a0f3n9/dsh-typert-registry',
+  '@x1a0f3n9/dsh-api-remotes', '@x1a0f3n9/dsh-api-remote-access',
+  '@deepseek-ai/cordis-plugin-timer', '@x1a0f3n9/dsh-client-connection',
+  '@x1a0f3n9/dsh-host-frontend-static', '@x1a0f3n9/dsh-tools',
+  '@x1a0f3n9/dsh-hmr',
 ])
 
 /**
@@ -24,22 +24,22 @@ export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
  * configuration still enables them.
  */
 export const HIDDEN_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-web-app',
-  '@deepseek-ai/dsh-desktop-host',
-  '@deepseek-ai/dsh-headless',
-  '@deepseek-ai/dsh-sdk-app',
-  '@deepseek-ai/dsh-sdk-preset',
-  '@deepseek-ai/dsh-acp-app',
-  '@deepseek-ai/dsh-sdk-minimal',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-cua-mcp',
-  '@deepseek-ai/dsh-client-ui-exec-host',
+  '@x1a0f3n9/dsh-base',
+  '@x1a0f3n9/dsh-web-app',
+  '@x1a0f3n9/dsh-desktop-host',
+  '@x1a0f3n9/dsh-headless',
+  '@x1a0f3n9/dsh-sdk-app',
+  '@x1a0f3n9/dsh-sdk-preset',
+  '@x1a0f3n9/dsh-acp-app',
+  '@x1a0f3n9/dsh-sdk-minimal',
+  '@x1a0f3n9/dsh-experimental-tool-worktree',
+  '@x1a0f3n9/dsh-cua-mcp',
+  '@x1a0f3n9/dsh-client-ui-exec-host',
 ])
 
 /** Bundles whose plugin manager cards and details require the Desktop renderer. */
 export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@x1a0f3n9/dsh-office-frame-forwarding-bundle',
 ])
 
 /**
@@ -47,10 +47,10 @@ export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
  * this list, decides whether a bundle appears on the main list.
  */
 export const EXTENSION_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-cua-bundle',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
+  '@x1a0f3n9/dsh-cua-bundle',
+  '@x1a0f3n9/dsh-experimental-voice-input-bundle',
+  '@x1a0f3n9/dsh-read-aloud-bundle',
+  '@x1a0f3n9/dsh-experimental-plugin-market-bundle',
 ]
 
 /**
@@ -58,42 +58,42 @@ export const EXTENSION_BUNDLES: readonly string[] = [
  * which includes every eligible bundle, ranks them last in this order.
  */
 export const MORE_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-ralph-bundle',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-subagent-codex',
-  '@deepseek-ai/dsh-subagent-claude-code',
+  '@x1a0f3n9/dsh-experimental-inspector-profile',
+  '@x1a0f3n9/dsh-experimental-auto-review',
+  '@x1a0f3n9/dsh-timeline',
+  '@x1a0f3n9/dsh-experimental-terminal-bundle',
+  '@x1a0f3n9/dsh-experimental-cot-translation-bundle',
+  '@x1a0f3n9/dsh-experimental-session-search',
+  '@x1a0f3n9/dsh-experimental-session-titles-bundle',
+  '@x1a0f3n9/dsh-experimental-badge-skill-bundle',
+  '@x1a0f3n9/dsh-experimental-ralph-bundle',
+  '@x1a0f3n9/dsh-office-frame-forwarding-bundle',
+  '@x1a0f3n9/dsh-session-auto-resume',
+  '@x1a0f3n9/dsh-subagent-codex',
+  '@x1a0f3n9/dsh-subagent-claude-code',
 ]
 
 /** Official bundles the plugin manager marks with the Experimental badge. */
 export const EXPERIMENTAL_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-cua-bundle',
-  '@deepseek-ai/dsh-cua-mcp',
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-read-aloud-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-experimental-forge-bundle',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-ralph-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-liveshare',
-  '@deepseek-ai/dsh-session-auto-resume',
-  '@deepseek-ai/dsh-client-ui-connectors',
-  '@deepseek-ai/dsh-client-ui-exec-host',
-  '@deepseek-ai/dsh-office-frame-forwarding-bundle',
+  '@x1a0f3n9/dsh-cua-bundle',
+  '@x1a0f3n9/dsh-cua-mcp',
+  '@x1a0f3n9/dsh-timeline',
+  '@x1a0f3n9/dsh-experimental-terminal-bundle',
+  '@x1a0f3n9/dsh-experimental-voice-input-bundle',
+  '@x1a0f3n9/dsh-read-aloud-bundle',
+  '@x1a0f3n9/dsh-experimental-auto-review',
+  '@x1a0f3n9/dsh-experimental-inspector-profile',
+  '@x1a0f3n9/dsh-experimental-forge-bundle',
+  '@x1a0f3n9/dsh-experimental-tool-worktree',
+  '@x1a0f3n9/dsh-experimental-cot-translation-bundle',
+  '@x1a0f3n9/dsh-experimental-session-search',
+  '@x1a0f3n9/dsh-experimental-session-titles-bundle',
+  '@x1a0f3n9/dsh-experimental-badge-skill-bundle',
+  '@x1a0f3n9/dsh-experimental-ralph-bundle',
+  '@x1a0f3n9/dsh-experimental-plugin-market-bundle',
+  '@x1a0f3n9/dsh-experimental-liveshare',
+  '@x1a0f3n9/dsh-session-auto-resume',
+  '@x1a0f3n9/dsh-client-ui-connectors',
+  '@x1a0f3n9/dsh-client-ui-exec-host',
+  '@x1a0f3n9/dsh-office-frame-forwarding-bundle',
 ])

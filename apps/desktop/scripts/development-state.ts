@@ -1,7 +1,7 @@
 /** Harness home and persistent Electron browser data for unpackaged Desktop launches. */
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, renameSync, rmdirSync, rmSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
-import { defaultDshHome, DSH_HOME_ENV, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import { defaultDshHome, DSH_HOME_ENV, resolveDshHome } from '@x1a0f3n9/dsh-home-paths'
 
 /** Development state locations selected for one launch. */
 export interface DevelopmentState {

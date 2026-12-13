@@ -11,7 +11,7 @@
  * hosts: that execution host is then the agent's only machine, and its home
  * roots replace every root of the local host.
  *
- * @module @deepseek-ai/dsh-skill-filesystem
+ * @module @x1a0f3n9/dsh-skill-filesystem
  */
 
 import * as nodeFs from 'node:fs/promises'
@@ -20,17 +20,17 @@ import { unwatchFile, watchFile, type Stats } from 'node:fs'
 import * as nodePath from 'node:path'
 import { dirname, isAbsolute, join, posix, relative, resolve, sep, win32 } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { ExecHostFiles } from '@deepseek-ai/dsh-fs-exec-host'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
-import { fileOperation, fileOperationError, fileOperations } from '@deepseek-ai/dsh-util-file-operations'
+import type { ExecHostRegistry, ExecHostRunner } from '@x1a0f3n9/dsh-exec-host'
+import { ExecHostFiles } from '@x1a0f3n9/dsh-fs-exec-host'
+import type {} from '@x1a0f3n9/dsh-tool-exec-host'
+import { fileOperation, fileOperationError, fileOperations } from '@x1a0f3n9/dsh-util-file-operations'
 import chokidar from 'chokidar'
 import z from '@deepseek-ai/schemastery'
 import type Schema from '@deepseek-ai/schemastery'
 import { parse as parseYaml } from 'yaml'
-import type { FileSystem, FsTarget } from '@deepseek-ai/dsh-fs'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, DSH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import type { FileSystem, FsTarget } from '@x1a0f3n9/dsh-fs'
+import { errorMessage } from '@x1a0f3n9/dsh-error'
+import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, DSH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@x1a0f3n9/dsh-home-paths'
 import {
   BUNDLED_SKILL_RANK,
   isSkillName,
@@ -43,7 +43,7 @@ import {
   type SkillProviderControl,
   type SkillProviderObservation,
   type SkillResourceBase,
-} from '@deepseek-ai/dsh-skill'
+} from '@x1a0f3n9/dsh-skill'
 import {
   scanSkillRoots,
   skillDiscoveryResultSchema,

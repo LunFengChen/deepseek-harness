@@ -1,4 +1,4 @@
-import { fileExtension, FileTypeIcon, fileSizeText, IconCloseFillRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { fileExtension, FileTypeIcon, fileSizeText, IconCloseFillRegular } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import css from './FileCard.module.css'
 
 /** Localized strings consumed by one pending-file card. */

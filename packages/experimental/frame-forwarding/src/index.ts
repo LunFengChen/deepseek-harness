@@ -6,8 +6,8 @@
  */
 import { totalmem } from 'node:os'
 import { type Context } from '@deepseek-ai/cordis'
-import type { SharedTextureClaim } from '@deepseek-ai/dsh-shared-texture'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { SharedTextureClaim } from '@x1a0f3n9/dsh-shared-texture'
+import { Remote, TypertRemoteService } from '@x1a0f3n9/dsh-typert-protocol'
 import { Config, windowBudget } from './config.ts'
 import { loadFrameForwardingBindings } from './host/native.ts'
 import { FrameForwarder } from './host/forwarder.ts'

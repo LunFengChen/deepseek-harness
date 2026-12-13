@@ -10,7 +10,7 @@ import { profileEnvironment } from './profile-environment.ts'
 
 const repo = fileURLToPath(new URL('../../../../../../', import.meta.url))
 /** Plugin name of an agent preset declaration row. */
-export const PRESET = '@deepseek-ai/dsh-agent-preset'
+export const PRESET = '@x1a0f3n9/dsh-agent-preset'
 const GROUP = 'cordis:group'
 
 /** One plugin row of a composition dump. */

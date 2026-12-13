@@ -67,11 +67,11 @@ describe('shareableViewerCatalog', () => {
 
   it('reads the plugin package locale titles', () => {
     const groups = shareableViewerCatalog(registryOf(
-      '@deepseek-ai/dsh-experimental-client-ui-forge', 'forgePanel/follow',
+      '@x1a0f3n9/dsh-experimental-client-ui-forge', 'forgePanel/follow',
     ), byNamespace, readPluginMetadata)
     expect(groups[0]).toMatchObject({
       plugin: 'forgePanel',
-      package: '@deepseek-ai/dsh-experimental-client-ui-forge',
+      package: '@x1a0f3n9/dsh-experimental-client-ui-forge',
       titles: { zh: '变更请求面板', en: 'Change request panel' },
     })
   })
@@ -129,10 +129,10 @@ describe('shareableViewerCatalog', () => {
   })
 
   it('keeps the package name when the installed package ships no titles', () => {
-    expect(shareableViewerCatalog(registryOf('@deepseek-ai/dsh-brand', 'brand/key'), byNamespace, readPluginMetadata).at(0))
+    expect(shareableViewerCatalog(registryOf('@x1a0f3n9/dsh-brand', 'brand/key'), byNamespace, readPluginMetadata).at(0))
       .toEqual({
         plugin: 'brand',
-        package: '@deepseek-ai/dsh-brand',
+        package: '@x1a0f3n9/dsh-brand',
         endpoints: ['brand/key'],
       })
   })
@@ -162,7 +162,7 @@ describe('shareableViewerCatalog', () => {
 
   it('omits components mounted by a core profile bundle without reading their metadata', () => {
     const read: string[] = []
-    expect(shareableViewerCatalog(registry('webRuntime/info'), () => ({ bundle: '@deepseek-ai/dsh-web-app', core: true }),
+    expect(shareableViewerCatalog(registry('webRuntime/info'), () => ({ bundle: '@x1a0f3n9/dsh-web-app', core: true }),
       (name) => { read.push(name); return { package: name } })).toEqual([])
     expect(read).toEqual([])
   })
@@ -212,7 +212,7 @@ describe('shareableEndpointOffer', () => {
     }
     const groupingOf: PluginGroupingReader = name => name === '@fixture/bundle'
       ? { bundle: '@fixture/bundle' }
-      : name === '@fixture/core' ? { bundle: '@deepseek-ai/dsh-web-app', core: true } : {}
+      : name === '@fixture/core' ? { bundle: '@x1a0f3n9/dsh-web-app', core: true } : {}
     const offer = shareableEndpointOffer(local, groupingOf)
     expect(offer).toEqual([
       { plugin: '@fixture/bundle', endpoints: ['forgePanel/follow', 'worktree/create'] },
@@ -290,7 +290,7 @@ describe('packageRoot', () => {
   })
 
   it('uses the resolver search paths when none are supplied', () => {
-    expect(packageRoot('@deepseek-ai/dsh-experimental-client-ui-forge'))
+    expect(packageRoot('@x1a0f3n9/dsh-experimental-client-ui-forge'))
       .toMatch(/dsh-experimental-client-ui-forge$/u)
     expect(packageRoot('fs')).toBeUndefined()
   })

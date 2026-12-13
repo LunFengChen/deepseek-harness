@@ -4,7 +4,7 @@ import {
   useCallback, useEffect, useLayoutEffect, useRef, useState,
   type ReactElement, type UIEvent,
 } from 'react'
-import { IconChevronDownOutlineRegular, SegmentedControl, Switch } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, SegmentedControl, Switch } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { LoadOlderResult } from './stats-contract.ts'
 import { aggregateTotals, turnContext, type ContextMode } from './stats-aggregate.ts'
 import { isNumber } from './stats-usage.ts'

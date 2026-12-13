@@ -1,5 +1,5 @@
 /** Device-wide logout requests and the credential issuers that execute them. */
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import type { DeviceId } from './types.ts'
 
 /** Whether this issuer supports revoking a device’s credentials regardless of connection state. */

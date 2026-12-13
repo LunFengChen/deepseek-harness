@@ -1,7 +1,7 @@
 /** What the plugin remembers about the composer preset notice: its dismissal and the Sessions it stepped aside in. */
 
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 
 /**
  * Create the record of the composer preset notice's dismissal.

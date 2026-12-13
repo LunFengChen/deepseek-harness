@@ -3,18 +3,18 @@
  * Each step that admits user input adds one durable, source-attributed line
  * with the date, weekday, platform, and language.
  *
- * @module @deepseek-ai/dsh-latest-reminder
+ * @module @x1a0f3n9/dsh-latest-reminder
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, UserMessage } from '@deepseek-ai/dsh-llm'
+import type { PreStepDecision } from '@x1a0f3n9/dsh-agent'
+import { createUserMessage, HarnessError } from '@x1a0f3n9/dsh-llm'
+import type { ContextFormed, UserMessage } from '@x1a0f3n9/dsh-llm'
 import { REMINDER_LANGUAGES, reminderLanguage, renderReminder } from './reminder.ts'
 import type { ReminderLanguage } from './reminder.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     /**
      * One reminder line appended behind the user input it describes.

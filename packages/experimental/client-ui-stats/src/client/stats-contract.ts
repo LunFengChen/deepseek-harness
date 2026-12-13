@@ -1,9 +1,9 @@
 /** Published performance model: per-step metrics, per-turn aggregates, and marker contributions. */
 
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
 import type {
   ConversationLocation, ConversationViewNode,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@x1a0f3n9/dsh-client-ui-conversation/client'
 
 /** Outcome of one older-history request. */
 /**
@@ -312,7 +312,7 @@ export interface StatsSnapshot {
   readonly stepCount: number
 }
 
-declare module '@deepseek-ai/dsh-client-ui-conversation/client' {
+declare module '@x1a0f3n9/dsh-client-ui-conversation/client' {
   interface ConversationViewSnapshotMap {
     /** Turn and step metrics this target assembles. */
     stats: StatsSnapshot

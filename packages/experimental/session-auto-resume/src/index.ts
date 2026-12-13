@@ -11,21 +11,21 @@
  * only when a host-only Session projection reports its latest Turn
  * interrupted. Browsers follow progress and submit decisions through the
  * `sessionAutoResume` Remote namespace.
- * @module @deepseek-ai/dsh-session-auto-resume
+ * @module @x1a0f3n9/dsh-session-auto-resume
  */
 
 import { Service, type Context } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Domain } from '@deepseek-ai/dsh-storage-domain'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { Domain } from '@x1a0f3n9/dsh-storage-domain'
+import { Remote, TypertRemoteService } from '@x1a0f3n9/dsh-typert-protocol'
+import type {} from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-api-session-controller'
+import type { Session, SessionEvent, SessionId } from '@x1a0f3n9/dsh-session'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import type {} from '@x1a0f3n9/dsh-session-title'
+import type {} from '@x1a0f3n9/dsh-typert-registry'
 import {
   autoResumeDomain, CONTINUATION_TEXT, turnProjection, UNFLUSHED_CODE, wasInterrupted,
   type RunningMarker, type RunReport, type TurnState,
@@ -48,7 +48,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     /** The continuation request sent to a Session this plugin resumed after a Host restart. */
     'session-auto-resume': { readonly kind: 'session-auto-resume' }

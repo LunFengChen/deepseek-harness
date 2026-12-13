@@ -1,8 +1,8 @@
 - insert:
     - id: subagent-codex
-      name: '@deepseek-ai/dsh-subagent-codex'
+      name: '@x1a0f3n9/dsh-subagent-codex'
     - id: tool-subagent-codex
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@x1a0f3n9/dsh-tool-subagent'
       config:
         provider: codex
         toolName: subagent_codex

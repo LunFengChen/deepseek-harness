@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 let bubbleSize: ResizeObserverSize
 let automaticResize: boolean

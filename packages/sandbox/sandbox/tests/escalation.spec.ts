@@ -16,8 +16,8 @@ import {
   sandboxDenialMarker,
   sandboxPermissionsDescription,
   validateEscalationArgs,
-} from '@deepseek-ai/dsh-sandbox'
-import type { EscalationApprover, EscalationOutcome, SandboxEscalationErrorCode } from '@deepseek-ai/dsh-sandbox'
+} from '@x1a0f3n9/dsh-sandbox'
+import type { EscalationApprover, EscalationOutcome, SandboxEscalationErrorCode } from '@x1a0f3n9/dsh-sandbox'
 import { escalationDisplayReason } from '../src/locales.ts'
 
 /** Every locale the approval prompt ships a translation for. */

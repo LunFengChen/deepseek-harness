@@ -1,5 +1,5 @@
 /** Capture delivery action ownership without duplicating the opening-control implementation. */
-import type { PropsRenderSlots, SlotMap } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsRenderSlots, SlotMap } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type {} from '../src/client/index.ts'
 
 /** Slot renderer exposing the owning route and gesture for component tests. */

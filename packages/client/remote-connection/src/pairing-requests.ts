@@ -1,7 +1,7 @@
 /** Bounded, process-local requests and repeatable delivery of an approved browser Cookie. */
 
 import { randomBytes, timingSafeEqual } from 'node:crypto'
-import type DeviceHub from '@deepseek-ai/dsh-device-hub'
+import type DeviceHub from '@x1a0f3n9/dsh-device-hub'
 import type { RemoteBrowserIdentity } from './remote-auth.ts'
 import type { PairingCredential, PairingDecision, PairingDecisionResult, PairingRequestId, PairingTicket, PendingPairingRequest } from './pairing-types.ts'
 

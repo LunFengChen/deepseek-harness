@@ -42,8 +42,8 @@ import {
   h, isElement, PartialSendError, PlatformError, StreamAbortError, StreamLimitError, StrictRenderError, type Bot,
   type Fragment, type MessageHandle, type MessageStream, type SendResult, type StreamOptions, type Target,
 } from '@deepseek-ai/cordis-plugin-im-core'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { defineDomain, domainTable, type Domain } from '@x1a0f3n9/dsh-storage-domain'
 import {
   ImChatKey, ImMessageKey, splitKey, type ImConfig, type ImMessage, type ImOutgoing, type ImSendOptions,
   type ImSendResult, type ImSessionRecord, type ImSessions, type ImSourceConfig,

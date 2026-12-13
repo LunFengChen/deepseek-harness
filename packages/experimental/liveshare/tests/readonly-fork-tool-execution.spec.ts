@@ -9,7 +9,7 @@
  * itself, and a released limit must all be refused before anything runs.
  */
 
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
 import {
   existsSync,
   mkdirSync,
@@ -22,26 +22,26 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineTool, type ParameterSchemaSpec } from '@deepseek-ai/dsh-tools'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as FsObservationPolicy from '@deepseek-ai/dsh-fs-observation-policy'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import { createScope, type Scope } from '@x1a0f3n9/dsh-scope'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@x1a0f3n9/dsh-session'
+import type { FsTarget } from '@x1a0f3n9/dsh-fs'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { ToolCallId } from '@x1a0f3n9/dsh-llm'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import ToolRuntime, { defineTool, type ParameterSchemaSpec } from '@x1a0f3n9/dsh-tools'
+import LocalFileSystem from '@x1a0f3n9/dsh-fs-local'
+import * as ToolFs from '@x1a0f3n9/dsh-tool-fs'
+import * as FsObservationPolicy from '@x1a0f3n9/dsh-fs-observation-policy'
 import { installForkEnforcement, installSourceSessionAccess } from '../src/host/fork-enforcement.ts'
 import { ForkRegistry } from '../src/host/fork-registry.ts'
 import { forkToolGuard, installChildEnforcement, type ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { READ_ONLY_FORK_CEILING } from '../src/host/fork-policy.ts'
 import { describeSharedTool } from '../src/host/shared-tools.ts'
 import { executeOneTool } from './tool-call.ts'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
 
 const childSessionId = 'child-1'
 const viewer = { providerId: 'feishu', tenantId: 'tenant-a', subjectId: 'ou_viewer' }

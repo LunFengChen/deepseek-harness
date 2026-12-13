@@ -3,9 +3,9 @@
  * report the work of a Session, holding registered activities and per-Session
  * observed item lists for the Session panel and derived Session island.
  */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { ContextMenuTarget } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { ContextMenuTarget } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { SessionPanelActivityItemsBySession } from './slots.ts'
 
 /** Where one activity item is in its life. */

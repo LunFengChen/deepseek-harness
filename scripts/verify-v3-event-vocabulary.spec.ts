@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { RELEASED_V3_EVENT_TYPES } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { RELEASED_V3_EVENT_TYPES } from '@x1a0f3n9/dsh-session-format-v3-to-v4'
 import { verifyV3EventVocabulary } from './verify-v3-event-vocabulary.ts'
 
 const roots: string[] = []

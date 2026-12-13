@@ -1,6 +1,6 @@
 /** Credential-scoped listing cache: first-use waits, background refresh, retention, and disposal. */
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { timeoutOf } from '@deepseek-ai/dsh-timeout'
+import { timeoutOf } from '@x1a0f3n9/dsh-timeout'
 import { ModelListingCache } from '../src/listing-cache.ts'
 import type { ListingCacheDependencies, ListingCredential, ListingCredentialInput } from '../src/listing-cache.ts'
 import type { ListingSettings } from '../src/listing-config.ts'

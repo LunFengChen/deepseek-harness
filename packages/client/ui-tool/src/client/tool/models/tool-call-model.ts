@@ -5,13 +5,13 @@
  * output, and errors use the settled result. A supported terminal
  * call gets its expanded body from `terminalCardModel` instead.
  */
-import type { ToolArgs, ToolCallBlock, ToolResultNode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { LocaleKeysOf, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { parsePatch, PatchParseError, type PatchOperation } from '@deepseek-ai/dsh-fs-patch'
-import { abbreviateHomePath, isAbsoluteWorkspacePath, relativizeToCwd } from '@deepseek-ai/dsh-util-workspace-path'
+import type { ToolArgs, ToolCallBlock, ToolResultNode } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import type { LocaleKeysOf, TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { parsePatch, PatchParseError, type PatchOperation } from '@x1a0f3n9/dsh-fs-patch'
+import { abbreviateHomePath, isAbsoluteWorkspacePath, relativizeToCwd } from '@x1a0f3n9/dsh-util-workspace-path'
 import { recordedAbsolutePath } from './recorded-path.ts'
 
-export type { ToolCallBlock } from '@deepseek-ai/dsh-client-ui-chat/client'
+export type { ToolCallBlock } from '@x1a0f3n9/dsh-client-ui-chat/client'
 
 /** Tool-call row variants selected by the generic atomic renderer. */
 export type ToolRowVariant = 'search' | 'read' | 'bash' | 'write' | 'edit' | 'code' | 'others'

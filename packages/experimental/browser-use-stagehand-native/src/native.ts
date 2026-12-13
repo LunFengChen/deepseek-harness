@@ -2,7 +2,7 @@
 
 import { StagehandClientCreateConfigSchema } from '@browserbasehq/stagehand'
 import type { ModelConfig, Page, StagehandBrowser } from '@browserbasehq/stagehand'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { z } from 'zod'
 import { StagehandError } from './error.ts'
 

@@ -1,8 +1,8 @@
 /** Display labels and toast sentences for global plugin management. */
 
-import { EXPERIMENTAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import type { ManagementError, Registry, RestartReason } from '@deepseek-ai/dsh-api-remotes/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { EXPERIMENTAL_BUNDLES } from '@x1a0f3n9/dsh-official-bundles'
+import type { ManagementError, Registry, RestartReason } from '@x1a0f3n9/dsh-api-remotes/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { PluginManagerLocaleKey } from './locales.ts'
 import type { FailedAction, ManagerNotice, PackageRow, PackageView, PluginManagerFace } from './manager-store.ts'
 

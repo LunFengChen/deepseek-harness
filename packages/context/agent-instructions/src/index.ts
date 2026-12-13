@@ -12,19 +12,19 @@
  * execution host is the agent's only machine, and the user-global files in its home directory
  * follow this machine's in the same snapshot run.
  *
- * @module @deepseek-ai/dsh-agent-instructions
+ * @module @x1a0f3n9/dsh-agent-instructions
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@x1a0f3n9/dsh-working-directory'
 import type { Context } from '@deepseek-ai/cordis'
 import * as nodePath from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
+import type { Agent, PreStepDecision } from '@x1a0f3n9/dsh-agent'
+import type { ExecHostRegistry, ExecHostRunner } from '@x1a0f3n9/dsh-exec-host'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { Session, UserMessage } from '@x1a0f3n9/dsh-session'
+import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@x1a0f3n9/dsh-tools'
+import type {} from '@x1a0f3n9/dsh-tool-exec-host'
 import { Config, resolveConfig, workspaceBaselineIdentity, type ResolvedConfig } from './config.ts'
 import { executionHostHomeFiles, loadBaselineInstructionSet, type ExecutionHostFiles } from './files.ts'
 import { trimmedInstructionDigest } from './digest.ts'

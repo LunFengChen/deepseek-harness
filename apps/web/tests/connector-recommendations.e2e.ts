@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import type {} from '@deepseek-ai/dsh-plugin-manager'
+import type {} from '@x1a0f3n9/dsh-plugin-manager'
 import {
   assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, watchConsole,
   type WebScaffold,
@@ -18,8 +18,8 @@ import { connectFreshWorkspace, newEnglishPage } from './support.ts'
 
 const directory = fileURLToPath(new URL('../../../snapshots/web/connector-recommendations', import.meta.url))
 const fixture = join(directory, 'session.v4.jsonl')
-const FEISHU = '@deepseek-ai/dsh-feishu'
-const CONNECTORS_TAB = '@deepseek-ai/dsh-client-ui-connectors'
+const FEISHU = '@x1a0f3n9/dsh-feishu'
+const CONNECTORS_TAB = '@x1a0f3n9/dsh-client-ui-connectors'
 /** The dependency whose install script pnpm leaves unrun until the profile allows it. */
 const BLOCKED = '@larksuite/cli@1.0.97'
 

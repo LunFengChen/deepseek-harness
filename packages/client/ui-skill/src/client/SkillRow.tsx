@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react'
 import {
   DisclosureRow, IconSkillOutlineRegular, InspectButton, TextShimmer,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { StartedToolCallViewProps, ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { StartedToolCallViewProps, ToolCallViewProps } from '@x1a0f3n9/dsh-client-ui-tool/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import css from './SkillRow.module.css'
 
 /** Skill row lifecycle derived solely from the durable call slice. */

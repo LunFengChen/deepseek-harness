@@ -2,13 +2,13 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
-import type { TeamTaskId, TeamTaskView } from '@deepseek-ai/dsh-agent-team'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type { InferValue, ValueSchemaSpec } from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import { SubagentError } from '@x1a0f3n9/dsh-subagent'
+import type { TeamTaskId, TeamTaskView } from '@x1a0f3n9/dsh-agent-team'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@x1a0f3n9/dsh-tools'
+import { AgentToolRegistry } from '@x1a0f3n9/dsh-tools/pipeline'
+import type { InferValue, ValueSchemaSpec } from '@x1a0f3n9/dsh-tools'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 /** Cordis plugin name. */
 export const name = 'tool-agent-team'

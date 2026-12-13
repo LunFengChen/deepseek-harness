@@ -1,7 +1,7 @@
 /** Activity shared by a program call's sub-calls. */
 import { describe, expect, it } from 'vitest'
-import type { ToolCallBlock } from '@deepseek-ai/dsh-client-ui-chat/client'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import type { ToolCallBlock } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import { PartialArguments } from '@x1a0f3n9/dsh-util-values'
 import { sharedSubCallActivity } from '../src/client/tool/models/sub-call-activity.ts'
 
 const started = (name: string): ToolCallBlock => ({

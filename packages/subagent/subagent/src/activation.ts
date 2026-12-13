@@ -1,11 +1,11 @@
 /** Execution-period records, capacity slots, child serialization, and local result capture.
- * @module @deepseek-ai/dsh-subagent/activation
+ * @module @x1a0f3n9/dsh-subagent/activation
  */
 
-import type { Agent, AgentHandle, ConsumedWorkFoldState } from '@deepseek-ai/dsh-agent'
-import { foldConsumedWorkForEvent } from '@deepseek-ai/dsh-agent'
-import type { SessionEvent, SessionId, SessionLogOffset, TurnEndReason } from '@deepseek-ai/dsh-session'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Agent, AgentHandle, ConsumedWorkFoldState } from '@x1a0f3n9/dsh-agent'
+import { foldConsumedWorkForEvent } from '@x1a0f3n9/dsh-agent'
+import type { SessionEvent, SessionId, SessionLogOffset, TurnEndReason } from '@x1a0f3n9/dsh-session'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type { AssistantOutputFold } from './assistant-output.ts'
 import { epochStopReason } from './lifecycle.ts'
 import { SubagentError } from './error.ts'

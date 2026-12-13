@@ -12,7 +12,7 @@ import {
   sendFrame,
   unsupportedFrameRefusal,
   viewerRequestFields,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 
 /** One registration token; the parsers accept only this UUID-v4 shape. */
 const REGISTRATION = '11111111-1111-4111-8111-111111111111'

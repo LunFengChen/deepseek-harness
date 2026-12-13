@@ -3,15 +3,15 @@ import { Context } from '@deepseek-ai/cordis'
 import {
   createClientModuleSystem, parseBootManifest,
   type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget, type WebBootEntry, type WebBootGraph,
-} from '@deepseek-ai/dsh-client-modules/client'
+} from '@x1a0f3n9/dsh-client-modules/client'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { assertEntriesActive, bootClient, type EntryStateLabel } from '../src/boot-client.ts'
 import { FIBER_STATE } from '../src/loader-status.ts'
 
-const BOOTSTRAP_ID = '@deepseek-ai/dsh-client-modules'
-const REQUIRED_ID = '@deepseek-ai/dsh-client-ui-chat'
-const OTHER_REQUIRED_ID = '@deepseek-ai/dsh-client-ui-layout'
-const SESSION_STATUS_ID = '@deepseek-ai/dsh-client-ui-session-status'
+const BOOTSTRAP_ID = '@x1a0f3n9/dsh-client-modules'
+const REQUIRED_ID = '@x1a0f3n9/dsh-client-ui-chat'
+const OTHER_REQUIRED_ID = '@x1a0f3n9/dsh-client-ui-layout'
+const SESSION_STATUS_ID = '@x1a0f3n9/dsh-client-ui-session-status'
 
 function graphOf(ids: readonly string[]): WebBootGraph {
   const entries: WebBootEntry[] = ids.map(id => ({ id, url: `/${id}.js`, rev: '1' }))

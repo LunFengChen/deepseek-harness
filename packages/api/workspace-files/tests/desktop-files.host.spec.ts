@@ -1,9 +1,9 @@
 import { resolve } from 'node:path'
-import * as nativeCommand from '@deepseek-ai/dsh-native-command'
+import * as nativeCommand from '@x1a0f3n9/dsh-native-command'
 import { Context } from '@deepseek-ai/cordis'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
+import FsLocal from '@x1a0f3n9/dsh-fs-local'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import { remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
 import { DesktopFiles, type DesktopFileIntegrations } from '../src/desktop-files.ts'
 
 async function context(): Promise<Context> {

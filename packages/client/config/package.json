@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-config",
+  "name": "@x1a0f3n9/dsh-client-config",
   "description": "Types of browser-synced plugin configuration",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -45,8 +45,8 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@x1a0f3n9/dsh-client-store": "workspace:*",
+    "@x1a0f3n9/dsh-util-values": "workspace:*"
   },
   "files": [
     "locale/*.json",

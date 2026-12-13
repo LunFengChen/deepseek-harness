@@ -1,7 +1,7 @@
 /** The `lark` platform registration the plugin hands to `ctx.imConnector`, and the clock provisioning waits with. */
 import { setTimeout as sleep } from 'node:timers/promises'
 import LarkBot, { type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
-import type { ImConnectorPlatform } from '@deepseek-ai/dsh-im-connector'
+import type { ImConnectorPlatform } from '@x1a0f3n9/dsh-im-connector'
 import { LarkBotOptions, requestedItems } from './manifest.ts'
 import { checkApp } from './readiness.ts'
 import { registerApp } from './registration.ts'

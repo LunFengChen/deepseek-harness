@@ -1,6 +1,6 @@
 /**
  * Reads the non-owner caller of the current Remote call.
- * @module @deepseek-ai/dsh-typert-protocol/principal
+ * @module @x1a0f3n9/dsh-typert-protocol/principal
  */
 
 import type { Principal, RemoteInvocation } from './types.ts'

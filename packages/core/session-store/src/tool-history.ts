@@ -11,12 +11,12 @@
  * forks a plain copy of a state and `transitions.apply` updates that copy in
  * place; freezing the snapshot belongs to the reader.
  *
- * @module @deepseek-ai/dsh-session-store/tool-history
+ * @module @x1a0f3n9/dsh-session-store/tool-history
  */
 
-import type { MessageId, ToolHistory, ToolSchema } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import type { MessageId, ToolHistory, ToolSchema } from '@x1a0f3n9/dsh-llm'
+import type { SessionEvent, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { SessionStateDefinition } from '@x1a0f3n9/dsh-session-data'
 
 /** Newest-first immutable chain of committed headers, each recording its tool list as pool indexes; one node per `request/header` event. */
 interface HeaderLink {

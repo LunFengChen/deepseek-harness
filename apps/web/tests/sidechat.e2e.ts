@@ -5,7 +5,7 @@
  */
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
+import { createAssistantMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { acknowledgeReloadConnectionLoss, launchWebScaffold, seedSession, watchConsole, type WebScaffold } from './scaffold.ts'
@@ -15,7 +15,7 @@ const SEED = fileURLToPath(new URL('../../../snapshots/web/seeded-history/sessio
 const SIDECHAT = fileURLToPath(new URL('../../../packages/experimental/client-ui-sidechat', import.meta.url))
 const TITLE = 'Release checklist'
 const SIDE_TITLE = 'Side conversation'
-const BUNDLE = '@deepseek-ai/dsh-client-ui-sidechat'
+const BUNDLE = '@x1a0f3n9/dsh-client-ui-sidechat'
 const INHERITED_PROMPT = 'Use the read tool twice in one assistant message'
 const SIDE_FLOW = '[data-sidechat] [data-chat-flow]'
 

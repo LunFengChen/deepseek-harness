@@ -1,5 +1,5 @@
 /** Validated preference documents and deterministic conflict resolution, without browser dependencies. */
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { bindingKey, isWebBindingAllowed, normalizeBinding } from './binding.ts'
 import type { NormalizedBinding, ShortcutBinding, ShortcutCommandId, ShortcutModifier, ShortcutPlatform, ShortcutProfile, ShortcutRuntime } from './binding.ts'
 

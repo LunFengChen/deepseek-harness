@@ -1,6 +1,6 @@
 /**
  * Classification of host errno failures into the shared filesystem codes.
- * @module @deepseek-ai/dsh-fs/errno
+ * @module @x1a0f3n9/dsh-fs/errno
  */
 
 import { FsError } from './types.ts'

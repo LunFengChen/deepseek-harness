@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-webworker-packer",
+  "name": "@x1a0f3n9/dsh-experimental-webworker-packer",
   "description": "Build-time packer for the browser runtime's base VFS image and ordered data-overlay archives",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -37,17 +37,17 @@
   "license": "MIT",
   "dependencies": {
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-experimental-webworker-runtime": "workspace:*",
-    "@deepseek-ai/dsh-official-bundles": "workspace:*",
-    "@deepseek-ai/dsh-session-format": "workspace:*",
-    "@deepseek-ai/dsh-session-format-catalog": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v3-to-v4": "workspace:*",
+    "@x1a0f3n9/dsh-app-boot": "workspace:*",
+    "@x1a0f3n9/dsh-experimental-webworker-runtime": "workspace:*",
+    "@x1a0f3n9/dsh-official-bundles": "workspace:*",
+    "@x1a0f3n9/dsh-session-format": "workspace:*",
+    "@x1a0f3n9/dsh-session-format-catalog": "workspace:*",
+    "@x1a0f3n9/dsh-session-format-v3-to-v4": "workspace:*",
     "picomatch": "^4.0.7"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-modules": "workspace:*",
+    "@x1a0f3n9/dsh-client-modules": "workspace:*",
     "@types/picomatch": "^4.0.3"
   },
   "peerDependencies": {

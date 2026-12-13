@@ -1,5 +1,5 @@
 /** The callbacks the IM bots page and its dialogs act through, over the shared bot model and the outcome notices. */
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type {
   ImBotCreateRequest, ImBotId, ImBotReadinessView, ImBotUpdateRequest, ImBotView, ImProvisionFrame, ImProvisionStart,
 } from '../types.ts'

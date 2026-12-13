@@ -1,8 +1,8 @@
 /** The button the forge surfaces use to copy a host's sign-in command. */
 
 import { useCallback } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ButtonVariant } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ButtonVariant } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 /**
  * Copy one host command through the caller's clipboard channel.

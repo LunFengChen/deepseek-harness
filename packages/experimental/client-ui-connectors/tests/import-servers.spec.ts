@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import {
   createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput,
-} from '@deepseek-ai/dsh-launch-environment'
+} from '@x1a0f3n9/dsh-launch-environment'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Connectors from '../src/index.ts'
 import type { ImportItem, ImportPick, ImportResult } from '../src/types.ts'
@@ -21,7 +21,7 @@ vi.mock('node:os', async importOriginal => ({
 }))
 
 const NO_HOME = home.path
-const SERVER_ROW = '@deepseek-ai/dsh-mcp-manager/server'
+const SERVER_ROW = '@x1a0f3n9/dsh-mcp-manager/server'
 const DOCS_URL = 'https://docs.example/mcp'
 const WIKI_URL = 'https://wiki.example/mcp'
 const UNAVAILABLE = 'custom MCP servers need the profile configuration editor, the plugin manager, credentials, and the MCP manager'

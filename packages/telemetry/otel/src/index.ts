@@ -1,7 +1,7 @@
 /** Cordis entry for independent ordinary-event and Session-log OTLP channels. */
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Session } from '@deepseek-ai/dsh-session'
+import type { Session } from '@x1a0f3n9/dsh-session'
 import { EventLogReporter, type EventLogOptions } from './event-log.ts'
 import { ExecutionEnvironmentCollector } from './execution-environment.ts'
 import { SessionLogReporter, type SessionLogOptions } from './session-log.ts'

@@ -1,7 +1,7 @@
 /** Canonical session URI decoding and inline mention parsing. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId as SessionIdType } from '@deepseek-ai/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SessionId as SessionIdType } from '@x1a0f3n9/dsh-session'
 import { SessionReferenceError } from './config.ts'
 import { encodeSessionReferenceUri, SESSION_REFERENCE_SCHEME } from './grammar.ts'
 import type { SessionReferenceInput } from './types.ts'

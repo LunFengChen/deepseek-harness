@@ -1,8 +1,8 @@
 /** Lazy libc execve and descriptor bindings used by the one-shot Linux bootstrap. */
 
 import { getSystemErrorMessage, getSystemErrorName } from 'node:util'
-import { SUBPROCESS_CONTROL_FD } from '@deepseek-ai/dsh-subprocess/control'
-import { createLazyRequire } from '@deepseek-ai/dsh-lazy-require'
+import { SUBPROCESS_CONTROL_FD } from '@x1a0f3n9/dsh-subprocess/control'
+import { createLazyRequire } from '@x1a0f3n9/dsh-lazy-require'
 
 const requireKoffi = createLazyRequire<typeof import('koffi')['default']>('koffi', import.meta.url)
 

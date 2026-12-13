@@ -32,7 +32,7 @@ async function bundleShell(files: Readonly<Record<string, string>>): Promise<voi
 
 it.each(['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'])('rejects a shell entry that imports %s', async (specifier) => {
   await expect(bundleShell({ 'entry.js': `import ${JSON.stringify(specifier)}\n` }))
-    .rejects.toThrow(new RegExp(`web shell: \\S+/entry\\.js imports "${specifier}"\\. The @deepseek-ai/dsh-client-ui-react Client row supplies React`, 'u'))
+    .rejects.toThrow(new RegExp(`web shell: \\S+/entry\\.js imports "${specifier}"\\. The @x1a0f3n9/dsh-client-ui-react Client row supplies React`, 'u'))
 })
 
 it('names the dependency that imports React when the entry reaches it indirectly', async () => {

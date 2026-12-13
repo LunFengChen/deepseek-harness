@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { renderSkillContent } from '@deepseek-ai/dsh-skill'
+import { renderSkillContent } from '@x1a0f3n9/dsh-skill'
 import { expect, it, vi } from 'vitest'
 import { FeishuSkillProvider } from '../src/skills.ts'
 

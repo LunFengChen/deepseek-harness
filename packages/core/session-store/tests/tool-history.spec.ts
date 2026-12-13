@@ -3,14 +3,14 @@ import { Context } from '@deepseek-ai/cordis'
 import { fixtureRestored, fixtureSession } from './fixtures.ts'
 /** Capability-independent tool history folded from committed headers and developer messages. */
 import { describe, expect, it, onTestFinished } from 'vitest'
-import { createDeveloperMessage, projectToolUpdates } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ToolHistory, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface, SessionEvent } from '@deepseek-ai/dsh-session'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
+import { createDeveloperMessage, projectToolUpdates } from '@x1a0f3n9/dsh-llm'
+import type { ContentBlock, ToolHistory, ToolSchema } from '@x1a0f3n9/dsh-llm'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type { Session as SessionInterface, SessionEvent } from '@x1a0f3n9/dsh-session'
+import { MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import SessionStore, { Session } from '@x1a0f3n9/dsh-session-store'
 import { snapshotToolHistory, toolHistoryStateDefinition, type ToolHistoryState } from '../src/tool-history.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const search: ToolSchema = { name: 'search', description: 'Search', parameters: {} }
 const fetch: ToolSchema = { name: 'fetch', description: 'Fetch', parameters: {} }

@@ -3,11 +3,11 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool, ToolArgsError, ToolContextUnavailableError, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import { TIMED_WAIT_PARAMETER } from '@deepseek-ai/dsh-user-questions'
+import { defineTool, ToolArgsError, ToolContextUnavailableError, type ToolExecution } from '@x1a0f3n9/dsh-tools'
+import { TIMED_WAIT_PARAMETER } from '@x1a0f3n9/dsh-user-questions'
 import type {
   AskUserQuestionAnswer, AskUserQuestionRequestEvent,
-} from '@deepseek-ai/dsh-user-questions/types'
+} from '@x1a0f3n9/dsh-user-questions/types'
 
 function validateTimeout(timeout: number): number {
   if (timeout !== -1 && (!Number.isInteger(timeout) || timeout < 1 || timeout > 2_147_483)) {

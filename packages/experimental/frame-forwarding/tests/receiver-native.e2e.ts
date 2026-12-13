@@ -45,7 +45,7 @@ function channel(bindings: FrameForwardingBindings, readbackTimeoutMs = 10_000, 
 }
 const connection = (value: number) => value as FrameConnectionId
 
-// macOS needs only the Xcode command-line tools. Run `pnpm --filter @deepseek-ai/dsh-desktop run build:native` first.
+// macOS needs only the Xcode command-line tools. Run `pnpm --filter @x1a0f3n9/dsh-desktop run build:native` first.
 describe.skipIf(process.platform !== 'darwin')('built frame-forwarding receiver', () => {
   let temporary = ''
   let producer = ''

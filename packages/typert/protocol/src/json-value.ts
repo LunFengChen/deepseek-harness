@@ -6,7 +6,7 @@
  * passes the same checks as one built by the page.
  */
 
-import { hasPlainPrototype } from '@deepseek-ai/dsh-util-values'
+import { hasPlainPrototype } from '@x1a0f3n9/dsh-util-values'
 
 /**
  * Test whether a value crosses JSON transport without coercion or omission.

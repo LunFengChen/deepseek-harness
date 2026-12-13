@@ -5,7 +5,7 @@
  *
  * ```yaml
  * - id: mcp-server-docs
- *   name: '@deepseek-ai/dsh-mcp-manager/server'
+ *   name: '@x1a0f3n9/dsh-mcp-manager/server'
  *   config:
  *     serverName: docs
  *     transport: streamable-http
@@ -19,7 +19,7 @@
  *
  * Function plugin (named exports, no default export).
  *
- * @module @deepseek-ai/dsh-mcp-manager/server
+ * @module @x1a0f3n9/dsh-mcp-manager/server
  */
 
 import type { Context } from '@deepseek-ai/cordis'

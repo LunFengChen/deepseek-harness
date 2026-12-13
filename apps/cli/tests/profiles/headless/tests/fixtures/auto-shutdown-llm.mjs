@@ -1,4 +1,4 @@
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
+import { LlmAdapter } from '@x1a0f3n9/dsh-llm'
 
 /** A completed turn with no tool or auxiliary model work. */
 class AutoShutdownAdapter extends LlmAdapter {

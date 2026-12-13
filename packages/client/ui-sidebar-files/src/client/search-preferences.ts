@@ -10,8 +10,8 @@
  * holds whatever an earlier build or the reader wrote: each entry is read
  * through {@link readSearchPreferences} rather than trusted.
  */
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { SnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import {
   changedSearchPreferences, defaultSearchPreferences, readSearchPreferences, type WorkspaceSearchPreferences,
 } from './search-rules.ts'

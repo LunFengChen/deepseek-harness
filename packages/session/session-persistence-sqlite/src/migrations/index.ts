@@ -6,7 +6,7 @@
  */
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@x1a0f3n9/dsh-llm'
 import { APPLICATION_ID, SCHEMA_VERSION, TABLES } from '../schema.ts'
 import { cold } from './cold.ts'
 import { frames } from './frames.ts'

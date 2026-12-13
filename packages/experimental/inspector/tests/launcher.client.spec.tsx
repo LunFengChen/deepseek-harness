@@ -2,8 +2,8 @@
 /** Floating Host CPU capture launcher through the production slot renderer. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
+import { SlotTestRuntime } from '@x1a0f3n9/dsh-client-test-runtime'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
 import { registerInspectorLauncher } from '../src/client/launcher/launcher.tsx'
 import { inspectorId } from '../src/shared/identity.ts'
 import type { StallProfileReader, StallProfileSummary } from '../src/shared/stalls.ts'

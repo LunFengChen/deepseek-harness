@@ -1,7 +1,7 @@
 /** File association reads shared by mounted controls using the same reader and target. */
 import { useCallback, useSyncExternalStore } from 'react'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { NativeFileApplication } from '@deepseek-ai/dsh-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { NativeFileApplication } from '@x1a0f3n9/dsh-api-remotes/client'
 
 type Query = (target: string, signal: AbortSignal) => Promise<readonly NativeFileApplication[] | null>
 interface Result {

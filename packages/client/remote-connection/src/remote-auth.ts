@@ -1,13 +1,13 @@
 /** Persistent Remote browser credentials, independent of Token authentication and runtime Peers. */
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialProvider, CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import { newDeviceId, readBrowserDeviceDetails } from '@deepseek-ai/dsh-device-hub/identity'
-import type { BrowserDeviceKind, DeviceId, DeviceIdentity } from '@deepseek-ai/dsh-device-hub/types'
+import { credentialKey } from '@x1a0f3n9/dsh-credentials'
+import type { CredentialProvider, CredentialRecord } from '@x1a0f3n9/dsh-credentials'
+import { newDeviceId, readBrowserDeviceDetails } from '@x1a0f3n9/dsh-device-hub/identity'
+import type { BrowserDeviceKind, DeviceId, DeviceIdentity } from '@x1a0f3n9/dsh-device-hub/types'
 import { z } from 'zod'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { ConnectionTrustRequest } from '@deepseek-ai/dsh-client-connection'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
+import type { ConnectionTrustRequest } from '@x1a0f3n9/dsh-client-connection'
 import { decodeBase64Url as decode, encodeBase64Url as encode } from './base64.ts'
 
 /** Registry key identifying credentials owned by Remote login. */

@@ -6,9 +6,9 @@
  * the style bookkeeping whose disposal the runner owns.
  */
 import * as React from 'react'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import { describe, expect, it, vi } from 'vitest'
-import type { CordisDynamicPluginId } from '@deepseek-ai/dsh-api-remotes/client'
+import type { CordisDynamicPluginId } from '@x1a0f3n9/dsh-api-remotes/client'
 import {
   DynamicCordisStyles,
   DYNAMIC_CLIENT_REDIRECTS,

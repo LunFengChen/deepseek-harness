@@ -4,7 +4,7 @@ import { Buffer } from 'node:buffer'
 import type {
   ChangeRequestRef, ForgeAnchor, ForgeCommentId, ForgeFailure, ForgeReviewComment, ForgeReviewData, ForgeReviewEvent, ForgeReviewId,
   ForgeReviewThread, ForgeThreadId,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@x1a0f3n9/dsh-experimental-forge'
 import { z } from 'zod'
 import type { GraphqlReader } from './commits.ts'
 import { checkedRepository, isCommit } from './urls.ts'

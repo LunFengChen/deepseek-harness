@@ -4,8 +4,8 @@
  * ongoing-work parts using the panel's section roster for display order and
  * locale refreshes.
  */
-import { shallowEqual, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { shallowEqual, type ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import type { SessionPanelActivity, SessionPanelActivityHub, SessionPanelActivityItem } from './activities.ts'
 import type { SessionIsland, SessionIslandPart, SessionPanelSection } from './slots.ts'
 

@@ -1,6 +1,6 @@
 /** Machine-routable Cua Driver SDK failures. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 
 /**
  * Every {@link CuaDriverError} code:

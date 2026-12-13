@@ -1,4 +1,4 @@
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import type { output, ZodType } from 'zod'
 
 /** A Timeline failure with a stable tool-result code. */

@@ -1,5 +1,5 @@
 /** Operation-time filesystem locations carried by settled tool results. */
-import { isAbsoluteWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
+import { isAbsoluteWorkspacePath } from '@x1a0f3n9/dsh-util-workspace-path'
 
 /**
  * Read one absolute location from opaque persisted result metadata.

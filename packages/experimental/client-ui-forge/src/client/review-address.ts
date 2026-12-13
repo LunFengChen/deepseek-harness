@@ -4,8 +4,8 @@
  * request URL and no Session.
  */
 
-import type { SidebarRightTabDefinition } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { SidebarRightTabDefinition } from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
+import type { TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { NS } from './locales.ts'
 import { numberOf } from './status.ts'
 
@@ -13,7 +13,7 @@ import { numberOf } from './status.ts'
 export const REVIEW_KIND = 'forge-review'
 
 /** Registry id of the review tab type, also the key its body and title register under. */
-export const REVIEW_ID = '@deepseek-ai/dsh-experimental-client-ui-forge/review'
+export const REVIEW_ID = '@x1a0f3n9/dsh-experimental-client-ui-forge/review'
 
 const PREFIX = 'dsh-resource://forge-review/'
 

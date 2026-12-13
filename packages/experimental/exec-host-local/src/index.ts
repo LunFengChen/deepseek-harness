@@ -4,10 +4,10 @@ import { isAbsolute } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import schema from '@deepseek-ai/schemastery'
 import { z } from 'zod'
-import type { ExecHostTransport } from '@deepseek-ai/dsh-exec-host'
-import { resolveRgPath } from '@deepseek-ai/dsh-util-ripgrep'
+import type { ExecHostTransport } from '@x1a0f3n9/dsh-exec-host'
+import { resolveRgPath } from '@x1a0f3n9/dsh-util-ripgrep'
 import { daemonLaunchArgv } from './launch.ts'
-import type {} from '@deepseek-ai/dsh-subprocess'
+import type {} from '@x1a0f3n9/dsh-subprocess'
 
 /** Cordis plugin name. */
 export const name = 'exec-host-local'
@@ -58,7 +58,7 @@ const configSchema = z.object({
  */
 export function apply(ctx: Context, config: Config): void {
   const resolved = configSchema.parse(config)
-  const daemon = resolved.daemon ?? fileURLToPath(import.meta.resolve('@deepseek-ai/dsh-exec-host/daemon.js'))
+  const daemon = resolved.daemon ?? fileURLToPath(import.meta.resolve('@x1a0f3n9/dsh-exec-host/daemon.js'))
   const transport: ExecHostTransport = {
     async open(context) {
       const executable = await ctx.subprocess.resolveExecutable(resolved.node, undefined, context.signal)

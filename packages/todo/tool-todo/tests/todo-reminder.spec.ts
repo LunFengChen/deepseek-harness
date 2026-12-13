@@ -1,8 +1,8 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
+import AgentRegistry, { agentEvents } from '@x1a0f3n9/dsh-agent'
+import type { Agent, PreStepDecision } from '@x1a0f3n9/dsh-agent'
+import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
 import {
   checkpointRowsOf,
   createUnpublishedSession,
@@ -11,20 +11,20 @@ import {
   restoreCheckpoint,
   unsupportedInbox,
   unsupportedModel,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+} from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import { createAssistantMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { GenerateOptions } from '@x1a0f3n9/dsh-llm'
+import { buildSessionHeader, SessionId, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import type { Session as SessionInterface } from '@x1a0f3n9/dsh-session'
+import { Session } from '@x1a0f3n9/dsh-session-store'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
+import * as ToolTodo from '@x1a0f3n9/dsh-tool-todo'
+import ToolRuntime from '@x1a0f3n9/dsh-tools'
+import { defineContentToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 import {
   MockAdapter,
   textResponse,

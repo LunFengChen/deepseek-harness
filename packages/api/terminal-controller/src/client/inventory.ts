@@ -1,5 +1,5 @@
 /** Session-owned terminal discovery shared across view occurrences. */
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { WebTerminalId, WebTerminalInfo } from '../types.ts'
 
 type Inventory = ReadonlyMap<WebTerminalId, WebTerminalInfo>

@@ -12,18 +12,18 @@
  */
 
 import { createHash } from 'node:crypto'
-import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
+import { brandNumber, brandString } from '@x1a0f3n9/dsh-brand'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import type {
   AssistantMessage, ContentBlock, LlmFailure, MessageId, SystemMessage, ToolCallBlock, ToolCallId, ToolResultMessage,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import { normalizeSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@deepseek-ai/dsh-tool-web'
-import type { WebFetchResult, WebSearchResult } from '@deepseek-ai/dsh-web'
+} from '@x1a0f3n9/dsh-llm'
+import type { SessionEvent, SessionSeq } from '@x1a0f3n9/dsh-session'
+import { normalizeSessionTitle } from '@x1a0f3n9/dsh-session-title'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
+import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@x1a0f3n9/dsh-tool-web'
+import type { WebFetchResult, WebSearchResult } from '@x1a0f3n9/dsh-web'
 import { parseExportTime, parseKnownFragment } from './format.ts'
 import type { ExportFileEntry, ExportMessage, ExportSessionFile, KnownFragment } from './format.ts'
 

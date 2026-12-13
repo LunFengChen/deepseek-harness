@@ -5,8 +5,8 @@
  */
 import { act, cleanup, fireEvent, render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ChangeRequestSnapshot } from '@deepseek-ai/dsh-experimental-forge/types'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { ChangeRequestSnapshot } from '@x1a0f3n9/dsh-experimental-forge/types'
 import { ChangeStatus } from '../src/client/ChangeStatus.tsx'
 import { en } from '../src/client/locales.ts'
 import { check, entry, snapshot } from './client-fixtures.client.ts'

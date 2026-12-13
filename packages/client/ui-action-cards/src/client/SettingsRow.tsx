@@ -1,8 +1,8 @@
 /** General settings row for the switch that offers action cards. */
 import { useCallback, useState } from 'react'
-import { Button, IconInfoOutlineRegular, Switch, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Button, IconInfoOutlineRegular, Switch, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { ConfigFormSnapshot } from '@x1a0f3n9/dsh-client-ui-settings/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import css from './SettingsRow.module.css'
 
 /** The Host `action-cards` field this row edits. */

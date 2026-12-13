@@ -3,8 +3,8 @@
 import type * as fs from 'node:fs/promises'
 import type * as path from 'node:path'
 import type { Readable, Writable } from 'node:stream'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
+import type { FileSystem } from '@x1a0f3n9/dsh-fs'
+import type { SandboxMode } from '@x1a0f3n9/dsh-sandbox'
 import type { ExecHostHandle } from './handle.ts'
 
 /**
@@ -152,7 +152,7 @@ export type ExecHostHandlers = Readonly<Record<string, ExecHostHandler<never>>>
 
 /**
  * `FileSystem`-aligned file operations exposed as `env.files` inside a run. Backed by
- * `@deepseek-ai/dsh-util-file-operations` over the run's sandbox-fenced `env.fs`, `env.path`, `env.cwd`, `env.signal`,
+ * `@x1a0f3n9/dsh-util-file-operations` over the run's sandbox-fenced `env.fs`, `env.path`, `env.cwd`, `env.signal`,
  * `env.limits`, and `env.sandbox`:
  * - Mutations enforce the run's fixed `env.sandbox` policy and ignore any per-call `sandboxPolicy` argument.
  * - `streamText` reads and yields the complete text as a single chunk bounded by `limits.maxMessageBytes`.

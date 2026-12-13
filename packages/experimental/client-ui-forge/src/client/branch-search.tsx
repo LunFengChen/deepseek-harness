@@ -1,9 +1,9 @@
 /** The search shared by the branch pickers: the query, the listing it read, and the status a menu shows instead of rows. */
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { Button, StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { Button, StateDot } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { NS } from './locales.ts'
 
 /** Milliseconds between the last keystroke of a search and the listing it reads. */

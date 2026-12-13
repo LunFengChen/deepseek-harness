@@ -1,10 +1,10 @@
 /** Resource address validation and the independent child-reference lifetime. */
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { apply as applyResources } from '@deepseek-ai/dsh-client-resources/client'
+import { RemoteError, remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
+import type { ISessions, SessionReference } from '@x1a0f3n9/dsh-api-session-controller/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import { apply as applyResources } from '@x1a0f3n9/dsh-client-resources/client'
 import { parseSidechatAddress, sidechatAddress, sidechatResourceProvider } from '../src/client/resource.ts'
 
 /** Conversation bindings whose fold is irrelevant to the case. */

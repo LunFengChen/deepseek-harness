@@ -1,6 +1,6 @@
 /** Localized names of platforms and run states, and the summaries of Remote failures. */
 import { expect, it } from 'vitest'
-import { makeTranslate, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate, RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
 import { botPlatformName, failureText, isAwaitingIssue, issueText, platformName, provisionReason, scanInstruction, stateText } from '../src/client/copy.ts'
 import { en } from '../src/client/locales.ts'
 

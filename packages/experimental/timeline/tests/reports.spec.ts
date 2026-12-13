@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import { bindScopeParent, createScope } from '@deepseek-ai/dsh-scope'
-import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm'
+import { SessionId, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { agentEvents } from '@x1a0f3n9/dsh-agent'
+import { bindScopeParent, createScope } from '@x1a0f3n9/dsh-scope'
+import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@x1a0f3n9/dsh-llm'
 import { updateVolatile } from '@deepseek-ai/cosmokit'
 import { textOutput } from './fixture.ts'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import { defineTool } from '@x1a0f3n9/dsh-tools'
 import { Config } from '../src/config.ts'
 import * as Timeline from '../src/index.ts'
 import type { PluginConfig } from '../src/config.ts'
@@ -16,12 +16,12 @@ import { Adapter, setup, summary, settle, untilReleased } from './fixture.ts'
 import { reportSchema, requestRecordSchema, treeSchema } from '../src/records.ts'
 import { languageText, outputLanguages } from '../src/policy.ts'
 import * as Cordis from '@deepseek-ai/cordis'
-import * as DshError from '@deepseek-ai/dsh-error'
-import * as Llm from '@deepseek-ai/dsh-llm'
-import * as Scope from '@deepseek-ai/dsh-scope'
-import * as SessionPackage from '@deepseek-ai/dsh-session-store'
-import * as Tools from '@deepseek-ai/dsh-tools'
-import * as UtilCrypto from '@deepseek-ai/dsh-util-crypto'
+import * as DshError from '@x1a0f3n9/dsh-error'
+import * as Llm from '@x1a0f3n9/dsh-llm'
+import * as Scope from '@x1a0f3n9/dsh-scope'
+import * as SessionPackage from '@x1a0f3n9/dsh-session-store'
+import * as Tools from '@x1a0f3n9/dsh-tools'
+import * as UtilCrypto from '@x1a0f3n9/dsh-util-crypto'
 import * as Schemastery from '@deepseek-ai/schemastery'
 import * as Zod from 'zod'
 
@@ -346,9 +346,9 @@ describe('background summaries through a real agent loop', () => {
     async (main) => {
       const f = await running()
       const namespace: unknown = await import(
-        /* @vite-ignore */ `${import.meta.resolve('@deepseek-ai/dsh-llm/src/call-config.ts')}?timeline-independent-runtime`,
+        /* @vite-ignore */ `${import.meta.resolve('@x1a0f3n9/dsh-llm/src/call-config.ts')}?timeline-independent-runtime`,
       )
-      const independent = namespace as typeof import('@deepseek-ai/dsh-llm/src/call-config.ts')
+      const independent = namespace as typeof import('@x1a0f3n9/dsh-llm/src/call-config.ts')
       const previous = f.adapter.main.at(-1)
       if (previous?.signal === undefined) throw new Error('The main request signal is missing')
       const request = independent.markAgentLoopRequest({
@@ -1282,9 +1282,9 @@ describe('background summaries through a real agent loop', () => {
  */
 async function secondTimelineCopy(): Promise<typeof Timeline> {
   const shared = new Map<string, object>([
-    ['@deepseek-ai/cordis', Cordis], ['@deepseek-ai/dsh-error', DshError], ['@deepseek-ai/dsh-llm', Llm],
-    ['@deepseek-ai/dsh-scope', Scope], ['@deepseek-ai/dsh-session-store', SessionPackage], ['@deepseek-ai/dsh-tools', Tools],
-    ['@deepseek-ai/dsh-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
+    ['@deepseek-ai/cordis', Cordis], ['@x1a0f3n9/dsh-error', DshError], ['@x1a0f3n9/dsh-llm', Llm],
+    ['@x1a0f3n9/dsh-scope', Scope], ['@x1a0f3n9/dsh-session-store', SessionPackage], ['@x1a0f3n9/dsh-tools', Tools],
+    ['@x1a0f3n9/dsh-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
   ])
   for (const [id, namespace] of shared) vi.doMock(id, () => namespace)
   vi.resetModules()

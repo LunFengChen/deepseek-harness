@@ -2,9 +2,9 @@
 
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createMessage } from '@deepseek-ai/dsh-llm'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import LlmRuntime, { createMessage } from '@x1a0f3n9/dsh-llm'
+import type { ReasoningEffortId } from '@x1a0f3n9/dsh-llm'
 import * as PiAi from '../src/index.ts'
 import type { PiAiModelProfile } from '../src/catalog.ts'
 import { assemble } from './assemble.ts'

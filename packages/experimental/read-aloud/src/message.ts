@@ -1,7 +1,7 @@
 /** Windowed reads of one assistant message from a stored Session log. */
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import type { MessageId } from '@x1a0f3n9/dsh-llm/types'
+import type { SessionEvent } from '@x1a0f3n9/dsh-session/types'
+import type { SessionHandle } from '@x1a0f3n9/dsh-session-persistence'
 
 /** Events read per storage call while searching for a message. */
 const WINDOW = 256

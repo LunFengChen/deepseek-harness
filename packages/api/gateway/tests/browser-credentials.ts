@@ -1,7 +1,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import * as Token from '@deepseek-ai/dsh-host-authentication-token'
-import { BrowserAuth } from '@deepseek-ai/dsh-host-authentication-token/src/browser-auth.ts'
+import * as Token from '@x1a0f3n9/dsh-host-authentication-token'
+import { BrowserAuth } from '@x1a0f3n9/dsh-host-authentication-token/src/browser-auth.ts'
 
 const browserCookies = new WeakMap<Context, string>()
 

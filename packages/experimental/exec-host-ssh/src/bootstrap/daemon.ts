@@ -3,8 +3,8 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { posix } from 'node:path'
-import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@deepseek-ai/dsh-exec-host'
-import type { BootstrapRelease } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import { EXEC_HOST_DAEMON_UPGRADE_REQUIRED } from '@x1a0f3n9/dsh-exec-host'
+import type { BootstrapRelease } from '@x1a0f3n9/dsh-exec-host/bootstrap-releases'
 import { gt, satisfies, valid } from 'semver'
 import { z } from 'zod'
 import { installBinaryWithFallback, readBootstrapFile, tryBinarySources } from './binary-install.ts'
@@ -52,7 +52,7 @@ const metadataSchema = z.object({
  */
 export async function loadDaemon(): Promise<DaemonBundle> {
   try {
-    const source = await readFile(new URL(import.meta.resolve('@deepseek-ai/dsh-exec-host/daemon.js')), 'utf8')
+    const source = await readFile(new URL(import.meta.resolve('@x1a0f3n9/dsh-exec-host/daemon.js')), 'utf8')
     const newline = source.indexOf('\n')
     const line = source.slice(0, newline)
     if (newline < 0 || !line.startsWith(metadataPrefix) || Buffer.byteLength(line) > 4096) throw new Error('missing or oversized daemon metadata banner')

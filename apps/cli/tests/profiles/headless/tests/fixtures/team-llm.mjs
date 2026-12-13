@@ -1,7 +1,7 @@
 /** Deterministic keyless Agent Teams adapter shared by profile snapshot and CLI e2e. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { LlmAdapter } from '@x1a0f3n9/dsh-llm'
 
 let nextCall = 0
 
@@ -43,7 +43,7 @@ function latestToolText(messages) {
 function toolChunks(specs) {
   const chunks = []
   for (const [index, spec] of specs.entries()) {
-    /** @type {import('@deepseek-ai/dsh-llm/types').ToolCallId} */
+    /** @type {import('@x1a0f3n9/dsh-llm/types').ToolCallId} */
     const id = brandString(`team-fixture-${++nextCall}`)
     const args = JSON.stringify(spec.args)
     chunks.push(

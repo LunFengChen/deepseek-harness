@@ -6,7 +6,7 @@
  * archive is never held in memory.
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import { fromFdPromise } from 'yauzl'
 import type { Entry, ZipFile } from 'yauzl'
 import type { DeepseekChatImportFailureReason } from './types.ts'

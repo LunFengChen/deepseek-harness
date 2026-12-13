@@ -2,7 +2,7 @@
 /** Shared association reads retain one native request until the last control leaves. */
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { NativeFileApplication } from '@deepseek-ai/dsh-api-remotes/client'
+import type { NativeFileApplication } from '@x1a0f3n9/dsh-api-remotes/client'
 import { useFileApplications } from '../src/client/file-applications.ts'
 
 afterEach(cleanup)

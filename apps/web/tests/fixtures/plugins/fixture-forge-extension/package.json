@@ -15,7 +15,7 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-experimental-client-ui-forge"
+        "@x1a0f3n9/dsh-experimental-client-ui-forge"
       ]
     }
   }

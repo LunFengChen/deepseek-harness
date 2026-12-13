@@ -1,9 +1,9 @@
 /** Map system snapshots, tool changes, and conversation turns to Messages using the configured route capability. */
 
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { LlmError, requestImageHandleText } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, GenerateOptions, ImageAttachmentAccessResolver, Message, RequestMessage } from '@deepseek-ai/dsh-llm'
-import type { ImageAttachmentRef, RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
+import { extractTextContent } from '@x1a0f3n9/dsh-llm/message'
+import { LlmError, requestImageHandleText } from '@x1a0f3n9/dsh-llm'
+import type { ContentBlock, GenerateOptions, ImageAttachmentAccessResolver, Message, RequestMessage } from '@x1a0f3n9/dsh-llm'
+import type { ImageAttachmentRef, RequestImageAttachment } from '@x1a0f3n9/dsh-attachment'
 import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import type { DeepSeekFileId } from './file-id.ts'
 import { readReplay } from './replay.ts'

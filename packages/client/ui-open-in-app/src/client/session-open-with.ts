@@ -1,9 +1,9 @@
 /** Application submenus for captured Sessions, shared by header and row menus. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ContextMenuTargetMap, MenuAction } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
-import { OPEN_IN_APP_ICON_PREFIX_ROUTE } from '@deepseek-ai/dsh-host-open-in-app/shared'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ContextMenuTargetMap, MenuAction } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
+import { selectSessionDirectory } from '@x1a0f3n9/dsh-api-session-controller/client/directories'
+import { OPEN_IN_APP_ICON_PREFIX_ROUTE } from '@x1a0f3n9/dsh-host-open-in-app/shared'
 import { APP_LABEL_KEY } from './applications.ts'
 import type { OpenInAppController } from './controller.ts'
 import type { OpenInAppToastSource } from './open-toast.tsx'

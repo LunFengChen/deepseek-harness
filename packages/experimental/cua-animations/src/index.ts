@@ -3,17 +3,17 @@
  * scroll and element operation before its input is posted. The drawing runs in the animator, a process that this
  * plugin starts from the executable its own native build leaves in the package.
  *
- * @module @deepseek-ai/dsh-cua-animations
+ * @module @x1a0f3n9/dsh-cua-animations
  */
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-cua'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subprocess'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type {} from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-cua'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import type {} from '@x1a0f3n9/dsh-subprocess'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { Animator, animatorExecutable, type AnimatorMessage } from './animator.ts'
 
 /** Loader identity of the animation plugin. */

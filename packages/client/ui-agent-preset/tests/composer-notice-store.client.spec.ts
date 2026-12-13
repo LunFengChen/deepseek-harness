@@ -2,8 +2,8 @@
 /** The composer preset notice's dismissal is one browser-local fact shared by every Session. */
 
 import { afterEach, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { createComposerNoticeStore, createComposerNoticeYieldStore } from '../src/client/composer-notice-store.ts'
 
 afterEach(() => { localStorage.clear() })

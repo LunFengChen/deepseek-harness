@@ -1,7 +1,7 @@
 /** Coalesced Session state observations with Host-local revisions. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import type { SessionState } from '../types.ts'
 
 /** One complete state with its listener-local revision. */

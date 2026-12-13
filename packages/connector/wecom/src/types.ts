@@ -1,6 +1,6 @@
 /** Credential-free WeCom authorization and operation views the Plugins page presenter reads. */
 
-import type { CliAccountView } from '@deepseek-ai/dsh-cli-account/types'
+import type { CliAccountView } from '@x1a0f3n9/dsh-cli-account/types'
 
 /**
  * The CLI's authorization as the latest `auth show` reported it. `not-installed` means the upstream guides were

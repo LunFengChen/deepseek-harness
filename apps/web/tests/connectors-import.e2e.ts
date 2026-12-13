@@ -9,13 +9,13 @@ import { join } from 'node:path'
 import yaml from 'js-yaml'
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+import { createLaunchEnvironmentSnapshot } from '@x1a0f3n9/dsh-launch-environment'
 import { startHttpMcpFixture } from '../../../packages/mcp/mcp-client/tests/http-fixture.ts'
 import { launchWebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
 
-const BUNDLE = '@deepseek-ai/dsh-client-ui-connectors'
-const SERVER_ROW = '@deepseek-ai/dsh-mcp-manager/server'
+const BUNDLE = '@x1a0f3n9/dsh-client-ui-connectors'
+const SERVER_ROW = '@x1a0f3n9/dsh-mcp-manager/server'
 
 /** One item of a profile patch: an override that names a row, or the rows the patch adds. */
 interface PatchItem {

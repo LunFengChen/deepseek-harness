@@ -6,7 +6,7 @@
  * choices; the bucket ends with the tab record's signal.
  */
 
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
+import { defineStore, type EngineStoreHandle } from '@x1a0f3n9/dsh-client-store'
 import type { ForgeBaseBranch, ForgeChangeCommits, ForgeFileLayer, ForgeLocalScope } from '../types.ts'
 
 /** The branch local changes show in place of the Session's checked-out one. */

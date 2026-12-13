@@ -2,7 +2,7 @@
 
 import type {
   ChangeRequestState, ChangeRequestSummary, ForgeFailure, ForgeViewerFilter, ForgeViewerList, ForgeViewerOrder, ForgeViewerQuery,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@x1a0f3n9/dsh-experimental-forge'
 import { z } from 'zod'
 import type { GraphqlReader } from './commits.ts'
 import { checksRollup, reviewDecision, VERDICTS } from './graphql.ts'

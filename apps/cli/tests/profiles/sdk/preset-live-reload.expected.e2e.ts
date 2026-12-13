@@ -10,13 +10,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseEntryYaml, stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
-import { DeepSeekHarness } from '@deepseek-ai/dsh-sdk-client'
+import { DeepSeekHarness } from '@x1a0f3n9/dsh-sdk-client'
 import { expect, it, type TestContext } from 'vitest'
 import { z } from 'zod'
 import { profileEnvironment } from './fixtures/profile-environment.ts'
 import { messagesResponse } from './fixtures/messages-response.ts'
 
-const SEARCH_BUNDLE = '@deepseek-ai/dsh-experimental-session-search'
+const SEARCH_BUNDLE = '@x1a0f3n9/dsh-experimental-session-search'
 const standardPreset = fileURLToPath(new URL('../../../../../packages/bundle/sdk-preset/presets/standard.patch.yml', import.meta.url))
 const requestSchema = z.looseObject({ tools: z.array(z.looseObject({ name: z.string() })), messages: z.unknown() })
 

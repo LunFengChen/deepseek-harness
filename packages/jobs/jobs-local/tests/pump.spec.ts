@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { JobAppendOptions, JobOutputSource } from '@deepseek-ai/dsh-jobs'
+import type { JobAppendOptions, JobOutputSource } from '@x1a0f3n9/dsh-jobs'
 import { startPump } from '../src/pump.ts'
 import type { PumpSink } from '../src/pump.ts'
 

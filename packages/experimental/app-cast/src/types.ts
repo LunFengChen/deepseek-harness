@@ -1,8 +1,8 @@
 /** Browser-safe application casting identities and live state. */
 import type { Volatile } from '@deepseek-ai/cordis'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type { Branded } from '@x1a0f3n9/dsh-brand'
+import type { FrameRxId } from '@x1a0f3n9/dsh-frame-forwarding/types'
+import type {} from '@x1a0f3n9/dsh-typert-protocol'
 
 /** Subscription timing published to the Desktop client. */
 export interface AppCastClientConfig {
@@ -50,7 +50,7 @@ export interface AppCastState {
   readonly failure?: AppCastFailure
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** Capture failures classified without transmitting private producer credentials. */
     'appCast/native': {

@@ -1,16 +1,16 @@
 /** A fake renderer-side frame-forwarding service for Office specs, built on the real bridge adapter and receive channel. */
 import { vi, type Mock } from 'vitest'
-import { brandNumber } from '@deepseek-ai/dsh-brand'
-import type { SharedTextureClientExport, SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/client'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { FrameDiscardedError } from '@deepseek-ai/dsh-frame-forwarding/src/client/errors.ts'
-import { FrameRx } from '@deepseek-ai/dsh-frame-forwarding/src/client/rx.ts'
-import { adaptFrameForwardingBridge, type FrameForwardingRemote } from '@deepseek-ai/dsh-frame-forwarding/src/client/wire.ts'
-import type { FrameForwardingFrameLease } from '@deepseek-ai/dsh-frame-forwarding/src/client/api.ts'
-import type { FrameForwardingClient } from '@deepseek-ai/dsh-frame-forwarding/client'
+import { brandNumber } from '@x1a0f3n9/dsh-brand'
+import type { SharedTextureClientExport, SharedTextureLease } from '@x1a0f3n9/dsh-shared-texture/client'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
+import { FrameDiscardedError } from '@x1a0f3n9/dsh-frame-forwarding/src/client/errors.ts'
+import { FrameRx } from '@x1a0f3n9/dsh-frame-forwarding/src/client/rx.ts'
+import { adaptFrameForwardingBridge, type FrameForwardingRemote } from '@x1a0f3n9/dsh-frame-forwarding/src/client/wire.ts'
+import type { FrameForwardingFrameLease } from '@x1a0f3n9/dsh-frame-forwarding/src/client/api.ts'
+import type { FrameForwardingClient } from '@x1a0f3n9/dsh-frame-forwarding/client'
 import type {
   FrameChannelState, FrameConnectionId, FrameFailureSource, FrameForwardingViewport, FrameRxId, FrameViewportResult,
-} from '@deepseek-ai/dsh-frame-forwarding/types'
+} from '@x1a0f3n9/dsh-frame-forwarding/types'
 
 /** A borrowed frame whose independently owned clone can be submitted to a video track. */
 export function fakeVideoFrame(): VideoFrame {

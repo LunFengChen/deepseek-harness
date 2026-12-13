@@ -1,6 +1,6 @@
 /** `forgePanel.hostReadiness`, which the host list on a provider row's Plugins page reads. */
 import { afterEach, describe, expect, it } from 'vitest'
-import type { ForgeReadiness } from '@deepseek-ai/dsh-experimental-forge'
+import type { ForgeReadiness } from '@x1a0f3n9/dsh-experimental-forge'
 import type { Config } from '../src/index.ts'
 import { bench, scratch } from './harness.ts'
 import type { Bench } from './harness.ts'

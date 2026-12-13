@@ -1,7 +1,7 @@
 /** Native preview, zoom, scroll, playback, and document lifetime of one Office tab. */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import { remoteErrorOf } from '@x1a0f3n9/dsh-typert-protocol'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import {
   useCallback, useMemo,
   useEffect,
@@ -12,13 +12,13 @@ import {
   type ReactNode,
   type KeyboardEvent,
 } from 'react'
-import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale, PropsRuntime } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { createPortal } from 'react-dom'
-import { StateDot, ZoomControls, useModalLayer } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { StateDot, ZoomControls, useModalLayer } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { useFloatingToolbar } from './primitives/use-floating-toolbar.ts'
-import type {} from '@deepseek-ai/dsh-client-resources/client'
-import type {} from '@deepseek-ai/dsh-api-workspace-files/client'
-import { parseFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type {} from '@x1a0f3n9/dsh-client-resources/client'
+import type {} from '@x1a0f3n9/dsh-api-workspace-files/client'
+import { parseFileAddress } from '@x1a0f3n9/dsh-util-workspace-path'
 import {
   OfficeChannelError, OfficeConnection, type OfficeOpenFields, type OfficeRenderStop,
   type OfficeViewEvent,
@@ -29,12 +29,12 @@ import { bindTouchSelection } from './touch-selection.ts'
 import { OfficeInput } from './input.ts'
 import { previewPages } from './progressive.ts'
 import { DocumentSurface, type DocumentSurfaceControls } from './DocumentSurface.tsx'
-import type { FrameContentView } from '@deepseek-ai/dsh-frame-forwarding/client'
+import type { FrameContentView } from '@x1a0f3n9/dsh-frame-forwarding/client'
 import { ToolbarButton, type OfficeAction } from './ToolbarButton.tsx'
 import { SheetTabs } from './SheetTabs.tsx'
 import { parseCallbackRectangle } from './selection.ts'
 import type { PresentationAction } from './presentation-store.ts'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { TabId } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { usePreviewInteraction } from './usePreviewInteraction.tsx'
 import type { OfficeDocumentInfo, OfficeLoadingStage, OfficeDocumentId, OfficePaintRequest, OfficeOpenedDocument, Rect } from '../types.ts'
 import css from './Editor.module.css'

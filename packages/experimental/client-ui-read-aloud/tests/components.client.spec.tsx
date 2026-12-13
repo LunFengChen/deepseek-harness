@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** The message control, the Session notice, and the bundle details with the voice preference as the user sees them. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ReadAloudStatus } from '@deepseek-ai/dsh-read-aloud/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { MessageId } from '@x1a0f3n9/dsh-api-remotes/client'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { ReadAloudStatus } from '@x1a0f3n9/dsh-read-aloud/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ReadAloudAction, type ReadAloudActionProps } from '../src/client/ReadAloudAction.tsx'
 import { ReadAloudNotice, type ReadAloudNoticeProps } from '../src/client/ReadAloudNotice.tsx'

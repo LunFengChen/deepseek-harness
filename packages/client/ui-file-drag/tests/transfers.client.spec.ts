@@ -2,7 +2,7 @@
 import { File as NodeFile, Blob as NodeBlob } from 'node:buffer'
 import { webcrypto } from 'node:crypto'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { FILE_DRAG_TOKEN_TYPE, type DesktopFileDrag, type FileDragHandle } from '@deepseek-ai/dsh-util-file-drag'
+import { FILE_DRAG_TOKEN_TYPE, type DesktopFileDrag, type FileDragHandle } from '@x1a0f3n9/dsh-util-file-drag'
 import { FileTransfers } from '../src/client/transfers.ts'
 
 const revokeUrl = vi.fn<(url: string) => void>()

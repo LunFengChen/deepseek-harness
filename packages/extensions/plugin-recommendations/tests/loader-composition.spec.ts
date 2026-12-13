@@ -5,25 +5,25 @@ import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { boot, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import PluginManager from '@deepseek-ai/dsh-plugin-manager'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import Sessions from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import Projections from '@deepseek-ai/dsh-session-projection'
-import Agents from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import Llm, { LlmAdapter, createUserMessage, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import Tools from '@deepseek-ai/dsh-tools'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import Skills from '@deepseek-ai/dsh-skill'
-import Access from '@deepseek-ai/dsh-api-remote-access'
-import * as ActionCards from '@deepseek-ai/dsh-action-cards'
+import { boot, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest, type ProfileContext } from '@x1a0f3n9/dsh-app-boot'
+import Hmr from '@x1a0f3n9/dsh-hmr'
+import PluginManager from '@x1a0f3n9/dsh-plugin-manager'
+import { type SessionId } from '@x1a0f3n9/dsh-session'
+import Sessions from '@x1a0f3n9/dsh-session-store'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import Projections from '@x1a0f3n9/dsh-session-projection'
+import Agents from '@x1a0f3n9/dsh-agent'
+import AgentLoop from '@x1a0f3n9/dsh-agent-loop'
+import Llm, { LlmAdapter, createUserMessage, type GenerateOptions, type StreamChunk } from '@x1a0f3n9/dsh-llm'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import Tools from '@x1a0f3n9/dsh-tools'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
+import Skills from '@x1a0f3n9/dsh-skill'
+import Access from '@x1a0f3n9/dsh-api-remote-access'
+import * as ActionCards from '@x1a0f3n9/dsh-action-cards'
 import * as Recommendations from '../src/index.ts'
 import { ACTION, logProposal } from './fixture.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 class Model extends LlmAdapter {
   readonly requests: GenerateOptions[] = []
@@ -37,7 +37,7 @@ class Model extends LlmAdapter {
 }
 
 /** The shipped optional plugin the cards enable; the installation provides it switched off. */
-const SEARCH = '@deepseek-ai/dsh-experimental-session-search'
+const SEARCH = '@x1a0f3n9/dsh-experimental-session-search'
 
 /**
  * Boot a profile whose base bundle composes the real services, with {@link SEARCH} in the installation and `connector`,
@@ -151,7 +151,7 @@ it.each(['normal', 'consumer-unload'] as const)('enables through the real Loader
 })
 
 it('composes the skill\'s catalog entry from the real profile, and again after a Plugin Manager change', async () => {
-  const linear = '@deepseek-ai/dsh-linear'
+  const linear = '@x1a0f3n9/dsh-linear'
   const { ctx } = await bootProfile(linear)
   const entry = async () => (await ctx.skills.list()).find(skill => skill.name === 'official-plugins')?.description
   // Linear is installed and switched off, so a card could still offer it beside the six connectors the profile lacks.

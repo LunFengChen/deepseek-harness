@@ -1,6 +1,6 @@
 /** Ordered credential verification, independent of Connection's transport and source policy. */
 import { Context, Service } from '@deepseek-ai/cordis'
-import type { PeerScope } from '@deepseek-ai/dsh-typert-protocol'
+import type { PeerScope } from '@x1a0f3n9/dsh-typert-protocol'
 import type { AuthenticationProvider, ConnectionTrustRequest, PeerAdmission } from './rpc.ts'
 
 /** Credential verifier registry whose registrations belong to the calling plugin. */

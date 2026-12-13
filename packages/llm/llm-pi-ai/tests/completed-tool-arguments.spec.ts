@@ -2,17 +2,17 @@
 
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { BlockAssembler, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { PiAiAdapter } from '@deepseek-ai/dsh-llm-pi-ai'
-import * as Retry from '@deepseek-ai/dsh-llm-retry'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import LlmRuntime, { BlockAssembler, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { StreamChunk } from '@x1a0f3n9/dsh-llm'
+import { PiAiAdapter } from '@x1a0f3n9/dsh-llm-pi-ai'
+import * as Retry from '@x1a0f3n9/dsh-llm-retry'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import { defineContentToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 import { resolveProfiles } from '../src/config.ts'
 import { memoryAuth } from './auth-double.ts'
 import { anthropicFrame, anthropicMessageStart, closeMockServers, mockServer } from './mock-server.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 afterEach(closeMockServers)
 

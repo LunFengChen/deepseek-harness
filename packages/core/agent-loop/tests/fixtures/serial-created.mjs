@@ -2,8 +2,8 @@
 import { randomUUID } from 'node:crypto'
 import { setImmediate } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
-import { buildSessionHeader } from '@deepseek-ai/dsh-session'
-import { PersistedSessionDataService } from '@deepseek-ai/dsh-session-data-persisted'
+import { buildSessionHeader } from '@x1a0f3n9/dsh-session'
+import { PersistedSessionDataService } from '@x1a0f3n9/dsh-session-data-persisted'
 
 export const name = 'serial-created-fixture'
 export const inject = ['agents', 'sessions']

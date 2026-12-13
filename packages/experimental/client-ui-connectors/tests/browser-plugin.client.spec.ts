@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { SlotRegistry } from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import { resolveSlotLabel } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { TestRemote } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { inject, mountConnectors } from '../src/client/mount.ts'
 import { AddServerAction } from '../src/client/AddServerAction.tsx'
@@ -15,7 +15,7 @@ import type { ImportServersFace } from '../src/client/import-store.ts'
 import { ImportServersAction } from '../src/client/ImportServersAction.tsx'
 import type { CustomServersList } from '../src/types.ts'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-client-ui-connectors', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@x1a0f3n9/dsh-client-ui-connectors', descriptors: [] }
 
 /** The Remote double, accepting the generated `connectors` contribution as the Client Remote service would. */
 class MountingRemote extends TestRemote {
@@ -145,8 +145,8 @@ it('shows nothing of a scan that the Host answers after the plugin is gone', asy
 })
 
 it('loads the browser entry through its generated Remote contribution', async () => {
-  vi.doMock('@deepseek-ai/dsh-client-ui-connectors/remote', () => ({ default: contribution }))
-  onTestFinished(() => { vi.doUnmock('@deepseek-ai/dsh-client-ui-connectors/remote') })
+  vi.doMock('@x1a0f3n9/dsh-client-ui-connectors/remote', () => ({ default: contribution }))
+  onTestFinished(() => { vi.doUnmock('@x1a0f3n9/dsh-client-ui-connectors/remote') })
   const browser = await import('../src/client/index.ts')
   expect(browser.inject).toEqual(inject)
   const ctx = new Context()

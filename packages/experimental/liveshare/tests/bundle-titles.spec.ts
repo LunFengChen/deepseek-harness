@@ -4,17 +4,17 @@ import { bundleTitleMap, bundleTitlesOf, type BundleTitleBundle } from '../src/h
 describe('bundleTitleMap', () => {
   it('maps a component row to its bundle identity and marks profile bundles as core', () => {
     const bundles: BundleTitleBundle[] = [
-      { name: '@deepseek-ai/dsh-base', meta: { title: 'DSH' }, rows: [{ moduleName: '@fixture/base-component' }] },
+      { name: '@x1a0f3n9/dsh-base', meta: { title: 'DSH' }, rows: [{ moduleName: '@fixture/base-component' }] },
       { name: '@fixture/forge-bundle', meta: { title: { zh: '变更请求与工作树', en: 'Change requests' } },
-        rows: [{ moduleName: '@deepseek-ai/dsh-experimental-client-ui-forge' }] },
+        rows: [{ moduleName: '@x1a0f3n9/dsh-experimental-client-ui-forge' }] },
     ]
     const titles = bundleTitleMap(bundles)
     expect(titles.get('@fixture/base-component')).toEqual({
-      name: '@deepseek-ai/dsh-base',
+      name: '@x1a0f3n9/dsh-base',
       core: true,
       titles: { en: 'DSH' },
     })
-    expect(titles.get('@deepseek-ai/dsh-experimental-client-ui-forge')).toEqual({
+    expect(titles.get('@x1a0f3n9/dsh-experimental-client-ui-forge')).toEqual({
       name: '@fixture/forge-bundle',
       core: false,
       titles: { zh: '变更请求与工作树', en: 'Change requests' },
@@ -40,12 +40,12 @@ describe('bundleTitleMap', () => {
   it('attributes a component several bundles list to the bundle that mounts it here', () => {
     const titles = bundleTitleMap([
       // The core composition mounts these components; an unselected feature bundle lists them again later.
-      { name: '@deepseek-ai/dsh-base', enabled: true, rows: [
+      { name: '@x1a0f3n9/dsh-base', enabled: true, rows: [
         { moduleName: '@fixture/session', entryId: 'session' },
         { moduleName: '@fixture/approval', entryId: 'approval' },
       ] },
       // A core bundle of another profile lists a component that a selected feature bundle mounts here.
-      { name: '@deepseek-ai/dsh-sdk-minimal', meta: { title: 'SDK' }, rows: [{ moduleName: '@fixture/terminal' }] },
+      { name: '@x1a0f3n9/dsh-sdk-minimal', meta: { title: 'SDK' }, rows: [{ moduleName: '@fixture/terminal' }] },
       { name: '@fixture/terminal-bundle', enabled: true, meta: { title: 'Terminal' }, rows: [
         { moduleName: '@fixture/terminal', entryId: 'terminal' },
       ] },
@@ -57,13 +57,13 @@ describe('bundleTitleMap', () => {
       { name: '@fixture/later-unselected', meta: { title: 'Later' }, rows: [{ moduleName: '@fixture/only-here' }] },
       // Between two selected bundles whose rows are both live, the core bundle keeps the component.
       { name: '@fixture/feature', enabled: true, meta: { title: 'Feature' }, rows: [{ moduleName: '@fixture/shared', entryId: 'a' }] },
-      { name: '@deepseek-ai/dsh-web-app', enabled: true, rows: [{ moduleName: '@fixture/shared', entryId: 'b' }] },
+      { name: '@x1a0f3n9/dsh-web-app', enabled: true, rows: [{ moduleName: '@fixture/shared', entryId: 'b' }] },
     ])
-    expect(titles.get('@fixture/session')).toEqual({ name: '@deepseek-ai/dsh-base', core: true })
-    expect(titles.get('@fixture/approval')).toEqual({ name: '@deepseek-ai/dsh-base', core: true })
+    expect(titles.get('@fixture/session')).toEqual({ name: '@x1a0f3n9/dsh-base', core: true })
+    expect(titles.get('@fixture/approval')).toEqual({ name: '@x1a0f3n9/dsh-base', core: true })
     expect(titles.get('@fixture/terminal')).toEqual({ name: '@fixture/terminal-bundle', core: false, titles: { en: 'Terminal' } })
     expect(titles.get('@fixture/only-here')).toEqual({ name: '@fixture/unselected', core: false, titles: { en: 'Unselected' } })
-    expect(titles.get('@fixture/shared')).toEqual({ name: '@deepseek-ai/dsh-web-app', core: true })
+    expect(titles.get('@fixture/shared')).toEqual({ name: '@x1a0f3n9/dsh-web-app', core: true })
   })
 
   it('skips a bundle without a name', () => {
@@ -85,11 +85,11 @@ describe('bundleTitleMap', () => {
 
   it('maps a core bundle without a title and skips a bundle that reports no rows', () => {
     const titles = bundleTitleMap([
-      { name: '@deepseek-ai/dsh-base', rows: [{ moduleName: '@fixture/base-component' }] },
+      { name: '@x1a0f3n9/dsh-base', rows: [{ moduleName: '@fixture/base-component' }] },
       { name: '@fixture/rows-less', meta: { title: 'Rows-less' } },
     ])
     expect([...titles]).toEqual([
-      ['@fixture/base-component', { name: '@deepseek-ai/dsh-base', core: true }],
+      ['@fixture/base-component', { name: '@x1a0f3n9/dsh-base', core: true }],
     ])
   })
 

@@ -3,13 +3,13 @@
  * flush. The assembler buffers captured ledger events per Session and reports
  * `SessionLogBatch` records to the OTel channel; it never spans Sessions.
  *
- * @module @deepseek-ai/dsh-session-telemetry-otel/batch
+ * @module @x1a0f3n9/dsh-session-telemetry-otel/batch
  */
 
 import { Buffer } from 'node:buffer'
 import { randomUUID } from 'node:crypto'
-import type { SessionEvent, SessionId, SessionOrigin } from '@deepseek-ai/dsh-session'
-import type { SessionLogBatch, SessionLogBatchSessionFacts } from '@deepseek-ai/dsh-otel'
+import type { SessionEvent, SessionId, SessionOrigin } from '@x1a0f3n9/dsh-session'
+import type { SessionLogBatch, SessionLogBatchSessionFacts } from '@x1a0f3n9/dsh-otel'
 import { SeverityNumber } from '@opentelemetry/api-logs'
 
 /** Captured ledger event handed to the assembler. */

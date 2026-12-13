@@ -1,8 +1,8 @@
 /** Session header entry that shows or hides the Session panel. */
 import { useCallback, useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react'
-import { Button, IconFlatListOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button, IconFlatListOutlineRegular, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 // Type-only: the `useMediaQuery` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-responsive/client'
 import { panelElementId, toggleElementId } from './element-ids.ts'
 import { createBorderGlowController, type BorderGlowController } from './glow.ts'
 import type { SessionIslandPart, SessionPanelToggleProps } from './slots.ts'

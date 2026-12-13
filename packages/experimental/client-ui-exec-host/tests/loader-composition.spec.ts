@@ -11,22 +11,22 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { createDetachedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import * as SshConfigExecHost from '@deepseek-ai/dsh-exec-host-ssh-config'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolExecHost from '@deepseek-ai/dsh-tool-exec-host'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { createDetachedSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import ExecHostRegistry from '@x1a0f3n9/dsh-exec-host'
+import * as SshConfigExecHost from '@x1a0f3n9/dsh-exec-host-ssh-config'
+import LocalFileSystem from '@x1a0f3n9/dsh-fs-local'
+import LocalSandbox from '@x1a0f3n9/dsh-sandbox-local'
+import SandboxPolicy from '@x1a0f3n9/dsh-sandbox-policy'
+import PersistedSessionDataService from '@x1a0f3n9/dsh-session-data-persisted'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import SessionProjectionRegistry from '@x1a0f3n9/dsh-session-projection'
+import LocalSubprocess from '@x1a0f3n9/dsh-subprocess-local'
+import SystemPrompt from '@x1a0f3n9/dsh-system-prompt'
+import * as ToolExecHost from '@x1a0f3n9/dsh-tool-exec-host'
+import * as NativeRoot from '@x1a0f3n9/dsh-tool-registry-native'
+import ToolRuntime from '@x1a0f3n9/dsh-tools'
+import WorkingDirectory from '@x1a0f3n9/dsh-working-directory'
 import ExecHostOptionService from '../src/index.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -40,10 +40,10 @@ const rows = patches.flatMap(patch => patch.insert ?? [])
 
 /** The plugin each row of the bundle patch names, as the Loader builtin that stands in for its installed package. */
 const PLUGINS: Record<string, unknown> = {
-  '@deepseek-ai/dsh-exec-host': ExecHostRegistry,
-  '@deepseek-ai/dsh-exec-host-ssh-config': SshConfigExecHost,
-  '@deepseek-ai/dsh-tool-exec-host': ToolExecHost,
-  '@deepseek-ai/dsh-client-ui-exec-host': ExecHostOptionService,
+  '@x1a0f3n9/dsh-exec-host': ExecHostRegistry,
+  '@x1a0f3n9/dsh-exec-host-ssh-config': SshConfigExecHost,
+  '@x1a0f3n9/dsh-tool-exec-host': ToolExecHost,
+  '@x1a0f3n9/dsh-client-ui-exec-host': ExecHostOptionService,
 }
 
 let context: Context | undefined
@@ -110,10 +110,10 @@ describe('Execution Host bundle', () => {
   it('inserts the registry, SSH discovery, tool routing and the option, each a runtime dependency, with no configuration', () => {
     expect(patches.map(patch => Object.keys(patch))).toEqual([['insert']])
     expect(rows.map(row => [row.id, row.name])).toEqual([
-      ['exec-host', '@deepseek-ai/dsh-exec-host'],
-      ['exec-host-ssh-config', '@deepseek-ai/dsh-exec-host-ssh-config'],
-      ['tool-exec-host', '@deepseek-ai/dsh-tool-exec-host'],
-      ['client-ui-exec-host', '@deepseek-ai/dsh-client-ui-exec-host'],
+      ['exec-host', '@x1a0f3n9/dsh-exec-host'],
+      ['exec-host-ssh-config', '@x1a0f3n9/dsh-exec-host-ssh-config'],
+      ['tool-exec-host', '@x1a0f3n9/dsh-tool-exec-host'],
+      ['client-ui-exec-host', '@x1a0f3n9/dsh-client-ui-exec-host'],
     ])
     // tool-exec-host keeps allowHostSwitch at false, and discovery reads the user's own SSH configuration.
     expect(rows.filter(row => row.config !== undefined || row.disabled !== undefined)).toEqual([])
@@ -122,7 +122,7 @@ describe('Execution Host bundle', () => {
     }
     // Discovery starts each alias through the single-destination SSH provider as a child plugin, so the bundle
     // installs that package without a row of its own.
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-exec-host-ssh')
+    expect(manifest.dependencies).toHaveProperty('@x1a0f3n9/dsh-exec-host-ssh')
   })
 
   it('offers each concrete SSH Host alias in the option without change_host, and unloads with the profile', async () => {

@@ -1,7 +1,7 @@
 /** Real Loader composition preserves retrievable source text outside the bounded preview. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@x1a0f3n9/dsh-tool-registry-native'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -10,24 +10,24 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import * as systemPromptPlugin from '@deepseek-ai/dsh-system-prompt'
-import * as toolsPlugin from '@deepseek-ai/dsh-tools'
-import * as fsPlugin from '@deepseek-ai/dsh-fs-local'
-import * as toolFsPlugin from '@deepseek-ai/dsh-tool-fs'
-import * as sessionPlugin from '@deepseek-ai/dsh-session-store'
-import * as sessionPersistencePlugin from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as sessionDataPlugin from '@deepseek-ai/dsh-session-data-persisted'
-import * as sessionProjectionPlugin from '@deepseek-ai/dsh-session-projection'
-import * as workingDirectoryPlugin from '@deepseek-ai/dsh-working-directory'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createDetachedSession, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as queryPlugin from '@deepseek-ai/dsh-session-query-sqlite'
-import * as referencePlugin from '@deepseek-ai/dsh-session-reference'
-import * as spillPlugin from '@deepseek-ai/dsh-spill-local'
-import { sessionDir } from '@deepseek-ai/dsh-spill-local'
+import { agentEvents, type Agent } from '@x1a0f3n9/dsh-agent'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { createUserMessage, type ToolCallId } from '@x1a0f3n9/dsh-llm'
+import * as systemPromptPlugin from '@x1a0f3n9/dsh-system-prompt'
+import * as toolsPlugin from '@x1a0f3n9/dsh-tools'
+import * as fsPlugin from '@x1a0f3n9/dsh-fs-local'
+import * as toolFsPlugin from '@x1a0f3n9/dsh-tool-fs'
+import * as sessionPlugin from '@x1a0f3n9/dsh-session-store'
+import * as sessionPersistencePlugin from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import * as sessionDataPlugin from '@x1a0f3n9/dsh-session-data-persisted'
+import * as sessionProjectionPlugin from '@x1a0f3n9/dsh-session-projection'
+import * as workingDirectoryPlugin from '@x1a0f3n9/dsh-working-directory'
+import { type SessionId } from '@x1a0f3n9/dsh-session'
+import { createDetachedSession, createLiveSession } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import * as queryPlugin from '@x1a0f3n9/dsh-session-query-sqlite'
+import * as referencePlugin from '@x1a0f3n9/dsh-session-reference'
+import * as spillPlugin from '@x1a0f3n9/dsh-spill-local'
+import { sessionDir } from '@x1a0f3n9/dsh-spill-local'
 import * as sourcePlugin from './fixtures/source-session.ts'
 
 let context: Context | undefined
@@ -55,19 +55,19 @@ describe('session-reference real Loader composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session-store', sessionPlugin],
-      ['@deepseek-ai/dsh-session-persistence-jsonl', sessionPersistencePlugin],
-      ['@deepseek-ai/dsh-session-data-persisted', sessionDataPlugin],
-      ['@deepseek-ai/dsh-session-projection', sessionProjectionPlugin],
-      ['@deepseek-ai/dsh-working-directory', workingDirectoryPlugin],
-      ['@deepseek-ai/dsh-system-prompt', systemPromptPlugin],
-      ['@deepseek-ai/dsh-tools', toolsPlugin],
-      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-      ['@deepseek-ai/dsh-fs-local', fsPlugin],
-      ['@deepseek-ai/dsh-tool-fs', toolFsPlugin],
-      ['@deepseek-ai/dsh-session-query-sqlite', queryPlugin],
-      ['@deepseek-ai/dsh-session-reference', referencePlugin],
-      ['@deepseek-ai/dsh-spill-local', spillPlugin],
+      ['@x1a0f3n9/dsh-session-store', sessionPlugin],
+      ['@x1a0f3n9/dsh-session-persistence-jsonl', sessionPersistencePlugin],
+      ['@x1a0f3n9/dsh-session-data-persisted', sessionDataPlugin],
+      ['@x1a0f3n9/dsh-session-projection', sessionProjectionPlugin],
+      ['@x1a0f3n9/dsh-working-directory', workingDirectoryPlugin],
+      ['@x1a0f3n9/dsh-system-prompt', systemPromptPlugin],
+      ['@x1a0f3n9/dsh-tools', toolsPlugin],
+      ['@x1a0f3n9/dsh-tool-registry-native', NativeToolRegistry],
+      ['@x1a0f3n9/dsh-fs-local', fsPlugin],
+      ['@x1a0f3n9/dsh-tool-fs', toolFsPlugin],
+      ['@x1a0f3n9/dsh-session-query-sqlite', queryPlugin],
+      ['@x1a0f3n9/dsh-session-reference', referencePlugin],
+      ['@x1a0f3n9/dsh-spill-local', spillPlugin],
       ['./source-session.ts', sourcePlugin],
     ])
     ctx.loader.internal = {

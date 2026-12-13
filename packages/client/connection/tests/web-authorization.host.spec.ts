@@ -1,7 +1,7 @@
 /** WebServer admission applies Connection source checks once before route dispatch. */
 import { request as httpRequest } from 'node:http'
 import { Context } from '@deepseek-ai/cordis'
-import WebServer, { type WebRoute } from '@deepseek-ai/dsh-host-webserver'
+import WebServer, { type WebRoute } from '@x1a0f3n9/dsh-host-webserver'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Connection from '../src/index.ts'
 

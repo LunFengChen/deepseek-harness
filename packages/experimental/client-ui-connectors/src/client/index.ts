@@ -5,7 +5,7 @@
  * `connectors` Remote.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-client-ui-connectors/remote'
+import remote from '@x1a0f3n9/dsh-client-ui-connectors/remote'
 import type { ConnectorsActionOwnerProps } from './ConnectorsTab.tsx'
 import type { CustomServersOwnerProps } from './CustomServersSection.tsx'
 import type { ConnectorsLocaleKey } from './locales.ts'
@@ -13,7 +13,7 @@ import { mountConnectors } from './mount.ts'
 
 export { inject } from './mount.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Connectors tab copy. */
     connectors: ConnectorsLocaleKey

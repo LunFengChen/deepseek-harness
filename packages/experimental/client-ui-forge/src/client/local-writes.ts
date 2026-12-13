@@ -1,7 +1,7 @@
 /** The writes the changes view makes to local changes: their requests, their one confirmation, and their notices. */
 
 import { useRef, useState } from 'react'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { ForgeDiffFile, ForgeLocalWrite, ForgeLocalWriteResult } from '../types.ts'
 import type { ForgePanelKey } from './locales.ts'
 import type { NoticeOptions } from './source.ts'

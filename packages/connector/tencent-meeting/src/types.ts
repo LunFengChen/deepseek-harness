@@ -1,6 +1,6 @@
 /** Credential-free Tencent Meeting account and operation views the Plugins page presenter reads. */
 
-import type { CliAccountView } from '@deepseek-ai/dsh-cli-account/types'
+import type { CliAccountView } from '@x1a0f3n9/dsh-cli-account/types'
 
 /**
  * The default tmeet account as the latest `auth status` observed it. `not-installed` means the upstream guide was

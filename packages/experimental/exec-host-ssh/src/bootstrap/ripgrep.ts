@@ -1,6 +1,6 @@
 /** The ripgrep tarball download that the destination and the host share. */
 
-import type { NpmPackageArtifact } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import type { NpmPackageArtifact } from '@x1a0f3n9/dsh-exec-host/bootstrap-releases'
 
 /** Largest tarball a download accepts: the pinned tarballs hold under 3 MiB, so a larger response is never one of them. */
 export const RIPGREP_TARBALL_MAX_BYTES = 64 * 1024 * 1024

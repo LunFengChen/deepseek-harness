@@ -7,13 +7,13 @@
  * Capture commits only after the authoritative `tools/result` succeeds; PTC mode capture also
  * waits for the enclosing `run_code` result. The terminal result marker and monotonic tool
  * guard prevent later calls from reopening a completed structured run.
- * @module @deepseek-ai/dsh-subagent/structured
+ * @module @x1a0f3n9/dsh-subagent/structured
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
-import type { ToolExecution, ToolRunContext } from '@deepseek-ai/dsh-tools'
-import { ToolArgsError, validateJsonSchemaValue, type ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
+import type { ToolSchema } from '@x1a0f3n9/dsh-llm'
+import type { ToolExecution, ToolRunContext } from '@x1a0f3n9/dsh-tools'
+import { ToolArgsError, validateJsonSchemaValue, type ObjectJsonSchema } from '@x1a0f3n9/dsh-tools'
 import { SubagentError } from './error.ts'
 
 /** The model-facing tool name a structured child must call to finish. */

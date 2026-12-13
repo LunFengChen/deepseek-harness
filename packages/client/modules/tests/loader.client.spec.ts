@@ -8,7 +8,7 @@ import {
   type ClientModuleLoader, type ClientModuleLoaderTarget, type DshWindow,
 } from '../src/client/index.ts'
 
-const MODULES_ID = '@deepseek-ai/dsh-client-modules'
+const MODULES_ID = '@x1a0f3n9/dsh-client-modules'
 
 // The host composes graph rows and batch descriptors as app-directory-relative
 // browser references, so these fixtures carry the same form.
@@ -637,7 +637,7 @@ describe('require resolution', () => {
 
   // Compatibility commitment: a bundle built outside this repository may require a dynamic Client package by its root.
   it('returns one exports object for require(<package>) and require(<package>/client) of a dynamic row', async () => {
-    const id = '@deepseek-ai/dsh-client-ui-slots'
+    const id = '@x1a0f3n9/dsh-client-ui-slots'
     const packageExports = { resolveSlotLabel: () => undefined }
     let built = 0
     const b = bench([row(id), row('consumer')], {

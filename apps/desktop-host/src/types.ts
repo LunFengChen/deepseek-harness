@@ -3,9 +3,9 @@
  * messages are the first: they are the only traffic the child-process channel carries for textures, because frames,
  * their delivery replies, and their settlements travel on the hop addon's native connection. Neither side trusts the
  * other: each validates every message it receives at runtime, so this module only keeps one declaration of a message
- * set. It is not a plugin API: plugins use `ctx.sharedTexture` from `@deepseek-ai/dsh-shared-texture`.
+ * set. It is not a plugin API: plugins use `ctx.sharedTexture` from `@x1a0f3n9/dsh-shared-texture`.
  */
-import type { SharedTextureCapabilities } from '@deepseek-ai/dsh-shared-texture'
+import type { SharedTextureCapabilities } from '@x1a0f3n9/dsh-shared-texture'
 
 /** Host control request; Main validates every field before Electron or native work. */
 export type SharedTextureHostRequest =

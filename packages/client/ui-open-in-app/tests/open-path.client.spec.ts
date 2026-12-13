@@ -1,8 +1,8 @@
 /** Path controller behavior: the once-per-page desktop read and the open/reveal outcomes over the desktopFiles Remote. */
 
 import { describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { DesktopFileOpenRequest } from '@deepseek-ai/dsh-api-remotes/client'
+import { RemoteError } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { DesktopFileOpenRequest } from '@x1a0f3n9/dsh-api-remotes/client'
 import { OpenInAppPathController, type OpenInAppPathRemote } from '../src/client/open-path.ts'
 
 type DesktopFilesRemote = OpenInAppPathRemote['desktopFiles']

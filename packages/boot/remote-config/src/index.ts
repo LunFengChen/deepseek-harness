@@ -1,7 +1,7 @@
 /** Read-only remote configuration service; consumers decide whether and how to use its values. */
 import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
+import type {} from '@x1a0f3n9/dsh-deepseek-account'
+import { getOrCreateAnonymousUserId } from '@x1a0f3n9/dsh-anonymous-user-id'
 import { requestConfiguration } from './request.ts'
 import { DomainCache } from './cache.ts'
 import { ConfigController } from './controller.ts'

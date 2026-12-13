@@ -8,9 +8,9 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import clsx from 'clsx'
 import type {
   GlobalStandardProps, HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsStore,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
 // Type-only: the `useMediaQuery` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-responsive/client'
 import type { ForgeReviewChangeRequest, ForgeReviewFrame, ForgeReviewQuery } from '../../types.ts'
 import type { ChangeRequestActions } from '../ChangeRequestCard.tsx'
 import type { ChangesTabInjected } from '../ChangesTab.tsx'
@@ -21,8 +21,8 @@ import { ReviewList } from './ReviewList.tsx'
 import { reviewAuthors, reviewListsComplete, reviewRepositories, scopeRepository, type ReviewScope } from './review-lists.ts'
 import type { createReviewStore, ReviewView } from './review-store.ts'
 import type { HostStream } from '../source.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@deepseek-ai/dsh-experimental-forge/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@x1a0f3n9/dsh-experimental-forge/types'
 import css from './ReviewPage.module.css'
 
 /**

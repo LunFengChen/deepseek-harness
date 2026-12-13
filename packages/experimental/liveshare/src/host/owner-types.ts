@@ -3,7 +3,7 @@
  *
  * The type lives apart from the plugin assembly so the persistence, Relay authority, HTTP, and
  * supervision modules do not import the assembly they are wired into.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/owner-types
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/host/owner-types
  */
 
 import type { ShareAccessSelection, ViewerPluginAccess } from '../share-api-types.ts'

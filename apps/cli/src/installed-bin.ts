@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Installed CLI entry for disk launchers and embedded runtimes.
- * @module @deepseek-ai/dsh/installed-bin
+ * @module @x1a0f3n9/dsh/installed-bin
  */
 import { realpathSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'

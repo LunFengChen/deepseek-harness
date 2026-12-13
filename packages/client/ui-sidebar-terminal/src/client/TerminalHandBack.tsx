@@ -1,8 +1,8 @@
 /** Hand-back of a taken-over Agent terminal: the floating action, its foreground confirmation and its failure notice. */
 import { useCallback, useRef, useState, type ReactNode } from 'react'
-import { Button, Modal, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { TerminalView } from '@deepseek-ai/dsh-api-terminal-controller/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { Button, Modal, Tooltip } from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { TerminalView } from '@x1a0f3n9/dsh-api-terminal-controller/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type {} from './locales.ts'
 import css from './terminal.module.css'
 

@@ -8,10 +8,10 @@ import {
   type OwnerOf,
   type PropsRenderSlots,
   type SlotMap,
-} from '@deepseek-ai/dsh-client-ui-slots'
+} from '@x1a0f3n9/dsh-client-ui-slots'
 import type { Equal, Expect } from './assert.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@x1a0f3n9/dsh-client-ui-slots' {
   interface SlotMap {
     'consumer.root': { kind: 'single'; scope: 'root'; owner: { readonly label: string } }
   }

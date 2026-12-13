@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { contextMenuHook } from '@deepseek-ai/dsh-client-test-runtime'
+import { contextMenuHook } from '@x1a0f3n9/dsh-client-test-runtime'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { MarkdownDelegateProvider, MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MarkdownDelegateProvider, MarkdownText } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 afterEach(cleanup)
 

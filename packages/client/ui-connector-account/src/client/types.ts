@@ -1,7 +1,7 @@
 /** Browser-side state and face of the accounts the Plugins page shows. */
-import type { ClientRemote } from '@deepseek-ai/dsh-api-remotes/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { ClientRemote } from '@x1a0f3n9/dsh-api-remotes/client'
+import type { HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { LocalizedText } from '@x1a0f3n9/dsh-package-manifest'
 import type { ConnectorAccountEntry, ConnectorOperationId } from '../types.ts'
 
 /** A transient outcome the page reports outside its own lifetime; `seq` distinguishes repeats. */
@@ -51,7 +51,7 @@ export interface ConnectorAccountFactoryInput {
   readonly presentation: 'section' | 'status'
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotFactoryMap {
     /** One registered account by key, for a surface outside the account's bundle page; nothing before the Host lists it. */
     'connector.account': { scope: 'root'; props: ConnectorAccountFactoryInput; locale: 'connectorAccount'; inject: ConnectorAccountFace }

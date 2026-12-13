@@ -7,7 +7,7 @@ const REACT_SPECIFIER = /^react(?:-dom)?(?:\/|$)/u
 
 /**
  * Reject a build whose module graph imports `react` or `react-dom`, directly or through a dependency. The
- * `@deepseek-ai/dsh-client-ui-react` Client row supplies React to every plugin through the module table, so the
+ * `@x1a0f3n9/dsh-client-ui-react` Client row supplies React to every plugin through the module table, so the
  * shell bundles no copy of it.
  * @returns Vite plugin for one bundle; the page build and `worker.plugins` each take their own instance.
  */
@@ -19,7 +19,7 @@ export function rejectShellReact(): Plugin {
       if (!REACT_SPECIFIER.test(source)) return null
       this.error(
         `web shell: ${importer ?? 'a build entry'} imports ${JSON.stringify(source)}. `
-        + 'The @deepseek-ai/dsh-client-ui-react Client row supplies React through the module table, '
+        + 'The @x1a0f3n9/dsh-client-ui-react Client row supplies React through the module table, '
         + 'so the shell must not bundle react or react-dom; move the React code into a Client plugin package.',
       )
     },

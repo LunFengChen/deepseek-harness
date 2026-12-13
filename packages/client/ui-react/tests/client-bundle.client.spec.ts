@@ -3,7 +3,7 @@
  * The built `lib/client.js` and its sibling chunk files, executed through the real module system as the Host serves
  * them: the entry registration names the five files that provide module ids, each file registers itself when it
  * arrives, and the first request for a provided id materializes that module. The cases skip when the bundle is not
- * built (`pnpm --filter @deepseek-ai/dsh-client-ui-react bundle`).
+ * built (`pnpm --filter @x1a0f3n9/dsh-client-ui-react bundle`).
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -12,11 +12,11 @@ import { runInNewContext } from 'node:vm'
 import {
   apply, createClientModuleSystem,
   type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget, type DshWindow,
-} from '@deepseek-ai/dsh-client-modules/client'
+} from '@x1a0f3n9/dsh-client-modules/client'
 import { afterEach, describe, expect, it } from 'vitest'
 
-const ID = '@deepseek-ai/dsh-client-ui-react'
-const MODULES_ID = '@deepseek-ai/dsh-client-modules'
+const ID = '@x1a0f3n9/dsh-client-ui-react'
+const MODULES_ID = '@x1a0f3n9/dsh-client-modules'
 const BUNDLE_URL = `plugins/??${ID}/client.js&rev=1`
 /** Module ids the row provides, each with the chunk file of the source file that re-exports it. */
 const PROVIDED = {

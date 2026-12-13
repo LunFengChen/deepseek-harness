@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { SessionEventEntry, SessionEventsPage } from '@deepseek-ai/dsh-api-session-controller/types'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import type { SessionEventEntry, SessionEventsPage } from '@x1a0f3n9/dsh-api-session-controller/types'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
 import { planResourceProvider } from '../src/client/plan-resource.ts'
 
 const address = 'dsh-resource://plan/session/call'

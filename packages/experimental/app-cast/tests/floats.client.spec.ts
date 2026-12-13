@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** Panel records follow the displayed captures: placement, late aspect ratios, arrangement and stacking. */
 import { describe, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { AppCastId, AppCastState, AppCastWindow } from '../src/types.ts'
 import { CastFloats } from '../src/client/floats.ts'
 import { DEFAULT_RATIO, type FloatBounds } from '../src/client/float-geometry.ts'

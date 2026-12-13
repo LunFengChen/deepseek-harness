@@ -1,9 +1,9 @@
 /** Chat-owned segmentation and incremental summaries over materialized Node inputs. */
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type {
   ConversationGroupDefinition, ConversationGroupInput, GroupKey, GroupSnapshot,
   GroupUpdate, NodeKey, NodeReference, RenderEntry,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@x1a0f3n9/dsh-client-ui-conversation/client'
 import type { ChatConversationViewNode, ChatNode } from '../contract/chat-nodes.ts'
 import type { ProcessActivitySummary, ProcessGroupData } from '../contract/process-groups.ts'
 import { hasAssistantReplyContent } from '../contract/assistant-content.ts'

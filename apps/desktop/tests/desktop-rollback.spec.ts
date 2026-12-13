@@ -6,7 +6,7 @@ import { expect, it } from 'vitest'
 import { rollbackDesktopChannel } from '../scripts/desktop-rollback.ts'
 import { prepareDesktopPublication } from '../scripts/publish-desktop-ci.ts'
 import { retainDesktopCi } from '../scripts/retain-desktop-ci.ts'
-import type { DesktopPublishOperations } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish.ts'
+import type { DesktopPublishOperations } from '@x1a0f3n9/dsh-desktop-publisher/desktop-publish.ts'
 import type { DesktopUploadPlan } from '../scripts/desktop-upload-plan.ts'
 
 function fixture() {

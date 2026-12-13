@@ -8,33 +8,33 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import * as AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentHandle, CreateAgentFromDataOptions } from '@deepseek-ai/dsh-agent'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { ConnectionFetchRoute } from '@deepseek-ai/dsh-client-connection'
-import * as SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SessionDataPersisted from '@deepseek-ai/dsh-session-data-persisted'
-import * as SessionProjection from '@deepseek-ai/dsh-session-projection'
-import * as SessionProjectionCache from '@deepseek-ai/dsh-session-projection-cache'
-import * as SessionTitle from '@deepseek-ai/dsh-session-title'
-import * as Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import * as Workspace from '@deepseek-ai/dsh-workspace'
+import * as AgentRegistry from '@x1a0f3n9/dsh-agent'
+import type { Agent, AgentHandle, CreateAgentFromDataOptions } from '@x1a0f3n9/dsh-agent'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@x1a0f3n9/dsh-attachment'
+import { AttachmentId } from '@x1a0f3n9/dsh-attachment'
+import type { ConnectionFetchRoute } from '@x1a0f3n9/dsh-client-connection'
+import * as SessionStore from '@x1a0f3n9/dsh-session-store'
+import type { SessionData } from '@x1a0f3n9/dsh-session-data'
+import { SessionId } from '@x1a0f3n9/dsh-session'
+import * as JsonlPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import * as SessionDataPersisted from '@x1a0f3n9/dsh-session-data-persisted'
+import * as SessionProjection from '@x1a0f3n9/dsh-session-projection'
+import * as SessionProjectionCache from '@x1a0f3n9/dsh-session-projection-cache'
+import * as SessionTitle from '@x1a0f3n9/dsh-session-title'
+import * as Storage from '@x1a0f3n9/dsh-storage'
+import * as StorageDomain from '@x1a0f3n9/dsh-storage-domain'
+import * as StorageJson from '@x1a0f3n9/dsh-storage-json'
+import * as TypertRegistry from '@x1a0f3n9/dsh-typert-registry'
+import * as Workspace from '@x1a0f3n9/dsh-workspace'
 import * as DeepseekChatImport from '../src/index.ts'
 import type { AccountExportSource } from '../src/account-export.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from '../src/protocol.ts'
 import { CLIENT, fileHost, finishedTask, scriptedAccount } from './helpers/account-source.ts'
 import type { ExportSessionFile } from '../src/format.ts'
 import type { DeepseekChatImportLine } from '../src/types.ts'
-import type { PeerId, Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import type { PeerId, Principal, RemoteInvocation } from '@x1a0f3n9/dsh-typert-protocol'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@x1a0f3n9/dsh-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }
@@ -80,33 +80,33 @@ async function boot(
   await mkdir(workspacePath)
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-session-store'",
-    "- name: '@deepseek-ai/dsh-session-persistence-jsonl'",
+    "- name: '@x1a0f3n9/dsh-session-store'",
+    "- name: '@x1a0f3n9/dsh-session-persistence-jsonl'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'sessions'))}`,
-    "- name: '@deepseek-ai/dsh-storage'",
-    "- name: '@deepseek-ai/dsh-storage-json'",
+    "- name: '@x1a0f3n9/dsh-storage'",
+    "- name: '@x1a0f3n9/dsh-storage-json'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'storage'))}`,
-    "- name: '@deepseek-ai/dsh-storage-domain'",
+    "- name: '@x1a0f3n9/dsh-storage-domain'",
     '  config:',
     '    backend: json',
-    "- name: '@deepseek-ai/dsh-workspace'",
-    "- name: '@deepseek-ai/dsh-session-data-persisted'",
-    "- name: '@deepseek-ai/dsh-agent'",
-    "- name: '@deepseek-ai/dsh-session-projection'",
-    "- name: '@deepseek-ai/dsh-session-title'",
+    "- name: '@x1a0f3n9/dsh-workspace'",
+    "- name: '@x1a0f3n9/dsh-session-data-persisted'",
+    "- name: '@x1a0f3n9/dsh-agent'",
+    "- name: '@x1a0f3n9/dsh-session-projection'",
+    "- name: '@x1a0f3n9/dsh-session-title'",
     '  config:',
     '    fallbackMaxWords: 8',
     '    fallbackMaxBytes: 80',
     '    maxTitleBytes: 80',
-    "- name: '@deepseek-ai/dsh-session-projection-cache'",
+    "- name: '@x1a0f3n9/dsh-session-projection-cache'",
     '  config:',
     '    writeEveryEvents: 1',
     '    writeIntervalMs: 1000',
-    "- name: '@deepseek-ai/dsh-typert-registry'",
+    "- name: '@x1a0f3n9/dsh-typert-registry'",
     '- id: deepseek-chat-import',
-    "  name: '@deepseek-ai/dsh-deepseek-chat-import'",
+    "  name: '@x1a0f3n9/dsh-deepseek-chat-import'",
     '  config:',
     '    maxSessions: 1',
     '    maxUploadBytes: 4096',
@@ -132,19 +132,19 @@ async function boot(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence],
-    ['@deepseek-ai/dsh-storage', Storage],
-    ['@deepseek-ai/dsh-storage-json', StorageJson],
-    ['@deepseek-ai/dsh-storage-domain', StorageDomain],
-    ['@deepseek-ai/dsh-workspace', Workspace],
-    ['@deepseek-ai/dsh-session-data-persisted', SessionDataPersisted],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-session-projection', SessionProjection],
-    ['@deepseek-ai/dsh-session-title', SessionTitle],
-    ['@deepseek-ai/dsh-session-projection-cache', SessionProjectionCache],
-    ['@deepseek-ai/dsh-typert-registry', TypertRegistry],
-    ['@deepseek-ai/dsh-deepseek-chat-import', DeepseekChatImport],
+    ['@x1a0f3n9/dsh-session-store', SessionStore],
+    ['@x1a0f3n9/dsh-session-persistence-jsonl', JsonlPersistence],
+    ['@x1a0f3n9/dsh-storage', Storage],
+    ['@x1a0f3n9/dsh-storage-json', StorageJson],
+    ['@x1a0f3n9/dsh-storage-domain', StorageDomain],
+    ['@x1a0f3n9/dsh-workspace', Workspace],
+    ['@x1a0f3n9/dsh-session-data-persisted', SessionDataPersisted],
+    ['@x1a0f3n9/dsh-agent', AgentRegistry],
+    ['@x1a0f3n9/dsh-session-projection', SessionProjection],
+    ['@x1a0f3n9/dsh-session-title', SessionTitle],
+    ['@x1a0f3n9/dsh-session-projection-cache', SessionProjectionCache],
+    ['@x1a0f3n9/dsh-typert-registry', TypertRegistry],
+    ['@x1a0f3n9/dsh-deepseek-chat-import', DeepseekChatImport],
   ])
   context.loader.internal = {
     version: 'v2',

@@ -1,11 +1,11 @@
 /** The `cua` action row and its dictionaries register with, and leave with, the owning plugin. */
 import assert from 'node:assert/strict'
 import { Context, Service } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { PluginEntryId } from '@deepseek-ai/dsh-api-remotes/client'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { SlotRegistry } from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { PluginEntryId } from '@x1a0f3n9/dsh-api-remotes/client'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
 import { expect, it, vi } from 'vitest'
 import { CuaActionRow, type CuaActionRowFace } from '../src/client/actions/ActionRow.tsx'
 import { NS } from '../src/client/actions/locales.ts'
@@ -36,7 +36,7 @@ const hostOf = (ctx: Context) => {
 }
 
 const provider = (name: 'macos' | 'windows' | 'mcp', enabled: boolean) => ({
-  moduleName: `@deepseek-ai/dsh-cua-${name}`, enabled, fiberPhase: 'active' as const, entryId: brandString<PluginEntryId>(`cua-${name}`),
+  moduleName: `@x1a0f3n9/dsh-cua-${name}`, enabled, fiberPhase: 'active' as const, entryId: brandString<PluginEntryId>(`cua-${name}`),
 })
 
 it('registers the cua toolview and removes it with the plugin', async () => {

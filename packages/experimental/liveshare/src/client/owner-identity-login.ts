@@ -6,11 +6,11 @@
  * states what the host reported, and states nothing it did not report — an unreadable or absent answer
  * is `unknown`, never a guess from a display name.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/owner-identity-login
+ * @module @x1a0f3n9/dsh-experimental-liveshare/src/client/owner-identity-login
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { identitySubjectLabel } from '../owner-identity.ts'
 import type { NS } from './locales.ts'
 import { readOwnerIdentity, UNKNOWN_OWNER_IDENTITY, type OwnerIdentityStatus } from './owner-identity.ts'

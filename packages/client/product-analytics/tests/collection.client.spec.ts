@@ -1,6 +1,6 @@
 import { Context, Service } from '@deepseek-ai/cordis'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { RemoteStreamOptions } from '@deepseek-ai/dsh-api-gateway/client'
+import type { RemoteStreamOptions } from '@x1a0f3n9/dsh-api-gateway/client'
 import * as Analytics from '../src/client/index.ts'
 
 const cleanup: (() => Promise<void>)[] = []

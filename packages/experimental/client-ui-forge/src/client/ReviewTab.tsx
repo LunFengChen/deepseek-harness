@@ -4,8 +4,8 @@ import type { ReactNode } from 'react'
 import clsx from 'clsx'
 import type {
   PropsLocale, PropsRenderFactories, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
+} from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-sidebar-right/client'
 import { ChangeRequestGlyph } from './glyphs.tsx'
 import { parseReviewAddress, reviewTitle } from './review-address.ts'
 import type { NS } from './locales.ts'

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 /** A panel's frame element attaches the capture's receive channel and reports failures that end the display. */
 import { expect, it, vi } from 'vitest'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
-import type { FrameConnectionId, FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import type { FrameRx, FrameRxEvent } from '@deepseek-ai/dsh-frame-forwarding/client'
+import { brandNumber, brandString } from '@x1a0f3n9/dsh-brand'
+import type { FrameConnectionId, FrameRxId } from '@x1a0f3n9/dsh-frame-forwarding/types'
+import type { FrameRx, FrameRxEvent } from '@x1a0f3n9/dsh-frame-forwarding/client'
 import { frameAttacher } from '../src/client/display.ts'
 import type { AppCastMedia } from '../src/types.ts'
 

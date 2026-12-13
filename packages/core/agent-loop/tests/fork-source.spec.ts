@@ -5,12 +5,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { SessionId, SessionSeq, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session'
-import * as persistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as sqlitePersistence from '@deepseek-ai/dsh-session-persistence-sqlite'
+import { SessionId, SessionSeq, SessionLogOffset } from '@x1a0f3n9/dsh-session'
+import { buildForkSeed } from '@x1a0f3n9/dsh-session'
+import * as persistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import * as sqlitePersistence from '@x1a0f3n9/dsh-session-persistence-sqlite'
 import { headSegment, storedEvents } from '../../../session/session-persistence-sqlite/tests/fixtures/store.ts'
-import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@x1a0f3n9/dsh-agent-loop-testkit'
 
 async function fixture(storage: 'sqlite' | 'jsonl' = 'sqlite') {
   const root = await mkdtemp(join(tmpdir(), 'dsh-agent-fork-source-'))

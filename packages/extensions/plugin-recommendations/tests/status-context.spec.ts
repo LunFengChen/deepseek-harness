@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { agentEvents, type Agent, type PreStepDecision } from '@deepseek-ai/dsh-agent'
+import { agentEvents, type Agent, type PreStepDecision } from '@x1a0f3n9/dsh-agent'
 import * as PluginRecommendations from '../src/index.ts'
 import { cardId, fixture } from './fixture.ts'
 
@@ -39,8 +39,8 @@ it('reports the card outcome with the plugin guidance on the next request withou
 it('reports a blocked connector installation without the package names awaiting approval', async () => {
   const f = await fixture()
   f.manager.listBundles.mockResolvedValue([])
-  f.propose(undefined, { title: 'Feishu', brief: 'Read the shared Feishu document.', details: { name: '@deepseek-ai/dsh-feishu' } })
-  f.manager.installBundle.mockResolvedValueOnce({ application: 'failed', changed: false, stage: 'install', target: '@deepseek-ai/dsh-feishu',
+  f.propose(undefined, { title: 'Feishu', brief: 'Read the shared Feishu document.', details: { name: '@x1a0f3n9/dsh-feishu' } })
+  f.manager.installBundle.mockResolvedValueOnce({ application: 'failed', changed: false, stage: 'install', target: '@x1a0f3n9/dsh-feishu',
     error: { code: 'operation-error' }, pendingBuilds: ['@larksuite/cli@1.0.97'],
     packageResult: { exitCode: 1, output: '', truncated: false, logPath: '/profile/logs/install.log', kind: 'build-blocked' } })
   await f.ctx.actionCards.act(f.agent, cardId, 'enable')

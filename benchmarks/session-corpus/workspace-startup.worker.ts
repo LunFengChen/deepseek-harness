@@ -5,13 +5,13 @@ import { createRequire, syncBuiltinESMExports } from 'node:module'
 import { dirname, join, sep } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { SESSION_FORMAT_VERSION, type SessionHeader, type SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import WorkspaceRegistry from '@deepseek-ai/dsh-workspace'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { SESSION_FORMAT_VERSION, type SessionHeader, type SessionId } from '@x1a0f3n9/dsh-session'
+import * as JsonlSessionPersistence from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import Storage from '@x1a0f3n9/dsh-storage'
+import * as StorageDomain from '@x1a0f3n9/dsh-storage-domain'
+import * as StorageJson from '@x1a0f3n9/dsh-storage-json'
+import WorkspaceRegistry from '@x1a0f3n9/dsh-workspace'
 import { generationLogPath, toHeaderLine } from '../../packages/session/session-persistence-jsonl/src/format.ts'
 import { compressZstdFrame } from '../../packages/session/session-persistence-jsonl/src/zstd.ts'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
@@ -215,8 +215,8 @@ async function measureBoot(root: string): Promise<BootReport> {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-session-persistence-jsonl',
-  '@deepseek-ai/dsh-workspace',
+  '@x1a0f3n9/dsh-session-persistence-jsonl',
+  '@x1a0f3n9/dsh-workspace',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: workspace-startup.worker.js <root> <seed|list|boot>'

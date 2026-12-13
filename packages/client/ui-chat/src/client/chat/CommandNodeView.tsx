@@ -1,6 +1,6 @@
 import type { CompactionRowInjected } from './CompactionItem.tsx'
 import { memo, useMemo } from 'react'
-import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { InjectFace, PropsRenderSlots } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type {
   ChatNodeViewProps, CommandRowOwnerProps,
 } from '../contract/slots.ts'

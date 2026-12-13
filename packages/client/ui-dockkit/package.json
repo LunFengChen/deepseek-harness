@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-dockkit",
+  "name": "@x1a0f3n9/dsh-client-ui-dockkit",
   "description": "Docking layout kit: split-tree engine with invertible operations, and the React components that render and drive it (zero cordis)",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -36,8 +36,8 @@
   "license": "MIT",
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
+    "@x1a0f3n9/dsh-brand": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-primitives": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "react-dom": "^19.3.1",
     "react": "^19.3.1",

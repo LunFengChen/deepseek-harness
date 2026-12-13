@@ -8,7 +8,7 @@
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import type { OwnerShare } from '../src/host/owner-types.ts'
 import type { RelayAuthorityRead } from '../src/host/relay-authority.ts'
-import type { ShareAccessStateFrame } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { ShareAccessStateFrame } from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 import type { OwnerShareOperations } from '../src/host/share-operations.ts'
 import { allocateShareId, createOwnerShareOperations } from '../src/host/owner-share-operations.ts'
 

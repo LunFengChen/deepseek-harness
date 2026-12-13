@@ -8,10 +8,10 @@
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import { resolveSlotLabel, type HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { resolveSlotLabel, type HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type {} from './slot-contract.ts'
 // Type-only: the `settings.section` declaration whose entries this page lists.
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-settings/client'
 
 /** One official plugin as the page lists it: its registration id and its title in the active locale. */
 export interface OfficialItem {

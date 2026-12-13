@@ -2,10 +2,10 @@
  * Pure read presentation: turn provider-decoded text into a bounded, line-numbered window and
  * model-facing envelope. Chunk scanning caps the current line, so even one newline-free giant
  * line cannot grow memory without bound.
- * @module @deepseek-ai/dsh-tool-fs/read-render
+ * @module @x1a0f3n9/dsh-tool-fs/read-render
  */
 
-import { FsError } from '@deepseek-ai/dsh-fs'
+import { FsError } from '@x1a0f3n9/dsh-fs'
 
 /** Default maximum characters returned for a single line (the `readMaxLineLength` config). */
 export const READ_MAX_LINE_LENGTH = 2000
@@ -191,7 +191,7 @@ ${body}
 
 /**
  * Derive the persisted `lang` hint from a read path's file extension. The shared
- * table in `@deepseek-ai/dsh-util-code-language` owns the recognized suffixes and
+ * table in `@x1a0f3n9/dsh-util-code-language` owns the recognized suffixes and
  * the path rules (both separators, a leading dot as the extension separator, and
  * prototype-key safety); `readLangHintForPath` projects the read card's short ids
  * over it, so a suffix whose value a recorded session already holds keeps it
@@ -199,7 +199,7 @@ ${body}
  * @param path - the model-facing path the read reported.
  * @returns the persisted language hint, or `undefined` when the extension maps to none.
  */
-export { readLangHintForPath as langFromPath } from '@deepseek-ai/dsh-util-code-language'
+export { readLangHintForPath as langFromPath } from '@x1a0f3n9/dsh-util-code-language'
 
 /**
  * The `read` tool's private `tool/result` `meta` payload: the structured

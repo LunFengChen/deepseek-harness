@@ -1,5 +1,5 @@
 /** Read-only discovery of the local and registered hosts. @module */
-import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
+import { defineTool, type ToolDefinition } from '@x1a0f3n9/dsh-tools'
 import type { ExecHostAliases } from './aliases.ts'
 
 /**

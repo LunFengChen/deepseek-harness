@@ -1,6 +1,6 @@
 /** Latest-wins readiness inspections, failure publication, and disposal. */
 import { expect, it } from 'vitest'
-import type { SpeechPreparationState } from '@deepseek-ai/dsh-experimental-speech-to-text/types'
+import type { SpeechPreparationState } from '@x1a0f3n9/dsh-experimental-speech-to-text/types'
 import { CloudReadiness } from '../src/availability.ts'
 
 it('publishes only the latest inspection and nothing after disposal', async () => {

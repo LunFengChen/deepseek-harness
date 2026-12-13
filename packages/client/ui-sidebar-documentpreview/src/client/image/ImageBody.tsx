@@ -1,10 +1,10 @@
 /** Complete image bytes rendered in a shared zoom viewport. */
-import type { ContextMenuTriggerProps } from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import type { ContextMenuTriggerProps } from '@x1a0f3n9/dsh-client-ui-context-menu/client'
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react'
-import { DraggableImage } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { DraggableImage } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { bindImagePan } from './pan.ts'
-import type { PropsLocale, PropsStore } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { pathPartsOf } from '@deepseek-ai/dsh-util-workspace-path'
+import type { PropsLocale, PropsStore } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { pathPartsOf } from '@x1a0f3n9/dsh-util-workspace-path'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import { LoadingIndicator } from '../LoadingIndicator.tsx'
 import { hostFileOf } from '../rpc.ts'
@@ -29,7 +29,7 @@ type ImageMediaType = typeof IMAGE_MEDIA_TYPES[keyof typeof IMAGE_MEDIA_TYPES]
 
 /** Image-only operations injected alongside the shared zoom lifecycle. */
 export interface ImageBodyInjected extends ZoomInjected {
-  readonly fileDrag: import('@deepseek-ai/dsh-client-ui-primitives/client').FileDragActions
+  readonly fileDrag: import('@x1a0f3n9/dsh-client-ui-primitives/client').FileDragActions
 }
 
 /** Standard document props plus the image renderer's dictionary. */

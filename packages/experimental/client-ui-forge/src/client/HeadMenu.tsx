@@ -4,8 +4,8 @@
  */
 
 import type { ReactNode } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import type { ForgeBaseBranch, ForgeBaseBranches } from '../types.ts'
 import { branchSearchStatus } from './branch-search.tsx'
 import { BranchPicker, useBranchPicker, type BranchPickerGroup } from './BranchPicker.tsx'

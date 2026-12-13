@@ -1,7 +1,7 @@
 /** Stand-ins for the account service and the file host of an account import. */
 import { createServer } from 'node:http'
 import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from 'node:http'
-import type { AccountClientMetadata, ChatHistoryExport, ChatHistoryExportRequestOutcome } from '@deepseek-ai/dsh-deepseek-account/types'
+import type { AccountClientMetadata, ChatHistoryExport, ChatHistoryExportRequestOutcome } from '@x1a0f3n9/dsh-deepseek-account/types'
 import type { AccountExportSource } from '../../src/account-export.ts'
 
 /** Identity of the requesting UI used by the account import specs. */

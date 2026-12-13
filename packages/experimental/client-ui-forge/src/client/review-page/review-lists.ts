@@ -6,8 +6,8 @@
 
 import type {
   ChangeRequestState, ChangeRequestSummary, ForgeFailure, ForgeViewerFilter, ForgeViewerOrder,
-} from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SearchKeys } from '@deepseek-ai/dsh-util-text-search'
+} from '@x1a0f3n9/dsh-experimental-forge/types'
+import type { SearchKeys } from '@x1a0f3n9/dsh-util-text-search'
 import type { ForgeReviewFrame } from '../../types.ts'
 import type { ForgePanelKey } from '../locales.ts'
 import { toneOf, type ChangeRequestTone } from '../status.ts'

@@ -1,9 +1,9 @@
 /** Each official connector's installation state for the Connectors tab, read and switched through the Host plugin manager. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { BundleInfo } from '@deepseek-ai/dsh-api-remotes/client'
-import type { LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { BundleInfo } from '@x1a0f3n9/dsh-api-remotes/client'
+import type { LocaleSnapshot } from '@x1a0f3n9/dsh-client-locale/client'
+import { createSnapshotStore, type SnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { CONNECTORS } from './connectors.ts'
 
 /** Whether the profile holds a connector's bundle, and whether it is switched on. */

@@ -3,9 +3,9 @@
  * snapshot, e2e, and performance tests. Never imported by browser code.
  */
 import { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 
 /** Session implementation returned by the unpublished Node-side fixture. */
 export type SyntheticHistorySession = Awaited<ReturnType<typeof createUnpublishedSession>>

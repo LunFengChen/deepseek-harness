@@ -90,7 +90,7 @@ describe('published document preview licenses', () => {
         factory: (resolve: (specifier: string) => unknown) => { SourcePreview: unknown }
       }) => {
         const loaded = registration.factory((specifier) => {
-          if (specifier === '@deepseek-ai/dsh-client-ui-primitives/client') return {}
+          if (specifier === '@x1a0f3n9/dsh-client-ui-primitives/client') return {}
           if (specifier === 'react' || specifier === 'react/jsx-runtime') return require(specifier)
           throw new Error(`Unexpected browser dependency: ${specifier}`)
         })
@@ -126,7 +126,7 @@ describe('published document preview licenses', () => {
         factory: (resolve: (specifier: string) => unknown) => { ExcelBody: unknown }
       }) => {
         const loaded = registration.factory((specifier) => {
-          if (specifier === '@deepseek-ai/dsh-client-ui-primitives/client') return {}
+          if (specifier === '@x1a0f3n9/dsh-client-ui-primitives/client') return {}
           if (specifier === 'react' || specifier === 'react/jsx-runtime' || specifier === 'react-dom') return require(specifier)
           throw new Error(`Unexpected browser dependency: ${specifier}`)
         })

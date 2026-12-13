@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import type { ContentBlock, MessageId, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-title'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
+import type { AttachmentId } from '@x1a0f3n9/dsh-attachment/types'
+import type { ContentBlock, MessageId, ToolCallId } from '@x1a0f3n9/dsh-llm'
+import type { SessionEvent, SessionSeq } from '@x1a0f3n9/dsh-session'
+import type {} from '@x1a0f3n9/dsh-session-title'
+import { brandNumber, brandString } from '@x1a0f3n9/dsh-brand'
 import { formatSessionMarkdown } from '../src/markdown.ts'
 
 const messageId = (value: string): MessageId => brandString<MessageId>(value)

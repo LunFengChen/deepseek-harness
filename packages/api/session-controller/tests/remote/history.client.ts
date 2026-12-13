@@ -1,5 +1,5 @@
 /** Pure history response builders for assembled Session tests. */
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session/types'
+import { SESSION_FORMAT_VERSION } from '@x1a0f3n9/dsh-session/types'
 import type {
   SessionAssistantStreamBaseline, SessionFollowFrame, SessionFollowRequest, SessionPage, SessionEventsPage, SessionProjectionBaseline,
 } from '../../src/types.ts'

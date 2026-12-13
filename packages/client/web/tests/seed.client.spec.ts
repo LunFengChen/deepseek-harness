@@ -1,14 +1,14 @@
 import * as Cordis from '@deepseek-ai/cordis'
-import type { ClientBundleRequire, DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
+import type { ClientBundleRequire, DshClientModuleManifest } from '@x1a0f3n9/dsh-package-manifest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as Zod from 'zod'
 import { PLATFORM_MODULES, STATIC_MODULE_MANIFEST_EXPORT } from '../src/platform.ts'
 
-const STORE = '@deepseek-ai/dsh-client-store'
+const STORE = '@x1a0f3n9/dsh-client-store'
 /** What the mocked client-store exports as its `staticLinked` manifest; a source import carries none. */
 const store = vi.hoisted((): { manifest: unknown } => ({ manifest: undefined }))
 
-vi.mock('@deepseek-ai/dsh-client-store', () => ({ get [STATIC_MODULE_MANIFEST_EXPORT]() { return store.manifest } }))
+vi.mock('@x1a0f3n9/dsh-client-store', () => ({ get [STATIC_MODULE_MANIFEST_EXPORT]() { return store.manifest } }))
 
 afterEach(() => { vi.resetModules() })
 

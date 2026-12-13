@@ -5,16 +5,16 @@
  * The library half takes all of this as parameters. Keeping the lookup here is what
  * lets the same library pack a different tree, and what keeps `pack.ts` free of
  * assumptions about pnpm workspaces or the `dsh` CLI.
- * @module @deepseek-ai/dsh-experimental-webworker-packer/src/repository
+ * @module @x1a0f3n9/dsh-experimental-webworker-packer/src/repository
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import {
   bundlePatchPaths, composeEntries, loadOverlayPatches, resolveBundleDir,
-} from '@deepseek-ai/dsh-app-boot'
-import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
+} from '@x1a0f3n9/dsh-app-boot'
+import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@x1a0f3n9/dsh-official-bundles'
 import type { PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { PLATFORM_ENTRY_CONFIG } from '@deepseek-ai/dsh-experimental-webworker-runtime'
+import { PLATFORM_ENTRY_CONFIG } from '@x1a0f3n9/dsh-experimental-webworker-runtime'
 import { collectModuleNames, packVfsImage, type ConfigTree, type ImageInstallation, type ImageTree, type PackResult } from './pack.ts'
 
 export { packPreviewFixture } from './preview.ts'
@@ -39,7 +39,7 @@ const PREVIEW_EXAMPLE_ROOT = 'packages/experimental/webworker-runtime/tests/fixt
 /** Keyless model row the preview's profile patch inserts, so a fresh preview answers without a provider key. */
 const PREVIEW_MOCK_ROW = {
   id: 'llm-mock',
-  name: '@deepseek-ai/dsh-llm-mock',
+  name: '@x1a0f3n9/dsh-llm-mock',
   config: {
     // The first line doubles as the generated Session title, which this route also answers.
     reply: 'Mock model reply\n\nThis Preview starts on a mock model that needs no API key. To chat with a real model, add an API key in Settings → Models, then select its model.',

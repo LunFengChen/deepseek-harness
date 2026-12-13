@@ -1,6 +1,6 @@
 /** Browser entry for the optional read-aloud Remote contribution and message action. */
 import type { Context } from '@deepseek-ai/cordis'
-import readAloudRemote from '@deepseek-ai/dsh-read-aloud/remote'
+import readAloudRemote from '@x1a0f3n9/dsh-read-aloud/remote'
 import { mountReadAloud } from './mount.ts'
 
 export { inject } from './mount.ts'

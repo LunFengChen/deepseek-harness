@@ -1,11 +1,11 @@
 /** Terminal registry backend whose sessions are Agent terminals in the Session's sidebar. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { AgentTerminalRequest } from '@deepseek-ai/dsh-api-terminal-controller'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { TerminalBackendCleanupError } from '@deepseek-ai/dsh-terminal'
-import type { TerminalBackend, TerminalBackendSpawnSpec } from '@deepseek-ai/dsh-terminal'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type { AgentTerminalRequest } from '@x1a0f3n9/dsh-api-terminal-controller'
+import type { SandboxExecutionPolicy } from '@x1a0f3n9/dsh-sandbox'
+import type { Session } from '@x1a0f3n9/dsh-session'
+import { TerminalBackendCleanupError } from '@x1a0f3n9/dsh-terminal'
+import type { TerminalBackend, TerminalBackendSpawnSpec } from '@x1a0f3n9/dsh-terminal'
 import type { Config } from './config.ts'
 import { changedWithin, closeOrRelease, inspect, now, PanelTerminalSession, waitsForInput } from './session.ts'
 import type { PanelTerminal } from './session.ts'

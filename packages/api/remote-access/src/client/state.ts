@@ -1,10 +1,10 @@
 /**
  * React-free Client access state: the latest `remoteAccess/follow` snapshot
  * and identity-stable boolean sources per resource and action.
- * @module @deepseek-ai/dsh-api-remote-access/src/client/state
+ * @module @x1a0f3n9/dsh-api-remote-access/src/client/state
  */
 
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { RemoteAccessFrame, RemoteAccessGrant, RemoteAccessResource } from '../types.ts'
 
 /** Actions allowed per resource identity, for one declared resource kind. */

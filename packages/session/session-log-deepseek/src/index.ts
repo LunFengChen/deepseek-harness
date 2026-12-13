@@ -3,17 +3,17 @@
  * Accepted sequence watermarks live in the canonical log, so restart recovery
  * can conservatively resend uncertain tails without maintaining another store.
  * Subagent attribution headers are registered independently of log upload.
- * @module @deepseek-ai/dsh-session-log-deepseek
+ * @module @x1a0f3n9/dsh-session-log-deepseek
  */
 
 import { Buffer } from 'node:buffer'
 import { environmentOf, executionEnvironmentOf, type HostFactsOptions } from './environment.ts'
 import { Service, type Context, type Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DeepSeekLlmApiHeaderRequest } from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import type { DeepSeekLlmApiHeaderRequest } from '@x1a0f3n9/dsh-deepseek-llm-api-extensions'
+import { launchEnvironmentOf } from '@x1a0f3n9/dsh-launch-environment'
+import { KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionSeq } from '@x1a0f3n9/dsh-session'
 import type {
   Session,
   SessionEvent,
@@ -23,8 +23,8 @@ import type {
   SessionSeq as SessionSeqType,
   SessionSeqCursor,
   SurfaceOp,
-} from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-session'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import { CUSTOM_ENDPOINTS_ENV, parseCustomEndpoints } from './custom-endpoints.ts'
 import type { DeepSeekSessionLogWireEnvironment } from './types.ts'
 import type {

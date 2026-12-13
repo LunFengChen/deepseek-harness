@@ -1,6 +1,6 @@
 /** Model selection resolved before a local child is created or restored. */
 
-import type { AgentOptions, ModelSelection } from '@deepseek-ai/dsh-agent'
+import type { AgentOptions, ModelSelection } from '@x1a0f3n9/dsh-agent'
 import type { ContinuableSubagentDescriptorData } from './descriptor.ts'
 import { SubagentError } from './error.ts'
 

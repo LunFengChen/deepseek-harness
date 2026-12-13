@@ -9,11 +9,11 @@ import {
   Button, IconBranchOutlineRegular, IconCheckCircleOutlineRegular, IconChevronDownOutlineRegular, IconClockOutlineRegular,
   IconCloseCircleFillRegular, IconEditOutlineRegular, IconEyeOutlineRegular, IconUserOutlineRegular, MarkdownText, ShortcutKeys,
   type MarkdownLabels,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ChangeRequestActivity, ForgeCommentAuthor, ReviewVerdict } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ChangeRequestActivity, ForgeCommentAuthor, ReviewVerdict } from '@x1a0f3n9/dsh-experimental-forge/types'
+import type { RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import { openOnLabel } from '../forge-copy.ts'
 import { formatAgo } from '../format.ts'
 import { ChangeRequestGlyph } from '../glyphs.tsx'

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
 import { parse as parseYaml } from 'yaml'
-import type {} from '@deepseek-ai/dsh-skill'
+import type {} from '@x1a0f3n9/dsh-skill'
 import { InspectorError } from '../shared/error.ts'
 
 /** Skill name in the catalog. */
@@ -16,7 +16,7 @@ export const TRACE_SKILL_NAME = 'inspector-trace'
  */
 export function registerTraceSkill(ctx: Context): void {
   const directory = fileURLToPath(new URL('./skills/inspector-trace/',
-    import.meta.resolve('@deepseek-ai/dsh-experimental-inspector/package.json')))
+    import.meta.resolve('@x1a0f3n9/dsh-experimental-inspector/package.json')))
   const path = join(directory, 'SKILL.md')
   const { description, content } = parseTraceSkill(readFileSync(path, 'utf8'), path)
   ctx.skills.register({

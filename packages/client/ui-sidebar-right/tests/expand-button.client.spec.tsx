@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@x1a0f3n9/dsh-client-test-runtime'
 /**
  * Mobile devices preserve the header control's identity; desktops release
  * its header space while open.
@@ -7,10 +7,10 @@ import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-c
 import { afterEach, describe, expect, it } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
-import type { GlobalStandardProps, SessionStandardProps } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { allowAllAccess } from '@deepseek-ai/dsh-client-test-runtime'
+import type { GlobalStandardProps, SessionStandardProps } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { ShortcutCatalogEntry } from '@x1a0f3n9/dsh-client-shortcuts/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import { allowAllAccess } from '@x1a0f3n9/dsh-client-test-runtime'
 import { ExpandButton } from '../src/client/shell/ExpandButton.tsx'
 import type { ExpandButtonProps } from '../src/client/shell/ExpandButton.tsx'
 import { createSidebarRightStore } from '../src/client/stores.ts'

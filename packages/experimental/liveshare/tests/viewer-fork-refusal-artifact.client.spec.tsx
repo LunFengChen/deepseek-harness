@@ -10,7 +10,7 @@ import { installViewerInputFixture } from './viewer-input-fixture.client.ts'
 import { installViewerRelay } from './viewer-relay.client.ts'
 
 /** The generated contribution is a build artifact; the mount boundary is what this face test covers. */
-vi.mock('@deepseek-ai/dsh-experimental-liveshare/remote', () => ({ default: { package: '@deepseek-ai/dsh-experimental-liveshare', methods: {} } }))
+vi.mock('@x1a0f3n9/dsh-experimental-liveshare/remote', () => ({ default: { package: '@x1a0f3n9/dsh-experimental-liveshare', methods: {} } }))
 
 
 class ResizeObserverStub {

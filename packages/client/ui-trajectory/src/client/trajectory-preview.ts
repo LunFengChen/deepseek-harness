@@ -1,6 +1,6 @@
 /** Bounded Markdown-to-text projection shared by trajectory consumers. */
 
-import { extractMarkdownPlainText } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { extractMarkdownPlainText } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 const PREVIEW_SOURCE_CHARACTERS = 2_048
 const PREVIEW_OUTPUT_CHARACTERS = 512

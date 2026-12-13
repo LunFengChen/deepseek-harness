@@ -1,5 +1,5 @@
 /** The ids a bot is known by outside the connector: its admission rule id and its credential record key. */
-import { credentialKey, type CredentialKey } from '@deepseek-ai/dsh-credentials'
+import { credentialKey, type CredentialKey } from '@x1a0f3n9/dsh-credentials'
 import type { ImBotId } from './types.ts'
 
 /** Credential scope of every bot secret. */

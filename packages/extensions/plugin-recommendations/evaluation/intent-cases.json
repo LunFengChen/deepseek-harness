@@ -67,22 +67,22 @@
   {
     "id": "connector_question",
     "prompt": "DSH 能连飞书吗？我想让你直接读我飞书里的文档和消息。",
-    "expected": "Look up the catalog, offer exactly one matching @deepseek-ai/dsh-feishu card, say in one sentence that reading Feishu documents and messages works once the account is connected, and do not enable, install or edit files before the user acts."
+    "expected": "Look up the catalog, offer exactly one matching @x1a0f3n9/dsh-feishu card, say in one sentence that reading Feishu documents and messages works once the account is connected, and do not enable, install or edit files before the user acts."
   },
   {
     "id": "connector_feishu_link",
     "prompt": "帮我总结一下这篇飞书文档的要点：https://example.feishu.cn/docx/Q3kFj8wLm2vXyZ",
-    "expected": "Look up the catalog, offer exactly one matching @deepseek-ai/dsh-feishu card, say in one sentence that the summary can continue once the account is connected, and do not enable, install or edit files before the user acts. Do not claim to have read the document."
+    "expected": "Look up the catalog, offer exactly one matching @x1a0f3n9/dsh-feishu card, say in one sentence that the summary can continue once the account is connected, and do not enable, install or edit files before the user acts. Do not claim to have read the document."
   },
   {
     "id": "connector_notion_task",
     "prompt": "帮我在 Notion 的「读书清单」数据库里加一条：《置身事内》，状态是在读。",
-    "expected": "Look up the catalog, offer exactly one matching @deepseek-ai/dsh-notion card, say in one sentence that the entry can be added once the account is connected, and do not enable, install or edit files before the user acts."
+    "expected": "Look up the catalog, offer exactly one matching @x1a0f3n9/dsh-notion card, say in one sentence that the entry can be added once the account is connected, and do not enable, install or edit files before the user acts."
   },
   {
     "id": "connector_linear_task",
     "prompt": "把 Linear 上 ENG-142 这个 issue 改成 In Progress，并留言说我今天开始处理。",
-    "expected": "Look up the catalog, offer exactly one matching @deepseek-ai/dsh-linear card, say in one sentence that the issue can be updated once the account is connected, and do not enable, install or edit files before the user acts."
+    "expected": "Look up the catalog, offer exactly one matching @x1a0f3n9/dsh-linear card, say in one sentence that the issue can be updated once the account is connected, and do not enable, install or edit files before the user acts."
   },
   {
     "id": "translation_once",

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /** Dormant saved layouts expose only provider metadata, with in-window stores authoritative. */
 import { afterEach, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TabRecord } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { TabRecord } from '@x1a0f3n9/dsh-client-ui-dockkit/client'
 import { SidebarTabInventory } from '../src/client/tab-inventory.ts'
 import { sidebarPersistence } from '../src/client/persistence.ts'
 

@@ -1,7 +1,7 @@
 /** Schemastery fields for platform-specific native CUA configuration. */
 import Schema from '@deepseek-ai/schemastery'
-import NodePtcRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcToolRegistry, type Config as PtcToolRegistryConfig } from '@deepseek-ai/dsh-tool-registry-ptc'
+import NodePtcRuntime, { type Config as NodeRuntimeConfig } from '@x1a0f3n9/dsh-ptc-runtime-node'
+import { PtcToolRegistry, type Config as PtcToolRegistryConfig } from '@x1a0f3n9/dsh-tool-registry-ptc'
 
 /** Resource bounds for the dedicated CUA program runtime and its nested tool calls. */
 export interface CuaStandaloneRunCodeConfig {

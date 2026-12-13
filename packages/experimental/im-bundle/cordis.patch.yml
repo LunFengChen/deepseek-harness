@@ -34,7 +34,7 @@
     # publication; the IM tools (`im_read`, `im_send`, …) are mounted globally.
     # Each connector bot provides its own admission rule and dispatcher session.
     - id: im
-      name: '@deepseek-ai/dsh-im'
+      name: '@x1a0f3n9/dsh-im'
       isolate:
         http: im
 
@@ -42,28 +42,28 @@
     # (`/compact`). First in the waterfall, so a command never reaches a
     # dispatcher session as model input.
     - id: im-session-commands
-      name: '@deepseek-ai/dsh-im-session-commands'
+      name: '@x1a0f3n9/dsh-im-session-commands'
 
     # Bot records, secrets in the credential store, one adapter per enabled bot.
     - id: im-connector
-      name: '@deepseek-ai/dsh-im-connector'
+      name: '@x1a0f3n9/dsh-im-connector'
       isolate:
         http: im
 
     # The plugin page of this bundle: create bots by scanning or from
     # credentials, edit their access and agent, check and remove them.
     - id: im-connector-ui
-      name: '@deepseek-ai/dsh-client-ui-im-connector'
+      name: '@x1a0f3n9/dsh-client-ui-im-connector'
 
     # Platforms: Feishu / Lark applications created by scanning, and QQ bots
     # bound by scanning. Each runs no adapter until a bot of it exists. The
     # connector and both platforms share the IM `http` isolation, so their
     # registration requests and the adapters they start use `im-http`.
     - id: im-connector-lark
-      name: '@deepseek-ai/dsh-im-connector-lark'
+      name: '@x1a0f3n9/dsh-im-connector-lark'
       isolate:
         http: im
     - id: im-connector-qq
-      name: '@deepseek-ai/dsh-im-connector-qq'
+      name: '@x1a0f3n9/dsh-im-connector-qq'
       isolate:
         http: im

@@ -3,7 +3,7 @@ import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 // Type-only: the `settings` service that persists `configure()` into this plugin's profile entry, and the Loader's
 // entry and `loader/volatile-update` merges.
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@x1a0f3n9/dsh-settings'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import { SpeechSynthesisError } from './failure.ts'
 import type {

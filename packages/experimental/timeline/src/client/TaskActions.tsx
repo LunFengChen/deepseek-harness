@@ -10,8 +10,8 @@ import {
   IconQueueOutlineRegular,
   Menu,
   Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import { priorities } from '../records.ts'
 import type { Annotation, Priority, Task, Tree } from '../records.ts'
 import { CONTROL_WAIT_MS, latestControl, pendingControl } from '../controls.ts'

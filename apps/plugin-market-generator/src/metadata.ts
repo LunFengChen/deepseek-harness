@@ -4,9 +4,9 @@
  */
 import { createHash } from 'node:crypto'
 import { posix } from 'node:path'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { LocalizedText } from '@x1a0f3n9/dsh-package-manifest'
 import hostedGitInfo from 'hosted-git-info'
-import type { MarketRepository } from '@deepseek-ai/dsh-plugin-market-index'
+import type { MarketRepository } from '@x1a0f3n9/dsh-plugin-market-index'
 import { exports as resolveExports, type Package } from 'resolve.exports'
 import { PackageFiles } from './files.ts'
 import type { Manifest } from './packages.ts'

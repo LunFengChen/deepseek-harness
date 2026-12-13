@@ -14,7 +14,7 @@ import {
   type RegistryIndex,
 } from './benchmark-npm-resolution.ts'
 
-const DSH_PACKAGE = '@deepseek-ai/dsh'
+const DSH_PACKAGE = '@x1a0f3n9/dsh'
 const CORDIS_PACKAGE = '@deepseek-ai/cordis'
 const NESTED_DSH_ALIAS = 'dsh-previous'
 const NESTED_DSH_PATH = `node_modules/${NESTED_DSH_ALIAS}`
@@ -283,7 +283,7 @@ function requiresPeer(manifest: PeerDeclarations | undefined, name: string): boo
  *
  * npm installs a required peer that no dependent provides at the newest release the peer range accepts, and
  * whether that release reaches the top level depends on the order npm processes the tree. This check reads
- * manifests, so it also covers DSH packages outside the `@deepseek-ai/dsh` graph and orders npm does not
+ * manifests, so it also covers DSH packages outside the `@x1a0f3n9/dsh` graph and orders npm does not
  * produce today.
  * @param index - Registry metadata for one DSH release.
  * @param name - External package required as a peer.

@@ -3,7 +3,7 @@ import { glob, lstat, readFile, realpath, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import SSHConfig, { LineType } from 'ssh-config'
-import { expandHomePath } from '@deepseek-ai/dsh-home-paths'
+import { expandHomePath } from '@x1a0f3n9/dsh-home-paths'
 
 /** Inputs and outputs of one {@link discoverHosts} beyond its aliases. */
 export interface DiscoveryOptions {

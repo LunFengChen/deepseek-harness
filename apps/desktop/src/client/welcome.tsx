@@ -1,6 +1,6 @@
 /** Mount the local React renderer before Electron reveals the welcome window. */
-import '@deepseek-ai/dsh-client-ui-theme/src/styles/design-platform.css'
-import '@deepseek-ai/dsh-client-ui-theme/src/styles/gradient-shadow-text.css'
+import '@x1a0f3n9/dsh-client-ui-theme/src/styles/design-platform.css'
+import '@x1a0f3n9/dsh-client-ui-theme/src/styles/gradient-shadow-text.css'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { Welcome } from './WelcomePage.tsx'

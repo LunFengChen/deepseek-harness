@@ -1,12 +1,12 @@
 /**
  * Schema-dump entry: inspect the composed profile without applying its plugins.
  * Imports and lazy schema builders execute trusted module code.
- * @module @deepseek-ai/dsh/dump-config-schema
+ * @module @x1a0f3n9/dsh/dump-config-schema
  */
 
 /* v8 ignore file -- built-bin acceptance drives schema collection and output. */
 
-import { generateConfigSchema, type ConfigSchemaDump } from '@deepseek-ai/dsh-app-boot'
+import { generateConfigSchema, type ConfigSchemaDump } from '@x1a0f3n9/dsh-app-boot'
 import { collectConfigDumpLayers } from './dump-config.ts'
 import { INSTALL_ANCHOR, prepareProfile } from './profile-boot.ts'
 

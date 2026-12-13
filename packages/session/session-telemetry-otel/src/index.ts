@@ -6,15 +6,15 @@
  * batch assembly, and an outer shutdown deadline; the reporter owns
  * byte-bounded SDK delivery.
  *
- * @module @deepseek-ai/dsh-session-telemetry-otel
+ * @module @x1a0f3n9/dsh-session-telemetry-otel
  */
 
 import { createRequire } from 'node:module'
 import z from '@deepseek-ai/schemastery'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-command-feedback'
-import type {} from '@deepseek-ai/dsh-message-feedback'
-import type { Session as SessionInterface, SessionEvent, SessionOrigin } from '@deepseek-ai/dsh-session'
+import type {} from '@x1a0f3n9/dsh-command-feedback'
+import type {} from '@x1a0f3n9/dsh-message-feedback'
+import type { Session as SessionInterface, SessionEvent, SessionOrigin } from '@x1a0f3n9/dsh-session'
 import {
   SessionTelemetryBackend,
   SessionTelemetryCoordinator,
@@ -22,13 +22,13 @@ import {
   type SessionTelemetryRecord,
   type SessionTelemetrySeverity,
   type SessionTelemetrySharingStatus,
-} from '@deepseek-ai/dsh-session-telemetry'
-import { APP_IDENTITY } from '@deepseek-ai/dsh-llm'
-import { collectEnvironment, environmentTelemetryFields } from '@deepseek-ai/dsh-host-environment'
+} from '@x1a0f3n9/dsh-session-telemetry'
+import { APP_IDENTITY } from '@x1a0f3n9/dsh-llm'
+import { collectEnvironment, environmentTelemetryFields } from '@x1a0f3n9/dsh-host-environment'
 
 import { shellEnvironmentAttributes } from './environment.ts'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import type { LogExporterOptions, SessionLogProcessorOptions, SessionLogReporter } from '@deepseek-ai/dsh-otel'
+import { getOrCreateAnonymousUserId } from '@x1a0f3n9/dsh-anonymous-user-id'
+import type { LogExporterOptions, SessionLogProcessorOptions, SessionLogReporter } from '@x1a0f3n9/dsh-otel'
 import { SeverityNumber } from '@opentelemetry/api-logs'
 import {
   DEFAULT_BATCH_DELAY_MILLIS,
@@ -342,7 +342,7 @@ export class OpenTelemetrySessionBackend extends SessionTelemetryBackend {
     const batchOptions = resolveBatchOptions(config)
     const { version } = createRequire(import.meta.url)('../package.json') as { version: string }
     const reporter = ctx.otel.createSessionLogReporter({
-      scope: { name: '@deepseek-ai/dsh-session-telemetry-otel', version },
+      scope: { name: '@x1a0f3n9/dsh-session-telemetry-otel', version },
       exporter: { ...config.exporter, url },
       ...(config.processor === undefined ? {} : { processor: config.processor }),
       ...(config.maxRequestBytes === undefined ? {} : { maxRequestBytes: config.maxRequestBytes }),

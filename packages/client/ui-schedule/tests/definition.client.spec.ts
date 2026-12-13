@@ -3,7 +3,7 @@
  * register under, and the chip label it reads from the active locale.
  */
 import { describe, expect, it } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
 import { SCHEDULE_TASK_ID, SCHEDULE_TASK_KIND, scheduleTaskDefinition } from '../src/client/definition.ts'
 import { en } from '../src/client/task-manager-locales.ts'
 

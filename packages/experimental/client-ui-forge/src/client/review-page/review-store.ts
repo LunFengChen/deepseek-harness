@@ -5,9 +5,9 @@
  * request, and the changes view's choices for each change request.
  */
 
-import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'
-import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { defineStore, type EngineStoreHandle } from '@x1a0f3n9/dsh-client-store'
+import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@x1a0f3n9/dsh-experimental-forge/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { changesActions, type ChangesState } from '../changes-store.ts'
 import { mergeAuthors, mergeRepositories, REVIEW_STATES, type ReviewRepository, type ReviewScope } from './review-lists.ts'
 

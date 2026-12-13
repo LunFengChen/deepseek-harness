@@ -12,7 +12,7 @@ import {
   type TunnelShareSpec,
   type TunnelWorkerCommand,
   type TunnelWorkerEvent,
-} from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+} from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
 import {
   INITIAL_RETRY_BACKOFF,
   RESTART_BACKOFF_MAX_MS,

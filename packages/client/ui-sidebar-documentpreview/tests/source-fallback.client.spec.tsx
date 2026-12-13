@@ -2,12 +2,12 @@
 /** A new file preview whose editor fails falls back to the default Code body through the slot error boundary. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, waitFor } from '@testing-library/react'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SyncedConfigRef } from '@deepseek-ai/dsh-client-config/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import { SlotTestRuntime } from '@x1a0f3n9/dsh-client-test-runtime'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { SyncedConfigRef } from '@x1a0f3n9/dsh-client-config/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import { sessionFileAddress } from '@x1a0f3n9/dsh-util-workspace-path'
 import { apply as applyCode } from '../src/client/code/index.ts'
 import { apply } from '../src/client/source/index.ts'
 import { DocumentPreviewRegistry } from '../src/client/document/registry.ts'
@@ -18,7 +18,7 @@ vi.mock('../src/client/source/source-preview.tsx', () => ({
   SourcePreview: () => { throw new Error('editor failed to start') },
 }))
 
-const CODE_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/code'
+const CODE_ID = '@x1a0f3n9/dsh-client-ui-sidebar-documentpreview/code'
 const SLOT = 'sidebar.right.tab.document'
 let runtime: SlotTestRuntime | undefined
 

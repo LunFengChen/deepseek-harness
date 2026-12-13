@@ -3,10 +3,10 @@
  * session event log, as one complete pass ({@link foldSurface}) or
  * incrementally behind `session.surface` ({@link SurfaceManager}).
  *
- * @module @deepseek-ai/dsh-session-store/surface
+ * @module @x1a0f3n9/dsh-session-store/surface
  */
 
-import type { Message, ToolSchema } from '@deepseek-ai/dsh-llm'
+import type { Message, ToolSchema } from '@x1a0f3n9/dsh-llm'
 import {
   assertSourceEventReferences,
   deriveEventMessage,
@@ -15,7 +15,7 @@ import {
   SessionSeq,
   validateSessionEventData,
   validateSurfaceMetadata,
-} from '@deepseek-ai/dsh-session'
+} from '@x1a0f3n9/dsh-session'
 import type {
   SessionEvent,
   SessionMessageProjection,
@@ -25,7 +25,7 @@ import type {
   SurfaceFoldResult,
   SurfaceOp,
   SystemSurfaceNode,
-} from '@deepseek-ai/dsh-session'
+} from '@x1a0f3n9/dsh-session'
 
 /** Whether a payload field is a JSON object rather than an array or scalar. */
 function isRecord(value: unknown): value is Record<string, unknown> {

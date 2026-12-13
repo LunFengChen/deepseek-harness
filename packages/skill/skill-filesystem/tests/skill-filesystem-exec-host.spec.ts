@@ -22,11 +22,11 @@ import ExecHostRegistry, {
   type ExecHostRunner,
   type ExecHostSandbox,
   type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import SkillRegistry, { SkillError } from '@deepseek-ai/dsh-skill'
-import type { ToolExecHostService } from '@deepseek-ai/dsh-tool-exec-host'
-import { fileOperation, fileOperationError, fileOperations } from '@deepseek-ai/dsh-util-file-operations'
+} from '@x1a0f3n9/dsh-exec-host'
+import { serveConnection } from '@x1a0f3n9/dsh-exec-host/src/daemon.ts'
+import SkillRegistry, { SkillError } from '@x1a0f3n9/dsh-skill'
+import type { ToolExecHostService } from '@x1a0f3n9/dsh-tool-exec-host'
+import { fileOperation, fileOperationError, fileOperations } from '@x1a0f3n9/dsh-util-file-operations'
 import * as SkillFileSystem from '../src/index.ts'
 
 /** Every temp dir created by this file, removed after each test. */

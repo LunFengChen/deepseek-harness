@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { projectToolUpdates } from '@deepseek-ai/dsh-llm'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import type {} from '@x1a0f3n9/dsh-agent'
+import { projectToolUpdates } from '@x1a0f3n9/dsh-llm'
+import { defineContentToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import { AgentToolRegistry } from '@x1a0f3n9/dsh-tools/pipeline'
 
 export const name = 'snapshot-dynamic-tool-updates'
 export const inject = ['tools']

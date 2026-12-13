@@ -7,17 +7,17 @@
  * only that unified name. Access gating is unchanged from the provider
  * packages: browse occupies unconditionally, native only while the current
  * Peer may invoke `directoryPicker/pick`.
- * @module @deepseek-ai/dsh-host-directory-picker-auto/client
+ * @module @x1a0f3n9/dsh-host-directory-picker-auto/client
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 // Type-only: the remoteAccess service merge and its RemoteEndpoint vocabulary.
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
+import type {} from '@x1a0f3n9/dsh-api-remote-access/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-renderer/client'
 // Type-only: pulls the directory-flow hole declarations and the SlotFactoryMap merges of both providers.
-import type {} from '@deepseek-ai/dsh-client-ui-directory-picker-browse/client'
-import type {} from '@deepseek-ai/dsh-client-ui-directory-picker-native/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-directory-picker-browse/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-directory-picker-native/client'
 import { DIRECTORY_PICKER_BACKEND_KEY } from '../advertisement.ts'
 import { DirectoryFlow, type DirectoryFlowRouting, type DirectoryFlowSurface } from './flow.tsx'
 import { DirectoryFlowOutlet } from './outlet.tsx'

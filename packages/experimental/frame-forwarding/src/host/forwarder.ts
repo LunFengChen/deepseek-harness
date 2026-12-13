@@ -4,13 +4,13 @@
  * presentation gate current.
  */
 import { randomUUID } from 'node:crypto'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type {
   FrameForwardingAdapterId, FrameForwardingBindings, FrameForwardingBudget, FrameForwardingReceiver,
   FrameForwardingReceiverEvent,
 } from './native.ts'
-import type { SharedTextureNativeSink, SharedTextureService } from '@deepseek-ai/dsh-shared-texture'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { SharedTextureNativeSink, SharedTextureService } from '@x1a0f3n9/dsh-shared-texture'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type {
   FrameChannelCloseCause, FrameChannelSnapshot, FrameChannelState, FrameConnectionId, FrameForwardingCapabilities, FrameForwardingEvent,
   FrameForwardingViewport, FrameRxId, FrameViewportResult,

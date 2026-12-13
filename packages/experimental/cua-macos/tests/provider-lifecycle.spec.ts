@@ -1,8 +1,8 @@
 /** Native helper replacement is synchronized with Agent and provider disposal. */
 import { randomUUID } from 'node:crypto'
 import { PassThrough } from 'node:stream'
-import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@x1a0f3n9/dsh-tool-testkit'
+import type { ToolDefinition } from '@x1a0f3n9/dsh-tools'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -11,39 +11,39 @@ import { setImmediate } from 'node:timers/promises'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import Settings from '@deepseek-ai/dsh-settings'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@deepseek-ai/dsh-cua/guidance'
-import * as Cua from '@deepseek-ai/dsh-cua'
-import { CuaConfig, installCua, type CuaOperationPrepareEvent, type CuaOperationSubmitEvent } from '@deepseek-ai/dsh-cua'
-import { createConfigProjector } from '@deepseek-ai/dsh-app-boot/src/config-schema/projector.ts'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import UserQuestions, { UserQuestionError } from '@deepseek-ai/dsh-user-questions'
-import NodeRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@x1a0f3n9/dsh-app-boot'
+import ConfigEditor from '@x1a0f3n9/dsh-config-editor'
+import Settings from '@x1a0f3n9/dsh-settings'
+import Storage from '@x1a0f3n9/dsh-storage'
+import * as StorageJson from '@x1a0f3n9/dsh-storage-json'
+import * as StorageDomain from '@x1a0f3n9/dsh-storage-domain'
+import Hmr from '@x1a0f3n9/dsh-hmr'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import ComputerUseRegistry from '@x1a0f3n9/dsh-computer-use'
+import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@x1a0f3n9/dsh-cua/guidance'
+import * as Cua from '@x1a0f3n9/dsh-cua'
+import { CuaConfig, installCua, type CuaOperationPrepareEvent, type CuaOperationSubmitEvent } from '@x1a0f3n9/dsh-cua'
+import { createConfigProjector } from '@x1a0f3n9/dsh-app-boot/src/config-schema/projector.ts'
+import LocalAttachmentStore from '@x1a0f3n9/dsh-attachment-local'
+import FileSystem from '@x1a0f3n9/dsh-fs-local'
+import UserQuestions, { UserQuestionError } from '@x1a0f3n9/dsh-user-questions'
+import NodeRuntime, { type Config as NodeRuntimeConfig } from '@x1a0f3n9/dsh-ptc-runtime-node'
+import { PtcToolRegistry } from '@x1a0f3n9/dsh-tool-registry-ptc'
+import Sandbox from '@x1a0f3n9/dsh-sandbox-local'
+import SandboxPolicy from '@x1a0f3n9/dsh-sandbox-policy'
+import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import Subprocess from '@x1a0f3n9/dsh-subprocess'
+import SubprocessLocal from '@x1a0f3n9/dsh-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import sharp from 'sharp'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@x1a0f3n9/dsh-attachment'
 import { watchWindowActivity } from '../src/recent-activity.ts'
-import { StateResult } from '@deepseek-ai/dsh-cua/protocol'
+import { StateResult } from '@x1a0f3n9/dsh-cua/protocol'
 import * as NativeProvider from '../src/index.ts'
-import { NativeError, NativeClient, type NativePrepare } from '@deepseek-ai/dsh-cua/native-client'
+import { NativeError, NativeClient, type NativePrepare } from '@x1a0f3n9/dsh-cua/native-client'
 import type { NativeBuildSpec } from '../src/native-build.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const native = vi.hoisted(() => ({
   connect: vi.fn<typeof import('../src/shared-native.ts')['createSharedNativeChannel']>(),
@@ -59,8 +59,8 @@ vi.mock('../src/native-build.ts', async importOriginal => ({
   nativeHostArchitecture: native.architecture,
   prepareNativeExecutable: native.prepare,
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@x1a0f3n9/dsh-cua/native-client', async importOriginal => ({
+  ...await importOriginal<typeof import('@x1a0f3n9/dsh-cua/native-client')>(),
   NativeClient: class {
     disposed = false
     cleanupSettled = false
@@ -244,7 +244,7 @@ async function setup(
 async function thinkingTurn(f: Awaited<ReturnType<typeof setup>>) {
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   class WaitingModel extends LlmAdapter {
-    async * stream(options: import('@deepseek-ai/dsh-llm').GenerateOptions): AsyncIterable<StreamChunk> {
+    async * stream(options: import('@x1a0f3n9/dsh-llm').GenerateOptions): AsyncIterable<StreamChunk> {
       entered.resolve()
       await new Promise<void>((resolve) => {
         if (options.signal?.aborted) resolve()
@@ -1345,7 +1345,7 @@ it('stores revocation without entering the HMR configuration queue', async () =>
   onTestFinished(() => { release.resolve(undefined) })
   const blocked = f.ctx.hmr.runExclusive(async () => { acquired.resolve(undefined); await release.promise })
   await acquired.promise
-  await f.ctx.cuaAccess.revoke(grant.id as import('@deepseek-ai/dsh-cua/types').CuaApplicationId)
+  await f.ctx.cuaAccess.revoke(grant.id as import('@x1a0f3n9/dsh-cua/types').CuaApplicationId)
   expect((await f.ctx.cuaAccess.applications()).allowedApps).toEqual([])
   expect(await readFile(f.profile.patchPath, 'utf8')).toBe(before)
   release.resolve(undefined)

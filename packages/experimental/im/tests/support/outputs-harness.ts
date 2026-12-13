@@ -7,7 +7,7 @@ import { h } from '@deepseek-ai/cordis-plugin-im-core'
 import type {
   Bot, ChatRef, Fragment, MessageStream, Session, SessionEvent, StreamOptions,
 } from '@deepseek-ai/cordis-plugin-im-core'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import {
   ImChatKey, ImMessageKey, ImSourceId,
   type ImActivity, type ImButtonEvent, type ImChat, type ImCheckEvent, type ImMessage, type ImReactionEvent,

@@ -1,7 +1,7 @@
 /** Computer Use Session panel activity projection, status labels, and optional custom app icons. */
-import type { ResourceSnapshot } from '@deepseek-ai/dsh-client-resources/client'
-import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { ResourceSnapshot } from '@x1a0f3n9/dsh-client-resources/client'
+import { createSnapshotStore, type ObservableSnapshot } from '@x1a0f3n9/dsh-client-store'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { expect, it, vi } from 'vitest'
 import type { CuaApplicationId, CuaSessionApp } from '../src/access-types.ts'
 import { appIconAddress } from '../src/client/app-icon-resource.ts'

@@ -1,16 +1,16 @@
 /** The Tencent Meeting account section the Plugins page shows for each Host view. */
-import type { CliAccountText } from '@deepseek-ai/dsh-cli-account/types'
+import type { CliAccountText } from '@x1a0f3n9/dsh-cli-account/types'
 import type {
   ConnectorAccountButton, ConnectorAccountCopy, ConnectorAccountDisplay, ConnectorAccountFailure, ConnectorAccountOperation,
-} from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-client-ui-connector-account/types'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type { TencentMeetingTextKey } from './locales.ts'
 import type { TencentMeetingOperationKind, TencentMeetingState } from './types.ts'
 
 type Text = CliAccountText<TencentMeetingTextKey>
 
 /** The npm package whose bundle page carries the account section. */
-export const TENCENT_MEETING_PACKAGE = '@deepseek-ai/dsh-tencent-meeting'
+export const TENCENT_MEETING_PACKAGE = '@x1a0f3n9/dsh-tencent-meeting'
 
 /* jscpd:ignore-start -- CLI app plugins declare page operations, copy, and commands alike, each with its own text. */
 /**

@@ -6,9 +6,9 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Button, Checkbox, Modal, RiskConfirmation, SegmentedControl, StateDot, Tag, Tooltip, focusWithoutRing, type StateDotState,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { Translate } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
+import type { Translate } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type { ImportPreview, OpenImportState } from './import-store.ts'
 import type { ConnectorsLocaleKey } from './locales.ts'
 import { credentialRef } from '../server-form.ts'

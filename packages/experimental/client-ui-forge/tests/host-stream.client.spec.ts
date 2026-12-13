@@ -2,7 +2,7 @@
 /** Reading one Host stream from React: frames, key changes, retries, transport resets, and the reason a stream stopped. */
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
 import { useHostStream } from '../src/client/review-page/host-stream.ts'
 import type { HostStream } from '../src/client/source.ts'
 import { fed, type Fed } from './review-fixtures.client.ts'

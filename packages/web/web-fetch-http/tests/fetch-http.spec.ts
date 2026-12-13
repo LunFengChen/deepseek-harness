@@ -2,10 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo, createServer as createNetServer } from 'node:net'
 import { Context } from '@deepseek-ai/cordis'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@deepseek-ai/dsh-web-fetch-http'
-import type { HttpFetchLimits } from '@deepseek-ai/dsh-web-fetch-http'
-import * as fetchPlugin from '@deepseek-ai/dsh-web-fetch-http'
+import WebRuntime from '@x1a0f3n9/dsh-web'
+import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@x1a0f3n9/dsh-web-fetch-http'
+import type { HttpFetchLimits } from '@x1a0f3n9/dsh-web-fetch-http'
+import * as fetchPlugin from '@x1a0f3n9/dsh-web-fetch-http'
 import {
   classifyContentType,
   decoderForCharset,

@@ -2,8 +2,8 @@
 /** Script isolation: boot-wire validation, per-package Realms, and their lifetimes. */
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import ScriptRealmRegistry, { type ScriptRealm, type ScriptRealmFactory } from '@deepseek-ai/dsh-client-script-realm/client'
-import * as iframeProvider from '@deepseek-ai/dsh-client-script-realm-iframe/client'
+import ScriptRealmRegistry, { type ScriptRealm, type ScriptRealmFactory } from '@x1a0f3n9/dsh-client-script-realm/client'
+import * as iframeProvider from '@x1a0f3n9/dsh-client-script-realm-iframe/client'
 import { IFrameScriptRealm } from '../../script-realm-iframe/src/client/iframe.ts'
 import { DocumentStyles } from '../../ui-renderer/src/client/styles/document-styles.ts'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
@@ -13,9 +13,9 @@ import type {
   ClientBundleRegistration, ClientModuleLoaderTarget, WebBootEntry, WebBootGraph,
 } from '../src/client/index.ts'
 
-const MODULES_ID = '@deepseek-ai/dsh-client-modules'
-const REGISTRY_ID = '@deepseek-ai/dsh-client-script-realm'
-const IFRAME_ID = '@deepseek-ai/dsh-client-script-realm-iframe'
+const MODULES_ID = '@x1a0f3n9/dsh-client-modules'
+const REGISTRY_ID = '@x1a0f3n9/dsh-client-script-realm'
+const IFRAME_ID = '@x1a0f3n9/dsh-client-script-realm-iframe'
 const BATCH_URL = 'plugins/batch'
 
 type Factory = ClientBundleRegistration['factory']

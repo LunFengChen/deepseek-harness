@@ -9,8 +9,8 @@ import { Buffer } from 'node:buffer'
 import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
-import { ok, RemoteMock } from '@deepseek-ai/dsh-remote-mock'
-import { remoteDefaultResponses } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/remote-default-responses.ts'
+import { ok, RemoteMock } from '@x1a0f3n9/dsh-remote-mock'
+import { remoteDefaultResponses } from '@x1a0f3n9/dsh-client-test-runtime/src/assembly/remote-default-responses.ts'
 
 // Mirrored from packages/client/ui-settings-models/src/onboarding-copy.ts, which this app does not depend on.
 // Drift makes `welcomeAcknowledged` stop suppressing the Preview Notice, and the cases that set it fail.

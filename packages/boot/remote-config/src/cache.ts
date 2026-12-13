@@ -1,6 +1,6 @@
 /** Versioned singleton cache using the shared storage domain service. */
 import { z } from 'zod'
-import { defineDomain, domainTable, type Domain, type DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import { defineDomain, domainTable, type Domain, type DomainFacility } from '@x1a0f3n9/dsh-storage-domain'
 import { configurationSchema } from './protocol.ts'
 
 const entrySchema = z.object({

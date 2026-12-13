@@ -1,5 +1,5 @@
 /** Capture failures carry a code the Client localizes; native text stays a diagnostic. */
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import { HelperError } from './protocol.ts'
 import type { AppCastFailureCode } from '../types.ts'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-renderer",
+  "name": "@x1a0f3n9/dsh-client-ui-renderer",
   "description": "Browser UI renderer: React slot bindings, ctx.uiRenderer, and the assembled application root",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -28,7 +28,7 @@
   },
   "dsh": {
     "client": {
-      "inject": ["@deepseek-ai/dsh-client-modules"],
+      "inject": ["@x1a0f3n9/dsh-client-modules"],
       "platform": "web",
       "immediately": true
     }
@@ -43,14 +43,14 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*",
+    "@x1a0f3n9/dsh-client-test-runtime": "workspace:*",
+    "@x1a0f3n9/dsh-client-ui-slots": "workspace:*",
+    "@x1a0f3n9/dsh-client-modules": "workspace:*",
     "@types/use-sync-external-store": "^1.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "use-sync-external-store": "1.6.0",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*"
+    "@x1a0f3n9/dsh-package-manifest": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -1,7 +1,7 @@
 /** Native helper process lifecycle over a scripted process handle and a fake clock. */
 import { once } from 'node:events'
 import { PassThrough, Writable } from 'node:stream'
-import type { SubprocessHandle, SubprocessOutcome } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessHandle, SubprocessOutcome } from '@x1a0f3n9/dsh-subprocess'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { Helper } from '../src/host/helper.ts'
 

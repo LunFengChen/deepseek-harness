@@ -1,8 +1,8 @@
 /** SQLite Session persistence and event storage. @module */
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { JsonlCompressionSchema, JsonlSessionPersistence } from '@deepseek-ai/dsh-session-persistence-jsonl'
-import type { Config as JsonlConfigOptions } from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { JsonlCompressionSchema, JsonlSessionPersistence } from '@x1a0f3n9/dsh-session-persistence-jsonl'
+import type { Config as JsonlConfigOptions } from '@x1a0f3n9/dsh-session-persistence-jsonl'
 import { SqliteSessionPersistence } from './persistence.ts'
 import type { Recovery } from './sqlite.ts'
 

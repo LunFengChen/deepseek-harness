@@ -1,13 +1,13 @@
 /** The optional namespace, its three slot entries, and the audio output follow Client plugin disposal. */
 import assert from 'node:assert/strict'
 import { Context, Service } from '@deepseek-ai/cordis'
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { ReadingPlan } from '@deepseek-ai/dsh-read-aloud/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type { MessageId } from '@x1a0f3n9/dsh-api-remotes/client'
+import { LocaleRuntime } from '@x1a0f3n9/dsh-client-locale/client'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import { SlotRegistry } from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import type { ReadingPlan } from '@x1a0f3n9/dsh-read-aloud/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { TypertRemoteContribution } from '@x1a0f3n9/dsh-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ReadAloudAction, type ReadAloudActionInjected } from '../src/client/ReadAloudAction.tsx'
 import { ReadAloudNotice, type ReadAloudNoticeInjected } from '../src/client/ReadAloudNotice.tsx'
@@ -15,7 +15,7 @@ import { ReadAloudSettings, type ReadAloudSettingsInjected } from '../src/client
 import { inject, mountReadAloud } from '../src/client/mount.ts'
 import { apply as hostApply } from '../src/index.ts'
 
-const REMOTE: TypertRemoteContribution = { package: '@deepseek-ai/dsh-read-aloud', descriptors: [] }
+const REMOTE: TypertRemoteContribution = { package: '@x1a0f3n9/dsh-read-aloud', descriptors: [] }
 const sessionId = 's1' as SessionId, messageId = 'm1' as MessageId
 
 vi.mock('../src/client/status.ts', () => ({
@@ -95,7 +95,7 @@ it('registers the control, the notice, and the bundle details, and reads through
     expect(b.ctx.slots.entries('conversation.chat.assistant-actions').find(entry => entry.component === ReadAloudAction))
       .toMatchObject({ options: { id: 'read-aloud', order: 20 }, locale: 'read-aloud' })
     expect(b.ctx.slots.entries('plugins.bundle.config').find(entry => entry.component === ReadAloudSettings))
-      .toMatchObject({ options: { key: '@deepseek-ai/dsh-read-aloud-bundle' }, locale: 'read-aloud' })
+      .toMatchObject({ options: { key: '@x1a0f3n9/dsh-read-aloud-bundle' }, locale: 'read-aloud' })
     const { action, notice, settings } = b.faces()
     expect(action.hooks.readAloudStatus.getSnapshot().state).toBe('ready')
     expect(settings.hooks.readAloudStatus).toBe(action.hooks.readAloudStatus)

@@ -5,7 +5,7 @@ import { liveConfig, omitsGeneratedPage } from '../../../settings/settings/tests
 import { plainConfig } from '../../../settings/settings/src/schema.ts'
 import {
   Config, apply,
-} from '@deepseek-ai/dsh-client-locale'
+} from '@x1a0f3n9/dsh-client-locale'
 
 
 describe('locale host', () => {

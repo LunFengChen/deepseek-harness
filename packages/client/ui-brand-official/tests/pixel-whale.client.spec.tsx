@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { createPortal } from 'react-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { themeHooks } from '@x1a0f3n9/dsh-client-test-runtime'
 import { WHALE_ARTWORK } from '../src/client/home-whale/artwork.ts'
 import { PixelWhale } from '../src/client/home-whale/PixelWhale.tsx'
 import { attachPixelWhale } from '../src/client/home-whale/renderer.ts'

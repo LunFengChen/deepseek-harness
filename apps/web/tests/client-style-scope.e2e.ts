@@ -55,7 +55,7 @@ it('scopes actual Slot suppliers and gives rebuilt modules the current package d
   const consoles = [watchConsole(page), watchConsole(fresh)]
   await page.goto(scaffold.authenticatedUrl)
   await sidebar(page).locator('[data-style-probe="outer"]').waitFor({ state: 'attached' })
-  expect(await sidebar(page).getAttribute('data-plugin')).toBe('@deepseek-ai/dsh-client-ui-sidebar')
+  expect(await sidebar(page).getAttribute('data-plugin')).toBe('@x1a0f3n9/dsh-client-ui-sidebar')
   expect(await counter(page).count()).toBe(0)
 
   let entryId = await scaffold.ctx.loader.create({ name: ADDON, __unstable_enable_client_isolation: 'style' })

@@ -1,5 +1,5 @@
 /** Host registration for the browser locale preference. */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@x1a0f3n9/dsh-settings'
 
 import type { Volatile, Context } from '@deepseek-ai/cordis'
 

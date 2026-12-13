@@ -1,17 +1,17 @@
 /**
  * Session working directories, durable changes, and change notices.
- * @module @deepseek-ai/dsh-working-directory
+ * @module @x1a0f3n9/dsh-working-directory
  */
 
 import { isAbsolute } from 'node:path'
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { z as zod } from 'zod'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-fs'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { Session } from '@x1a0f3n9/dsh-session'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
 import { WorkingDirectoryError } from './error.ts'
 
 export type * from './types.ts'
@@ -39,7 +39,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@x1a0f3n9/dsh-llm' {
   interface MessageSourceMap {
     /**
      * Committed working-directory transition notices.
@@ -49,7 +49,7 @@ declare module '@deepseek-ai/dsh-llm' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@x1a0f3n9/dsh-session/types' {
   interface SessionEventMap {
     /**
      * Directory change recorded by releases whose model could move the directory. Readers ignore it: a

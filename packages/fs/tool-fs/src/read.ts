@@ -1,13 +1,13 @@
 /**
  * Model-facing UTF-8 read. It performs one provider stat for type, routing, and observed version,
  * streams large or size-unknown files, renders a bounded window, then emits the observation.
- * @module @deepseek-ai/dsh-tool-fs/src/read
+ * @module @x1a0f3n9/dsh-tool-fs/src/read
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { ToolArgsError, defineTool } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ReadResultView, ToolExecution, ToolResult } from '@deepseek-ai/dsh-tools'
-import type { FsInfo, FsTarget } from '@deepseek-ai/dsh-fs'
+import { ToolArgsError, defineTool } from '@x1a0f3n9/dsh-tools'
+import type { GenericCallView, ReadResultView, ToolExecution, ToolResult } from '@x1a0f3n9/dsh-tools'
+import type { FsInfo, FsTarget } from '@x1a0f3n9/dsh-fs'
 import { buildWindow, formatReadOutput, langFromPath, readMetaFromMeta } from './read-render.ts'
 import { requireRegularReadTarget, resolveRegularReadTarget } from './read-target.ts'
 import type { CallFileSelection, CallFiles } from './exec-host.ts'

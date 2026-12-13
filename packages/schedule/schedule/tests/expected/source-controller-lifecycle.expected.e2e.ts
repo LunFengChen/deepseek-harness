@@ -9,12 +9,12 @@ import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import {
   LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleLaunch, resolveExampleMode, runLoaderSmoke,
   type ExampleMode, type LoaderSmokeOptions,
-} from '@deepseek-ai/dsh-loader-smoke'
+} from '@x1a0f3n9/dsh-loader-smoke'
 
 const entriesSchema = z.array(z.looseObject({ name: z.string() }))
 
 it('source controller entries schema rejects missing or non-string names', () => {
-  const entry = { name: '@deepseek-ai/dsh-api-session-controller', id: 'controller' }
+  const entry = { name: '@x1a0f3n9/dsh-api-session-controller', id: 'controller' }
   expect(entriesSchema.parse(JSON.parse(JSON.stringify([entry])))).toEqual([entry])
   for (const json of ['[{}]', '[{"name":1}]']) {
     expect(() => entriesSchema.parse(JSON.parse(json)), json).toThrow(z.ZodError)
@@ -46,7 +46,7 @@ function smokeOptions(
     binArgs: ['./cordis.yml', kind, phase, disposition, mode],
     tsconfigPath: fileURLToPath(new URL('tsconfig.base.json', root)),
     prepare: async (cwd) => {
-      const entry = (name: string, config?: object, id?: string) => ({ name: `@deepseek-ai/dsh-${name}`, config, id })
+      const entry = (name: string, config?: object, id?: string) => ({ name: `@x1a0f3n9/dsh-${name}`, config, id })
       await writeFile(join(cwd, 'cordis.yml'), JSON.stringify([
         entry('llm'), entry('session-store'), entry('session-data-persisted'), entry('session-projection'), entry('agent'),
         entry('system-prompt'), entry('tools'), entry('tool-registry-native'),
@@ -69,7 +69,7 @@ function smokeOptions(
       console.log(JSON.stringify({ kind, phase, disposition, report }))
       const entries = entriesSchema.parse(parseEntryYaml(await readFile(join(cwd, 'cordis.yml'), 'utf8')))
       const controllerRow = entries.find(entry => entry.id === 'controller')
-      expect(controllerRow).toMatchObject({ name: '@deepseek-ai/dsh-api-session-controller' })
+      expect(controllerRow).toMatchObject({ name: '@x1a0f3n9/dsh-api-session-controller' })
       expect(controllerRow?.disabled, 'the restored provider row must stay enabled on disk').not.toBe(true)
       const taskRecord = {
         kind: 'at', title: 'Inspect build', prompt: 'Inspect the reported build.',
@@ -143,7 +143,7 @@ it.each(['src', 'lib'] as const)('selects %s launch and package resolution for t
     const entries = entriesSchema.parse(
       JSON.parse(await readFile(join(cwd, 'cordis.yml'), 'utf8')),
     )
-    expect(entries.map(entry => entry.name)).toContain('@deepseek-ai/dsh-api-session-controller')
+    expect(entries.map(entry => entry.name)).toContain('@x1a0f3n9/dsh-api-session-controller')
     expect(entries.map(entry => entry.name)).toContain(scheduleProvider)
     for (const { name } of entries) {
       if (name !== scheduleProvider) expect(name).toMatch(/^@deepseek-ai\/dsh-[a-z0-9-]+$/u)

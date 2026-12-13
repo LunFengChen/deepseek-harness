@@ -1,5 +1,5 @@
 /** Registry whose entries are model-callable tools. @module */
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
+import type { ScopeKey } from '@x1a0f3n9/dsh-scope'
 import type { ToolDefinition } from './contracts.ts'
 import type { ToolRegistry } from './registry.ts'
 import { ToolEntries } from './entries.ts'

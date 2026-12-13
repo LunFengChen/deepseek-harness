@@ -19,13 +19,13 @@ function lockfile() {
   const lock = {
     lockfileVersion: 3,
     packages: {
-      '': { dependencies: { '@deepseek-ai/dsh': 'latest' } },
-      'node_modules/@deepseek-ai/dsh': {
+      '': { dependencies: { '@x1a0f3n9/dsh': 'latest' } },
+      'node_modules/@x1a0f3n9/dsh': {
         version: '1.0.0', dependencies: { library: '^2.0.0', alias: 'npm:original@1.0.0' },
         optionalDependencies: { unavailable: '1.0.0' },
       },
       'node_modules/library': { version: '1.0.0' },
-      'node_modules/@deepseek-ai/dsh/node_modules/library': { version: '2.0.0', dependencies: { plugin: '*' } },
+      'node_modules/@x1a0f3n9/dsh/node_modules/library': { version: '2.0.0', dependencies: { plugin: '*' } },
       'node_modules/alias': { name: 'original', version: '1.0.0' },
       'node_modules/plugin': {
         version: '1.0.0', dependencies: { library: '^1.0.0' }, peerDependencies: { peer: '*' },
@@ -76,8 +76,8 @@ describe('published npm dependency catalog', () => {
     expect(() => collectDependencies({ lockfileVersion: 2 })).toThrow('lockfileVersion 3')
     expect(() => collectDependencies({ lockfileVersion: 3, packages: {} })).toThrow('consumer must be an object')
     const input = lockfile()
-    input.packages[''].dependencies['@deepseek-ai/dsh'] = 'next'
-    expect(() => collectDependencies(input)).toThrow('must request only @deepseek-ai/dsh@latest')
+    input.packages[''].dependencies['@x1a0f3n9/dsh'] = 'next'
+    expect(() => collectDependencies(input)).toThrow('must request only @x1a0f3n9/dsh@latest')
     const missing = lockfile()
     Reflect.deleteProperty(missing.packages, 'node_modules/alias')
     expect(() => collectDependencies(missing)).toThrow('missing direct dependency alias')

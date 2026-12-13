@@ -1,14 +1,14 @@
 /** Browser-session authentication for the Host Connection carrier. */
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { BROWSER_DEVICE_HINTS, readBrowserDeviceDetails } from '@deepseek-ai/dsh-device-hub/identity'
-import type { BrowserDeviceKind, DeviceId, DeviceLogin } from '@deepseek-ai/dsh-device-hub/types'
-import type { PeerId } from '@deepseek-ai/dsh-typert-protocol'
-import { CONNECT_PATH } from '@deepseek-ai/dsh-client-connection'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { BROWSER_DEVICE_HINTS, readBrowserDeviceDetails } from '@x1a0f3n9/dsh-device-hub/identity'
+import type { BrowserDeviceKind, DeviceId, DeviceLogin } from '@x1a0f3n9/dsh-device-hub/types'
+import type { PeerId } from '@x1a0f3n9/dsh-typert-protocol'
+import { CONNECT_PATH } from '@x1a0f3n9/dsh-client-connection'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import type { ConnectionInteractions } from './types.ts'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialProvider, CredentialRecord } from '@deepseek-ai/dsh-credentials'
+import { credentialKey } from '@x1a0f3n9/dsh-credentials'
+import type { CredentialProvider, CredentialRecord } from '@x1a0f3n9/dsh-credentials'
 import type {
   ConnectionIndexRequest,
   ConnectionIndexResponse,

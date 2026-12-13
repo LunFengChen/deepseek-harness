@@ -1,6 +1,6 @@
 /** The command-line tool each provider this package mounts runs, for copy that asks the reader to install it. */
 
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { NS } from './locales.ts'
 
 /** A provider's command-line tool as copy names it. */

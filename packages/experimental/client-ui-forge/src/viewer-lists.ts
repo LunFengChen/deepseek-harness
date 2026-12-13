@@ -11,7 +11,7 @@
 
 import type {
   ChangeRequestState, ForgeFailure, ForgeViewerFilter, ForgeViewerList, ForgeViewerQuery, ForgeViewerSource,
-} from '@deepseek-ai/dsh-experimental-forge/types'
+} from '@x1a0f3n9/dsh-experimental-forge/types'
 import type { ForgeReviewCountFrame, ForgeReviewFrame, ForgeReviewHost, ForgeReviewList, ForgeReviewQuery } from './types.ts'
 
 /** The lists in the order the page shows them. */

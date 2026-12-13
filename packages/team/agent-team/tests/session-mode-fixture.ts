@@ -1,7 +1,7 @@
 /** Exercise Session mode selection through assembled headless and SDK profiles. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent-team'
+import type {} from '@x1a0f3n9/dsh-agent-team'
 
 /** Runtime dependencies of the keyless mode fixture. */
 export const inject = ['agentTeams', 'tools']

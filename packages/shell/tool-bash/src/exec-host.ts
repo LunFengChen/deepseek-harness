@@ -7,21 +7,21 @@
  * The sandbox policy resolved for the call travels with the run: the target
  * machine enforces it and reports the command's sandbox facts, or refuses the
  * command before it spawns when it has no runner to confine it.
- * @module @deepseek-ai/dsh-tool-bash/exec-host
+ * @module @x1a0f3n9/dsh-tool-bash/exec-host
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {
   ExecHostContext, ExecHostHandle, ExecHostRegistry, ExecHostRunner, ExecHostSandboxEnforcement,
-} from '@deepseek-ai/dsh-exec-host'
-import type { JobHandle, JobHooks, JobOutcome } from '@deepseek-ai/dsh-jobs'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+} from '@x1a0f3n9/dsh-exec-host'
+import type { JobHandle, JobHooks, JobOutcome } from '@x1a0f3n9/dsh-jobs'
+import { HarnessError } from '@x1a0f3n9/dsh-llm'
 import { posix } from 'node:path'
-import { HostUnavailableError, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { remoteSandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
+import { HostUnavailableError, ToolArgsError } from '@x1a0f3n9/dsh-tools'
+import type { ToolHostTarget } from '@x1a0f3n9/dsh-tools'
+import { remoteSandboxPolicy } from '@x1a0f3n9/dsh-sandbox'
+import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@x1a0f3n9/dsh-sandbox'
+import type { ShellSandboxInfo } from '@x1a0f3n9/dsh-shell'
 import { z } from 'zod'
 import { processOutcome } from './background.ts'
 

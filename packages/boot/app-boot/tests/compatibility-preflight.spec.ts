@@ -35,7 +35,7 @@ function fixture() {
     mkdirSync(packageDir, { recursive: true })
     writeFileSync(join(packageDir, 'package.json'), JSON.stringify({
       name, version: options.version ?? '1.0.0', type: 'module', exports: './index.mjs',
-      ...options.peer === undefined ? {} : { peerDependencies: { '@deepseek-ai/dsh-test': options.peer } },
+      ...options.peer === undefined ? {} : { peerDependencies: { '@x1a0f3n9/dsh-test': options.peer } },
     }))
     writeFileSync(join(packageDir, 'index.mjs'), `import { appendFileSync } from 'node:fs'
 const record = (value) => appendFileSync(new URL('${pathToFileURL(effects).href}'), value + '\\n')
@@ -120,7 +120,7 @@ it('blocks a denied plugin reached through a package-imports alias', async () =>
   mkdirSync(aliased)
   writeFileSync(join(aliased, 'package.json'), JSON.stringify({
     name: 'denied-plugin', version: '1.0.0', type: 'module', exports: './index.mjs',
-    peerDependencies: { '@deepseek-ai/dsh-test': '^9.0.0' },
+    peerDependencies: { '@x1a0f3n9/dsh-test': '^9.0.0' },
   }))
   writeFileSync(join(aliased, 'index.mjs'), `import { appendFileSync } from 'node:fs'
 appendFileSync(new URL('${pathToFileURL(join(f.dir, 'effects')).href}'), 'import:denied-plugin\\n')
@@ -172,7 +172,7 @@ it('denies a row whose peer metadata cannot be validated', async () => {
   const f = fixture()
   f.plugin('malformed-plugin')
   writeFileSync(join(f.dir, 'node_modules', 'malformed-plugin', 'package.json'),
-    JSON.stringify({ name: 'malformed-plugin', version: '1.0.0', peerDependencies: ['@deepseek-ai/dsh'] }))
+    JSON.stringify({ name: 'malformed-plugin', version: '1.0.0', peerDependencies: ['@x1a0f3n9/dsh'] }))
   expect(await f.run(insert('malformed-plugin'))).toEqual([])
   expect(f.warnings.join('\n')).toContain('cannot be validated')
 })
@@ -380,7 +380,7 @@ describe('bundle rows of a profile whose node_modules holds another copy of thei
     const plugin = (dir: string, name: string, label: string, options: { peer?: string; imports?: string } = {}): void => {
       write(join(dir, 'package.json'), JSON.stringify({
         name, version: '1.0.0', type: 'module', exports: './index.mjs',
-        ...options.peer === undefined ? {} : { peerDependencies: { '@deepseek-ai/dsh-test': options.peer } },
+        ...options.peer === undefined ? {} : { peerDependencies: { '@x1a0f3n9/dsh-test': options.peer } },
       }))
       // Each started plugin records its own copy, and the copy of the package it imports.
       write(join(dir, 'index.mjs'), `import { appendFileSync } from 'node:fs'
@@ -401,9 +401,9 @@ export function apply() {
     }
     // The installation ships `tool` as well; no bundle of the installation inserts a row for it.
     write(join(install, 'package.json'), JSON.stringify({
-      name: '@deepseek-ai/dsh', version: '1.0.0', dependencies: { '@deepseek-ai/dsh-base': '*', tool: '*' },
+      name: '@x1a0f3n9/dsh', version: '1.0.0', dependencies: { '@x1a0f3n9/dsh-base': '*', tool: '*' },
     }))
-    bundle(join(install, 'node_modules', '@deepseek-ai', 'dsh-base'), '@deepseek-ai/dsh-base', ['storage-domain'], { 'storage-domain': '*' })
+    bundle(join(install, 'node_modules', '@deepseek-ai', 'dsh-base'), '@x1a0f3n9/dsh-base', ['storage-domain'], { 'storage-domain': '*' })
     plugin(join(install, 'node_modules', 'storage-domain'), 'storage-domain', 'installed')
     plugin(join(install, 'node_modules', 'tool'), 'tool', 'installed')
     write(join(profileDir, 'cordis.yml'), '[]\n')
@@ -412,7 +412,7 @@ export function apply() {
         name: 'dsh-profile-web', private: true, dependencies, dsh: { profile: { bundles } },
       }))
     }
-    select(['@deepseek-ai/dsh-base'])
+    select(['@x1a0f3n9/dsh-base'])
 
     const installAnchor = join(install, 'package.json')
     /** Every patch layer of the profile: its bundles in order, then its own patch file. */
@@ -457,7 +457,7 @@ export function apply() {
 
   type Installation = ReturnType<typeof installation>
   const hoisted = (f: Installation, name: string) => join(f.profileDir, 'node_modules', name)
-  const baseRow = '@deepseek-ai/dsh-base:storage-domain'
+  const baseRow = '@x1a0f3n9/dsh-base:storage-domain'
   /**
    * A development bundle `hello` in a checkout outside the profiles tree, linked into the profile. The bundle is a
    * plugin that inserts itself and a `tool` row. With `installs`, it also imports `tool` and holds its own copy.
@@ -470,7 +470,7 @@ export function apply() {
     if (installs) f.plugin(join(checkout, 'node_modules', 'tool'), 'tool', 'checkout')
     mkdirSync(join(f.profileDir, 'node_modules'), { recursive: true })
     symlinkSync(checkout, hoisted(f, 'hello'), process.platform === 'win32' ? 'junction' : 'dir')
-    f.select(['@deepseek-ai/dsh-base', 'hello'], { hello: `link:${checkout}` })
+    f.select(['@x1a0f3n9/dsh-base', 'hello'], { hello: `link:${checkout}` })
   }
 
   it.each<[string, (f: Installation) => void, { ran: string[]; disabled: string[] }, { ran: string[]; disabled: string[] }]>([
@@ -485,7 +485,7 @@ export function apply() {
       (f) => {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned', { peer: '^9.0.0' })
         f.plugin(hoisted(f, 'third-plugin'), 'third-plugin', 'third')
-        f.select(['@deepseek-ai/dsh-base'], { 'third-plugin': '*' })
+        f.select(['@x1a0f3n9/dsh-base'], { 'third-plugin': '*' })
       },
       { ran: [], disabled: [baseRow] },
       { ran: ['storage-domain=installed'], disabled: [] },
@@ -494,7 +494,7 @@ export function apply() {
       'an incompatible copy the profile lists as its own dependency',
       (f) => {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned', { peer: '^9.0.0' })
-        f.select(['@deepseek-ai/dsh-base'], { 'storage-domain': '1.0.0' })
+        f.select(['@x1a0f3n9/dsh-base'], { 'storage-domain': '1.0.0' })
       },
       { ran: [], disabled: [baseRow] },
       { ran: ['storage-domain=installed'], disabled: [] },
@@ -511,7 +511,7 @@ export function apply() {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned')
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['third-plugin'], { 'third-plugin': '*', 'storage-domain': '1.0.0' })
         f.plugin(hoisted(f, 'third-plugin'), 'third-plugin', 'third', { imports: 'storage-domain' })
-        f.select(['@deepseek-ai/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
+        f.select(['@x1a0f3n9/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
       },
       { ran: ['storage-domain=pinned', 'third-plugin=third imports pinned'], disabled: [] },
       { ran: ['storage-domain=installed', 'third-plugin=third imports pinned'], disabled: [] },
@@ -521,7 +521,7 @@ export function apply() {
       (f) => {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned', { peer: '^9.0.0' })
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['storage-domain'], { 'storage-domain': '1.0.0' })
-        f.select(['@deepseek-ai/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
+        f.select(['@x1a0f3n9/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
       },
       { ran: [], disabled: [baseRow, 'third-bundle:storage-domain'] },
       { ran: ['storage-domain=installed', 'storage-domain=installed'], disabled: [] },
@@ -531,7 +531,7 @@ export function apply() {
       (f) => {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned', { peer: '^9.0.0' })
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['storage-domain'], { 'storage-domain': '1.0.0' })
-        f.select(['third-bundle', '@deepseek-ai/dsh-base'], { 'third-bundle': '*' })
+        f.select(['third-bundle', '@x1a0f3n9/dsh-base'], { 'third-bundle': '*' })
       },
       { ran: [], disabled: ['third-bundle:storage-domain', baseRow] },
       { ran: [], disabled: ['third-bundle:storage-domain', baseRow] },
@@ -560,7 +560,7 @@ export function apply() {
       (f) => {
         f.plugin(hoisted(f, 'tool'), 'tool', 'pinned')
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['tool'], { tool: '1.0.0' })
-        f.select(['@deepseek-ai/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
+        f.select(['@x1a0f3n9/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
       },
       { ran: ['storage-domain=installed', 'tool=pinned'], disabled: [] },
       { ran: ['storage-domain=installed', 'tool=pinned'], disabled: [] },
@@ -570,7 +570,7 @@ export function apply() {
       (f) => {
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['tool'], { tool: '1.0.0' })
         f.plugin(join(hoisted(f, 'third-bundle'), 'node_modules', 'tool'), 'tool', 'nested')
-        f.select(['@deepseek-ai/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
+        f.select(['@x1a0f3n9/dsh-base', 'third-bundle'], { 'third-bundle': '*' })
       },
       { ran: ['storage-domain=installed', 'tool=installed'], disabled: [] },
       { ran: ['storage-domain=installed', 'tool=nested'], disabled: [] },
@@ -581,7 +581,7 @@ export function apply() {
         f.plugin(hoisted(f, 'tool'), 'tool', 'pinned', { peer: '^9.0.0' })
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['tool'], {})
         f.plugin(hoisted(f, 'other-plugin'), 'other-plugin', 'other')
-        f.select(['@deepseek-ai/dsh-base', 'third-bundle'], { 'third-bundle': '*', 'other-plugin': '*' })
+        f.select(['@x1a0f3n9/dsh-base', 'third-bundle'], { 'third-bundle': '*', 'other-plugin': '*' })
       },
       { ran: ['storage-domain=installed'], disabled: ['third-bundle:tool'] },
       { ran: ['storage-domain=installed'], disabled: ['third-bundle:tool'] },
@@ -592,7 +592,7 @@ export function apply() {
         f.plugin(hoisted(f, 'tool'), 'tool', 'pinned', { peer: '^9.0.0' })
         f.bundle(hoisted(f, 'third-bundle'), 'third-bundle', ['tool'], {}, { peerDependencies: { tool: '*' } })
         f.plugin(hoisted(f, 'other-plugin'), 'other-plugin', 'other')
-        f.select(['@deepseek-ai/dsh-base', 'third-bundle'], { 'third-bundle': '*', 'other-plugin': '*' })
+        f.select(['@x1a0f3n9/dsh-base', 'third-bundle'], { 'third-bundle': '*', 'other-plugin': '*' })
       },
       { ran: ['storage-domain=installed'], disabled: ['third-bundle:tool'] },
       { ran: ['storage-domain=installed'], disabled: ['third-bundle:tool'] },
@@ -602,7 +602,7 @@ export function apply() {
       (f) => {
         f.plugin(hoisted(f, 'tool'), 'tool', 'pinned')
         f.plugin(hoisted(f, 'third-plugin'), 'third-plugin', 'third')
-        f.select(['@deepseek-ai/dsh-base'], { 'third-plugin': '*' })
+        f.select(['@x1a0f3n9/dsh-base'], { 'third-plugin': '*' })
         f.userPatch('- insert:\n    - id: mine\n      name: tool\n')
       },
       { ran: ['storage-domain=installed', 'tool=pinned'], disabled: [] },
@@ -662,7 +662,7 @@ export function apply() {
     expect(f.observe().ran).toEqual([])
     expect(computed.bundlePlugins).toEqual([])
 
-    f.select(['@deepseek-ai/dsh-base'])
+    f.select(['@x1a0f3n9/dsh-base'])
     await expect(recomposeProfile(ctx, f.patches(), 'dsh')).resolves.toEqual({ warnings: [] })
     // The installation already supplies the bundle and its dependencies, so only the bundle plugins differ.
     const published = ctx.get('pluginPackages')?.resolution

@@ -1,7 +1,7 @@
 /** What the panel's checkout row says about the checkout the Session works in. */
 
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { abbreviateHomePath } from '@deepseek-ai/dsh-util-workspace-path'
+import type { PropsLocale } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import { abbreviateHomePath } from '@x1a0f3n9/dsh-util-workspace-path'
 import { branchLabel } from '../branch-name.ts'
 import type { ForgePanelState } from '../types.ts'
 import type { NS } from './locales.ts'

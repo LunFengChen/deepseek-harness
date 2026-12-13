@@ -1,6 +1,6 @@
 - insert:
     - id: demo-mcp
-      name: '@deepseek-ai/dsh-mcp-client'
+      name: '@x1a0f3n9/dsh-mcp-client'
       config:
         serverName: demo
         transport: streamable-http

@@ -17,8 +17,8 @@ afterEach(() => {
 })
 
 it.each([
-  ['package root', '@deepseek-ai/dsh-client-ui-slots'],
-  ['/client subpath', '@deepseek-ai/dsh-client-ui-slots/client'],
+  ['package root', '@x1a0f3n9/dsh-client-ui-slots'],
+  ['/client subpath', '@x1a0f3n9/dsh-client-ui-slots/client'],
 ])('reads a SlotMap merge declared under the %s', (_label, moduleName) => {
   const root = mkdtempSync(join(tmpdir(), 'dsh-slot-walk-'))
   roots.push(root)

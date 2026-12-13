@@ -8,11 +8,11 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { StaticUiResponsive, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyLocale, inject as localeInject } from '@deepseek-ai/dsh-client-locale/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import { SlotRegistry } from '@x1a0f3n9/dsh-client-ui-renderer/client'
+import { StaticUiResponsive, stubConfigForm } from '@x1a0f3n9/dsh-client-test-runtime'
+import { apply as applyLocale, inject as localeInject } from '@x1a0f3n9/dsh-client-locale/client'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { apply, inject } from '../src/client/index.ts'
 import {
   SessionPanelActivityHub,

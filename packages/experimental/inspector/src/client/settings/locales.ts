@@ -1,6 +1,6 @@
 /** Localized copy for the Inspector settings page. */
 
-import type { SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SettingsFormLabels } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 /** Simplified Chinese copy; its keys define the settings dictionary. */
 export const zh = {
@@ -73,7 +73,7 @@ export const en: Record<InspectorSettingsLocaleKey, string> = {
   saveFailed: 'The deployment did not accept these values; they were left for you to correct.',
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Inspector settings page copy. */
     inspectorSettings: InspectorSettingsLocaleKey

@@ -6,11 +6,11 @@ import { join } from 'node:path'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import type { BrowserWindow, WebContents, WebFrameMain } from 'electron'
 import type { DesktopShortcutInput, ShortcutBinding, ShortcutCommandId, ShortcutConfigSnapshot,
-  ShortcutDefinition, ShortcutSaveResult } from '@deepseek-ai/dsh-client-shortcuts/protocol'
-import { ShortcutRegistry } from '@deepseek-ai/dsh-client-shortcuts/src/client/registry.ts'
-import { installKeyboard } from '@deepseek-ai/dsh-client-shortcuts/src/client/dom.ts'
-import { installNativeKeyboard } from '@deepseek-ai/dsh-client-shortcuts/src/client/native.ts'
-import type { DesktopBrowserLeaseId, DesktopBrowserReservation } from '@deepseek-ai/dsh-client-ui-sidebar-browser/types'
+  ShortcutDefinition, ShortcutSaveResult } from '@x1a0f3n9/dsh-client-shortcuts/protocol'
+import { ShortcutRegistry } from '@x1a0f3n9/dsh-client-shortcuts/src/client/registry.ts'
+import { installKeyboard } from '@x1a0f3n9/dsh-client-shortcuts/src/client/dom.ts'
+import { installNativeKeyboard } from '@x1a0f3n9/dsh-client-shortcuts/src/client/native.ts'
+import type { DesktopBrowserLeaseId, DesktopBrowserReservation } from '@x1a0f3n9/dsh-client-ui-sidebar-browser/types'
 import { DESKTOP_IPC } from '../src/ipc.ts'
 
 const ipc = vi.hoisted(() => ({ handle: vi.fn(), removeHandler: vi.fn() }))

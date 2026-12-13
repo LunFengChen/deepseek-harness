@@ -1,11 +1,11 @@
 /**
  * Browser-safe `dsh-session:` URI and `@[label](uri)` mention encoding shared by the Host resolver and web clients.
  *
- * @module @deepseek-ai/dsh-session-reference/grammar
+ * @module @x1a0f3n9/dsh-session-reference/grammar
  */
 
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { bytesToBase64 } from '@deepseek-ai/dsh-util-crypto'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import { bytesToBase64 } from '@x1a0f3n9/dsh-util-crypto'
 import type { SessionReferenceInput } from './types.ts'
 
 /** URI scheme reserved for DeepSeek Harness session snapshots. */

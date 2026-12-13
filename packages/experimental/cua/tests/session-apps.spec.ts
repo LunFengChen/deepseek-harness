@@ -1,5 +1,5 @@
 /** Pure live-application transitions deduplicate by `appId`, prune closed handles, and project status. */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
 import { expect, it } from 'vitest'
 import type { CuaApplicationId } from '../src/access-types.ts'
 import {

@@ -1,6 +1,6 @@
 /** Account sign-out confirmation with the current task impact. */
 import { useCallback, useState } from 'react'
-import { Button, IconCloseOutlineRegular, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { Button, IconCloseOutlineRegular, Modal } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { AccountKey } from './locales.ts'
 import css from './SignInDialog.module.css'
 

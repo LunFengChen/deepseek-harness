@@ -7,25 +7,25 @@ import {
   SessionSeq,
   type SessionEvent,
   type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { LiveSessionOptions } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import { createSessionFormatCatalogWithChildren } from '@deepseek-ai/dsh-session-format-catalog'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { APP_IDENTITY, createDeveloperMessage, createAssistantMessage, createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@x1a0f3n9/dsh-session'
+import type { Session as SessionInterface } from '@x1a0f3n9/dsh-session'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import type { LiveSessionOptions } from '@x1a0f3n9/dsh-agent-loop-testkit'
+import SessionStore, { type Session } from '@x1a0f3n9/dsh-session-store'
+import { createSessionFormatCatalogWithChildren } from '@x1a0f3n9/dsh-session-format-catalog'
+import DeepSeekLlmApiExtensionRegistry from '@x1a0f3n9/dsh-deepseek-llm-api-extensions'
+import { APP_IDENTITY, createDeveloperMessage, createAssistantMessage, createSystemMessage, createUserMessage } from '@x1a0f3n9/dsh-llm'
+import type { EnvironmentAttributes } from '@x1a0f3n9/dsh-host-environment'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
 import * as SessionLogDeepSeek from '../src/index.ts'
-import OTel, { type ExecutionEnvironmentSnapshot } from '@deepseek-ai/dsh-otel'
+import OTel, { type ExecutionEnvironmentSnapshot } from '@x1a0f3n9/dsh-otel'
 import type { HostFactsOptions } from '../src/environment.ts'
 import type { DeepSeekSessionLogExtension, DeepSeekSessionLogWireEvent, DeepSeekSessionLogWireSurfaceOp } from '../src/types.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 const hostQueries = vi.hoisted(() => ({ collectEnvironment: vi.fn() }))
-vi.mock('@deepseek-ai/dsh-host-environment', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-host-environment')>(),
+vi.mock('@x1a0f3n9/dsh-host-environment', async importOriginal => ({
+  ...await importOriginal<typeof import('@x1a0f3n9/dsh-host-environment')>(),
   collectEnvironment: hostQueries.collectEnvironment,
 }))
 

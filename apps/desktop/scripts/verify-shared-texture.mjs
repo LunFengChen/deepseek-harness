@@ -17,7 +17,7 @@ export function sharedTextureAddonNames(platform) {
 async function verifyAddon(directory, name, target) {
   const platform = `${target.platform}-${target.arch}`
   const addon = join(directory, `${name}.node`)
-  if (!existsSync(addon)) throw new Error(`shared-texture: ${addon} is missing; run pnpm --filter @deepseek-ai/dsh-desktop run build:native --arch ${target.arch}`)
+  if (!existsSync(addon)) throw new Error(`shared-texture: ${addon} is missing; run pnpm --filter @x1a0f3n9/dsh-desktop run build:native --arch ${target.arch}`)
   const bytes = await readFile(addon)
   const record = JSON.parse(await readFile(join(directory, `${name}.json`), 'utf8'))
   if (record.platform !== platform || record.sha256 !== createHash('sha256').update(bytes).digest('hex')) {

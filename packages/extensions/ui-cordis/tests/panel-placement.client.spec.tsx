@@ -3,7 +3,7 @@
 
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import type { CordisDynamicPackageId, CordisDynamicPluginId, SessionId } from '@deepseek-ai/dsh-api-remotes/client'
+import type { CordisDynamicPackageId, CordisDynamicPluginId, SessionId } from '@x1a0f3n9/dsh-api-remotes/client'
 import { CordisPanel, type CordisPanelProps } from '../src/client/CordisPanel.tsx'
 import { en } from '../src/client/locales.ts'
 

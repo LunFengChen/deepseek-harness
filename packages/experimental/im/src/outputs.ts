@@ -17,7 +17,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {
   ButtonEvent, CheckEvent, Fragment, MessageStream, SelectEvent, Session, StreamOptions,
 } from '@deepseek-ai/cordis-plugin-im-core'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
 import {
   ImChatKey, ImMessageKey,
   type ImActivity, type ImActivityChange, type ImBinding, type ImButtonEvent, type ImChat, type ImCheckEvent,

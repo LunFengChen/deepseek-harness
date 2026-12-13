@@ -3,7 +3,7 @@
  * which resolves the backend, and its browser face, which selects the surface
  * Factory. The value travels as a structured index-injection global, so it
  * must stay JSON-serializable.
- * @module @deepseek-ai/dsh-host-directory-picker-auto/advertisement
+ * @module @x1a0f3n9/dsh-host-directory-picker-auto/advertisement
  */
 
 import type { DirectoryPickerKind } from './types.ts'

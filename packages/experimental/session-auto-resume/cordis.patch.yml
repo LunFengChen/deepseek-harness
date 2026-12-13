@@ -3,4 +3,4 @@
 # not include this layer; the Config schema supplies every default.
 - insert:
     - id: session-auto-resume
-      name: '@deepseek-ai/dsh-session-auto-resume'
+      name: '@x1a0f3n9/dsh-session-auto-resume'

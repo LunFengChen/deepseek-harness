@@ -1,24 +1,24 @@
 # Generated from packages/bundle/web-app/presets/chat.patch.yml by `pnpm run gen-sdk-preset-patches`; edit that file.
-# Agent preset chat: one `@deepseek-ai/dsh-agent-preset` declaration inserted
+# Agent preset chat: one `@x1a0f3n9/dsh-agent-preset` declaration inserted
 # after the web patch. Edits saved from the Web editor override this row's
 # `config.plugins` by id from the profile patch.
 - insert:
     - id: preset-chat
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@x1a0f3n9/dsh-agent-preset'
       config:
         id: chat
         order: 2
         plugins:
           - id: persona
-            name: '@deepseek-ai/dsh-persona'
+            name: '@x1a0f3n9/dsh-persona'
             config:
               prefix: 该助手为DeepSeek，由深度求索公司创造。
               complete: true
               includeRuntimeContext: false
           - id: latest-reminder
-            name: '@deepseek-ai/dsh-latest-reminder'
+            name: '@x1a0f3n9/dsh-latest-reminder'
           - id: tool-web
-            name: '@deepseek-ai/dsh-tool-web'
+            name: '@x1a0f3n9/dsh-tool-web'
             config:
               fetch: true
               searchTimeoutMs: 60000
@@ -29,6 +29,6 @@
               compaction: true
             config:
               - id: compaction-basic
-                name: '@deepseek-ai/dsh-compaction-basic'
+                name: '@x1a0f3n9/dsh-compaction-basic'
               - id: command-compact
-                name: '@deepseek-ai/dsh-command-compact'
+                name: '@x1a0f3n9/dsh-command-compact'

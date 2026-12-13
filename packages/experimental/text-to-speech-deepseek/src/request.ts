@@ -1,6 +1,6 @@
 /** One HTTP request to the DeepSeek speech synthesis API and the classification of its response head. */
 import { z } from 'zod'
-import type { SynthesisFailureCode } from '@deepseek-ai/dsh-text-to-speech/types'
+import type { SynthesisFailureCode } from '@x1a0f3n9/dsh-text-to-speech/types'
 
 /** Text, voice, endpoint, and client identity and authentication headers of one request. */
 export interface SynthesisCall {

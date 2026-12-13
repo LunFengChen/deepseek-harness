@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-computer-use",
+  "name": "@x1a0f3n9/dsh-computer-use",
   "description": "Exclusive named computer-use provider registration",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -41,6 +41,6 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@x1a0f3n9/dsh-brand": "workspace:*"
   }
 }

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { provisionNode } from '../src/bootstrap/node-runtime.ts'
-import { BOOTSTRAP_RELEASES } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import { BOOTSTRAP_RELEASES } from '@x1a0f3n9/dsh-exec-host/bootstrap-releases'
 import type { RuntimeCommandRunner } from '../src/bootstrap/runtime-platform.ts'
 import { installerRequest } from './fixtures/installer.ts'
 

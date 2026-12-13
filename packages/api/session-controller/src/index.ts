@@ -1,16 +1,16 @@
 /** Session Remote owner: cold reads, explicit Agent commands, and live control state. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@x1a0f3n9/dsh-agent'
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { errorChain, type MessageSource } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { Remote, RemoteError, TypertRemoteService, principalOf } from '@deepseek-ai/dsh-typert-protocol'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
+import { errorChain, type MessageSource } from '@x1a0f3n9/dsh-llm'
+import type {} from '@x1a0f3n9/dsh-client-file-upload'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionObservation } from '@x1a0f3n9/dsh-session-query'
+import { Remote, RemoteError, TypertRemoteService, principalOf } from '@x1a0f3n9/dsh-typert-protocol'
+import { canonicalClientTimeZone } from '@x1a0f3n9/dsh-util-time'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
+import type {} from '@x1a0f3n9/dsh-api-remote-access'
 import {
   ApiSessionAgentController,
   type ApiSessionAgentResult,

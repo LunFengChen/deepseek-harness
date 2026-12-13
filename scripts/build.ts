@@ -10,7 +10,7 @@
  * and both aggregate programs without bundling.
  *
  * `--stage-dsh-docs` (added by `pnpm run build` and `build:official`) installs the published
- * documentation subset into the `@deepseek-ai/dsh` package tree after every step passes. The
+ * documentation subset into the `@x1a0f3n9/dsh` package tree after every step passes. The
  * package has no `prepack` hook: packing it publishes the tree the latest complete build wrote,
  * and `release:pack` refuses to run while the package's own `docs/` lacks the staged tree.
  *
@@ -64,7 +64,7 @@ export interface BuildArguments {
   readonly profile: string | undefined
   /** Run build steps without overlap, including when a concurrency override is set. */
   readonly serial: boolean
-  /** Install the published documentation subset for `@deepseek-ai/dsh` as a final artifact step. */
+  /** Install the published documentation subset for `@x1a0f3n9/dsh` as a final artifact step. */
   readonly stageDshDocs: boolean
   /** Type-check with the official compiler of the other TypeScript major; `typecheck` scope only. */
   readonly crossCheck: boolean

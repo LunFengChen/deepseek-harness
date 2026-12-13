@@ -4,11 +4,11 @@
  * the source's list of them, which the Client half lists in the Session panel.
  */
 import { Context, FiberState, Service, type Fiber } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@x1a0f3n9/dsh-agent'
+import type {} from '@x1a0f3n9/dsh-api-session-controller'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import type { ProjectionHandle } from '@x1a0f3n9/dsh-session-projection'
+import { Remote, RemoteError, TypertRemoteService } from '@x1a0f3n9/dsh-typert-protocol'
 import { archiveUnusedSideConversation, isSideUsageEvent } from './archive.ts'
 import { forkSideConversation } from './fork.ts'
 import { recordSideConversation, sideConversationsProjection, type SideConversationsState } from './projection.ts'

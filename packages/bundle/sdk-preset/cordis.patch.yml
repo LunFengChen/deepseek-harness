@@ -22,7 +22,7 @@
 # launch patch configures it by the id the Web composition uses.
 - insert:
     - id: subagent-model-selection-settings
-      name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
+      name: '@x1a0f3n9/dsh-tool-subagent/model-selection-settings'
 
 # ── the agent plane moves behind agent presets ─────────────────────────────
 #

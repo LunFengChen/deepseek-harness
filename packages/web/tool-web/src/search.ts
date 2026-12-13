@@ -6,12 +6,12 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { AssembleContext } from '@deepseek-ai/dsh-system-prompt'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ToolResult, WebSearchResultView, WebSource } from '@deepseek-ai/dsh-tools'
-import { truncateWithoutSplittingSurrogatePair } from '@deepseek-ai/dsh-output-retention'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { WebSearchResult, WebSearchSource } from '@deepseek-ai/dsh-web'
+import type { AssembleContext } from '@x1a0f3n9/dsh-system-prompt'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@x1a0f3n9/dsh-tools'
+import type { GenericCallView, ToolResult, WebSearchResultView, WebSource } from '@x1a0f3n9/dsh-tools'
+import { truncateWithoutSplittingSurrogatePair } from '@x1a0f3n9/dsh-output-retention'
+import type { JsonValue } from '@x1a0f3n9/dsh-util-values'
+import type { WebSearchResult, WebSearchSource } from '@x1a0f3n9/dsh-web'
 import { EXTERNAL_WEB_CONTENT_NOTICE } from './trust.ts'
 import { addWhenRouteReady } from './readiness.ts'
 
@@ -342,7 +342,7 @@ function mergeSearchResults(
  * @param maxQueries - the deployment's query cap enforced before provider calls.
  * @param summaryMaxChars - the deployment's per-source summary cap in the output value.
  * @param timeoutMs - the cooperative tool-call budget (ms) attached as the tool's
- *   `ToolDefinition.timeoutMs` for `@deepseek-ai/dsh-tool-call-timeout-policy` to enforce.
+ *   `ToolDefinition.timeoutMs` for `@x1a0f3n9/dsh-tool-call-timeout-policy` to enforce.
  * @param fetchOffered - whether this plugin currently gives the assembling scope `web_fetch`,
  *   which the guidance then recommends as the follow-up tool.
  */

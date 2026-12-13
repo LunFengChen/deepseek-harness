@@ -1,12 +1,12 @@
 /** Resolve unqualified CLI references in the shell execution world and persist only confirmed URLs. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-shell'
-import type {} from '@deepseek-ai/dsh-shell-env'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import { extractTextContent } from '@x1a0f3n9/dsh-llm/message'
+import type { Session } from '@x1a0f3n9/dsh-session'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@x1a0f3n9/dsh-tools'
+import type {} from '@x1a0f3n9/dsh-shell'
+import type {} from '@x1a0f3n9/dsh-shell-env'
+import type {} from '@x1a0f3n9/dsh-sandbox-policy'
 import { z } from 'zod'
 import type { CommandRules } from './commands.ts'
 

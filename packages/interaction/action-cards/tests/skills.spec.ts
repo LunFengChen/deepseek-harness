@@ -2,7 +2,7 @@
 import { expect, it } from 'vitest'
 import { createVolatile, updateVolatile } from '@deepseek-ai/cosmokit'
 import type { Context } from '@deepseek-ai/cordis'
-import Skills, { BUNDLED_SKILL_RANK } from '@deepseek-ai/dsh-skill'
+import Skills, { BUNDLED_SKILL_RANK } from '@x1a0f3n9/dsh-skill'
 import type { Config } from '../src/index.ts'
 import { fixture } from './fixture.ts'
 

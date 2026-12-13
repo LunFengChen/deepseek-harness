@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
   Button, Checkbox, IconCopyOutlineRegular, IconLoadingOutlineRegular, IconRightUpOutlineRegular,
   IconWarningOutlineRegular, SegmentedControl, StateDot, Tag, useClipboardCopy,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import type { ImBotOptions, ImBotView } from '../types.ts'
 import type { BotsActions, ProvisionNotice } from './actions.ts'
 import { botPlatformName, platformName, provisionReason, scanInstruction, type Translate } from './copy.ts'

@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import {
   Button, IconChevronDownOutlineRegular, IconCloseOutlineRegular, IconLoadingOutlineRegular, Menu, Modal,
   type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@x1a0f3n9/dsh-client-ui-primitives/client'
 import { failureText, type Translate } from './copy.ts'
 import css from './Dialog.module.css'
 

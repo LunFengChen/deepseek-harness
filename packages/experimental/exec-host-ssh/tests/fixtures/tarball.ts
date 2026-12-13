@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { gzipSync } from 'node:zlib'
-import type { BootstrapRelease } from '@deepseek-ai/dsh-exec-host/bootstrap-releases'
+import type { BootstrapRelease } from '@x1a0f3n9/dsh-exec-host/bootstrap-releases'
 
 /** One archive entry; `type` is the ustar type flag, `0` for a regular file. */
 export interface TarEntry {

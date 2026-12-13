@@ -2,7 +2,7 @@
  * Newest-first streams, readiness, frame release, and channel event subscriptions without a GPU.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 import type { FrameChannelState, FrameConnectionId, FrameForwardingViewport, FrameRxId, FrameViewportResult } from '../src/types.ts'
 import { FrameRx } from '../src/client/rx.ts'
 import { FrameDiscardedError, FrameFailureError } from '../src/client/errors.ts'

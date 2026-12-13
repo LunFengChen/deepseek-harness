@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SharedTextureIngressBindings, SharedTextureIngressEvent, SharedTextureIngressReply } from '../src/shared-texture/ingress.ts'
-import type { SharedTextureMainCapabilities } from '@deepseek-ai/dsh-desktop-host/types'
+import type { SharedTextureMainCapabilities } from '@x1a0f3n9/dsh-desktop-host/types'
 
 const f = vi.hoisted(() => ({
   ownerAvailable: true, destroyed: false, rendererDestroyed: false,

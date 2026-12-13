@@ -1,7 +1,7 @@
 /** Public dsh commands using the immutable runtime carried by the Desktop installation. */
 
 import { basename, delimiter, dirname, join, resolve } from 'node:path'
-import { runCli } from '@deepseek-ai/dsh/lib/bin.js'
+import { runCli } from '@x1a0f3n9/dsh/lib/bin.js'
 
 /**
  * Locate the archive containing a packaged runtime.

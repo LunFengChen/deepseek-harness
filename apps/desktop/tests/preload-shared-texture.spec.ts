@@ -1,7 +1,7 @@
 /** `dshDesktop.textures` imports each texture Main sends, lends it to the document's consumer, and reports its lifetime to Main. */
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { DESKTOP_IPC } from '../src/ipc.ts'
-import type { SharedTextureLease } from '@deepseek-ai/dsh-shared-texture/types'
+import type { SharedTextureLease } from '@x1a0f3n9/dsh-shared-texture/types'
 
 const f = vi.hoisted(() => ({
   finish: vi.fn<(transfer: Electron.SharedTextureTransfer) => unknown>(),

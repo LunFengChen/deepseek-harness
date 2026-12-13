@@ -1,6 +1,6 @@
 /** Bounded shell executable probe: classify the implementation and version without a shell. */
-import type { SubprocessHandle, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
-import type { ShellProgram } from '@deepseek-ai/dsh-shell'
+import type { SubprocessHandle, SubprocessRuntime } from '@x1a0f3n9/dsh-subprocess'
+import type { ShellProgram } from '@x1a0f3n9/dsh-shell'
 import type { ExecutionEnvironmentSnapshot, ShellImplementation } from './types.ts'
 
 /** Probe limits and the execution-world working directory used to launch the executable. */

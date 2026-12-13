@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractMarkdownPlainText } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { extractMarkdownPlainText } from '@x1a0f3n9/dsh-client-ui-primitives/client'
 
 const MARKDOWN = [
   '# Release notes',

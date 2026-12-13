@@ -6,7 +6,7 @@
  * declares `oneOf: [<its payload>, errorValue]`: an IM refusal (unknown chat, missing grant, empty text …) is a
  * declared value the model can act on, not an opaque tool failure.
  */
-import type { ParameterSchemaSpec, ValueSchemaSpec } from '@deepseek-ai/dsh-tools'
+import type { ParameterSchemaSpec, ValueSchemaSpec } from '@x1a0f3n9/dsh-tools'
 
 // ---------------------------------------------------------------------------------------------------------------
 // Inputs

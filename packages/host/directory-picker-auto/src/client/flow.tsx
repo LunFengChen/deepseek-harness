@@ -4,13 +4,13 @@
  * it forwards each occurrence to the provider Factory that the Host's boot
  * advertisement selected. Registered only by this package's browser half and
  * only while a usable advertisement exists.
- * @module @deepseek-ai/dsh-host-directory-picker-auto/client/flow
+ * @module @x1a0f3n9/dsh-host-directory-picker-auto/client/flow
  */
 
 import type { ReactNode } from 'react'
-import type { FactoryComponentPropsOf, RenderFactorySlot } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { FactoryComponentPropsOf, RenderFactorySlot } from '@x1a0f3n9/dsh-client-ui-slots/client'
 // Type-only: the unified entry takes the hole owner's conversation contract.
-import type { DirectoryFlowOwnerProps } from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type { DirectoryFlowOwnerProps } from '@x1a0f3n9/dsh-client-ui-workspace/client'
 
 /** Provider Factory names the unified entry can forward to. */
 export type DirectoryFlowSurface = 'directory.browser.web' | 'directory.browser.native'
@@ -21,7 +21,7 @@ export interface DirectoryFlowRouting {
   readonly surface: DirectoryFlowSurface
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotFactoryMap {
     /**
      * Unified entry point of the workspace directory flow. Registered by the

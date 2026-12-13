@@ -3,7 +3,7 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { WebBootGraph } from '@deepseek-ai/dsh-client-modules'
+import type { WebBootGraph } from '@x1a0f3n9/dsh-client-modules'
 import { chromium } from 'playwright'
 import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { launchWebScaffold, watchConsole } from './scaffold.ts'
@@ -13,9 +13,9 @@ const OVERLAY = fileURLToPath(new URL('./client-isolation.overlay.yml', import.m
 const FORGE = new URL('../../../packages/experimental/forge-bundle/', import.meta.url)
 const FIXTURE = fileURLToPath(new URL('./fixtures/plugins/fixture-live-client', import.meta.url))
 const LIVE = '@fixture/live-client'
-const SCHEDULE = '@deepseek-ai/dsh-client-ui-schedule'
-const FORGE_UI = '@deepseek-ai/dsh-experimental-client-ui-forge'
-const SIDEBAR = '@deepseek-ai/dsh-client-ui-sidebar'
+const SCHEDULE = '@x1a0f3n9/dsh-client-ui-schedule'
+const FORGE_UI = '@x1a0f3n9/dsh-experimental-client-ui-forge'
+const SIDEBAR = '@x1a0f3n9/dsh-client-ui-sidebar'
 
 it('keeps each opted-in package in its own iframe across rebuilds until the package is removed', async () => {
   const fixture = await mkdtemp(join(tmpdir(), 'dsh-client-isolation-'))

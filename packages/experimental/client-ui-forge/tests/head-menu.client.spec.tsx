@@ -2,8 +2,8 @@
 /** The head picker: its groups, the worktree mark, searching, choosing, and a failed listing. */
 import { act, cleanup, fireEvent, render, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { RemoteError, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import { RemoteError, type RemoteResult } from '@x1a0f3n9/dsh-typert-protocol'
 import { HeadMenu, type HeadMenuProps } from '../src/client/HeadMenu.tsx'
 import type { ChangesHead } from '../src/client/changes-store.ts'
 import css from '../src/client/BaseMenu.module.css'

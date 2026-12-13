@@ -1,9 +1,9 @@
 /** Resumable desktop onboarding and preference application over Host settings. */
-import type { TranscriptViewMode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import { createSnapshotStore, shallowEqual } from '@deepseek-ai/dsh-client-store'
+import type { TranscriptViewMode } from '@x1a0f3n9/dsh-client-ui-chat/client'
+import { createSnapshotStore, shallowEqual } from '@x1a0f3n9/dsh-client-store'
 import { hasOnboardingCredit } from './onboarding-balance.ts'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SettingsDescribeFace, ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { HostObservable } from '@x1a0f3n9/dsh-client-ui-slots/client'
+import type { SettingsDescribeFace, ConfigForm } from '@x1a0f3n9/dsh-client-ui-settings/client'
 import type { OnboardingProgress, OnboardingSettings } from '../onboarding-settings.ts'
 import type { AccountSnapshot } from './AccountSection.tsx'
 import type { DesktopOnboardingState, OnboardingChange } from './onboarding-contract.ts'

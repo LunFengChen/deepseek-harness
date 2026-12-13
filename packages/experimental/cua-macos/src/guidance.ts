@@ -1,5 +1,5 @@
 /** Platform setup guidance prefixed to the shared application and window instructions. */
-import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@deepseek-ai/dsh-cua/guidance'
+import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@x1a0f3n9/dsh-cua/guidance'
 import { InputGapConfig } from './input-gap.ts'
 import type { Config } from './index.ts'
 

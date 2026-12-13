@@ -2,9 +2,9 @@
 
 import { createHmac, randomBytes } from 'node:crypto'
 import { Context } from '@deepseek-ai/cordis'
-import { CredentialProvider, credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialKey, CredentialRecord } from '@deepseek-ai/dsh-credentials'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { CredentialProvider, credentialKey } from '@x1a0f3n9/dsh-credentials'
+import type { CredentialKey, CredentialRecord } from '@x1a0f3n9/dsh-credentials'
+import { HarnessError } from '@x1a0f3n9/dsh-error'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { RemoteBrowserAuth, newBrowserIdentity } from '../src/remote-auth.ts'
 

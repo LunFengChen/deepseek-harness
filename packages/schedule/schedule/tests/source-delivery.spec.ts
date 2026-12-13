@@ -1,10 +1,10 @@
 /** Source delivery shares task admission, durable acknowledgement, and disposal with Schedule management. */
 import { afterEach, assert, beforeEach, expect, it, vi } from 'vitest'
 import { FiberState, type Context, type Fiber } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createInboxStub } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { SessionId } from '@x1a0f3n9/dsh-session'
+import { createInboxStub } from '@x1a0f3n9/dsh-agent-loop-testkit'
 import type { AutomationCandidate } from '../src/source-types.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError } from '@x1a0f3n9/dsh-typert-protocol'
 import { createAfterScheduleRecord, ScheduleId } from '../src/domain.ts'
 import ScheduleService from '../src/index.ts'
 import { scheduleDomain, type ScheduleTask } from '../src/storage.ts'

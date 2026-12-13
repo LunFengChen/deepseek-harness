@@ -5,7 +5,7 @@
  * frame of it.
  */
 import { app, sharedTexture, type BrowserWindow } from 'electron'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { assertNever } from '@x1a0f3n9/dsh-util-values'
 import type {
   SharedTextureIngress, SharedTextureIngressBindings, SharedTextureIngressEvent, SharedTextureIngressReply,
 } from './ingress.ts'
@@ -14,7 +14,7 @@ import { probeSharedTexture } from './probe.ts'
 import {
   sendSharedTexture, type SentSharedTexture, type SentSharedTextureSettlement, type SharedTextureRendererImport,
 } from './transfer.ts'
-import type { SharedTextureHostRequest, SharedTextureMainCapabilities } from '@deepseek-ai/dsh-desktop-host/types'
+import type { SharedTextureHostRequest, SharedTextureMainCapabilities } from '@x1a0f3n9/dsh-desktop-host/types'
 
 /** The requesting Desktop Host: the only process whose ingress connection Main accepts. */
 export interface SharedTextureHostLink { readonly pid: number }

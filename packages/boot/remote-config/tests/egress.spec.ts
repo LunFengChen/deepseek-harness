@@ -1,6 +1,6 @@
 import { once } from 'node:events'
 import { createServer } from 'node:http'
-import { installProxyFromEnvironment } from '@deepseek-ai/dsh-http-proxy'
+import { installProxyFromEnvironment } from '@x1a0f3n9/dsh-http-proxy'
 import { expect, it } from 'vitest'
 import { Config } from '../src/config.ts'
 import { requestConfiguration } from '../src/request.ts'

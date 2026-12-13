@@ -4,8 +4,8 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { WorktreeError } from '@deepseek-ai/dsh-experimental-worktree'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
+import { WorktreeError } from '@x1a0f3n9/dsh-experimental-worktree'
+import { defineTool, ToolContextUnavailableError } from '@x1a0f3n9/dsh-tools'
 
 /** Cordis plugin name. */
 export const name = 'tool-worktree'

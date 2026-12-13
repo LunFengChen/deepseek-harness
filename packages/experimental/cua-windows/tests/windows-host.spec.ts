@@ -3,7 +3,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/pr
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import type { SubprocessHandle, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessHandle, SubprocessSpawnSpec } from '@x1a0f3n9/dsh-subprocess'
 import { prepareWsl, retainWslHelper, windowsHost } from '../src/windows-host.ts'
 
 it('distinguishes Windows Node, WSL Linux Node, and ordinary Linux', () => {

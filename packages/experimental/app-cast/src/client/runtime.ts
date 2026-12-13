@@ -1,8 +1,8 @@
 /** Viewer-owned subscription for the on-screen Session. */
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertClientRemote } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-app-cast/remote'
+import { createSnapshotStore } from '@x1a0f3n9/dsh-client-store'
+import type { SessionId } from '@x1a0f3n9/dsh-session/types'
+import type { TypertClientRemote } from '@x1a0f3n9/dsh-typert-protocol'
+import type {} from '@x1a0f3n9/dsh-app-cast/remote'
 import type { AppCastId, AppCastState } from '../types.ts'
 
 /** Wait between subscriptions; switching Sessions releases the timer immediately. */

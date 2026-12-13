@@ -1,16 +1,16 @@
 /** Queued reader input is rechecked against Relay admission at the actual pre-step, from its own message source. */
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionRequestId } from '@deepseek-ai/dsh-api-session-controller'
+import type { Agent, PreStepDecision } from '@x1a0f3n9/dsh-agent'
+import { createUserMessage } from '@x1a0f3n9/dsh-llm'
+import { identityKeyOf } from '@x1a0f3n9/dsh-experimental-liveshare-protocol'
+import type { SessionId } from '@x1a0f3n9/dsh-session'
+import type { SessionRequestId } from '@x1a0f3n9/dsh-api-session-controller'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { apply } from '../src/host/share-host.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@x1a0f3n9/dsh-brand'
 
 vi.mock('../src/host/tunnel-worker.ts', () => ({ TunnelWorker: class {
   start() {}

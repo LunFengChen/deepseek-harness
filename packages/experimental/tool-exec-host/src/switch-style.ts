@@ -1,5 +1,5 @@
 /** Switch style: every call runs on the execution host its Agent's Session selected. @module */
-import type { ToolDefinition, ToolExecutionInput, ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { ToolDefinition, ToolExecutionInput, ToolHostTarget } from '@x1a0f3n9/dsh-tools'
 import { copyDefinition, EntryStyle } from './style.ts'
 
 /**

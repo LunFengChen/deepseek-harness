@@ -12,12 +12,12 @@
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 // Type-only: pulls the SlotFactoryMap merge below and the hole owner's conversation contract.
-import type { DirectoryFlowOwnerProps } from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type { DirectoryFlowOwnerProps } from '@x1a0f3n9/dsh-client-ui-workspace/client'
 // Type-only: pulls the SlotRegistry service merge (ctx.slots).
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@x1a0f3n9/dsh-client-ui-renderer/client'
 // Type-only: pulls the locale service merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type {} from '@x1a0f3n9/dsh-client-locale/client'
+import type { TranslateNS } from '@x1a0f3n9/dsh-client-ui-slots/client'
 import type { BrowseFlowInjected, DirectoryBrowserDialogProps } from './flow.ts'
 import { BrowseDirectoryFlow, DirectoryBrowserDialog } from './flow.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
@@ -25,7 +25,7 @@ import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
 export type { DirectoryBrowserDialogProps } from './flow.ts'
 export type { DirectoryBrowserListing } from './DirectoryBrowser.tsx'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface SlotFactoryMap {
     /**
      * In-app browse picking interaction, from an owner's `open` request to its

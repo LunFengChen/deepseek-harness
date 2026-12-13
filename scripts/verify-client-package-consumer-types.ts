@@ -1,7 +1,7 @@
 /**
  * Verify the type compatibility commitment to external TypeScript consumers of the three `immediately` Client packages,
  * whose root types are their `./client` declarations. Code outside the repository may import
- * `@deepseek-ai/dsh-client-ui-slots` by package root or by its `/client` subpath, augment either spelling, and mix them
+ * `@x1a0f3n9/dsh-client-ui-slots` by package root or by its `/client` subpath, augment either spelling, and mix them
  * in one file or across files; every importer reads one merged interface. The fixtures in
  * `scripts/fixtures/client-package-consumer/` compile against the built `lib/types` declarations through
  * `node_modules` and the package `exports`, never through the repository's tsconfig paths, once under NodeNext and
@@ -23,7 +23,7 @@ import ts from 'typescript'
 const GATE = 'verify-client-package-consumer-types'
 const root = resolve(import.meta.dirname, '..')
 const FIXTURES = resolve(import.meta.dirname, 'fixtures/client-package-consumer')
-const SLOTS = '@deepseek-ai/dsh-client-ui-slots'
+const SLOTS = '@x1a0f3n9/dsh-client-ui-slots'
 
 /** One consumer program: its files in the order the compiler processes them. */
 interface Scenario {
@@ -99,7 +99,7 @@ function consumerProject(dir: string, replace: ReadonlyMap<string, string> = new
 }
 
 /**
- * Build a copy of `@deepseek-ai/dsh-client-ui-slots` whose root `types` is a separate file that re-exports the
+ * Build a copy of `@x1a0f3n9/dsh-client-ui-slots` whose root `types` is a separate file that re-exports the
  * `./client` declarations through `export *`; `lib` and `node_modules` link to the built package.
  * @param dir - Empty directory for the copy.
  * @returns The package directory.

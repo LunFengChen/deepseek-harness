@@ -62,7 +62,7 @@ export const zh = {
 /** Dictionary keys accepted by this plugin's translator. */
 export type SessionInspectorKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@x1a0f3n9/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Session Inspector tab and table labels. */
     'session-inspector': SessionInspectorKey

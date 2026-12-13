@@ -2,9 +2,9 @@
 /** Device sign-out results remain in the shell after the initiating view closes. */
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { DeviceId } from '@deepseek-ai/dsh-device-hub/types'
+import { brandString } from '@x1a0f3n9/dsh-brand'
+import { bindSnapshotSelector, makeTranslate } from '@x1a0f3n9/dsh-client-test-runtime'
+import type { DeviceId } from '@x1a0f3n9/dsh-device-hub/types'
 import { DeviceLogoutToast } from '../src/client/DeviceLogoutToast.tsx'
 import { deviceLocales } from '../src/client/device-locales.ts'
 import { DeviceOperations } from '../src/client/device-operations.ts'
