@@ -112,3 +112,46 @@ $key.SetValue('${extension}', ''); $key.Dispose()
     }
   }, { timeout: task.timeout })
 })
+
+it.skipIf(process.platform !== 'win32')('skips a handler whose metadata cannot be read', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-windows-association-broken-'))
+  const suffix = randomUUID().replaceAll('-', '')
+  const extension = `.dshbad${suffix}`
+  const brokenProgId = `DSH.Test.Broken.${suffix}`
+  const goodProgId = `DSH.Test.Good.${suffix}`
+  const path = join(root, `sample${extension}`)
+  const target = join(root, 'handler-target.txt')
+  await writeFile(path, 'test')
+  await writeFile(target, 'handler target')
+  const runScript = async (source: string): Promise<void> => {
+    await runNativeCommand('powershell.exe', [
+      '-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(source, 'utf16le').toString('base64'),
+    ], new AbortController().signal, 'hidden')
+  }
+  onTestFinished(async () => {
+    try {
+      await runScript(`
+$root = [Microsoft.Win32.Registry]::CurrentUser
+$root.DeleteSubKeyTree('Software\\Classes\\${extension}', $false)
+$root.DeleteSubKeyTree('Software\\Classes\\${brokenProgId}', $false)
+$root.DeleteSubKeyTree('Software\\Classes\\${goodProgId}', $false)
+`)
+    } finally { await rm(root, { recursive: true, force: true }) }
+  })
+  // An empty command leaves the Shell able to enumerate the handler, but its
+  // GetName/GetUIName calls fail with E_FAIL. The healthy registration must
+  // still be listed.
+  await runScript(`$ErrorActionPreference = 'Stop'
+$root = [Microsoft.Win32.Registry]::CurrentUser
+$key = $root.CreateSubKey('Software\\Classes\\${extension}')
+$key.SetValue('', '${brokenProgId}'); $key.Dispose()
+$key = $root.CreateSubKey('Software\\Classes\\${extension}\\OpenWithProgids')
+$key.SetValue('${goodProgId}', ''); $key.Dispose()
+$key = $root.CreateSubKey('Software\\Classes\\${brokenProgId}\\shell\\open\\command')
+$key.SetValue('', ''); $key.Dispose()
+$key = $root.CreateSubKey('Software\\Classes\\${goodProgId}\\shell\\open\\command')
+$key.SetValue('', ${literal(`"${target}" "%1"`)}); $key.Dispose()
+`)
+  const applications = await nativeFileApplications(path, new AbortController().signal)
+  expect(applications.some(app => app.id === target)).toBe(true)
+})
